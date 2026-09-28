@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1119" />
-    <meta name="description" content="СтикерСтена — общая интерактивная стена интернета." />
+    <meta name="theme-color" content="#090f17" />
+    <meta name="description" content="СтикерСтена — коллекционируй мемы и оставляй их на общей стене интернета." />
     <title>СтикерСтена — общая стена интернета</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,37 +12,32 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3cff'/%3E%3Cpath d='M14 22 20 8l11 8 13-8 6 15-4 26-14 7-15-7z' fill='%23d8caff'/%3E%3Ccircle cx='25' cy='32' r='4' fill='%23101a2a'/%3E%3Ccircle cx='41' cy='32' r='4' fill='%23101a2a'/%3E%3Cpath d='m28 42 4 3 4-3' fill='none' stroke='%23101a2a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body data-view="wall">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="СтикерСтена, на главную">
+      <button class="brand tab-trigger" type="button" data-tab="wall" aria-label="СтикерСтена, на главную">
         <span class="brand-mark top-mark" aria-hidden="true"><img src="./sticker-wall-reference.png" alt="" /></span>
         <span class="brand-name">СтикерСтена</span>
         <span class="beta">beta</span>
-      </a>
-
+      </button>
       <nav class="nav" aria-label="Основная навигация">
-        <a class="nav-link active" href="#top">Главная</a>
-        <a class="nav-link" href="#wall">Купить стикеры</a>
-        <button class="nav-link" data-open-case>Кейсы</button>
-        <a class="nav-link" href="#favorites">Рейтинг</a>
+        <button class="nav-link active tab-trigger" type="button" data-tab="wall">Главная</button>
+        <button class="nav-link tab-trigger" type="button" data-tab="collection">Коллекция</button>
+        <button class="nav-link tab-trigger" type="button" data-tab="cases">Кейсы</button>
+        <button class="nav-link" type="button" data-toast="Рейтинг появится после запуска профилей">Рейтинг</button>
         <a class="nav-link" href="#about">О проекте</a>
       </nav>
-
       <form class="search" role="search" id="searchForm">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="searchInput" type="search" placeholder="Поиск по стене..." aria-label="Поиск по стене" />
       </form>
-
-      <button class="icon-button notification" aria-label="Уведомления">
+      <button class="icon-button notification" aria-label="Уведомления" data-toast="Новых событий: 3">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
         <span class="notification-dot"></span>
       </button>
-
       <button class="mini-profile" type="button" data-toast="Профиль pixelman">
         <span class="avatar crop-avatar" aria-hidden="true"><img src="./sticker-wall-reference.png" alt="" /></span>
         <span><strong>pixelman</strong><small>Уровень 12</small></span>
       </button>
-
       <div class="balance" aria-label="Баланс 1250 монет">
         <span class="coin">◎</span><strong id="balanceValue">1 250</strong>
         <button type="button" aria-label="Добавить монеты" data-toast="Пополнение скоро появится">+</button>
@@ -51,109 +46,116 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-copy">
           <h1>Интернет клеит одну общую <span>стену</span> ⚡</h1>
-          <p>Покупай стикеры. Открывай кейсы. Размещай на общей стене. Оставь свой след в истории интернета.</p>
+          <p>Собирай мемы. Открывай кейсы. Клей стикеры на общей стене. Оставь свой след в истории интернета.</p>
         </div>
         <dl class="global-stats">
           <div><dt><span class="stat-icon">♟</span>87 432</dt><dd>участника</dd></div>
           <div><dt><span class="stat-icon">▦</span>1 000 × 1 000</dt><dd>клеток на стене</dd></div>
-          <div><dt><span class="stat-icon">◈</span>612 381</dt><dd>стикеров размещено</dd></div>
+          <div><dt><span class="stat-icon">◈</span><span id="stickerCount">612 381</span></dt><dd>стикеров размещено</dd></div>
         </dl>
         <div class="hero-actions">
-          <button class="primary big" type="button" data-open-case>
+          <button class="primary big" type="button" data-open-case="starter">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11z"/><path d="m4 6.5 8 5 8-5M12 22V11.5"/></svg>
             Открыть кейс
           </button>
-          <button class="secondary big" type="button" data-toast="Магазин стикеров откроется в следующей версии">
+          <button class="secondary big tab-trigger" type="button" data-tab="collection">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2l2 12h9l3-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
-            Купить стикеры
+            Мои стикеры
           </button>
         </div>
       </section>
 
-      <div class="dashboard-grid">
-        <section class="wall-card" id="wall" aria-label="Общая стена стикеров">
-          <div class="wall-viewport" id="wallViewport">
-            <div class="wall-image" id="wallImage">
-              <img src="./sticker-wall-reference.png" alt="Общая стена из сотен разноцветных стикеров" />
-              <button class="wall-hotspot doge" data-sticker="Doge King #207" aria-label="Doge King #207"></button>
-              <button class="wall-hotspot earth" data-sticker="Planet Earth #916" aria-label="Planet Earth #916"></button>
-              <button class="wall-hotspot pepe" data-sticker="Pepe #3 402" aria-label="Pepe #3 402"></button>
-            </div>
-            <div class="wall-controls" aria-label="Масштаб стены">
-              <button id="zoomIn" type="button" aria-label="Приблизить">+</button>
-              <button id="zoomOut" type="button" aria-label="Отдалить">−</button>
-              <button id="fullscreen" type="button" aria-label="На весь экран">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
-              </button>
-            </div>
-            <div class="coordinates" id="coordinates">X: 482&nbsp;&nbsp;&nbsp; Y: 317</div>
-            <div class="online"><span class="online-avatars">●●●</span> 2 847 человек онлайн</div>
-          </div>
-        </section>
-
-        <aside class="sidebar">
-          <section class="panel case-panel">
-            <div class="panel-heading"><h2>Открыть кейс</h2><button data-open-case>Все кейсы&nbsp; →</button></div>
-            <div class="case-feature">
-              <div class="case-crop" aria-hidden="true"><img src="./sticker-wall-reference.png" alt="" /></div>
-              <div class="case-copy">
-                <h3>Стартовый кейс</h3>
-                <p>Обычные, редкие и эпические стикеры. Начни коллекцию!</p>
-                <div class="case-actions"><span class="price"><i>◎</i> 99</span><button class="primary" type="button" data-open-case>Открыть кейс</button></div>
+      <section class="view active" id="view-wall" aria-label="Общая стена">
+        <div class="dashboard-grid">
+          <section class="wall-card">
+            <div class="wall-viewport" id="wallViewport">
+              <div class="wall-board" id="wallBoard" aria-label="Интерактивный холст для стикеров"><div class="placed-layer" id="placedLayer"></div></div>
+              <div class="wall-topline">
+                <span class="live-pill"><i></i> LIVE WALL</span>
+                <span class="wall-instruction" id="wallInstruction">Выбери стикер из коллекции и кликни по стене</span>
+                <button class="collection-picker tab-trigger" type="button" data-tab="collection">Выбрать стикер</button>
               </div>
-            </div>
-            <h3 class="subheading">Возможные стикеры</h3>
-            <div class="odds">
-              <article><div class="sticker-img">🐱</div><span class="rarity common">Common</span><strong>Котик</strong><small>70%</small></article>
-              <article><div class="sticker-img">😎</div><span class="rarity rare">Rare</span><strong>Утка</strong><small>20%</small></article>
-              <article><div class="sticker-img galaxy">🐈‍⬛</div><span class="rarity epic">Epic</span><strong>Космо-кот</strong><small>8%</small></article>
-              <article><div class="sticker-img gold">🐸</div><span class="rarity legendary">Legendary</span><strong>Golden Pepe</strong><small>1.8%</small></article>
-              <article><div class="sticker-img mythic">🐉</div><span class="rarity mythic-pill">Mythic</span><strong>Дракон</strong><small>0.2%</small></article>
-            </div>
-          </section>
-
-          <section class="panel" id="favorites">
-            <div class="panel-heading"><h2>Избранные стикеры</h2><button data-toast="Вся коллекция появится в следующей версии">Смотреть все&nbsp; →</button></div>
-            <div class="favorite-grid">
-              <article class="favorite-card">
-                <div class="favorite-art gold">🐸</div><h3>Golden Pepe</h3><p>#7 / 10</p><div><span class="gold-text">◎ 149 999</span><span>♡ 2.3K</span></div>
-              </article>
-              <article class="favorite-card">
-                <div class="favorite-art skull">💀</div><h3>Skull</h3><p>#24 /100</p><div><span class="gold-text">◎ 24 990</span><span>♡ 982</span></div>
-              </article>
-              <article class="favorite-card">
-                <div class="favorite-art galaxy">🐈‍⬛</div><h3>Cat Galaxy</h3><p>#1837</p><div><span class="gold-text">◎ 1 250</span><span>♡ 421</span></div>
-              </article>
+              <div class="wall-controls" aria-label="Масштаб стены">
+                <button id="zoomIn" type="button" aria-label="Приблизить">+</button>
+                <button id="zoomOut" type="button" aria-label="Отдалить">−</button>
+                <button id="fullscreen" type="button" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
+              </div>
+              <div class="sticker-editor" id="stickerEditor" aria-label="Редактирование стикера">
+                <button id="rotateSticker" type="button" aria-label="Повернуть">↻</button>
+                <button id="growSticker" type="button" aria-label="Увеличить">＋</button>
+                <button id="shrinkSticker" type="button" aria-label="Уменьшить">−</button>
+                <button id="removeSticker" type="button" aria-label="Убрать со стены">×</button>
+              </div>
+              <div class="coordinates" id="coordinates">X: 482&nbsp;&nbsp;&nbsp; Y: 317</div>
+              <div class="online"><span class="online-avatars">●●●</span> 2 847 человек онлайн</div>
             </div>
           </section>
 
-          <section class="panel activity-panel">
-            <div class="panel-heading"><h2>Последняя активность</h2><button data-toast="Лента обновлена">Все события&nbsp; →</button></div>
-            <ul class="activity-list">
-              <li><span>🐱</span><p><b>kirill</b> разместил стикер на (482, 317)</p><time>2 мин. назад</time></li>
-              <li><span>😎</span><p><b>nastyawv</b> получил(а) <em>Legendary — Golden Pepe!</em></p><time>5 мин. назад</time></li>
-              <li><span>🐸</span><p><b>stickelover</b> разместил стикер на (120, 899)</p><time>7 мин. назад</time></li>
-              <li><span>🌌</span><p><b>pixel_dreamer</b> открыл(а) <strong>Epic</strong> кейс</p><time>12 мин. назад</time></li>
-            </ul>
-          </section>
-        </aside>
+          <aside class="sidebar">
+            <section class="panel case-panel">
+              <div class="panel-heading"><h2>Открыть кейс</h2><button class="tab-trigger" data-tab="cases">Все кейсы&nbsp; →</button></div>
+              <div class="case-feature">
+                <div class="case-render" aria-hidden="true"><img src="./sticker-wall-reference.png" alt="" /></div>
+                <div class="case-copy">
+                  <h3>Стартовый кейс</h3>
+                  <p>Популярные мемы: Peepo, Doge, Trollface и meme cats.</p>
+                  <div class="case-actions"><span class="price"><i>◎</i> 99</span><button class="primary" type="button" data-open-case="starter">Открыть кейс</button></div>
+                </div>
+              </div>
+              <h3 class="subheading">Возможные стикеры</h3>
+              <div class="odds" id="oddsPreview"></div>
+            </section>
+            <section class="panel favorites-panel">
+              <div class="panel-heading"><h2>Редкие находки</h2><button class="tab-trigger" data-tab="collection">Смотреть все&nbsp; →</button></div>
+              <div class="favorite-grid" id="featuredStickers"></div>
+            </section>
+            <section class="panel activity-panel">
+              <div class="panel-heading"><h2>Последняя активность</h2><button data-toast="Лента обновлена">Все события&nbsp; →</button></div>
+              <ul class="activity-list">
+                <li><span class="mini-meme"><img src="./assets/stickers/doge-0.webp" alt="" /></span><p><b>kirill</b> разместил Doge на (482, 317)</p><time>2 мин.</time></li>
+                <li><span class="mini-meme"><img src="./assets/stickers/peepo-4.webp" alt="" /></span><p><b>nastyawv</b> получил <em>Legendary Peepo!</em></p><time>5 мин.</time></li>
+                <li><span class="mini-meme"><img src="./assets/stickers/troll-0.png" alt="" /></span><p><b>stickelover</b> наклеил Trollface</p><time>7 мин.</time></li>
+                <li><span class="mini-meme"><img src="./assets/stickers/nyan-1.png" alt="" /></span><p><b>pixel_dreamer</b> открыл Epic кейс</p><time>12 мин.</time></li>
+              </ul>
+            </section>
+          </aside>
 
-        <section class="profile-strip">
-          <div class="profile-person">
-            <span class="avatar large crop-avatar"><img src="./sticker-wall-reference.png" alt="Аватар pixelman" /></span>
-            <div><strong>pixelman</strong><span>Уровень 12</span><div class="xp"><i></i></div><small>320 / 1 000 XP</small></div>
-          </div>
-          <dl>
-            <div><dt>♙ <span>Моих стикеров</span></dt><dd>142</dd></div>
-            <div><dt>✧ <span>Размещено на стене</span></dt><dd>37</dd></div>
-            <div><dt>♡ <span>Получено лайков</span></dt><dd>1.8K</dd></div>
-          </dl>
-          <button class="secondary collection-button" type="button" data-toast="Коллекция: 142 стикера"><span>▦</span> Моя коллекция</button>
-        </section>
-      </div>
+          <section class="profile-strip">
+            <div class="profile-person">
+              <span class="avatar large crop-avatar"><img src="./sticker-wall-reference.png" alt="Аватар pixelman" /></span>
+              <div><strong>pixelman</strong><span>Уровень 12</span><div class="xp"><i></i></div><small>320 / 1 000 XP</small></div>
+            </div>
+            <dl>
+              <div><dt>♙ <span>Моих стикеров</span></dt><dd id="inventoryCount">24</dd></div>
+              <div><dt>✧ <span>Размещено на стене</span></dt><dd id="placedCount">8</dd></div>
+              <div><dt>♡ <span>Получено лайков</span></dt><dd>1.8K</dd></div>
+            </dl>
+            <button class="secondary collection-button tab-trigger" type="button" data-tab="collection"><span>▦</span> Моя коллекция</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-collection" aria-label="Моя коллекция">
+        <div class="page-heading">
+          <div><span class="eyebrow">ИНВЕНТАРЬ PIXELMAN</span><h1>Моя коллекция</h1><p>Выбери стикер — затем кликни по свободному месту на общей стене.</p></div>
+          <div class="collection-actions"><span><b id="collectionTotal">24</b> стикера</span><button class="primary tab-trigger" data-tab="wall">Перейти к стене</button></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="Фильтр коллекции">
+          <button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="common">Common</button><button class="filter" data-filter="rare">Rare</button><button class="filter" data-filter="epic">Epic</button><button class="filter" data-filter="legendary">Legendary</button>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+
+      <section class="view" id="view-cases" aria-label="Все кейсы">
+        <div class="page-heading">
+          <div><span class="eyebrow">CASE DROP</span><h1>Все кейсы</h1><p>Шесть коллекций с разными мемами и шансами. Без cash-out — только коллекция и стена.</p></div>
+          <div class="collection-actions"><span>Баланс: <b id="casesBalance">1 250</b> ◎</span></div>
+        </div>
+        <div class="cases-grid" id="casesGrid"></div>
+      </section>
     </main>
 
     <footer id="about">
@@ -164,13 +166,10 @@
     </footer>
 
     <dialog class="case-dialog" id="caseDialog">
-      <button class="dialog-close" id="dialogClose" aria-label="Закрыть">×</button>
-      <div class="case-glow"></div>
-      <div class="opened-sticker" id="openedSticker">?</div>
-      <p class="eyebrow" id="caseEyebrow">СТАРТОВЫЙ КЕЙС</p>
-      <h2 id="caseTitle">Готов открыть?</h2>
-      <p id="caseDescription">Внутри один случайный стикер для твоей коллекции.</p>
-      <button class="primary dialog-action" id="revealButton" type="button">Открыть за 99</button>
+      <div class="dialog-head"><div><span class="eyebrow">ОТКРЫТИЕ КЕЙСА</span><h2 id="caseTitle">Стартовый кейс</h2></div><button class="dialog-close" id="dialogClose" aria-label="Закрыть">×</button></div>
+      <div class="roulette-shell"><div class="roulette-marker"><i></i></div><div class="reel-track" id="reelTrack"></div></div>
+      <div class="case-result" id="caseResult"><p id="caseDescription">Нажми «Открыть», и лента остановится на твоём стикере.</p></div>
+      <button class="primary dialog-action" id="revealButton" type="button">Открыть за <span id="caseCost">99</span> ◎</button>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

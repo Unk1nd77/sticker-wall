@@ -93,3 +93,46 @@ footer#about>p{grid-column:auto;text-align:right}
 @media(max-width:1080px){.topbar .search,.topbar .top-case-button{display:none}.topbar{grid-template-columns:auto 1fr auto}.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(310px,36%)}.sidebar .panel{padding:13px}.featured-case .case-feature{grid-template-columns:1fr 1fr}.featured-case .case-render{height:130px}.featured-case .case-copy p{font-size:10px}.featured-case .case-actions{flex-wrap:wrap}.odds-art{height:75px}.odds-art img{height:59px}.bottom-layout>.profile-strip{grid-template-columns:1fr auto}.profile-strip dl{grid-column:1/-1;grid-row:2}.quick-inventory{grid-row:3}.profile-strip dl>div:first-child{border-left:0}}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto;height:auto;min-height:70px;padding:10px 16px 0}.topbar .nav{grid-column:1/-1;grid-row:2;height:42px;overflow-x:auto;gap:23px}.topbar .balance{grid-column:2;grid-row:1}.hero{display:block;padding:18px 0}.hero h1{font-size:32px;white-space:normal}.hero-actions{margin-top:18px}.play-layout,.bottom-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.featured-case{min-height:370px}.favorites-panel{min-height:370px}.bottom-layout{margin-top:14px}.bottom-layout>.profile-strip{grid-template-columns:245px 1fr auto}.profile-strip dl{grid-column:auto;grid-row:auto}.quick-inventory{grid-row:auto}}
 @media(max-width:650px){main,footer#about{width:calc(100% - 20px)}.topbar{padding:8px 10px 0}.topbar .nav{gap:20px}.nav-link{font-size:12px}.hero h1{font-size:27px}.hero p{font-size:12px;line-height:1.5}.hero-actions .big{flex:1;justify-content:center;min-height:46px;padding:0 9px;font-size:11px}.hero-actions .big svg{width:17px}.wall-viewport{height:60vh;min-height:430px}.wall-instruction{display:none}.collection-picker{padding:8px 9px;font-size:10px}.wall-bottom{margin:0;min-height:40px;padding:7px 2px;background:none;color:#93a3b9}.sidebar{display:flex}.featured-case{min-height:0}.featured-case .case-feature{grid-template-columns:47% 1fr}.featured-case .case-render{height:150px}.odds-art{height:86px}.odds-art img{height:68px}.favorites-panel{min-height:0}.bottom-layout>.profile-strip{grid-template-columns:1fr auto;gap:12px}.profile-strip dl{grid-column:1/-1;grid-row:2}.quick-inventory{grid-row:3;flex-wrap:wrap}.quick-inventory>.eyebrow{width:100%}#quickStickers{flex:1}.activity-panel{min-height:100px}footer#about{grid-template-columns:1fr auto;gap:12px}footer#about nav{display:none}footer#about>p{grid-column:1/-1;text-align:left}}
+
+/* The wall is one screen on desktop; only the sticker picker scrolls. */
+.topbar{grid-template-columns:auto minmax(360px,1fr) minmax(160px,210px) auto auto}
+main{width:calc(100% - 24px)}
+.view{min-height:0}
+.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(350px,384px);gap:12px}
+.wall-viewport{height:calc(100dvh - 190px);min-height:520px}
+.sidebar{height:calc(100dvh - 190px);min-height:520px;overflow:hidden}
+.featured-case{flex:0 0 min(390px,calc(100% - 165px));min-height:0;overflow-y:auto;scrollbar-width:thin}
+.featured-case .panel-heading{margin-bottom:5px}
+.featured-case .case-feature{min-height:145px}
+.featured-case .case-render{height:145px}
+.featured-case .subheading{margin:8px 0 7px}
+.featured-case .odds-art{height:76px}
+.featured-case .odds-art img{height:61px}
+.featured-case .odds article strong{margin-top:3px}
+.favorites-panel{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.favorites-panel .panel-heading{flex:0 0 auto}
+.favorite-grid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:2px 5px 5px 0;scrollbar-color:#7951aa #172131;scrollbar-width:thin}
+.favorite-grid:has(.empty-favorites){overflow:hidden}
+.empty-favorites{min-height:0;height:100%}
+.favorite-card.active{outline:2px solid #b879ff;border-color:#b879ff}
+.favorite-card img{display:block}
+.bottom-layout{margin-top:12px}
+.bottom-layout>.profile-strip,.activity-panel{min-height:100px;max-height:100px}
+.bottom-layout>.profile-strip{grid-template-columns:245px minmax(0,1fr) auto;align-items:center;padding:12px 17px}
+.profile-strip dl{grid-column:auto;grid-row:auto}
+.case-dialog{overflow-x:hidden}
+.reel-item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.winner-reveal{min-width:0;max-width:100%}
+.winner-reveal>div{min-width:0;max-width:min(100%,500px)}
+.winner-reveal strong{font-size:clamp(18px,2.5vw,26px);max-width:100%;overflow-wrap:anywhere;word-break:break-word;max-height:3.2em;overflow:hidden}
+.report-button{display:block;margin-top:8px;padding:4px 0;border:0;background:none;color:#8593aa;font-size:10px;text-align:left;cursor:pointer}
+.report-button:hover{color:#d5a8ff}
+.report-dialog{max-width:480px}
+.report-dialog .rules-content label{display:block;margin:4px 0 6px;color:#d8e1ef}
+.report-dialog select{width:100%;padding:12px;border:1px solid #40506a;border-radius:8px;background:#182337;color:#edf3fb}
+.report-dialog .primary{margin-top:2px;padding:11px 18px}
+@media(min-width:1000px) and (min-height:720px){body[data-view="wall"]{height:100dvh;overflow:hidden}}
+@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(300px,1fr) minmax(140px,190px) auto}}
+@media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto}.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(310px,36%)}}
+@media(max-width:900px){.topbar{grid-template-columns:1fr auto}.play-layout,.bottom-layout{grid-template-columns:1fr}.wall-viewport{height:64vh;min-height:430px}.sidebar{height:auto;min-height:0;overflow:visible}.featured-case{flex:auto}.favorites-panel{height:310px}.bottom-layout>.profile-strip,.activity-panel{min-height:100px;max-height:none}.bottom-layout>.profile-strip{grid-template-columns:245px 1fr auto}}
+@media(max-width:650px){main{width:calc(100% - 20px)}.wall-viewport{height:60vh;min-height:430px}.sidebar{display:flex}.favorites-panel{height:340px}.bottom-layout>.profile-strip{grid-template-columns:1fr auto}.profile-strip dl{grid-column:1/-1;grid-row:2}}

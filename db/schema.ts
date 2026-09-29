@@ -7,3 +7,6 @@ export const placements = sqliteTable('placements', {
  id:text('id').primaryKey(), stickerId:text('sticker_id').notNull(), owner:text('owner').notNull(), x:real('x').notNull(), y:real('y').notNull(), size:real('size').notNull(), rotation:real('rotation').notNull(), hp:integer('hp').notNull(), maxHp:integer('max_hp').notNull(), shieldUntil:integer('shield_until').notNull(), placedAt:integer('placed_at').notNull(), layer:integer('layer').notNull()
 }, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner)]);
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
+export const stickerReports = sqliteTable('sticker_reports',{
+ id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
+},(t)=>[index('sticker_reports_sticker').on(t.stickerId)]);

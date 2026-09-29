@@ -2,8 +2,24 @@ import {WORLD_SIZE, RARITIES, placementOutcome, weightedPick, corners} from '../
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
+const rejectedIds=new Set(['7tv:01GRXKG2QG0009VK0EKNR8M77V','7tv:01F6MYGA9R000F76KNAAV8Z5SG']);
+export function eligibleCatalog(stickers){
+ const seen=new Set(),approved=[];
+ for(const s of stickers){
+  const key=s.name.toLocaleLowerCase().replace(/[^a-z0-9а-яё]/gi,'');
+  if(!key||seen.has(key)||rejectedIds.has(s.id)||s.name.length>45||/[0-9]{8,}/.test(s.name))continue;
+  if(s.family==='doge'&&!/doge|cheem|dog|shiba|bonk/i.test(s.name))continue;
+  seen.add(key);approved.push(s);
+ }
+ return approved;
+}
 async function catalog(env,request){
- if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections])=>({stickers,collections,byId:new Map(stickers.map(s=>[s.id,s])),byCollection:new Map(collections.map(c=>[c.id,stickers.filter(s=>s.collectionId===c.id)]))})).catch(e=>{catalogPromise=null;throw e;});
+ if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections])=>{
+  const available=eligibleCatalog(stickers),byCollection=new Map(collections.map(c=>[c.id,[]]));
+  for(const s of available)byCollection.get(s.collectionId)?.push(s);
+  for(const c of collections){const list=byCollection.get(c.id);c.count=list.length;c.preview=Object.keys(RARITIES).map(r=>list.find(s=>s.rarity===r)).filter(Boolean);c.rarityCounts=Object.fromEntries(Object.keys(RARITIES).map(r=>[r,list.filter(s=>s.rarity===r).length]));const weight=Object.entries(c.rarityCounts).reduce((sum,[r,n])=>sum+(n?RARITIES[r].weight:0),0);c.odds=Object.fromEntries(Object.entries(c.rarityCounts).filter(([,n])=>n).map(([r])=>[r,+(RARITIES[r].weight/weight*100).toFixed(4)]));}
+  return {stickers,available,collections,byId:new Map(stickers.map(s=>[s.id,s])),byCollection};
+ }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
 async function userSession(request,env){
@@ -51,10 +67,10 @@ async function handle(request,env,session){
   const cat=await catalog(env,request);
   if(u.pathname==='/api/catalog'){
    const collection=u.searchParams.get('collection'),q=(u.searchParams.get('q')||'').slice(0,100).toLowerCase(),rarity=u.searchParams.get('rarity');
-   let list=collection?cat.byCollection.get(collection)||[]:cat.stickers;
+   let list=collection?cat.byCollection.get(collection)||[]:cat.available;
    if(q)list=list.filter(s=>s.name.toLowerCase().includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
-   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.stickers.length,rarities:RARITIES,worldSize:WORLD_SIZE});
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE});
   }
   const owner=session.id,db=env.DB;
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
@@ -74,6 +90,13 @@ async function handle(request,env,session){
   if(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)fail('Недопустимый источник запроса',403);
   if(Number(request.headers.get('content-length')||0)>16000)fail('Слишком большой запрос',413);
   const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
+  if(u.pathname==='/api/report'){
+   if(!cat.byId.has(body.stickerId))fail('Стикер не найден');
+   if(!['wrong_collection','not_meme','duplicate','blank_image'].includes(body.reason))fail('Выбери причину жалобы');
+   const id=owner+':'+body.stickerId;
+   await db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at').bind(id,body.stickerId,owner,body.reason,Date.now()).run();
+   return json({ok:true});
+  }
   if(u.pathname==='/api/open'){
    const c=cat.collections.find(c=>c.id===body.collectionId);if(!c)fail('Коллекция не найдена');
    return json(await mutate(db,owner,body,cat,async a=>{

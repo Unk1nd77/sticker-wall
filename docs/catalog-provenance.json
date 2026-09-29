@@ -1,0 +1,436 @@
+{
+  "createdAt": "2026-09-29T11:19:13.656Z",
+  "source": "7TV public GraphQL API",
+  "endpoint": "https://7tv.io/v4/gql",
+  "documentation": "https://github.com/SevenTV/SevenTV/blob/main/apps/website/schema.graphql",
+  "count": 25000,
+  "uniqueIds": 25000,
+  "uniqueUrls": 25000,
+  "collections": 32,
+  "families": {
+    "pepe": 4895,
+    "cats": 4895,
+    "doge": 3667,
+    "wojak": 3786,
+    "troll": 2863,
+    "classic": 4894
+  },
+  "candidateCount": 35030,
+  "queries": [
+    {
+      "group": "pepe",
+      "query": "pepe",
+      "total": 29551,
+      "pages": 25,
+      "catalogCount": 2498
+    },
+    {
+      "group": "pepe",
+      "query": "peepo",
+      "total": 19546,
+      "pages": 25,
+      "catalogCount": 4605
+    },
+    {
+      "group": "pepe",
+      "query": "pepo",
+      "total": 28190,
+      "pages": 25,
+      "catalogCount": 5981
+    },
+    {
+      "group": "pepe",
+      "query": "apustaja",
+      "total": 44,
+      "pages": 1,
+      "catalogCount": 6014
+    },
+    {
+      "group": "pepe",
+      "query": "feels",
+      "total": 4208,
+      "pages": 25,
+      "catalogCount": 8335
+    },
+    {
+      "group": "pepe",
+      "query": "monka",
+      "total": 8979,
+      "pages": 8,
+      "catalogCount": 9062
+    },
+    {
+      "group": "pepe",
+      "query": "kekw",
+      "total": 4987,
+      "pages": 8,
+      "catalogCount": 9859
+    },
+    {
+      "group": "pepe",
+      "query": "widepeepo",
+      "total": 924,
+      "pages": 8,
+      "catalogCount": 10619
+    },
+    {
+      "group": "pepe",
+      "query": "rarepepe",
+      "total": 32,
+      "pages": 1,
+      "catalogCount": 10646
+    },
+    {
+      "group": "cats",
+      "query": "cat",
+      "total": 35062,
+      "pages": 8,
+      "catalogCount": 11441
+    },
+    {
+      "group": "cats",
+      "query": "kitty",
+      "total": 3741,
+      "pages": 8,
+      "catalogCount": 12171
+    },
+    {
+      "group": "cats",
+      "query": "kissa",
+      "total": 3338,
+      "pages": 8,
+      "catalogCount": 12969
+    },
+    {
+      "group": "cats",
+      "query": "gato",
+      "total": 4554,
+      "pages": 8,
+      "catalogCount": 13743
+    },
+    {
+      "group": "cats",
+      "query": "catjam",
+      "total": 1215,
+      "pages": 8,
+      "catalogCount": 14505
+    },
+    {
+      "group": "cats",
+      "query": "popcat",
+      "total": 204,
+      "pages": 3,
+      "catalogCount": 14708
+    },
+    {
+      "group": "cats",
+      "query": "maxwell",
+      "total": 177,
+      "pages": 2,
+      "catalogCount": 14884
+    },
+    {
+      "group": "cats",
+      "query": "oiia",
+      "total": 359,
+      "pages": 4,
+      "catalogCount": 15241
+    },
+    {
+      "group": "cats",
+      "query": "meow",
+      "total": 3379,
+      "pages": 8,
+      "catalogCount": 15887
+    },
+    {
+      "group": "cats",
+      "query": "huhcat",
+      "total": 71,
+      "pages": 1,
+      "catalogCount": 15958
+    },
+    {
+      "group": "cats",
+      "query": "bingus",
+      "total": 366,
+      "pages": 4,
+      "catalogCount": 16313
+    },
+    {
+      "group": "cats",
+      "query": "floppa",
+      "total": 475,
+      "pages": 5,
+      "catalogCount": 16782
+    },
+    {
+      "group": "doge",
+      "query": "doge",
+      "total": 9060,
+      "pages": 8,
+      "catalogCount": 17577
+    },
+    {
+      "group": "doge",
+      "query": "cheems",
+      "total": 649,
+      "pages": 7,
+      "catalogCount": 18206
+    },
+    {
+      "group": "doge",
+      "query": "shiba",
+      "total": 1093,
+      "pages": 8,
+      "catalogCount": 18959
+    },
+    {
+      "group": "doge",
+      "query": "doggo",
+      "total": 1092,
+      "pages": 8,
+      "catalogCount": 19669
+    },
+    {
+      "group": "doge",
+      "query": "dog",
+      "total": 7025,
+      "pages": 8,
+      "catalogCount": 20262
+    },
+    {
+      "group": "doge",
+      "query": "swole",
+      "total": 196,
+      "pages": 2,
+      "catalogCount": 20449
+    },
+    {
+      "group": "wojak",
+      "query": "wojak",
+      "total": 298,
+      "pages": 3,
+      "catalogCount": 20739
+    },
+    {
+      "group": "wojak",
+      "query": "soyjak",
+      "total": 234,
+      "pages": 3,
+      "catalogCount": 20911
+    },
+    {
+      "group": "wojak",
+      "query": "chad",
+      "total": 13305,
+      "pages": 8,
+      "catalogCount": 21680
+    },
+    {
+      "group": "wojak",
+      "query": "gigachad",
+      "total": 1995,
+      "pages": 8,
+      "catalogCount": 22283
+    },
+    {
+      "group": "wojak",
+      "query": "doomer",
+      "total": 767,
+      "pages": 8,
+      "catalogCount": 23022
+    },
+    {
+      "group": "wojak",
+      "query": "bloomer",
+      "total": 1065,
+      "pages": 8,
+      "catalogCount": 23324
+    },
+    {
+      "group": "wojak",
+      "query": "boomer",
+      "total": 744,
+      "pages": 8,
+      "catalogCount": 23383
+    },
+    {
+      "group": "wojak",
+      "query": "coomer",
+      "total": 872,
+      "pages": 8,
+      "catalogCount": 23603
+    },
+    {
+      "group": "wojak",
+      "query": "brainlet",
+      "total": 640,
+      "pages": 7,
+      "catalogCount": 24220
+    },
+    {
+      "group": "wojak",
+      "query": "tradwife",
+      "total": 16,
+      "pages": 1,
+      "catalogCount": 24235
+    },
+    {
+      "group": "troll",
+      "query": "troll",
+      "total": 2127,
+      "pages": 8,
+      "catalogCount": 25020
+    },
+    {
+      "group": "troll",
+      "query": "trollface",
+      "total": 318,
+      "pages": 4,
+      "catalogCount": 25168
+    },
+    {
+      "group": "troll",
+      "query": "rage",
+      "total": 8119,
+      "pages": 8,
+      "catalogCount": 25939
+    },
+    {
+      "group": "troll",
+      "query": "derp",
+      "total": 5262,
+      "pages": 8,
+      "catalogCount": 26707
+    },
+    {
+      "group": "troll",
+      "query": "foreveralone",
+      "total": 9,
+      "pages": 1,
+      "catalogCount": 26715
+    },
+    {
+      "group": "troll",
+      "query": "fuuuu",
+      "total": 253,
+      "pages": 3,
+      "catalogCount": 26963
+    },
+    {
+      "group": "troll",
+      "query": "megust",
+      "total": 137,
+      "pages": 2,
+      "catalogCount": 27098
+    },
+    {
+      "group": "troll",
+      "query": "yuno",
+      "total": 1835,
+      "pages": 8,
+      "catalogCount": 27886
+    },
+    {
+      "group": "classic",
+      "query": "nyan",
+      "total": 3198,
+      "pages": 8,
+      "catalogCount": 28666
+    },
+    {
+      "group": "classic",
+      "query": "rickroll",
+      "total": 114,
+      "pages": 2,
+      "catalogCount": 28778
+    },
+    {
+      "group": "classic",
+      "query": "rickastley",
+      "total": 5,
+      "pages": 1,
+      "catalogCount": 28780
+    },
+    {
+      "group": "classic",
+      "query": "pedro",
+      "total": 1210,
+      "pages": 8,
+      "catalogCount": 29528
+    },
+    {
+      "group": "classic",
+      "query": "amongus",
+      "total": 1042,
+      "pages": 8,
+      "catalogCount": 30311
+    },
+    {
+      "group": "classic",
+      "query": "amogus",
+      "total": 796,
+      "pages": 8,
+      "catalogCount": 30372
+    },
+    {
+      "group": "classic",
+      "query": "sus",
+      "total": 4501,
+      "pages": 8,
+      "catalogCount": 31058
+    },
+    {
+      "group": "classic",
+      "query": "stonks",
+      "total": 285,
+      "pages": 3,
+      "catalogCount": 31335
+    },
+    {
+      "group": "classic",
+      "query": "pog",
+      "total": 6884,
+      "pages": 8,
+      "catalogCount": 32111
+    },
+    {
+      "group": "classic",
+      "query": "poggers",
+      "total": 2413,
+      "pages": 8,
+      "catalogCount": 32830
+    },
+    {
+      "group": "classic",
+      "query": "kappa",
+      "total": 1007,
+      "pages": 8,
+      "catalogCount": 33625
+    },
+    {
+      "group": "classic",
+      "query": "omegalul",
+      "total": 1430,
+      "pages": 8,
+      "catalogCount": 34394
+    },
+    {
+      "group": "classic",
+      "query": "lulw",
+      "total": 2619,
+      "pages": 8,
+      "catalogCount": 35115
+    },
+    {
+      "group": "classic",
+      "query": "sadge",
+      "total": 4635,
+      "pages": 8,
+      "catalogCount": 35818
+    }
+  ],
+  "selection": "Source ID deduplicated across query results; NSFW and zero-width filtered server-side; preferred maximum scale static WebP returned by API; collections split into disjoint volumes of at most 900. Records ranked by source popularity within each family.",
+  "uniquenessScope": "Source-record and URL uniqueness verified. Different community uploads may contain visually similar meme remixes; exhaustive image-content uniqueness has not been audited."
+}

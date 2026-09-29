@@ -1,0 +1,109 @@
+import {WORLD_SIZE, RARITIES, placementOutcome, weightedPick, corners} from '../public/rules.js';
+let catalogPromise;
+const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
+async function catalog(env,request){
+ if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections])=>({stickers,collections,byId:new Map(stickers.map(s=>[s.id,s])),byCollection:new Map(collections.map(c=>[c.id,stickers.filter(s=>s.collectionId===c.id)]))})).catch(e=>{catalogPromise=null;throw e;});
+ return catalogPromise;
+}
+async function userSession(request,env){
+ if(env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname))return {id:request.headers.get('x-preview-user')||'preview-player'};
+ const cookie=request.headers.get('Cookie')||'',match=cookie.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/);
+ const token=match?.[1]||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+ return {id:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join(''),cookie:match?null:`sw_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000`};
+}
+const mapPlacement=p=>({id:p.id,stickerId:p.sticker_id,owner:p.owner,x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
+async function account(db,id,cat){
+ let a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
+ if(!a){const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-'));for(const s of starter)kit[s.id]=s.rarity==='common'?30:2;
+  await db.batch([db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated) VALUES (?,?,?,0,0)').bind(id,10000,JSON.stringify(kit)),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')]);
+  a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
+ }return {...a,inventory:JSON.parse(a.inventory)};
+}
+function accountView(a,cat){return {balance:a.balance,inventory:a.inventory,stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
+async function mutate(db,owner,body,cat,operation){
+ if(!/^[a-zA-Z0-9-]{12,80}$/.test(body.requestId||''))fail('Не удалось подтвердить действие. Повтори попытку.');
+ const key=owner+':'+body.requestId;
+ for(let attempt=0;attempt<6;attempt++){
+  const saved=await db.prepare('SELECT result FROM actions WHERE id=? AND owner=? AND applied=1').bind(key,owner).first();if(saved)return JSON.parse(saved.result);
+  const w=await db.prepare('SELECT revision FROM world WHERE id=1').first();
+  const a=await account(db,owner,cat);
+  const plan=await operation(a,w?.revision||0);
+  if(plan.noCommit)return plan.result;
+  const result={...plan.result,balance:a.balance,inventory:a.inventory};
+  const guard='EXISTS (SELECT 1 FROM actions WHERE id=? AND applied=0)';
+  const batch=[db.prepare('INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,?,?,0 WHERE (SELECT revision FROM world WHERE id=1)=? AND (SELECT revision FROM accounts WHERE id=?)=?').bind(key,owner,JSON.stringify(result),Date.now(),w?.revision||0,owner,a.revision),
+   db.prepare(`UPDATE accounts SET balance=?,inventory=?,revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),owner,key),
+   ...plan.statements(guard,key),
+   db.prepare(`UPDATE world SET revision=revision+1 WHERE id=1 AND ${guard}`).bind(key),
+   db.prepare('UPDATE actions SET applied=1 WHERE id=? AND applied=0').bind(key)];
+  await db.batch(batch);
+  const committed=await db.prepare('SELECT result FROM actions WHERE id=? AND applied=1').bind(key).first();
+  if(committed)return JSON.parse(committed.result);
+ }
+ fail('Стена только что изменилась. Попробуй ещё раз.',409);
+}
+async function handle(request,env,session){
+ const u=new URL(request.url);
+ if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
+ try{
+  const cat=await catalog(env,request);
+  if(u.pathname==='/api/catalog'){
+   const collection=u.searchParams.get('collection'),q=(u.searchParams.get('q')||'').slice(0,100).toLowerCase(),rarity=u.searchParams.get('rarity');
+   let list=collection?cat.byCollection.get(collection)||[]:cat.stickers;
+   if(q)list=list.filter(s=>s.name.toLowerCase().includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
+   const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.stickers.length,rarities:RARITIES,worldSize:WORLD_SIZE});
+  }
+  const owner=session.id,db=env.DB;
+  if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
+  const a=await account(db,owner,cat);
+  if(u.pathname==='/api/state'&&request.method==='GET'){
+   const counts=await db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first();
+   return json({...accountView(a,cat),owner,serverNow:Date.now(),...counts});
+  }
+  if(u.pathname==='/api/wall'&&request.method==='GET'){
+   const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
+   const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
+   const p=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer LIMIT 10000').bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
+   const rows=p.results.map(mapPlacement),ids=[...new Set(rows.map(p=>p.stickerId))];
+   return json({placements:rows,stickers:ids.map(id=>cat.byId.get(id)).filter(Boolean),serverNow:Date.now(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
+  }
+  if(request.method!=='POST')return json({error:'Не найдено'},404);
+  if(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)fail('Недопустимый источник запроса',403);
+  if(Number(request.headers.get('content-length')||0)>16000)fail('Слишком большой запрос',413);
+  const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
+  if(u.pathname==='/api/open'){
+   const c=cat.collections.find(c=>c.id===body.collectionId);if(!c)fail('Коллекция не найдена');
+   return json(await mutate(db,owner,body,cat,async a=>{
+    if(a.balance<c.cost)fail('Недостаточно монет для этого кейса');
+    const pool=cat.byCollection.get(c.id);const s=weightedPick(pool,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
+    a.balance-=c.cost;a.inventory[s.id]=(a.inventory[s.id]||0)+1;
+    return {result:{kind:'drop',sticker:s,collectionId:c.id},statements:()=>[]};
+   }));
+  }
+  if(u.pathname==='/api/place'){
+   const sticker=cat.byId.get(body.stickerId);if(!sticker)fail('Стикер не найден');
+   const proposal={x:Number(body.x),y:Number(body.y),size:sticker.size,rotation:Number(body.rotation)||0};
+   if(!Number.isFinite(proposal.x)||!Number.isFinite(proposal.y)||!Number.isFinite(proposal.rotation)||Math.abs(proposal.rotation)>360||corners(proposal).some(([x,y])=>x<0||y<0||x>WORLD_SIZE||y>WORLD_SIZE))fail('Наклей стикер внутри границ стены');
+   return json(await mutate(db,owner,body,cat,async(a,revision)=>{
+    if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
+    const now=Date.now();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-500,proposal.x+500,proposal.y-500,proposal.y+500).all();
+    const outcome=placementOutcome(proposal,nearby.results.map(mapPlacement),sticker,now);
+    if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:a.inventory}};
+    a.inventory[sticker.id]--;
+    if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},statements:(g,k)=>[db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+sticker.shieldHours*3600000,placedAt:now,layer:revision+1};
+    return {result:{kind:'place',placement:p,serverNow:now},statements:(g,k)=>[db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,p.layer,k)]};
+   }));
+  }
+  return json({error:'Не найдено'},404);
+ }catch(e){console.error('StickerWall API',e.message);return json({error:e.status?e.message:'Не удалось сохранить действие. Проверь соединение и повтори.'},e.status||503);}
+}
+export default {async fetch(request,env){
+ if(!new URL(request.url).pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
+ if(new URL(request.url).pathname==='/api/catalog')return handle(request,env,null);
+ const session=await userSession(request,env);const response=await handle(request,env,session);
+ if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
+}};

@@ -1,0 +1,5 @@
+{
+ "name":"sticker-wall", "account_id":"6805575d5705509996e479bb6fa2e8db", "main":"worker/index.js", "compatibility_date":"2026-09-01",
+ "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
+ "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
+}

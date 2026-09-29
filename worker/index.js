@@ -60,8 +60,8 @@ async function handle(request,env,session){
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
   const a=await account(db,owner,cat);
   if(u.pathname==='/api/state'&&request.method==='GET'){
-   const counts=await db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first();
-   return json({...accountView(a,cat),owner,serverNow:Date.now(),...counts});
+   const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
+   return json({...accountView(a,cat),owner,serverNow:Date.now(),...counts,...people});
   }
   if(u.pathname==='/api/wall'&&request.method==='GET'){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;

@@ -87,6 +87,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .favorites-panel .panel-heading { margin-bottom: 8px; }
 .favorite-grid { grid-auto-columns: 120px; }
 
+/* Self-contained case picker. Controls stay mounted when the slide changes. */
+.case-carousel-heading { min-height: 22px; }
+#featuredCasePosition { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.case-carousel { position: relative; flex: 1; min-height: 0; padding: 0 27px; display: flex; }
+.case-carousel-slide { min-width: 0; width: 100%; display: flex; flex-direction: column; }
+.case-carousel-arrow { position: absolute; top: 42%; transform: translateY(-50%); width: 30px; height: 44px; padding: 0; border: 1px solid var(--control-line); border-radius: 7px; background: var(--surface-2); color: var(--text); font-size: 28px; line-height: 1; cursor: pointer; z-index: 1; }
+.case-carousel-arrow:hover { background: var(--surface-hover); }
+.case-carousel-arrow.previous { left: -8px; }
+.case-carousel-arrow.next { right: -8px; }
+.case-carousel-slide .case-feature { grid-template-columns: minmax(0,45%) minmax(0,1fr); gap: 10px; align-content: center; }
+.case-carousel-art { position: relative; height: 136px; overflow: hidden; }
+.featured-case .case-carousel-slide .case-render { position: absolute; left: 50%; top: 50%; width: 225px; height: 163px; margin: 0; transform: translate(-50%,-50%) scale(.66); }
+.featured-case .case-carousel-slide .case-copy h3 { font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.featured-case .case-carousel-slide .case-copy p { margin-bottom: 8px; }
+.case-carousel-slide .case-actions { justify-content: space-between; }
+.featured-case .case-carousel-slide .subheading { margin: 12px 0 8px; }
+.case-carousel-slide .odds { grid-template-columns: repeat(5,minmax(0,1fr)); overflow: hidden; }
+.featured-case .case-carousel-slide .odds-art { height: 64px; }
+.featured-case .case-carousel-slide .odds-art img { height: 48px; }
+.case-carousel:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+@media (max-height: 850px) and (min-width: 901px) {
+ .case-carousel-art { height: 110px; }
+ .featured-case .case-carousel-slide .case-copy h3 { font-size: 14px; }
+ .featured-case .case-carousel-slide .subheading { margin: 6px 0; }
+ .featured-case .case-carousel-slide .odds-art { height: 56px; }
+ .featured-case .case-carousel-slide .odds-art img { height: 40px; }
+}
+@media (max-width: 650px) {
+ .case-carousel-slide .case-feature { grid-template-columns: minmax(0,1fr); }
+ .case-carousel-art { height: 180px; }
+ .featured-case .case-carousel-slide .case-render { transform: translate(-50%,-50%); }
+}
+
 @media (min-width: 1081px) {
   body[data-view="wall"] main { height: calc(100dvh - 62px); min-height: 760px; display: flex; flex-direction: column; }
   body[data-view="wall"] .hero { flex: 0 0 auto; }

@@ -1,0 +1,119 @@
+/* Radix Colors: Slate surfaces / Indigo actions. Rarity colors remain semantic.
+   https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale */
+:root {
+  --bg: #111113;
+  --surface: #18191b;
+  --surface-2: #212225;
+  --surface-hover: #272a2d;
+  --line: #363a3f;
+  --control-line: #43484e;
+  --text: #edeef0;
+  --muted: #b0b4ba;
+  --accent: #3e63dd;
+  --accent-hover: #5472e4;
+  --accent-text: #9eb1ff;
+  --accent-soft: #182449;
+}
+
+body { background: var(--bg); }
+.topbar { background: var(--bg); border-color: var(--line); }
+.nav-link { color: var(--muted); }
+.nav-link:hover, .nav-link.active { color: var(--accent-text); }
+.nav-link.active::after { background: var(--accent); box-shadow: none; }
+.brand-mark { filter: none; }
+.mini-profile, .balance, .search { border-color: var(--line); }
+.mini-profile .avatar { border-color: var(--control-line); }
+.search, .balance, .balance button, .price { background: var(--surface-2); }
+.search input { color: var(--text); }
+.primary { background: var(--accent); box-shadow: none; }
+.primary:hover { background: var(--accent-hover); filter: none; }
+.secondary { background: var(--surface-2); border-color: var(--control-line); box-shadow: none; }
+.secondary:hover { background: var(--surface-hover); filter: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.panel, .collection-card, .case-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.panel-heading button, .text-button, .wall-bottom button, .source-note a { color: var(--accent-text); }
+.eyebrow, .accent { color: var(--accent-text); }
+.event-log { color: var(--muted); }
+.event-log li { border-color: var(--control-line); }
+.favorite-card { background: var(--surface-2); border-color: var(--control-line); }
+.favorite-art, .collection-card .collection-art { background: var(--surface); }
+.favorite-card.active { border-color: var(--accent-text); outline-color: var(--accent-text); }
+.favorite-card p, .favorite-card .favorite-meta, .empty-favorites { color: var(--muted); }
+.favorite-grid { scrollbar-color: var(--control-line) var(--surface); }
+.collection-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.collection-card:hover { border-color: var(--control-line); }
+.collection-art img, .case-art img, .winner-reveal img { filter: none; }
+.card-action { background: var(--accent-soft); border-color: #304384; color: #d6e1ff; }
+.catalog-filters input, .catalog-filters select, .report-dialog select {
+  background: var(--surface-2); border-color: var(--control-line); color: var(--text);
+}
+.pagination button { background: var(--surface-2); border-color: var(--control-line); }
+.source-link, .source-note, .report-button { color: var(--muted); }
+.report-button:hover { color: var(--accent-text); }
+.case-card::before, .stage-halo, .stage-sparks { display: none; }
+.featured-case .case-render { background: none; }
+.featured-case .case-copy p { color: var(--muted); }
+.odds-art { background: var(--surface-2); border-color: var(--control-line); }
+.case-dialog, .rules-dialog { background: var(--surface); border-color: var(--control-line); box-shadow: 0 24px 80px #0008; }
+.rules-content { color: var(--muted); }
+.placement-tools { background: #18191bf5; border-color: var(--accent); box-shadow: 0 6px 20px #0002; }
+.placement-tools small { color: #d6e1ff; }
+.collection-picker { background: #fff; border-color: #c8ccd0; color: #343a40; box-shadow: none; }
+.collection-picker:hover { background: #f1f3f5; }
+.live-pill { background: #eaf7ef; border-color: #c8e8d2; color: #24683d; box-shadow: none; }
+.hero h1 .hero-title { background-image: linear-gradient(90deg, var(--text), #d6e1ff 55%, var(--accent-text)); }
+.hero p { color: var(--muted); }
+
+/* No extra dashboard row above the wall. The picker spans BOTH columns. */
+.hero { min-height: 0; grid-template-columns: minmax(0,1fr) auto; padding: 16px 0; gap: 16px; }
+.hero-copy { grid-column: 1; grid-row: 1; }
+.hero h1 { font-size: clamp(27px,2.4vw,38px); margin-bottom: 7px; }
+.hero-actions { grid-column: 2; grid-row: 1; }
+.hero-actions .big { min-height: 46px; }
+#view-wall.active { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.play-layout { align-items: stretch; min-width: 0; }
+.sidebar { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; height: 100%; min-height: 0; gap: 12px; }
+.sidebar .featured-case { display: flex; flex-direction: column; min-height: 0; height: auto; }
+.featured-case .case-feature { flex: 1; }
+.sidebar .activity-panel { min-height: 86px; }
+#view-wall>.favorites-panel { height: auto; min-height: 0; max-height: none; padding: 12px 16px; }
+.favorites-panel .panel-heading { margin-bottom: 8px; }
+.favorite-grid { grid-auto-columns: 120px; }
+
+@media (min-width: 1081px) {
+  body[data-view="wall"] main { height: calc(100dvh - 62px); min-height: 760px; display: flex; flex-direction: column; }
+  body[data-view="wall"] .hero { flex: 0 0 auto; }
+  #view-wall.active { flex: 1; min-height: 0; grid-template-rows: minmax(420px,1fr) auto; padding-bottom: 14px; }
+  .play-layout { min-height: 0; }
+  .play-layout { grid-template-rows: minmax(0,1fr); }
+  .wall-card { height: 100%; min-height: 0; }
+  .wall-viewport { height: 100%; min-height: 0; }
+}
+@media (max-width: 1080px) {
+  .wall-viewport { height: clamp(480px,65vh,740px); min-height: 0; }
+  .sidebar { height: auto; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .hero-copy, .hero-actions { grid-column: 1; grid-row: auto; }
+  .sidebar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; align-items: start; }
+  .sidebar .activity-panel { grid-column: auto; }
+  .play-layout { display: contents; }
+  .play-layout>.wall-card { grid-row: 1; }
+  #view-wall>.favorites-panel { grid-row: 2; }
+  .play-layout>.sidebar { grid-row: 3; }
+}
+@media (max-width: 650px) {
+  .hero h1 { font-size: 27px; }
+  .wall-viewport { height: 65vh; min-height: 430px; }
+  .sidebar { grid-template-columns: minmax(0,1fr); }
+  #view-wall>.favorites-panel { padding: 12px; }
+  .favorite-grid { grid-auto-columns: 104px; }
+}

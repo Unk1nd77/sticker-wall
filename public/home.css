@@ -171,7 +171,48 @@ main{width:min(1680px,calc(100% - 40px))}
 @media(max-width:900px){main{width:calc(100% - 24px)}.play-layout,.bottom-layout{grid-template-columns:1fr}.sidebar{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.featured-case{flex:auto}.favorites-panel{height:390px;min-height:0}.wall-viewport{height:64vh;min-height:430px}.bottom-layout>.profile-strip{grid-template-columns:245px minmax(0,1fr) auto}}
 @media(max-width:650px){main{width:calc(100% - 20px)}.sidebar{display:flex}.favorites-panel{height:340px}.bottom-layout>.profile-strip{grid-template-columns:1fr auto}.profile-strip dl{grid-column:1/-1;grid-row:2}.wall-viewport{height:60vh;min-height:430px}}
 
-/* Three visible quick-pick cards; the remaining stickers continue to the right. */
-.favorite-grid{grid-template-columns:none;grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);overflow-x:auto;overflow-y:hidden;align-content:stretch;scroll-snap-type:x proximity}
-.favorite-card{scroll-snap-align:start}
+/* Keep decoration quiet; put the owned sticker picker directly under the wall. */
+body{background:var(--bg)}
+.brand-mark{filter:none}
+.featured-case .case-render{background:none}
+.mini-profile .avatar,.profile-summary .avatar{border-color:#536078;box-shadow:none}
+.hero{grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;padding:18px 8px}
+.hero-copy{grid-column:1;grid-row:1}
+.hero h1{white-space:normal;line-height:1.12}
+.hero h1 .hero-title{background:linear-gradient(90deg,#e7deff 0%,#bd8aff 50%,#83a4ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero h1 .hero-spark{background:none;color:inherit}
+.hero p{white-space:normal;line-height:1.5}
+.hero-actions{grid-column:2;grid-row:1 / span 2}
+.hero-status{grid-column:1;grid-row:2;display:flex;align-items:center;gap:20px;min-width:0}
+.profile-summary{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.profile-summary .avatar{width:32px;height:32px;border-width:1px}
+.profile-summary .avatar img{width:100%;height:100%;object-fit:cover}
+.profile-summary-copy{display:grid;gap:3px}
+.profile-summary strong{font-size:12px}
+.profile-summary small{font-size:11px;color:var(--muted);line-height:1.4}
+.profile-summary small b{font-weight:500;color:#d2dbea}
+.profile-summary:hover strong{color:#bd8aff}
+.hero .global-stats{display:grid;grid-template-columns:repeat(2,auto);gap:0}
+.hero .global-stats>div{padding:0 16px}
+.hero .global-stats dt{font-size:13px}
+.hero .global-stats dd{margin-top:3px}
+.wall-column{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.wall-column>.wall-card{grid-area:auto}
+.wall-viewport{height:clamp(360px,calc(100dvh - 460px),690px)}
+.sidebar{height:auto;min-height:0}
+.sidebar .featured-case{flex:0 0 auto}
+.sidebar .activity-panel{flex:0 0 auto;grid-column:auto}
+.wall-column>.favorites-panel{height:auto;min-height:0;max-height:none;padding:14px 16px;overflow:hidden}
+.favorites-panel .panel-heading{margin-bottom:10px}
+.favorite-grid{display:grid;flex:none;grid-template-columns:none;grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:clamp(104px,10vw,132px);gap:10px;overflow-x:auto;overflow-y:hidden;align-content:start;scroll-snap-type:x proximity;padding:3px 3px 8px;overscroll-behavior-x:contain}
+.favorite-card{padding:6px;scroll-snap-align:start}
+.favorite-art{height:72px;background:#0d1621;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.favorite-art img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.favorite-card h3{font-size:11px;margin:6px 2px 4px}
+.favorite-card p{display:block;font-size:10px;margin:0 2px 4px}
+.favorite-card .favorite-meta{display:flex;font-size:9px}
 .favorite-grid:has(.empty-favorites){grid-auto-flow:row;grid-template-columns:1fr;overflow:hidden}
+.favorite-grid .empty-favorites{min-height:82px;height:auto;gap:8px}
+@media(max-width:1080px){.hero-actions{gap:8px}.hero-actions .big{padding:0 12px}.hero h1{font-size:28px}}
+@media(max-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 0}.hero-copy,.hero-status,.hero-actions{grid-column:1;grid-row:auto}.hero-actions{margin:0}.hero-status{flex-wrap:wrap;gap:14px}.wall-viewport{height:60vh;min-height:390px}.sidebar{height:auto;min-height:0}.favorite-grid{grid-auto-columns:120px}.wall-column{gap:12px}.profile-summary small{font-size:10px}}
+@media(max-width:650px){.hero h1{font-size:27px}.hero-status{gap:12px}.hero .global-stats>div{padding:0 12px}.hero .global-stats>div:first-child{border-left:0;padding-left:0}.wall-column>.favorites-panel{padding:12px}.favorite-grid{grid-auto-columns:104px;gap:8px}}

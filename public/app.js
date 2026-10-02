@@ -110,6 +110,7 @@ async function loadCatalog(){const seq=++catalogSerial,q=$('#catalogSearch').val
 let searchTimer;for(const id of ['catalogSearch','catalogCollection','catalogRarity'])$('#'+id).addEventListener(id.includes('Search')?'input':'change',()=>{catalogPage=0;clearTimeout(searchTimer);searchTimer=setTimeout(loadCatalog,200);});for(const id of ['inventorySearch','inventoryCollection','inventoryRarity'])$('#'+id).addEventListener(id.includes('Search')?'input':'change',()=>{inventoryPage=0;renderInventory();});$('#caseSearch').oninput=renderCases;$('#caseFamily').onchange=renderCases;
 function showRules(){$('#rulesDialog').showModal();}for(const id of ['rulesButton','headerRules'])$('#'+id).onclick=showRules;$('#rulesClose').onclick=()=>$('#rulesDialog').close();$('#rulesTable').innerHTML=Object.values(RARITIES).map(r=>`<tr><td style="color:${r.color}">${r.label}</td><td>${hours(r.shieldHours)}</td><td>${num(r.value)}</td><td>${num(r.damage)}</td></tr>`).join('');
 let featuredCaseIndex=0;
+let featuredCaseTransition=null;
 function renderSidebar(){
  const slide=$('#featuredCaseSlide'),position=$('#featuredCasePosition');
  const controls=$('#featuredCase').querySelectorAll('[data-case-shift]');
@@ -120,9 +121,20 @@ function renderSidebar(){
  slide.dataset.caseId=c.id;
  slide.setAttribute('aria-label',`${c.name}, ${featuredCaseIndex+1} из ${collections.length}`);
  position.textContent=`${featuredCaseIndex+1} / ${collections.length}`;
- slide.innerHTML=`<div class="case-feature"><div class="case-carousel-art" aria-hidden="true"><div class="case-render"><img src="/sticker-wall-reference.png" alt=""></div></div><div class="case-copy"><h3 title="${esc(c.name)}">${esc(c.name)}</h3><p>${num(c.count)} стикеров · ценность ×${num(c.tier)}</p><div class="case-actions"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div></div></div><h3 class="subheading">Возможные стикеры</h3><div class="odds">${c.preview.map(s=>`<article style="--rarity-color:${RARITIES[s.rarity].color}"><div class="odds-art"><img src="${esc(s.url)}" alt="${esc(s.name)}"><span>${RARITIES[s.rarity].label}</span></div><strong title="${esc(s.name)}">${esc(s.name)}</strong><small title="Шанс редкости ${RARITIES[s.rarity].label}">${num(c.odds[s.rarity]||0)}%</small></article>`).join('')}</div>`;
+ slide.innerHTML=`<div class="case-feature"><div class="case-render" aria-hidden="true"><img src="/sticker-wall-reference.png" alt=""></div><div class="case-copy"><h3 title="${esc(c.name)}">${esc(c.name)}</h3><p>${num(c.count)} стикеров · ценность ×${num(c.tier)}</p><div class="case-actions"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div></div></div><h3 class="subheading">Возможные стикеры</h3><div class="odds">${c.preview.map(s=>`<article style="--rarity-color:${RARITIES[s.rarity].color}"><div class="odds-art"><img src="${esc(s.url)}" alt="${esc(s.name)}"><span>${RARITIES[s.rarity].label}</span></div><strong title="${esc(s.name)}">${esc(s.name)}</strong><small title="Шанс редкости ${RARITIES[s.rarity].label}">${num(c.odds[s.rarity]||0)}%</small></article>`).join('')}</div>`;
 }
-function shiftFeaturedCase(delta){featuredCaseIndex+=delta;renderSidebar();}
+function shiftFeaturedCase(delta){
+ if(featuredCaseTransition){featuredCaseTransition.animations.forEach(a=>a.cancel());featuredCaseTransition.outgoing.remove();featuredCaseTransition=null;}
+ const slide=$('#featuredCaseSlide');
+ const outgoing=collections.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches?slide.cloneNode(true):null;
+ featuredCaseIndex+=delta;renderSidebar();
+ if(!outgoing)return;
+ outgoing.removeAttribute('id');outgoing.setAttribute('aria-hidden','true');outgoing.inert=true;outgoing.classList.add('case-carousel-outgoing');slide.parentElement.append(outgoing);
+ const offset=delta<0?-100:100,options={duration:300,easing:'cubic-bezier(.2,.7,.2,1)'};
+ const transition={outgoing,animations:[outgoing.animate([{transform:'translateX(0)'},{transform:`translateX(${-offset}%)`}],options),slide.animate([{transform:`translateX(${offset}%)`},{transform:'translateX(0)'}],options)]};
+ featuredCaseTransition=transition;
+ Promise.allSettled(transition.animations.map(a=>a.finished)).then(()=>{outgoing.remove();if(featuredCaseTransition===transition)featuredCaseTransition=null;});
+}
 $('#featuredCase').addEventListener('click',e=>{const button=e.target.closest('[data-case-shift]');if(button&&!button.disabled)shiftFeaturedCase(Number(button.dataset.caseShift));});
 $('#featuredCase').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shiftFeaturedCase(e.key==='ArrowRight'?1:-1);}});
 function renderFavorites(){

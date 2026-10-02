@@ -13,7 +13,7 @@ test('case carousel cycles through every case with matching price, action and pr
  const position={};
  const root={querySelectorAll:()=>controls};
  const nodes={'#featuredCase':root,'#featuredCaseSlide':slide,'#featuredCasePosition':position};
- const context={$:id=>nodes[id],collections,num:String,esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
+ const context={$:id=>nodes[id],collections,num:String,matchMedia:()=>({matches:true}),esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
  runInNewContext(renderer+';renderSidebar();',context);
  for(let i=0;i<collections.length;i++){
   const c=collections[i];
@@ -39,4 +39,41 @@ test('case carousel cycles through every case with matching price, action and pr
  assert.match(html,/aria-label="Предыдущий кейс"/);
  assert.match(html,/aria-label="Следующий кейс"/);
  assert.ok(!html.includes('<h2>Открыть кейс</h2>'));
+});
+
+test('carousel inherits the original case and preview sizes without shrinking its content',async()=>{
+ const css=await readFile('public/theme.css','utf8');
+ const app=await readFile('public/app.js','utf8');
+ const carousel=css.slice(css.indexOf('/* Self-contained case picker.'),css.indexOf('@media (min-width: 1081px)'));
+ assert.ok(!carousel.includes('scale('));
+ assert.ok(!/\.case-carousel-slide\s+\.(case-render|case-feature|case-copy|odds-art|subheading)/.test(carousel));
+ assert.ok(!/\.case-carousel\s*\{[^}]*padding/.test(carousel),'Arrows must not steal width from the original content');
+ assert.ok(!app.includes('case-carousel-art'));
+});
+
+test('carousel animates in the selected direction, cancels rapid transitions and respects reduced motion',async()=>{
+ const app=await readFile('public/app.js','utf8');
+ const renderer=app.slice(app.indexOf('let featuredCaseIndex=0;'),app.indexOf("$('#featuredCase').addEventListener"));
+ const collections=JSON.parse(await readFile('public/collections.json','utf8')).slice(0,3);
+ const animations=[],outgoing=[];
+ const animate=(frames,options)=>{const animation={frames,options,cancelled:false,finished:new Promise(()=>{}),cancel(){this.cancelled=true;}};animations.push(animation);return animation;};
+ const slide={dataset:{},setAttribute(){},animate,parentElement:{append(){}},cloneNode(){const clone={removed:false,removeAttribute(){},setAttribute(){},classList:{add(){}},animate,remove(){this.removed=true;}};outgoing.push(clone);return clone;}};
+ const nodes={'#featuredCase':{querySelectorAll:()=>[]},'#featuredCaseSlide':slide,'#featuredCasePosition':{}};
+ let reduced=false;
+ const context={$:id=>nodes[id],collections,num:String,esc:String,matchMedia:()=>({matches:reduced}),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
+ runInNewContext(renderer+';renderSidebar();shiftFeaturedCase(1);',context);
+ assert.equal(animations.length,2);
+ assert.equal(animations[0].frames[1].transform,'translateX(-100%)');
+ assert.equal(animations[1].frames[0].transform,'translateX(100%)');
+ assert.equal(animations[1].options.duration,300);
+ assert.equal(outgoing[0].inert,true);
+ runInNewContext('shiftFeaturedCase(-1);',context);
+ assert.ok(animations.slice(0,2).every(a=>a.cancelled));
+ assert.ok(outgoing[0].removed);
+ assert.equal(animations[3].frames[0].transform,'translateX(-100%)');
+ reduced=true;
+ runInNewContext('shiftFeaturedCase(1);',context);
+ assert.equal(animations.length,4,'Reduced motion skips both animations');
+ assert.ok(outgoing[1].removed);
+ assert.equal(slide.dataset.caseId,collections[1].id);
 });

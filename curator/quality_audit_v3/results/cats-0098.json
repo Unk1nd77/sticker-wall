@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "simple cat face drawing",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "woman with cat ears",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 3,
+      "subject": "small dog in costume",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "kitten in clothes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "cat by rainy window",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "surprised white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "pixel art cats",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "cat being held",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "close-up orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "small white kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "pixel cat in festive outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "cat mugshot",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "cat crouching on ledge",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "cat held upright",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "pixel art cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "cat with Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "cheetah close-up",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 19,
+      "subject": "dark close-up cat",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 20,
+      "subject": "cat shaped like snail",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "cartoon white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "close-up white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "smirking tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "kitten wearing collar",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "three anime characters",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 27,
+      "subject": "wide-eyed cat panels",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "cat covering face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "fluffy white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "cat with red eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "person with cat features",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 32,
+      "subject": "smiling kitten paws raised",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "yawning dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "two hairless cats",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "cat emoji performer",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "white cat from behind",
+      "category": "cats",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6365,
+    "input_tokens_details": {
+      "cache_write_tokens": 6362,
+      "cached_tokens": 0
+    },
+    "output_tokens": 771,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7136
+  },
+  "estimatedCost": 0.001022,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0dfa1f05179e6e49016abef37c3ce087d2b6096b8303a6f065",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

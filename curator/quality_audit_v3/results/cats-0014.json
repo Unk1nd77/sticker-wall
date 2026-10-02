@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "close-up masked cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "wide-eyed tabby kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "yellow mouse-like grin face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 4,
+      "subject": "cat with pink bow",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "yawning cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "pixelated white cartoon cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "squinting gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "yawning cat with laser",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "pixel art flying cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "kitten with tongue emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "pixelated animal by pool",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 14,
+      "subject": "blue and white cartoon animals",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 15,
+      "subject": "grayscale scrunched cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "singing orange cat with microphone",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "kitten holding small object",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "costumed cat with bottle",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "white cat with toy rifle",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "caracal close-up",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 21,
+      "subject": "kitten reaching toward camera",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "cat wearing round glasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "pixelated open-mouth creature",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 24,
+      "subject": "white cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "cat in dark shirt",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "cat face on flag",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 27,
+      "subject": "pixelated cartoon skeleton",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 28,
+      "subject": "calico cat with open mouth",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "extreme close-up cat muzzle",
+      "category": "cats",
+      "confidence": 0.85
+    },
+    {
+      "code": 30,
+      "subject": "black cat with caption",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "low-angle orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "cartoon cat licking object",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "caracal in Santa hat",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 34,
+      "subject": "blurry cat face",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 35,
+      "subject": "distorted monochrome cat face",
+      "category": "cats",
+      "confidence": 0.74
+    },
+    {
+      "code": 36,
+      "subject": "hairless cat with glasses",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 5897,
+    "input_tokens_details": {
+      "cache_write_tokens": 5894,
+      "cached_tokens": 0
+    },
+    "output_tokens": 801,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6698
+  },
+  "estimatedCost": 0.0009902,
+  "model": "gpt-6-luna",
+  "responseId": "resp_070078acd820c361016abef296146087d292d502ae64d046fd",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

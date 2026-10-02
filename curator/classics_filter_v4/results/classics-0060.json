@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Expressive anime character sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Unidentified ordinary face cutout."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Uncontextualized person at a computer."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Streamer cosplay portrait."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable “How did he know?” meme."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable screaming Homer reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary webcam laughing reaction."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified El Risitas laughing template."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.75,
+      "reason": "Unclear ordinary car-seat image."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Unidentified ordinary face cutout."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime character sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Local webcam reaction."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Unidentified face with sunglasses."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Possibly a recognizable group-laughter scene."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable Homer electrocution reaction."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable Pinhead reaction image."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.69,
+      "reason": "Unknown face composited onto a cartoon body."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Uncontextualized person yelling."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Funny cartoon character reaction."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Ordinary serious-person portrait."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.61,
+      "reason": "Ambiguous cropped dramatic face."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable Tyler, the Creator reaction."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4362,
+    "input_tokens_details": {
+      "cache_write_tokens": 4359,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1287,
+    "output_tokens_details": {
+      "reasoning_tokens": 665
+    },
+    "total_tokens": 5649
+  },
+  "cost": 0.001188675
+}

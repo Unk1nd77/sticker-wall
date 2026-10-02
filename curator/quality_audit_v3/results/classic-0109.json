@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blue screaming face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "smirking man with blue cap",
+      "category": "wojak",
+      "confidence": 0.76
+    },
+    {
+      "code": 3,
+      "subject": "man making goofy face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 4,
+      "subject": "smiling woman with painted mustache",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "anime girl in cat costume",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 6,
+      "subject": "yellow Pikachu-like character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 7,
+      "subject": "person bending forward indoors",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 8,
+      "subject": "cartoon sponge making face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 9,
+      "subject": "small brown bird",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 10,
+      "subject": "man yelling",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 11,
+      "subject": "anime eyes on distorted face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "wide open laughing mouth",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 13,
+      "subject": "small anime face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 14,
+      "subject": "shocked man and banana",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "grinning masked cartoon villain",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 16,
+      "subject": "two men embracing",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 17,
+      "subject": "Luigi making surprised face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "thinking face with banana",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 19,
+      "subject": "pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 20,
+      "subject": "close-up woman with pout",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 21,
+      "subject": "news presenter",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 22,
+      "subject": "horse with human head",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 23,
+      "subject": "man flexing arms",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "two anime characters facing",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 25,
+      "subject": "yellow cartoon face with wig",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 26,
+      "subject": "man dancing in gaming room",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 27,
+      "subject": "two smiling TV-headed figures",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 28,
+      "subject": "man wearing red headphones",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 29,
+      "subject": "angry yellow emoji face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "man reacting in streamer room",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 31,
+      "subject": "text reading soy gay",
+      "category": "not_meme",
+      "confidence": 0.54
+    },
+    {
+      "code": 32,
+      "subject": "two faces kissing",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 33,
+      "subject": "small squirrel standing upright",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 34,
+      "subject": "anime girl with muscular body",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "surprised man beside another face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 36,
+      "subject": "crewmate-shaped office chair",
+      "category": "classic",
+      "confidence": 0.78
+    }
+  ],
+  "usage": {
+    "input_tokens": 6155,
+    "input_tokens_details": {
+      "cache_write_tokens": 6152,
+      "cached_tokens": 0
+    },
+    "output_tokens": 795,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6950
+  },
+  "estimatedCost": 0.001013,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0d513073aae8569d016abef054e2a887d286bb9979677e19e4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

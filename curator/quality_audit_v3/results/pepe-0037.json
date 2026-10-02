@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Distorted green frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Blushing frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Bow-wearing green cartoon",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 4,
+      "subject": "Frog in black hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Frog with plunger",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Santa-hat frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Frog in suit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Gray frog in fedora",
+      "category": "pepe",
+      "confidence": 0.92
+    },
+    {
+      "code": 10,
+      "subject": "Surprised green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Frog under white hat",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 12,
+      "subject": "Frog holding riot sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Two green frog faces",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Frog in patterned cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Cat-costumed frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Blurry green frog face",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "Frog behind letters",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Crying frog with headphones",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Purple horned frog",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "Frog sipping a drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Blushing frog with cup",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Crying green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Clown-costumed frog",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 26,
+      "subject": "Seated pig character",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 27,
+      "subject": "Santa-hat frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Gray frog face",
+      "category": "pepe",
+      "confidence": 0.85
+    },
+    {
+      "code": 29,
+      "subject": "Mirrored frog faces",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Frog in pig costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Frog by a window",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 32,
+      "subject": "Frog in pale shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Stretched green frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Standing green frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Frog with white paper",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Coffin with frog hand",
+      "category": "pepe",
+      "confidence": 0.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6112,
+    "input_tokens_details": {
+      "cache_write_tokens": 6109,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1238,
+    "output_tokens_details": {
+      "reasoning_tokens": 409
+    },
+    "total_tokens": 7350
+  },
+  "estimatedCost": 0.0012302,
+  "model": "gpt-6-luna",
+  "responseId": "resp_038ac4eb6ecc5d5b016abef814bbc087d2932103e8a5abc2a5",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

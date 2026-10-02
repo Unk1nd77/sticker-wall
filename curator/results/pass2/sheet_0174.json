@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0174",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2038,
+    "output_tokens_details": {
+      "reasoning_tokens": 1074
+    },
+    "total_tokens": 4112
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HA577AWR000EQ7DYXHCDK2JY",
+      "name": "CHUSSY",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HA577AWR000EQ7DYXHCDK2JY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HA577AWR000EQ7DYXHCDK2JY.png",
+      "description": "Green cartoon slug-like creature",
+      "visual_family": "unrecognized cartoon character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no_clear_meme_or_emote_role"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GN0WQYG800044FSQCNX68DDS",
+      "name": "SadgeWalk",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GN0WQYG800044FSQCNX68DDS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GN0WQYG800044FSQCNX68DDS.png",
+      "description": "Person walking through a barren field",
+      "visual_family": "unclear photographic image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "possible_meme_photo"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01G9DN87W000044BJY7M319962",
+      "name": "Refuge",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G9DN87W000044BJY7M319962/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G9DN87W000044BJY7M319962.png",
+      "description": "Cropped green Pepe face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "cropped"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GJBRDFJ800064AWYNYHNJXDJ",
+      "name": "nyanCat",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GJBRDFJ800064AWYNYHNJXDJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJBRDFJ800064AWYNYHNJXDJ.png",
+      "description": "Pixel Nyan Cat with rainbow trail",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HZWM08K8000396FKBWMCH4GF",
+      "name": "poggesaurs",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HZWM08K8000396FKBWMCH4GF/4x.webp",
+      "representative": "cache/representatives/7tv_01HZWM08K8000396FKBWMCH4GF.png",
+      "description": "Roaring plant-backed cartoon creature",
+      "visual_family": "unrelated game character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "pokemon_like_character"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01G43VZE1G000611EKVWJSBMMG",
+      "name": "Sus",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G43VZE1G000611EKVWJSBMMG/4x.webp",
+      "representative": "cache/representatives/7tv_01G43VZE1G000611EKVWJSBMMG.png",
+      "description": "Extreme close-up of narrowed cartoon eyes",
+      "visual_family": "classic reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "cropped"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HCCEFQQR00089XMT9J9V2714",
+      "name": "pedroBased",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HCCEFQQR00089XMT9J9V2714/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HCCEFQQR00089XMT9J9V2714.png",
+      "description": "Black-and-white photo of man smoking",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "photographic"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HH36PMT0000BPZD5Q0G2056E",
+      "name": "POGGARS",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HH36PMT0000BPZD5Q0G2056E/4x.webp",
+      "representative": "cache/representatives/7tv_01HH36PMT0000BPZD5Q0G2056E.png",
+      "description": "Distorted green Pepe with open mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "distorted"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JQW2KCFP7ZAKAPD4GTHSWCVP",
+      "name": "psx",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JQW2KCFP7ZAKAPD4GTHSWCVP/4x.webp",
+      "representative": "cache/representatives/7tv_01JQW2KCFP7ZAKAPD4GTHSWCVP.png",
+      "description": "PlayStation logo with a person's name",
+      "visual_family": "logo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.96,
+      "flags": [
+        "logo"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FTKAS03G0003AV56G21Q6HFA",
+      "name": "nyanPasu",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTKAS03G0003AV56G21Q6HFA/4x.webp",
+      "representative": "cache/representatives/7tv_01FTKAS03G0003AV56G21Q6HFA.png",
+      "description": "Anime girl raising one hand",
+      "visual_family": "classic anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": []
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KN5AVP7E0VSFTZWF7AZJS970",
+      "name": "LETSFUCKINGSHITNYAN",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KN5AVP7E0VSFTZWF7AZJS970/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KN5AVP7E0VSFTZWF7AZJS970.png",
+      "description": "Screaming character with rainbow trail",
+      "visual_family": "classic meme edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HV8F1GER000ED7XZG6NXNEEM",
+      "name": "KappaChoongus",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HV8F1GER000ED7XZG6NXNEEM/4x.webp",
+      "representative": "cache/representatives/7tv_01HV8F1GER000ED7XZG6NXNEEM.png",
+      "description": "Young man wearing headphones",
+      "visual_family": "unclear photographic cutout",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "possible_streamer_emote"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GHX0GE5G000CNP7BTD8HXXCB",
+      "name": "nya",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GHX0GE5G000CNP7BTD8HXXCB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GHX0GE5G000CNP7BTD8HXXCB.png",
+      "description": "Blurry cat with open mouth",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "photographic"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J4ZERMX800026B027ATZYWE1",
+      "name": "amogus",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J4ZERMX800026B027ATZYWE1/4x.webp",
+      "representative": "cache/representatives/7tv_01J4ZERMX800026B027ATZYWE1.png",
+      "description": "Wide-eyed cartoon game character",
+      "visual_family": "unclear game-character reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.56,
+      "flags": [
+        "possible_reaction_emote"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GQSD9ETG000F9G9WSXCSAK04",
+      "name": "Plotge",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GQSD9ETG000F9G9WSXCSAK04/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQSD9ETG000F9G9WSXCSAK04.png",
+      "description": "Smug Pepe holding its hands together",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "16",
+      "id": "7tv:01HYE9GYZG0008MCCNTB7SAGXS",
+      "name": "furinapedro",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HYE9GYZG0008MCCNTB7SAGXS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HYE9GYZG0008MCCNTB7SAGXS.png",
+      "description": "Blue-haired anime character portrait",
+      "visual_family": "anime portrait",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.81,
+      "flags": [
+        "decorative_avatar"
+      ]
+    }
+  ]
+}

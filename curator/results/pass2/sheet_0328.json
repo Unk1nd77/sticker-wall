@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0328",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2350,
+    "output_tokens_details": {
+      "reasoning_tokens": 1395
+    },
+    "total_tokens": 4424
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FP385NA8000FZADBM40VSECE",
+      "name": "omegalul",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FP385NA8000FZADBM40VSECE/4x.webp",
+      "representative": "cache/representatives/7tv_01FP385NA8000FZADBM40VSECE.png",
+      "description": "Tiny isolated loading-like ring on black",
+      "visual_family": "broken",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "broken",
+      "decision": "BROKEN",
+      "confidence": 0.93,
+      "flags": [
+        "content renders as a tiny unusable mark"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01M0ZMZ0JA42VK9G9A0VJR209S",
+      "name": "poggies",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M0ZMZ0JA42VK9G9A0VJR209S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M0ZMZ0JA42VK9G9A0VJR209S.png",
+      "description": "Wide-eyed green Pepe with open mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HCTMQ3JG0000J3B955ZYJBDP",
+      "name": "taylorOMEGALUL",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HCTMQ3JG0000J3B955ZYJBDP/4x.webp",
+      "representative": "cache/representatives/7tv_01HCTMQ3JG0000J3B955ZYJBDP.png",
+      "description": "Yellow-suited astronaut-like figure with open mouth",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.71,
+      "flags": [
+        "niche reaction image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FSZCC8C800001582V1DY9PW7",
+      "name": "LigmaBalls",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FSZCC8C800001582V1DY9PW7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FSZCC8C800001582V1DY9PW7.png",
+      "description": "Dark roaring creature reaction image",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.68,
+      "flags": [
+        "dark low-detail image"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01FWJ51NP0000EFCFJ99X9N5A4",
+      "name": "amongdrip",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FWJ51NP0000EFCFJ99X9N5A4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FWJ51NP0000EFCFJ99X9N5A4.png",
+      "description": "Red appliance-like object on black",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "no clear meme or emote treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01H6T3GBG000096S9N4D2XWT7Z",
+      "name": "discoverge",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H6T3GBG000096S9N4D2XWT7Z/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H6T3GBG000096S9N4D2XWT7Z.png",
+      "description": "Three green Pepe faces in a row",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FY5S7GMR0002SF3Y8QACNJGC",
+      "name": "marinPog",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FY5S7GMR0002SF3Y8QACNJGC/4x.webp",
+      "representative": "cache/representatives/7tv_01FY5S7GMR0002SF3Y8QACNJGC.png",
+      "description": "Anime girl making a surprised expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": []
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JVZK13PK31VY4KNZNT78M8BS",
+      "name": "Vapge",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JVZK13PK31VY4KNZNT78M8BS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JVZK13PK31VY4KNZNT78M8BS.png",
+      "description": "Pepe smoking a cigarette",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FP87H2YR0001BCZZ99DVKEC0",
+      "name": "DFV",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FP87H2YR0001BCZZ99DVKEC0/4x.webp",
+      "representative": "cache/representatives/7tv_01FP87H2YR0001BCZZ99DVKEC0.png",
+      "description": "Posterized portrait with tearful expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.66,
+      "flags": [
+        "stylized portrait; meme context unclear"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H0JGXJ8G0002NYEYSRYFTP63",
+      "name": "DeadAgain",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01H0JGXJ8G0002NYEYSRYFTP63/4x.webp",
+      "representative": "cache/representatives/7tv_01H0JGXJ8G0002NYEYSRYFTP63.png",
+      "description": "Distorted monochrome screaming face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.64,
+      "flags": [
+        "heavily distorted image"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FMQZT3C800071FCSB63S9X6X",
+      "name": "Nya",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01FMQZT3C800071FCSB63S9X6X/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FMQZT3C800071FCSB63S9X6X.png",
+      "description": "Pink-haired woman making an excited gesture",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": [
+        "photo-based reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GMF5X9ZG0006HMY0RDPQRWXW",
+      "name": "Sussy",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GMF5X9ZG0006HMY0RDPQRWXW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GMF5X9ZG0006HMY0RDPQRWXW.png",
+      "description": "Cartoon snowman head with carrot nose",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "generic cartoon reaction"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01G29NF70G0006ZHF166QY7JF8",
+      "name": "SadChamp",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G29NF70G0006ZHF166QY7JF8/4x.webp",
+      "representative": "cache/representatives/7tv_01G29NF70G0006ZHF166QY7JF8.png",
+      "description": "Wide-eyed donkey-like animated face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "animated reaction image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J5YNGCTG00082PCYH2WBN708",
+      "name": "KappaTargaryen",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J5YNGCTG00082PCYH2WBN708/4x.webp",
+      "representative": "cache/representatives/7tv_01J5YNGCTG00082PCYH2WBN708.png",
+      "description": "Monochrome face with an eyepatch-like edit",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.67,
+      "flags": [
+        "edited photo portrait"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GW0QSP900002SSY7VF74TQCE",
+      "name": "PedroPickle",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GW0QSP900002SSY7VF74TQCE/4x.webp",
+      "representative": "cache/representatives/7tv_01GW0QSP900002SSY7VF74TQCE.png",
+      "description": "Human face composited onto a pickle",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "pickle meme edit"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01HFNDD2ZR00053PHAJVKF47KY",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HFNDD2ZR00053PHAJVKF47KY/4x.webp",
+      "representative": "cache/representatives/7tv_01HFNDD2ZR00053PHAJVKF47KY.png",
+      "description": "Extreme close-up of Pepe's open mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "cropped Pepe detail"
+      ]
+    }
+  ]
+}

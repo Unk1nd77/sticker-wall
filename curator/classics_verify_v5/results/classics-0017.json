@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary streamer frame with microphone and visible room setup."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Casual webcam presentation, not a recognizable meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Unfamiliar close-up expression; no clearly ordinary streaming setup."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Unfamiliar cropped portrait; meme context is unclear."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.71,
+      "reason": "Real-person photo without enough context to identify its use."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer seated at microphone with streaming setup visible."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary streamer reaction frame in a visible room."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Webcam scene with headset and another person in the room."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary headset-wearing streamer reacting on webcam."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam frame with visible room lighting."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.63,
+      "reason": "Laughing real-person clip; reference-template match is uncertain."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.64,
+      "reason": "Distorted headset image; unclear whether recognizable reaction art."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Real-person portrait with an unusual pose; meme context unclear."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.59,
+      "reason": "Distorted close-up may be humorous, but template is unclear."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Unfamiliar close-up portrait without clear meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam reaction with headset and bare streaming setup."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer at microphone with visible recording equipment."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.71,
+      "reason": "Ambiguous real-person close-up; no clear streaming context."
+    },
+    {
+      "code": 19,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Isolated headset portrait; identity and meme context are unclear."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam frame with headset, microphone, and room setup."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.69,
+      "reason": "Unfamiliar real-person portrait; no clear meme-template match."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Arbitrary in-game chat screenshot."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Clearly edited, humorous cat-ear and blush reaction image."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Blurry ordinary person in a room, not a recognizable template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5259,
+    "input_tokens_details": {
+      "cache_write_tokens": 5256,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1292,
+    "output_tokens_details": {
+      "reasoning_tokens": 555
+    },
+    "total_tokens": 6551
+  },
+  "cost": 0.0013032999999999999
+}

@@ -1,0 +1,351 @@
+{
+  "sheet_id": "sheet_0487",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3712,
+    "output_tokens_details": {
+      "reasoning_tokens": 2636
+    },
+    "total_tokens": 5787
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FVXSV7KG000A1GG05WBT3QNR",
+      "name": "Ayo",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FVXSV7KG000A1GG05WBT3QNR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FVXSV7KG000A1GG05WBT3QNR.png",
+      "description": "Low-resolution expressive white dog portrait",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.7,
+      "flags": [
+        "dog_sticker",
+        "low_resolution"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01G9WAM7GR0006KF718VVZ1C5A",
+      "name": "dogh",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G9WAM7GR0006KF718VVZ1C5A/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G9WAM7GR0006KF718VVZ1C5A.png",
+      "description": "Cutout of a Shiba Inu dog head",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.94,
+      "flags": [
+        "shiba",
+        "dog_meme"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GEX24JK8000CVCCAKC8CY2CZ",
+      "name": "NerdGuy",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GEX24JK8000CVCCAKC8CY2CZ/4x.webp",
+      "representative": "cache/representatives/7tv_01GEX24JK8000CVCCAKC8CY2CZ.png",
+      "description": "Blue bespectacled cartoon character in a bowtie",
+      "visual_family": "other cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not_doge"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HB0YRHRG000BY5AAK49PP1Q4",
+      "name": "PINGED",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HB0YRHRG000BY5AAK49PP1Q4/4x.webp",
+      "representative": "cache/representatives/7tv_01HB0YRHRG000BY5AAK49PP1Q4.png",
+      "description": "Angry red devil-face reaction emote",
+      "visual_family": "reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "devil_character",
+        "not_doge"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01J1GS4TR0000FQRZQPZ7GHCGA",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J1GS4TR0000FQRZQPZ7GHCGA/4x.webp",
+      "representative": "cache/representatives/7tv_01J1GS4TR0000FQRZQPZ7GHCGA.png",
+      "description": "Playful person posing with hands raised",
+      "visual_family": "photo reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.58,
+      "flags": [
+        "expressive_photo"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HE5KAV000005RQ9TWM1S8Q74",
+      "name": "ShibafriBIN",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HE5KAV000005RQ9TWM1S8Q74/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HE5KAV000005RQ9TWM1S8Q74.png",
+      "description": "Cute illustrated cat with turquoise scribbles",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.89,
+      "flags": [
+        "cat_character"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HXPX0FFR0001CJ47EJYYYDR3",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HXPX0FFR0001CJ47EJYYYDR3/4x.webp",
+      "representative": "cache/representatives/7tv_01HXPX0FFR0001CJ47EJYYYDR3.png",
+      "description": "Close-up photo of a black-and-white puppy",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "ordinary_photo",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01J2Y7YHG00008MXTHGERYFAZQ",
+      "name": "mothaibado",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J2Y7YHG00008MXTHGERYFAZQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J2Y7YHG00008MXTHGERYFAZQ.png",
+      "description": "Casual photo of a man in a red jacket",
+      "visual_family": "ordinary human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01K34E0TP6GA9E5QM810GA82PP",
+      "name": "doggirl",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K34E0TP6GA9E5QM810GA82PP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K34E0TP6GA9E5QM810GA82PP.png",
+      "description": "Anime girl wearing bunny ears",
+      "visual_family": "anime reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "anime",
+        "not_doge"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GF5JTA7G00098Y8CCB8YY4QA",
+      "name": "SCHIZOchatters",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GF5JTA7G00098Y8CCB8YY4QA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GF5JTA7G00098Y8CCB8YY4QA.png",
+      "description": "Group of men gathered in a restaurant",
+      "visual_family": "possible reaction meme photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.61,
+      "flags": [
+        "photo_meme"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01H5M7P73G00033VHR27MGSSNR",
+      "name": "naafAwooo",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H5M7P73G00033VHR27MGSSNR/4x.webp",
+      "representative": "cache/representatives/7tv_01H5M7P73G00033VHR27MGSSNR.png",
+      "description": "Stylized pink animal character shouting",
+      "visual_family": "cartoon reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "animal_character",
+        "not_doge"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01JXAPWFH1E8016VBSKF40R3SV",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JXAPWFH1E8016VBSKF40R3SV/4x.webp",
+      "representative": "cache/representatives/7tv_01JXAPWFH1E8016VBSKF40R3SV.png",
+      "description": "Smiling man holding a glass of beer",
+      "visual_family": "ordinary human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "ordinary_photo",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01KY64RJJQXQ7A2AHZCN8C6ZSZ",
+      "name": "hasdimp",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KY64RJJQXQ7A2AHZCN8C6ZSZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KY64RJJQXQ7A2AHZCN8C6ZSZ.png",
+      "description": "Man's face edited with a dog nose",
+      "visual_family": "edited photo reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "dog_filter",
+        "not_recognizable_doge"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HEA0Y9TR00009YM23ZX0GKM9",
+      "name": "DogEatingWater",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HEA0Y9TR00009YM23ZX0GKM9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HEA0Y9TR00009YM23ZX0GKM9.png",
+      "description": "Casual video still of a dog behind a gate",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "ordinary_photo",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01J312CFY80006YFK521XXXGQN",
+      "name": "SwolleRun",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J312CFY80006YFK521XXXGQN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J312CFY80006YFK521XXXGQN.png",
+      "description": "Small red-hooded Shy Guy character",
+      "visual_family": "classic game character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "recognizable_character",
+        "not_doge"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01HPZ92K8G000FD2353Q4VQ2XX",
+      "name": "shirakoPassinho",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HPZ92K8G000FD2353Q4VQ2XX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HPZ92K8G000FD2353Q4VQ2XX.png",
+      "description": "Anthropomorphic game character in a scene",
+      "visual_family": "game character image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "game_screenshot",
+        "no_clear_meme_treatment"
+      ]
+    }
+  ]
+}

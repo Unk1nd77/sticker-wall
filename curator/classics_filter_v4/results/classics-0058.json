@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam shot holding a product."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam expression."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Recognizable expressive anime reaction."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous captioned meme composition."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Uncaptioned ordinary TV reaction shot."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Distinctive humorous viral reaction face."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Distorted streamer webcam portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Uncaptioned ordinary person photo."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Humorous slapstick image with a man covered in liquid."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Self-contained humorous meme text."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Recognizable “sus” meme text."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive laughing anime sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Uncaptioned ordinary celebrity arrival shot."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Uncaptioned TV scene without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable Megamind meme with caption."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Cute expressive cartoon reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Captioned humorous meme composition."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer portrait with decorative heart overlay."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable Patrick Bateman reaction image."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Unidentified ordinary laughing-person photo."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary smiling-person photo."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Recognizable humorous distressed-man reaction image."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4299,
+    "input_tokens_details": {
+      "cache_write_tokens": 4296,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1116,
+    "output_tokens_details": {
+      "reasoning_tokens": 484
+    },
+    "total_tokens": 5415
+  },
+  "cost": 0.0010953
+}

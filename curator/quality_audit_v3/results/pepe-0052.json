@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "helmeted frog with rifle",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "fallen frog in blue",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 4,
+      "subject": "frog with piano keyboard",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "waving frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "frog playing drums",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "wide-eyed frog face",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "frog wearing Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "frog in sombrero",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "frog under umbrella",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "frog raising arms",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "frog with orange bill",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 13,
+      "subject": "sleepy frog holding cup",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "sad frog with tears",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 15,
+      "subject": "shrugging frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "frog in brown hood",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "angelic frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "frog with dog ears",
+      "category": "pepe",
+      "confidence": 0.92
+    },
+    {
+      "code": 19,
+      "subject": "frog in coffin",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "frog with pink object",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "frog using inhaler",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "frog wearing party hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "frog with blond hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "frog grinning with raised hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "wide-eyed frog face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "blushing green face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 27,
+      "subject": "frog with pink bow",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "frog with toothy grin",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "frog sitting at desk",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "sleepy frog face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "frog in pumpkin costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "sleepy green face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 33,
+      "subject": "frog riding a moose",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "frog with hard hat and computer",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "frog resting chin on hand",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "frog character composite",
+      "category": "pepe",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6454,
+    "input_tokens_details": {
+      "cache_write_tokens": 6451,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1131,
+    "output_tokens_details": {
+      "reasoning_tokens": 322
+    },
+    "total_tokens": 7585
+  },
+  "estimatedCost": 0.0012109,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b6371e28e858b14016abef840b2fc87d28f17b54b1b90dc01",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

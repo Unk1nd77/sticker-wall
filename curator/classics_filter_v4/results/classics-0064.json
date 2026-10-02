@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Heavily distorted face creates a clear humorous meme-like edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary person photo with decorative cat ears and blush."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable troll text meme."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Mona Lisa edited into a humorous reaction image."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam reaction frame."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive drawn reaction character sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas face humorously composited onto a burrito."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Distorted ordinary real-person photo without clear meme context."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam reaction, not a recognizable meme template."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary photo of a person posing and pointing."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Stylized exaggerated laughing reaction image."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unidentified person with no clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Unidentified person in a blurry photo without clear meme context."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary portrait with a blanket covering the lower face."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary exaggerated selfie, not a recognizable meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable humorous normie text sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable boomer text meme."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable Michael Scott reaction image."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas face edited into a humorous Santa reaction."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary person photo with an oversized hat edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4171,
+    "input_tokens_details": {
+      "cache_write_tokens": 4168,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1175,
+    "output_tokens_details": {
+      "reasoning_tokens": 501
+    },
+    "total_tokens": 5346
+  },
+  "cost": 0.0011087999999999998
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam image."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Streamer cutout without a recognizable meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Simple humorous text-and-arrow meme sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Exaggerated face, but meme context is unclear."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unrecognized laughing portrait, not a reference match."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary low-quality portrait."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Absurdly altered fast-food mascot drawing."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Exaggerated shocked-face reaction image."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Uncaptioned photo of a person bending over."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Santa-themed edit of verified laughing-man meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer reaction webcam shot."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer smiling at webcam."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Streamer portrait with a channel-specific mask overlay."
+    },
+    {
+      "code": 17,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Unusual scene, but meme context is uncertain."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam image."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unrecognized streamer laughing at webcam."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable humorous Trump reaction image."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man reference."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Classic captioned road-disappearance meme."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Channel-specific streamer portrait in costume."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam image."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4557,
+    "input_tokens_details": {
+      "cache_write_tokens": 4554,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1087,
+    "output_tokens_details": {
+      "reasoning_tokens": 443
+    },
+    "total_tokens": 5644
+  },
+  "cost": 0.00111305
+}

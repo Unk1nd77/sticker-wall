@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "fluffy white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Doge with hand",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "dog in dark outfit",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "close-up brown dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "dog in dark outfit",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "sideways dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "dog wearing headphones",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "snarling dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Doge covering eyes",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "dog wearing cone",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "smiling Doge face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "small white dog",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 13,
+      "subject": "dog holding ball",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "dog covering muzzle",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "dog holding knife",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "dog wearing pink cap",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "dog in anime headband",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "panting brown dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "wide-eyed dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "dog in red costume",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 21,
+      "subject": "black dog close-up",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "smiling white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "big-nosed dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Doge dressed as Santa",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "simple line-drawn animal",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 26,
+      "subject": "close-up brown and white dog",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 27,
+      "subject": "crying cartoon animal face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 28,
+      "subject": "white cartoon dog with heart",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "dog-headed sausage",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "dog wearing plaid muzzle",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "costumed dog with bottle",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "white dog being petted",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "dog lying on floor",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "smirking Doge with text",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "close-up golden dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "pixel art animal character",
+      "category": "classic",
+      "confidence": 0.72
+    }
+  ],
+  "usage": {
+    "input_tokens": 6169,
+    "input_tokens_details": {
+      "cache_write_tokens": 6166,
+      "cached_tokens": 0
+    },
+    "output_tokens": 809,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6978
+  },
+  "estimatedCost": 0.0010214,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f5dfe38e1543255016abef23660ac87d29648c1dd6ba87702",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

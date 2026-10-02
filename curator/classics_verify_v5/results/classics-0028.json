@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam streamer wearing headphones in a visible room."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame with headphones and microphone."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Cinematic movie still; meme context is unclear."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable humorous webcam reaction image."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Recognizable Dr Disrespect character and global meme image."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer with headphones in a room."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer frame with gaming setup and headphones."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited esports gaming setup, not a meme template."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame with headphones."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam streamer displaying an object."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Portrait-like image; meme context is ambiguous."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Humorous distressed webcam reaction, but template status is unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.81,
+      "reason": "Real-person close-up with an unusual expression; context unclear."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary podcast studio frame with headphones and microphone."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.69,
+      "reason": "Filtered portrait; meme recognition is uncertain."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary headset-wearing streamer webcam frame."
+    },
+    {
+      "code": 17,
+      "verdict": "REVIEW",
+      "confidence": 0.74,
+      "reason": "Stylized portrait, but no clearly identifiable meme template."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer with microphone and gameplay background."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Recognizable exaggerated laughing webcam reaction."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary headset-wearing streamer reaction frame."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer setup with microphone."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary webcam streamer wearing headphones in a room."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.77,
+      "reason": "Humorous costume, but otherwise appears to be a streamer frame."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary headset-wearing streamer webcam frame."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5373,
+    "input_tokens_details": {
+      "cache_write_tokens": 5370,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1128,
+    "output_tokens_details": {
+      "reasoning_tokens": 430
+    },
+    "total_tokens": 6501
+  },
+  "cost": 0.00123555
+}

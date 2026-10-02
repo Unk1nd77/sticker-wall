@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "smiling anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "distorted close-up face",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 3,
+      "subject": "man in suit walking",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 4,
+      "subject": "red tomato face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 5,
+      "subject": "party-hat face at table",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 6,
+      "subject": "Santa-hat Minions",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "pixelated white round face",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 8,
+      "subject": "two men facing each other",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed anime face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "yellow cartoon character at computer",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 11,
+      "subject": "blurred hooded face",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 12,
+      "subject": "smirking blue cartoon man",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "anime girl in sandwich",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "two men with caption",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 15,
+      "subject": "red Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "bearded man with heart graphic",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 17,
+      "subject": "stern man in suit",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 18,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 19,
+      "subject": "laughing woman close-up",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 20,
+      "subject": "man outdoors close-up",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 21,
+      "subject": "pixelated smiling sun",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 22,
+      "subject": "bearded man dancing",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "man looking down in hoodie",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 24,
+      "subject": "two muscular men facing",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 25,
+      "subject": "blurry man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 26,
+      "subject": "close-up man with mustache",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 27,
+      "subject": "smiling older man",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 28,
+      "subject": "text-only speech bubble",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "green round cartoon face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 30,
+      "subject": "sketched girl with braids",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 31,
+      "subject": "man gesturing outdoors",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 32,
+      "subject": "yellow cartoon dog reacting",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "close-up horse face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 34,
+      "subject": "surprised anime girl",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "anime girl with cat ears",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 36,
+      "subject": "smiling anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    }
+  ],
+  "usage": {
+    "input_tokens": 6079,
+    "input_tokens_details": {
+      "cache_write_tokens": 6076,
+      "cached_tokens": 0
+    },
+    "output_tokens": 801,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6880
+  },
+  "estimatedCost": 0.0010084,
+  "model": "gpt-6-luna",
+  "responseId": "resp_022474cae660d5c1016abeeff5ac8087d2a67e36a31f32b662",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

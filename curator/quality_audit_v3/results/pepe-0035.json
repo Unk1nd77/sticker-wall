@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "grinning green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "blushing seated frog",
+      "category": "pepe",
+      "confidence": 0.9
+    },
+    {
+      "code": 3,
+      "subject": "thinking green frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "sad green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "frog with red flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "drooling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "frog with red flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "open-mouthed green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "frog in winter clothes",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "frog beside bicycle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "frog with blue flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "frog in pointed hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "mustached frog in cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "frog raising middle finger",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "frog rubbing hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "frog holding crown",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "tired frog with brain",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "frog in Santa outfit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "frog seated in chair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "frog holding magnifying glass",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "frog in sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "frog sitting on bench",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "brown frog face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "frog beside cartoon fox",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "frog riding white chicken",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "frog holding handgun",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "saluting frog in cap",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "pixelated green frog",
+      "category": "pepe",
+      "confidence": 0.9
+    },
+    {
+      "code": 33,
+      "subject": "green blob with long snout",
+      "category": "uncertain",
+      "confidence": 0.63
+    },
+    {
+      "code": 34,
+      "subject": "sweating frog near wall",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "police frog holding radio",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "frog eating pizza",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6413,
+    "input_tokens_details": {
+      "cache_write_tokens": 6410,
+      "cached_tokens": 0
+    },
+    "output_tokens": 913,
+    "output_tokens_details": {
+      "reasoning_tokens": 101
+    },
+    "total_tokens": 7326
+  },
+  "estimatedCost": 0.0010978000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_079f584c0d23bdf3016abef80e340c87d28d002530e7809ca4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

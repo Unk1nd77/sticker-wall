@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cat held between hands",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "man with skeptical expression",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 3,
+      "subject": "man holding small cup",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 4,
+      "subject": "monochrome man looking sideways",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 5,
+      "subject": "I hate graycen text",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 6,
+      "subject": "open-mouthed reaction face",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 7,
+      "subject": "pink cartoon rabbit singing",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 8,
+      "subject": "sheet-like character with legs",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 9,
+      "subject": "human-faced cartoon figure",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 10,
+      "subject": "wizard character and burrito",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 11,
+      "subject": "man with pointing hand",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 12,
+      "subject": "wizard character and monster",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 13,
+      "subject": "gray horned cartoon creature",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 14,
+      "subject": "man making surprised face",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 15,
+      "subject": "man shrugging at desk",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 16,
+      "subject": "small animal wrapped in blanket",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 17,
+      "subject": "masked game character with pixel hat",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 18,
+      "subject": "pink-haired anime reaction face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 19,
+      "subject": "wide-eyed owl close-up",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "cropped anime character",
+      "category": "classic",
+      "confidence": 0.6
+    },
+    {
+      "code": 21,
+      "subject": "man with helmet and prop",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 22,
+      "subject": "wolf looming behind sheep",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 23,
+      "subject": "crying man with glasses",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 24,
+      "subject": "squinting yellow duck face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 25,
+      "subject": "muscular cat figure",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 27,
+      "subject": "man in red outfit and sunglasses",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 28,
+      "subject": "yellow smiling emoji face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 29,
+      "subject": "blue-haired snail character",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "red cartoon face icon",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 31,
+      "subject": "pixel-art raccoon face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 32,
+      "subject": "anime character lying down",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 33,
+      "subject": "man offering a drink",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 34,
+      "subject": "yellow character with large glasses",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 35,
+      "subject": "smug crossed-arm cartoon figure",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 36,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.82
+    }
+  ],
+  "usage": {
+    "input_tokens": 6240,
+    "input_tokens_details": {
+      "cache_write_tokens": 6237,
+      "cached_tokens": 0
+    },
+    "output_tokens": 800,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7040
+  },
+  "estimatedCost": 0.001024,
+  "model": "gpt-6-luna",
+  "responseId": "resp_005c360d22568fbd016abef05b160c87d299b4ba74e7ae2314",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

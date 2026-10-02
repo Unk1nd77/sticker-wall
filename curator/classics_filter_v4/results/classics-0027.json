@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous glitch edit of a recognizable streamer meme portrait."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme reaction."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime character sticker in a humorous sandwich composition."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comedic sunglasses-and-punch edit of a familiar meme-style portrait."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam-style photo of a person."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame without a recognizable meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime character sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam screenshot."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited celebrity photo, not a self-contained meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Unclear stylized flower image; meme context is ambiguous."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary person lying in bed."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam portrait without a clear meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary person yelling in a webcam-like image."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Comedic expressive anime reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable humorous Chad-style face edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unclear ordinary video still of a person."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Cartoon reaction panel with a humorous speech bubble."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Unedited television still of a person holding a prop."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Unrelated television screenshot with subtitles."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable humorous Among Us caption edit."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comedic kissing composite with an exaggerated visual gag."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4444,
+    "input_tokens_details": {
+      "cache_write_tokens": 4441,
+      "cached_tokens": 0
+    },
+    "output_tokens": 669,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5113
+  },
+  "cost": 0.000889925
+}

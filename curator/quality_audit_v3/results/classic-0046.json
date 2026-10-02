@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "brown cartoon dog",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "wide-eyed pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "white-haired anime catgirl",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 4,
+      "subject": "person hiding face while laughing",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 5,
+      "subject": "angry purple-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "angry red-haired cartoon girl",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 7,
+      "subject": "pink-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 8,
+      "subject": "person rolling eyes with tongue out",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "man wearing oversized sunglasses",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 10,
+      "subject": "bearded person with halo",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 11,
+      "subject": "person in suit beside cocktail glass",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 12,
+      "subject": "bearded streamer grimacing",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 13,
+      "subject": "person wearing gaming headset",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "person staring at camera",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 15,
+      "subject": "man making rude hand gesture",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 16,
+      "subject": "blurred person laughing",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 17,
+      "subject": "person raising both hands",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 18,
+      "subject": "hooded cartoon character holding gun",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "pixelated startled cartoon face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "smiling chef in white uniform",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 21,
+      "subject": "person sipping from mug",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 22,
+      "subject": "blushing white-haired anime character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "person leaning toward screen",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "pink cartoon face squinting",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 25,
+      "subject": "angry red-faced cartoon character",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 26,
+      "subject": "white cat raising wine glasses",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "minimal cartoon face with sunglasses",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 28,
+      "subject": "person in sunglasses gesturing",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 29,
+      "subject": "cow costume with cartoon figure",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "distorted close-up face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 31,
+      "subject": "red-suited 3D cartoon creature",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 32,
+      "subject": "stylized animal skull",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 33,
+      "subject": "pink cartoon rabbit smiling",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "person wearing headphones",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 35,
+      "subject": "distorted close-up face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 36,
+      "subject": "cartoon cat at laptop",
+      "category": "cats",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6139,
+    "input_tokens_details": {
+      "cache_write_tokens": 6136,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1240,
+    "output_tokens_details": {
+      "reasoning_tokens": 430
+    },
+    "total_tokens": 7379
+  },
+  "estimatedCost": 0.0012339,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03ce4ad98ac7434d016abeef96bd9487d2853775d99152daaa",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

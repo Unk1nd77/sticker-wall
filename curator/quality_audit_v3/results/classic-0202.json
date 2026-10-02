@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "yellow round creature with legs",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 2,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 3,
+      "subject": "person screaming with hands on head",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 4,
+      "subject": "anime cat-eared teacher",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "man facepalming",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 6,
+      "subject": "headphone-wearing man with long nose",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 7,
+      "subject": "yellow crescent-shaped object",
+      "category": "not_meme",
+      "confidence": 0.77
+    },
+    {
+      "code": 8,
+      "subject": "man making a wide-eyed expression",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 9,
+      "subject": "bear with open mouth",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "focused gamer wearing headset",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 11,
+      "subject": "red-haired cartoon woman",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "cartoon burger with caption",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "man looking down at microphone",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 14,
+      "subject": "angry yellow emoji with fists",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "smiling man face cutout",
+      "category": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "code": 16,
+      "subject": "blue-haired anime character with glasses",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 17,
+      "subject": "open-mouthed hippopotamus",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "man raising his hand",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 19,
+      "subject": "speech bubble saying I am a loser",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "smirking man in suit",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 21,
+      "subject": "concerned mustached man",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 22,
+      "subject": "skeleton pointing with caption",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "angry cartoon marshmallow",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 24,
+      "subject": "red-hooded cartoon character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 25,
+      "subject": "smiling man seated at microphone",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 26,
+      "subject": "grinning face cutout",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 27,
+      "subject": "blue-haired anime character drinking",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 28,
+      "subject": "orange-haired anime catgirl",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "man dancing in sunglasses",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 30,
+      "subject": "teary-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "surprised woman close-up",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 32,
+      "subject": "man crossing arms beside game icon",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 33,
+      "subject": "smirking face close-up",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 34,
+      "subject": "screaming yellow emoji with raised hands",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "close-up of a laughing mouth",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 36,
+      "subject": "man emerging from stone well",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6338,
+    "input_tokens_details": {
+      "cache_write_tokens": 6335,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1274,
+    "output_tokens_details": {
+      "reasoning_tokens": 443
+    },
+    "total_tokens": 7612
+  },
+  "estimatedCost": 0.0012708,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04def49f970a6868016abef177eba087d2a0da95cd58a70eee",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

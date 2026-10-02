@@ -1,0 +1,1290 @@
+{
+  "sheet_id": "sheet_0135",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HQ7MWMF8000BET8PBZNYJCKX",
+      "name": "yappArrive",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HQ7MWMF8000BET8PBZNYJCKX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HQ7MWMF8000BET8PBZNYJCKX.png",
+      "description": "Tiny white speck on black",
+      "visual_family": "broken or blank",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "broken",
+      "decision": "BROKEN",
+      "confidence": 0.84,
+      "flags": [
+        "nearly blank"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HQVZMWEG0003TNVQWZ6GNNBR",
+      "name": "yappatron",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HQVZMWEG0003TNVQWZ6GNNBR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HQVZMWEG0003TNVQWZ6GNNBR.png",
+      "description": "Man with ‘let him talk’ caption",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HRR46MDG000FNZZCB82KPJ4T",
+      "name": "Cappa",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HRR46MDG000FNZZCB82KPJ4T/4x.webp",
+      "representative": "cache/representatives/7tv_01HRR46MDG000FNZZCB82KPJ4T.png",
+      "description": "Cutout man wearing blue cap",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "stylized face cutout"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HT3PFDQ80006KG1ETY11ZGN6",
+      "name": "yappAHHH",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HT3PFDQ80006KG1ETY11ZGN6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HT3PFDQ80006KG1ETY11ZGN6.png",
+      "description": "Blurry indistinct blue and brown image",
+      "visual_family": "unclear",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.57,
+      "flags": [
+        "low detail"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HTDBB7YG00010B69FDA338YX",
+      "name": "PogKeeper",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HTDBB7YG00010B69FDA338YX/4x.webp",
+      "representative": "cache/representatives/7tv_01HTDBB7YG00010B69FDA338YX.png",
+      "description": "Hooded figure with open mouth",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "stylized reaction"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HTT5TTT80000FGXHBT0573DK",
+      "name": "Aware",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HTT5TTT80000FGXHBT0573DK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HTT5TTT80000FGXHBT0573DK.png",
+      "description": "Surprised anime girl",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.93,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HV1XPN5R0000KQWWFXFBCN4S",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HV1XPN5R0000KQWWFXFBCN4S/4x.webp",
+      "representative": "cache/representatives/7tv_01HV1XPN5R0000KQWWFXFBCN4S.png",
+      "description": "Close-up man with shocked expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.87,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HV8SYEF80007BVVDGZB8F137",
+      "name": "pedro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HV8SYEF80007BVVDGZB8F137/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HV8SYEF80007BVVDGZB8F137.png",
+      "description": "Dark blurry image with indistinct subject",
+      "visual_family": "unclear",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "very dark",
+        "low detail"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01HW3T0J600004RK2MX3VFWADD",
+      "name": "Pedro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HW3T0J600004RK2MX3VFWADD/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HW3T0J600004RK2MX3VFWADD.png",
+      "description": "Blank black tile",
+      "visual_family": "broken or blank",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "broken",
+      "decision": "BROKEN",
+      "confidence": 0.96,
+      "flags": [
+        "blank"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HW692D8G00000R4ZCT3E265K",
+      "name": "boomiPedro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HW692D8G00000R4ZCT3E265K/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HW692D8G00000R4ZCT3E265K.png",
+      "description": "Plain pale circle on black background",
+      "visual_family": "unrelated object",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.87,
+      "flags": [
+        "no clear emote meaning"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HXZBBBKR0004GQYH8MPAM0BH",
+      "name": "perdro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HXZBBBKR0004GQYH8MPAM0BH/4x.webp",
+      "representative": "cache/representatives/7tv_01HXZBBBKR0004GQYH8MPAM0BH.png",
+      "description": "Chat-style text bar with badges",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "text emote"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01J074DFX0000396FKBWMCHWZV",
+      "name": "nagPedro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J074DFX0000396FKBWMCHWZV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J074DFX0000396FKBWMCHWZV.png",
+      "description": "Man gesturing with both hands",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J2JB6818000D5Y3CJYGC3FVD",
+      "name": "YappaR",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J2JB6818000D5Y3CJYGC3FVD/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J2JB6818000D5Y3CJYGC3FVD.png",
+      "description": "Wide-eyed cartoon dog face",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "dog reaction"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J2M12AY0000103G6KJYE135P",
+      "name": "LUL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J2M12AY0000103G6KJYE135P/4x.webp",
+      "representative": "cache/representatives/7tv_01J2M12AY0000103G6KJYE135P.png",
+      "description": "Laughing man cutout",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01J4E8XD200000E62RNK51NJBY",
+      "name": "KappaChungusOrnn",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J4E8XD200000E62RNK51NJBY/4x.webp",
+      "representative": "cache/representatives/7tv_01J4E8XD200000E62RNK51NJBY.png",
+      "description": "Small red-and-black armored figure",
+      "visual_family": "unclear",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "tiny subject",
+        "possible game character"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01J5BRJ02G0009G53SSQGW5TZ0",
+      "name": "lore",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J5BRJ02G0009G53SSQGW5TZ0/4x.webp",
+      "representative": "cache/representatives/7tv_01J5BRJ02G0009G53SSQGW5TZ0.png",
+      "description": "Landscape painting with dark central figure",
+      "visual_family": "unrelated image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "artwork without clear meme treatment"
+      ]
+    },
+    {
+      "code": "17",
+      "id": "7tv:01J60934280002EA4N4W7AGJ6K",
+      "name": "stonks",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J60934280002EA4N4W7AGJ6K/4x.webp",
+      "representative": "cache/representatives/7tv_01J60934280002EA4N4W7AGJ6K.png",
+      "description": "Pepe at a declining chart",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "18",
+      "id": "7tv:01J8VZ8668000C93G7AYMMPBD2",
+      "name": "NYA",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J8VZ8668000C93G7AYMMPBD2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J8VZ8668000C93G7AYMMPBD2.png",
+      "description": "Woman smiling in a webcam-style frame",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "19",
+      "id": "7tv:01J8Z9ZP30000DNWJ3ST67JM06",
+      "name": "KappaChungusFungus",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J8Z9ZP30000DNWJ3ST67JM06/4x.webp",
+      "representative": "cache/representatives/7tv_01J8Z9ZP30000DNWJ3ST67JM06.png",
+      "description": "Grayscale rage-comic face with gesture",
+      "visual_family": "troll",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "troll",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "rage-comic style"
+      ]
+    },
+    {
+      "code": "20",
+      "id": "7tv:01J9BR8SV00009MAMR2DZMKG11",
+      "name": "LookingSussy",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J9BR8SV00009MAMR2DZMKG11/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J9BR8SV00009MAMR2DZMKG11.png",
+      "description": "Jack-o’-lantern beside an orange blob",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.68,
+      "flags": [
+        "seasonal cartoon emote"
+      ]
+    },
+    {
+      "code": "21",
+      "id": "7tv:01JAH3HDWR000E6PR9GTQ94Y31",
+      "name": "jappaStare",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JAH3HDWR000E6PR9GTQ94Y31/4x.webp",
+      "representative": "cache/representatives/7tv_01JAH3HDWR000E6PR9GTQ94Y31.png",
+      "description": "Young man shown in a webcam portrait",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.65,
+      "flags": [
+        "reaction-style cutout"
+      ]
+    },
+    {
+      "code": "22",
+      "id": "7tv:01JAXF7RQW7SW9WJG749ND8GE4",
+      "name": "OMEGALUL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JAXF7RQW7SW9WJG749ND8GE4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JAXF7RQW7SW9WJG749ND8GE4.png",
+      "description": "Smiling woman in colorful makeup",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "23",
+      "id": "7tv:01JETSNKZXWG01ME5HJ007WNKT",
+      "name": "sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JETSNKZXWG01ME5HJ007WNKT/4x.webp",
+      "representative": "cache/representatives/7tv_01JETSNKZXWG01ME5HJ007WNKT.png",
+      "description": "Close-up photograph of a kitten",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "cat image"
+      ]
+    },
+    {
+      "code": "24",
+      "id": "7tv:01JKZDNR25E49Z63DECYHCXCTD",
+      "name": "sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JKZDNR25E49Z63DECYHCXCTD/4x.webp",
+      "representative": "cache/representatives/7tv_01JKZDNR25E49Z63DECYHCXCTD.png",
+      "description": "Bearded man resting hand near chin",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "25",
+      "id": "7tv:01JMQ611MTC9XJK0795WV1Z1NA",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JMQ611MTC9XJK0795WV1Z1NA/4x.webp",
+      "representative": "cache/representatives/7tv_01JMQ611MTC9XJK0795WV1Z1NA.png",
+      "description": "Exaggerated open-mouthed anime face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "flags": [
+        "distorted reaction"
+      ]
+    },
+    {
+      "code": "26",
+      "id": "7tv:01JQ6BYCPN7BR7D7DF3HN8CW2J",
+      "name": "nyanEz",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JQ6BYCPN7BR7D7DF3HN8CW2J/4x.webp",
+      "representative": "cache/representatives/7tv_01JQ6BYCPN7BR7D7DF3HN8CW2J.png",
+      "description": "Purple-haired stylized anime character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "27",
+      "id": "7tv:01JV8XA29G0C0TFQHMTH169YC9",
+      "name": "kappira",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JV8XA29G0C0TFQHMTH169YC9/4x.webp",
+      "representative": "cache/representatives/7tv_01JV8XA29G0C0TFQHMTH169YC9.png",
+      "description": "Man wearing a wide-brimmed straw hat",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.7,
+      "flags": [
+        "edited portrait"
+      ]
+    },
+    {
+      "code": "28",
+      "id": "7tv:01JVYQ15DNTSN42REZ8369JTQ7",
+      "name": "Kappali",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JVYQ15DNTSN42REZ8369JTQ7/4x.webp",
+      "representative": "cache/representatives/7tv_01JVYQ15DNTSN42REZ8369JTQ7.png",
+      "description": "Monochrome cutout portrait of a man",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.68,
+      "flags": [
+        "reaction-style portrait"
+      ]
+    },
+    {
+      "code": "29",
+      "id": "7tv:01JXH0JPXKXZMGVZENR2RX1GVT",
+      "name": "ayana",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JXH0JPXKXZMGVZENR2RX1GVT/4x.webp",
+      "representative": "cache/representatives/7tv_01JXH0JPXKXZMGVZENR2RX1GVT.png",
+      "description": "Anime schoolgirl portrait",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "30",
+      "id": "7tv:01JXQ8V9TE31WHFVZ7K9H882GE",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JXQ8V9TE31WHFVZ7K9H882GE/4x.webp",
+      "representative": "cache/representatives/7tv_01JXQ8V9TE31WHFVZ7K9H882GE.png",
+      "description": "Blue cartoon character with teary eyes",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.94,
+      "flags": [
+        "sad emote"
+      ]
+    },
+    {
+      "code": "31",
+      "id": "7tv:01JZ4S69FJG8K5QH960JTFHM64",
+      "name": "LloydKappa",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JZ4S69FJG8K5QH960JTFHM64/4x.webp",
+      "representative": "cache/representatives/7tv_01JZ4S69FJG8K5QH960JTFHM64.png",
+      "description": "Grayscale cutout of a tousled-haired man",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "reaction-style portrait"
+      ]
+    },
+    {
+      "code": "32",
+      "id": "7tv:01K3N5M8064C5DDRZMCJJ1KNKF",
+      "name": "nya",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K3N5M8064C5DDRZMCJJ1KNKF/4x.webp",
+      "representative": "cache/representatives/7tv_01K3N5M8064C5DDRZMCJJ1KNKF.png",
+      "description": "Anime catgirl showing paw pads",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.93,
+      "flags": [
+        "cat-themed emote"
+      ]
+    },
+    {
+      "code": "33",
+      "id": "7tv:01K3R35B9ANSEQ2J1N3Z34EFY7",
+      "name": "amongPikaBald",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K3R35B9ANSEQ2J1N3Z34EFY7/4x.webp",
+      "representative": "cache/representatives/7tv_01K3R35B9ANSEQ2J1N3Z34EFY7.png",
+      "description": "Small yellow-green cartoon creature",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "cartoon emote"
+      ]
+    },
+    {
+      "code": "34",
+      "id": "7tv:01K5G03VYHGWH2H97F4WA7CMH9",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K5G03VYHGWH2H97F4WA7CMH9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5G03VYHGWH2H97F4WA7CMH9.png",
+      "description": "Close-up woman with expressive face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "35",
+      "id": "7tv:01K5TEFY3NE83CWZ2KM88413ZF",
+      "name": "EusCulon",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K5TEFY3NE83CWZ2KM88413ZF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5TEFY3NE83CWZ2KM88413ZF.png",
+      "description": "Cartoon helmeted bug-like character",
+      "visual_family": "unclear",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "flags": [
+        "possible game character"
+      ]
+    },
+    {
+      "code": "36",
+      "id": "7tv:01K6YE8ZD1036FKYN3GG02ZYWJ",
+      "name": "kappachungusdeluxevaluemeal",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K6YE8ZD1036FKYN3GG02ZYWJ/4x.webp",
+      "representative": "cache/representatives/7tv_01K6YE8ZD1036FKYN3GG02ZYWJ.png",
+      "description": "Person seated inside a fast-food display",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.67,
+      "flags": [
+        "meme-style composite"
+      ]
+    },
+    {
+      "code": "37",
+      "id": "7tv:01K7DQQJTEZ4RP6AQENSZRWX8T",
+      "name": "appaKiss",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K7DQQJTEZ4RP6AQENSZRWX8T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K7DQQJTEZ4RP6AQENSZRWX8T.png",
+      "description": "Small dog looking upward",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "dog reaction image"
+      ]
+    },
+    {
+      "code": "38",
+      "id": "7tv:01K9WH16RZC6960PDKCM5YZWQ3",
+      "name": "hadiLOL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K9WH16RZC6960PDKCM5YZWQ3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K9WH16RZC6960PDKCM5YZWQ3.png",
+      "description": "Smiling man in a headset webcam frame",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "39",
+      "id": "7tv:01KAWXRG7Y45XJ1JQMSCNF38GJ",
+      "name": "pog",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KAWXRG7Y45XJ1JQMSCNF38GJ/4x.webp",
+      "representative": "cache/representatives/7tv_01KAWXRG7Y45XJ1JQMSCNF38GJ.png",
+      "description": "Blue cartoon bird with large eyes",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.71,
+      "flags": [
+        "cartoon reaction"
+      ]
+    },
+    {
+      "code": "40",
+      "id": "7tv:01KCHGC0RPB7N0Z2MZZ4VMCTXR",
+      "name": "KappaReplacer",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KCHGC0RPB7N0Z2MZZ4VMCTXR/4x.webp",
+      "representative": "cache/representatives/7tv_01KCHGC0RPB7N0Z2MZZ4VMCTXR.png",
+      "description": "Monochrome cutout of a bearded man",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "reaction-style portrait"
+      ]
+    },
+    {
+      "code": "41",
+      "id": "7tv:01KCN38GA7EAQHHKKMQDDD3NY8",
+      "name": "SoFunny",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KCN38GA7EAQHHKKMQDDD3NY8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KCN38GA7EAQHHKKMQDDD3NY8.png",
+      "description": "Yellow grinning face emoji",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "emoji"
+      ]
+    },
+    {
+      "code": "42",
+      "id": "7tv:01KF01N6VQDKQCQJF9E1D58V0P",
+      "name": "om",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KF01N6VQDKQCQJF9E1D58V0P/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KF01N6VQDKQCQJF9E1D58V0P.png",
+      "description": "Small cartoon flying saucer",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.65,
+      "flags": [
+        "cartoon emote"
+      ]
+    },
+    {
+      "code": "43",
+      "id": "7tv:01KKH73P6A0PXSQ81WZFFSD091",
+      "name": "nya",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KKH73P6A0PXSQ81WZFFSD091/4x.webp",
+      "representative": "cache/representatives/7tv_01KKH73P6A0PXSQ81WZFFSD091.png",
+      "description": "Person standing on a city street",
+      "visual_family": "unclear",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.59,
+      "flags": [
+        "ordinary-looking photo"
+      ]
+    },
+    {
+      "code": "44",
+      "id": "7tv:01KMYE3HNQ2Y7C2GB36VCCYJWC",
+      "name": "KappaJohn",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KMYE3HNQ2Y7C2GB36VCCYJWC/4x.webp",
+      "representative": "cache/representatives/7tv_01KMYE3HNQ2Y7C2GB36VCCYJWC.png",
+      "description": "Man with large afro hairstyle",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "edited reaction portrait"
+      ]
+    },
+    {
+      "code": "45",
+      "id": "7tv:01KN5AVP7E0VSFTZWF7AZJS970",
+      "name": "LETSFUCKINGSHITNYAN",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KN5AVP7E0VSFTZWF7AZJS970/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KN5AVP7E0VSFTZWF7AZJS970.png",
+      "description": "Pixel cat trailing a rainbow",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "Nyan Cat-style meme"
+      ]
+    },
+    {
+      "code": "46",
+      "id": "7tv:01KPJ7JSXSTY4MV9TSDRYPMNBM",
+      "name": "Ryan",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KPJ7JSXSTY4MV9TSDRYPMNBM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KPJ7JSXSTY4MV9TSDRYPMNBM.png",
+      "description": "Portrait of a man looking toward camera",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.65,
+      "flags": [
+        "reaction-style portrait"
+      ]
+    },
+    {
+      "code": "47",
+      "id": "7tv:01KQFP5GYAKHY3J5XJ90JQGER1",
+      "name": "WidekappachunggusdeluxOnahorse",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KQFP5GYAKHY3J5XJ90JQGER1/4x.webp",
+      "representative": "cache/representatives/7tv_01KQFP5GYAKHY3J5XJ90JQGER1.png",
+      "description": "Elongated brown cartoon dog",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "dog meme character"
+      ]
+    },
+    {
+      "code": "48",
+      "id": "7tv:01KSKA22X2DBRJ1WCGSYHJ5HJ9",
+      "name": "SADGE",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KSKA22X2DBRJ1WCGSYHJ5HJ9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KSKA22X2DBRJ1WCGSYHJ5HJ9.png",
+      "description": "Cartoon cat lying on its side",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.93,
+      "flags": [
+        "cat meme"
+      ]
+    },
+    {
+      "code": "49",
+      "id": "7tv:01KZRNK3D1J1TPAMRCG21MSH1M",
+      "name": "KappaKebab",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KZRNK3D1J1TPAMRCG21MSH1M/4x.webp",
+      "representative": "cache/representatives/7tv_01KZRNK3D1J1TPAMRCG21MSH1M.png",
+      "description": "Human face composited onto a candle",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "surreal edit"
+      ]
+    },
+    {
+      "code": "50",
+      "id": "7tv:01M0ZMZ0JA42VK9G9A0VJR209S",
+      "name": "poggies",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M0ZMZ0JA42VK9G9A0VJR209S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M0ZMZ0JA42VK9G9A0VJR209S.png",
+      "description": "Green Pepe shouting",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "51",
+      "id": "7tv:01F6NSMHG800015NVG2J8JP0BW",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01F6NSMHG800015NVG2J8JP0BW/4x.webp",
+      "representative": "cache/representatives/7tv_01F6NSMHG800015NVG2J8JP0BW.png",
+      "description": "Extreme close-up of an open mouth",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "reaction crop"
+      ]
+    },
+    {
+      "code": "52",
+      "id": "7tv:01F6R0QK8G000ATZXMPM5MZ52Q",
+      "name": "POGGERS",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01F6R0QK8G000ATZXMPM5MZ52Q/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F6R0QK8G000ATZXMPM5MZ52Q.png",
+      "description": "Yellow laughing face with tears",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "emoji"
+      ]
+    },
+    {
+      "code": "53",
+      "id": "7tv:01F6THW4480005G9TG05WA7T8V",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01F6THW4480005G9TG05WA7T8V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F6THW4480005G9TG05WA7T8V.png",
+      "description": "Person standing over someone on the floor",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.71,
+      "flags": [
+        "meme-style scene"
+      ]
+    },
+    {
+      "code": "54",
+      "id": "7tv:01F8ARHW7G0009ZNKS3FY0PQCX",
+      "name": "LULW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01F8ARHW7G0009ZNKS3FY0PQCX/4x.webp",
+      "representative": "cache/representatives/7tv_01F8ARHW7G0009ZNKS3FY0PQCX.png",
+      "description": "Woman laughing in close-up",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.87,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "55",
+      "id": "7tv:01F91YSMW0000ERRQGVRFASXND",
+      "name": "Sussy",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01F91YSMW0000ERRQGVRFASXND/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F91YSMW0000ERRQGVRFASXND.png",
+      "description": "Yellow rounded cartoon character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "cartoon emote"
+      ]
+    },
+    {
+      "code": "56",
+      "id": "7tv:01FB2PPXG00001AXCAFYD7SJBA",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FB2PPXG00001AXCAFYD7SJBA/4x.webp",
+      "representative": "cache/representatives/7tv_01FB2PPXG00001AXCAFYD7SJBA.png",
+      "description": "Pepe looking downward",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "57",
+      "id": "7tv:01FB6SPHAR00033EKAWRHDXZDX",
+      "name": "Kapp",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FB6SPHAR00033EKAWRHDXZDX/4x.webp",
+      "representative": "cache/representatives/7tv_01FB6SPHAR00033EKAWRHDXZDX.png",
+      "description": "Distorted monochrome face with pink detail",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "Wojak-style face edit"
+      ]
+    },
+    {
+      "code": "58",
+      "id": "7tv:01FC0B7ER000065KQA8256G6WX",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FC0B7ER000065KQA8256G6WX/4x.webp",
+      "representative": "cache/representatives/7tv_01FC0B7ER000065KQA8256G6WX.png",
+      "description": "Green Pepe smiling",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "59",
+      "id": "7tv:01FCF8BJTG0003YFMSVPT64TGY",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FCF8BJTG0003YFMSVPT64TGY/4x.webp",
+      "representative": "cache/representatives/7tv_01FCF8BJTG0003YFMSVPT64TGY.png",
+      "description": "Close-up cartoon mouth with green border",
+      "visual_family": "unclear",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "cropped character detail"
+      ]
+    },
+    {
+      "code": "60",
+      "id": "7tv:01FGH9K68000047CPSV86K548R",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FGH9K68000047CPSV86K548R/4x.webp",
+      "representative": "cache/representatives/7tv_01FGH9K68000047CPSV86K548R.png",
+      "description": "Man yelling with mouth wide open",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "61",
+      "id": "7tv:01FK124C38000E100ZQ63RG8CK",
+      "name": "LULW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FK124C38000E100ZQ63RG8CK/4x.webp",
+      "representative": "cache/representatives/7tv_01FK124C38000E100ZQ63RG8CK.png",
+      "description": "Man with mustache in a webcam portrait",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "62",
+      "id": "7tv:01FKME61P80008TM5NY9QEFG9K",
+      "name": "PeepoCorxea",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FKME61P80008TM5NY9QEFG9K/4x.webp",
+      "representative": "cache/representatives/7tv_01FKME61P80008TM5NY9QEFG9K.png",
+      "description": "Green Pepe with open mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "63",
+      "id": "7tv:01FMEJ93SR0001FS6N1BY0TTKB",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FMEJ93SR0001FS6N1BY0TTKB/4x.webp",
+      "representative": "cache/representatives/7tv_01FMEJ93SR0001FS6N1BY0TTKB.png",
+      "description": "Mustached man laughing broadly",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "64",
+      "id": "7tv:01FMM2KT6R0001FS6N1BY0VEWZ",
+      "name": "LUL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FMM2KT6R0001FS6N1BY0VEWZ/4x.webp",
+      "representative": "cache/representatives/7tv_01FMM2KT6R0001FS6N1BY0VEWZ.png",
+      "description": "Close-up laughing face with eyes shut",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "reaction image"
+      ]
+    }
+  ]
+}

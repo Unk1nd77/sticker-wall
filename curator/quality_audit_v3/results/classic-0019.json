@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Woman reacting at desk",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 2,
+      "subject": "Distorted face with red markings",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 3,
+      "subject": "Spiral-eyed anime face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "Man with surprised open mouth",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 5,
+      "subject": "Man in yellow hoodie",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 6,
+      "subject": "Woman with open mouth",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 7,
+      "subject": "Gray cartoon pony",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 8,
+      "subject": "Pixel monster and face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 9,
+      "subject": "Man eating fast food",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 10,
+      "subject": "Distorted face with pencil",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 11,
+      "subject": "Cartoon man dancing",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 12,
+      "subject": "Displeased cartoon squid",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "Roaring animal close-up",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 14,
+      "subject": "Blocky smiling game character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Man inside furry costume",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 16,
+      "subject": "Two men facing each other",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 17,
+      "subject": "Anime character holding head",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 18,
+      "subject": "Older man in knit cap",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 19,
+      "subject": "Streamer looking sideways",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 20,
+      "subject": "Zoomed bearded face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 21,
+      "subject": "Green-tinted bearded man",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 22,
+      "subject": "Man making a surprised expression",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 23,
+      "subject": "Woman making a strained expression",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 24,
+      "subject": "Anime character seen from behind",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 25,
+      "subject": "Angry orange cartoon animal",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 26,
+      "subject": "Streamer in gaming chair",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 27,
+      "subject": "Pink cartoon rabbit in sunglasses",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 28,
+      "subject": "Man seated at computer",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 29,
+      "subject": "Man with slight smile",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon dog with wide eyes",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 31,
+      "subject": "Pixelated hardcore ironman tombstone",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "Two men in white shirts",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 33,
+      "subject": "Man grinning in cap",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 34,
+      "subject": "Comic dog and long-snouted animal",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 35,
+      "subject": "Stylized man with covered eyes",
+      "category": "wojak",
+      "confidence": 0.66
+    },
+    {
+      "code": 36,
+      "subject": "Screaming anime character",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6355,
+    "input_tokens_details": {
+      "cache_write_tokens": 6352,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1196,
+    "output_tokens_details": {
+      "reasoning_tokens": 385
+    },
+    "total_tokens": 7551
+  },
+  "estimatedCost": 0.0012335,
+  "model": "gpt-6-luna",
+  "responseId": "resp_08a8eed5e1359448016abeef384f5487d295f99c95a9dc4ae5",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

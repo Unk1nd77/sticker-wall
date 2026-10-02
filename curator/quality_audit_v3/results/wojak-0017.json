@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "black and white bearded man",
+      "category": "wojak",
+      "confidence": 0.76
+    },
+    {
+      "code": 2,
+      "subject": "cropped serious bearded man",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 3,
+      "subject": "masked anime character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 4,
+      "subject": "bald man in sunglasses",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 5,
+      "subject": "glasses and beard meme face",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 6,
+      "subject": "muscular costumed man",
+      "category": "classic",
+      "confidence": 0.55
+    },
+    {
+      "code": 7,
+      "subject": "glitched bearded meme face",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 8,
+      "subject": "shouting glasses meme face",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "bearded man with exaggerated mustache",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 10,
+      "subject": "drawn man giving thumbs up",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 11,
+      "subject": "serious bearded man portrait",
+      "category": "uncertain",
+      "confidence": 0.41
+    },
+    {
+      "code": 12,
+      "subject": "animated bearded man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 13,
+      "subject": "photo hair with simple face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 14,
+      "subject": "man wearing dark sunglasses",
+      "category": "wojak",
+      "confidence": 0.85
+    },
+    {
+      "code": 15,
+      "subject": "two pale meme faces",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 16,
+      "subject": "two meme men and broom",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "red-haired simple cartoon face",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 18,
+      "subject": "angry helmeted meme face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "bald blank meme face",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "bald man waving a flag",
+      "category": "wojak",
+      "confidence": 0.97
+    },
+    {
+      "code": 21,
+      "subject": "smiling potato character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 22,
+      "subject": "golden crowned cartoon face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 23,
+      "subject": "muscular man in top hat",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 24,
+      "subject": "puckered bald meme face",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "glasses and cap meme face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "blue bearded meme face",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "small bearded meme figure",
+      "category": "wojak",
+      "confidence": 0.87
+    },
+    {
+      "code": 28,
+      "subject": "cropped serious bearded man",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 29,
+      "subject": "profile with battery icons",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "crying meme face with side faces",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "screaming face beside explosion",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "crying rage face close-up",
+      "category": "wojak",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Santa-hat meme face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "serious bearded man portrait",
+      "category": "wojak",
+      "confidence": 0.71
+    },
+    {
+      "code": 35,
+      "subject": "pixelated pale meme face",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 36,
+      "subject": "cropped smiling mouth and beard",
+      "category": "uncertain",
+      "confidence": 0.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 6199,
+    "input_tokens_details": {
+      "cache_write_tokens": 6196,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1327,
+    "output_tokens_details": {
+      "reasoning_tokens": 479
+    },
+    "total_tokens": 7526
+  },
+  "estimatedCost": 0.0012834,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0526728aa61b3202016abef97e197c87d2a477b482f15e21d9",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

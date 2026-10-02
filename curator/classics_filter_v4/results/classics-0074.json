@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam portrait, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie-style reaction, without a clear meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Close-up portrait without a recognizable meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer holding a mug; no self-contained meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Random portrait with a dog filter, not a meme template."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary person holding a drink; no clear meme edit."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable laughing-man reaction matching the references."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable El Risitas laughing-man image variant."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Distorted ordinary portrait, not a recognizable meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Standalone humorous “Dude trust me” text reaction."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "LOL graphic functioning as a recognizable laughing reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary portrait without a meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer reaction frame, not a verified meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary reaction photo without a clear meme edit."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous caricature of the recognizable laughing-man meme."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Anime reaction with a humorous loading-spinner edit."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Comically distorted laughing-man reaction image."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unedited film still, not a self-contained meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary candid reaction photo without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4200,
+    "input_tokens_details": {
+      "cache_write_tokens": 4197,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1063,
+    "output_tokens_details": {
+      "reasoning_tokens": 377
+    },
+    "total_tokens": 5263
+  },
+  "cost": 0.001056425
+}

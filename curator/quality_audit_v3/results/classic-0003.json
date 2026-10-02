@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry purple shape",
+      "category": "uncertain",
+      "confidence": 0.24
+    },
+    {
+      "code": 2,
+      "subject": "Wide-eyed laughing man",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 3,
+      "subject": "Cheerful anime character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "Distorted laughing face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 5,
+      "subject": "SpongeBob and Squidward",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon man with laughing face",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 7,
+      "subject": "Hand holding a razor",
+      "category": "classic",
+      "confidence": 0.53
+    },
+    {
+      "code": 8,
+      "subject": "Wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "Sneaker-wearing shark",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 10,
+      "subject": "Dog in a meme collage",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 11,
+      "subject": "Man covering his face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon woman in a towel",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 13,
+      "subject": "Group of people walking",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 14,
+      "subject": "Open-mouthed otter",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 15,
+      "subject": "Man making a sad face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 16,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 17,
+      "subject": "Raccoon in a suit",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Sombrero-wearing cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "Cartoon masked character",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 20,
+      "subject": "Man leaning over a table",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 21,
+      "subject": "Distorted laughing face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 22,
+      "subject": "Dancing skeletons",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Distorted open-mouthed face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 24,
+      "subject": "Woman wearing pink cat ears",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 25,
+      "subject": "Smiling anime face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "Clown face with dark eyes",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 27,
+      "subject": "Yellow cartoon creature",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 28,
+      "subject": "Angry cartoon girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "Green sign with white text",
+      "category": "classic",
+      "confidence": 0.44
+    },
+    {
+      "code": 30,
+      "subject": "Suspicious yellow emoji",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Man reacting in a crowd",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 32,
+      "subject": "Stitch jumping excitedly",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Cute cartoon dinosaur",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "Yellow face in a blue shirt",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 35,
+      "subject": "Smiling man in a denim vest",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 36,
+      "subject": "Pixelated green triangle character",
+      "category": "classic",
+      "confidence": 0.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 6482,
+    "input_tokens_details": {
+      "cache_write_tokens": 6479,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1191,
+    "output_tokens_details": {
+      "reasoning_tokens": 385
+    },
+    "total_tokens": 7673
+  },
+  "estimatedCost": 0.0012437000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0dfa0646d6e7e699016abeef01d23087d2ab469005191042fd",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

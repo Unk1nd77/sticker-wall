@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blond frog in green hood",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "frog-shaped map of Europe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "frog behind cage bars",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "frog-shaped Australia map",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "wide-eyed frog in blue",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "round frog in blue",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "frog with esports logo",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "frog holding a rifle",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "melting frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "frog eating popcorn",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "frog with flower",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "sleepy frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "frog with floppy ears",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "cropped frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "frog with worried expression",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "frog wearing a hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "realistic green frog face",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "frog beside a car",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "frog with half-lidded eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "cropped frog mouth",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "squashed frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "frog in red headwear",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "upright cartoon frog",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 24,
+      "subject": "sweating frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "flattened frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "frog holding a hand",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 27,
+      "subject": "lime green furry creature",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 28,
+      "subject": "frog wearing a flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "frog in pink anime hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "frog making a hand gesture",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "crying frog screaming",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "frog holding a card",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "frog clown",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "frog using a breathing mask",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "frog holding a teddy bear",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "two frog faces",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 5807,
+    "input_tokens_details": {
+      "cache_write_tokens": 5804,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1077,
+    "output_tokens_details": {
+      "reasoning_tokens": 259
+    },
+    "total_tokens": 6884
+  },
+  "estimatedCost": 0.0011192,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01bd1208a945f15e016abef7e3ecf087d2bd58459b5e2fb284",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

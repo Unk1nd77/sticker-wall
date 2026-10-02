@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Laughing anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "Laughing bearded man",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 3,
+      "subject": "Smiling man closeup",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 4,
+      "subject": "Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Man with sombrero",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 6,
+      "subject": "Surprised woman cutout",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 7,
+      "subject": "Loser text",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "Pixelated icy shape",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 9,
+      "subject": "Man holding wine glass",
+      "category": "uncertain",
+      "confidence": 0.67
+    },
+    {
+      "code": 10,
+      "subject": "Grinning yellow face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Man in bedroom",
+      "category": "uncertain",
+      "confidence": 0.66
+    },
+    {
+      "code": 12,
+      "subject": "Smiling man with sunglasses",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 13,
+      "subject": "Kissing couple",
+      "category": "uncertain",
+      "confidence": 0.65
+    },
+    {
+      "code": 14,
+      "subject": "Man raising hands",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 15,
+      "subject": "Man wearing headset",
+      "category": "uncertain",
+      "confidence": 0.65
+    },
+    {
+      "code": 16,
+      "subject": "Closeup laughing face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "Masked man with money",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 18,
+      "subject": "Stonks collage",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Basketball player caption",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "Laughing man closeup",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Winged cartoon pony",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "Red heart icon",
+      "category": "not_meme",
+      "confidence": 0.92
+    },
+    {
+      "code": 23,
+      "subject": "Surprised streamer",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 24,
+      "subject": "Anime character reaction",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 25,
+      "subject": "Suit-wearing cartoon man",
+      "category": "wojak",
+      "confidence": 0.73
+    },
+    {
+      "code": 26,
+      "subject": "Text message screenshot",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "Man wearing headset",
+      "category": "uncertain",
+      "confidence": 0.71
+    },
+    {
+      "code": 28,
+      "subject": "Sleepy cartoon owl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 29,
+      "subject": "Anime girl portrait",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 30,
+      "subject": "Men making kiss faces",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 31,
+      "subject": "Clay figure seated",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 32,
+      "subject": "Cartoon open mouth",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 33,
+      "subject": "Smirking man",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 34,
+      "subject": "Mango with a face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 35,
+      "subject": "007 logo with eyes",
+      "category": "not_meme",
+      "confidence": 0.83
+    },
+    {
+      "code": 36,
+      "subject": "Men in suits",
+      "category": "uncertain",
+      "confidence": 0.64
+    }
+  ],
+  "usage": {
+    "input_tokens": 5939,
+    "input_tokens_details": {
+      "cache_write_tokens": 5936,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1266,
+    "output_tokens_details": {
+      "reasoning_tokens": 483
+    },
+    "total_tokens": 7205
+  },
+  "estimatedCost": 0.0012269000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_029a3f02352c850d016abef0ef204087d2adcadf932d7d4b4b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

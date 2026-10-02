@@ -1,0 +1,338 @@
+{
+  "sheet_id": "sheet_0399",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2568,
+    "output_tokens_details": {
+      "reasoning_tokens": 1552
+    },
+    "total_tokens": 4643
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HZQ6TWC8000CRN9XBXX6F5RP",
+      "name": "shikanoko",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HZQ6TWC8000CRN9XBXX6F5RP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HZQ6TWC8000CRN9XBXX6F5RP.png",
+      "description": "Surreal purple scene with animal and person",
+      "visual_family": "unclear surreal image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "unclear meme context"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KE21699T840B59DD5VDXF7JD",
+      "name": "ShigaVindicta",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KE21699T840B59DD5VDXF7JD/4x.webp",
+      "representative": "cache/representatives/7tv_01KE21699T840B59DD5VDXF7JD.png",
+      "description": "Video game defeat screen with character portrait",
+      "visual_family": "video game interface",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.93,
+      "flags": [
+        "game UI, no clear meme role"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01JVQKYMF64G8KCGPW5Y36H4DP",
+      "name": "cheremsha",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JVQKYMF64G8KCGPW5Y36H4DP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JVQKYMF64G8KCGPW5Y36H4DP.png",
+      "description": "Rabbit portrait with Russian caption",
+      "visual_family": "animal caption meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "rabbit, not doge"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HHZN893G000AZ0ADKXFQARX3",
+      "name": "PUTZ",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HHZN893G000AZ0ADKXFQARX3/4x.webp",
+      "representative": "cache/representatives/7tv_01HHZN893G000AZ0ADKXFQARX3.png",
+      "description": "Facepalm photo with Santa hat and caption",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GMYF24KG000BPP3T9GHTPSSS",
+      "name": "shiraSTARE",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GMYF24KG000BPP3T9GHTPSSS/4x.webp",
+      "representative": "cache/representatives/7tv_01GMYF24KG000BPP3T9GHTPSSS.png",
+      "description": "Close-up anime character illustration",
+      "visual_family": "anime illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.89,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GY4Z37HG000ENJJARE9FN1T2",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GY4Z37HG000ENJJARE9FN1T2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GY4Z37HG000ENJJARE9FN1T2.png",
+      "description": "Person lounging on a yellow couch",
+      "visual_family": "ordinary photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HX35NT4G0004JB4FF7769K0B",
+      "name": "Panting",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HX35NT4G0004JB4FF7769K0B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HX35NT4G0004JB4FF7769K0B.png",
+      "description": "Dog with unusually long hanging tongue",
+      "visual_family": "dog reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "flags": [
+        "expressive dog reaction"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HRFV7N8R000BXPQ8F998P6ME",
+      "name": "done",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HRFV7N8R000BXPQ8F998P6ME/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HRFV7N8R000BXPQ8F998P6ME.png",
+      "description": "Man glancing back beside a marina",
+      "visual_family": "human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "no doge content"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H6YKXNAR0007J97PTZGV7Y4W",
+      "name": "Shibal",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H6YKXNAR0007J97PTZGV7Y4W/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H6YKXNAR0007J97PTZGV7Y4W.png",
+      "description": "Laughing person on webcam",
+      "visual_family": "human reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "no doge content"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01M3AP22NBNEKQSF0CDJXCYCQR",
+      "name": "BreakingIn",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M3AP22NBNEKQSF0CDJXCYCQR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M3AP22NBNEKQSF0CDJXCYCQR.png",
+      "description": "Dog standing behind a wire fence",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JAFG2RH80007S4CD23BYQQJ4",
+      "name": "WeirdChamp",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JAFG2RH80007S4CD23BYQQJ4/4x.webp",
+      "representative": "cache/representatives/7tv_01JAFG2RH80007S4CD23BYQQJ4.png",
+      "description": "Yellow 3D face giving a sideways glance",
+      "visual_family": "emoji reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.92,
+      "flags": [
+        "no doge content"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GQB1B3GR0006C241VSR8B7V3",
+      "name": "Dog",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GQB1B3GR0006C241VSR8B7V3/4x.webp",
+      "representative": "cache/representatives/7tv_01GQB1B3GR0006C241VSR8B7V3.png",
+      "description": "Brown dog resting on a bed",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J1W1AXPR000FQRZQPZ7GJ1DM",
+      "name": "shibaConsume",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J1W1AXPR000FQRZQPZ7GJ1DM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J1W1AXPR000FQRZQPZ7GJ1DM.png",
+      "description": "Pixel-art dog face with mouth open",
+      "visual_family": "dog reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "stylized dog emote"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GJ5F1NDG000105HYE974KXK9",
+      "name": "gahyunCheers",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GJ5F1NDG000105HYE974KXK9/4x.webp",
+      "representative": "cache/representatives/7tv_01GJ5F1NDG000105HYE974KXK9.png",
+      "description": "Woman posing with two beer mugs",
+      "visual_family": "ordinary photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01G0QJ117G000005X345PAXK2D",
+      "name": "shiratsuyuSleep",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G0QJ117G000005X345PAXK2D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G0QJ117G000005X345PAXK2D.png",
+      "description": "Pixel-art anime girl beside a small character",
+      "visual_family": "pixel-art character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not doge"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01KDY2TM52YQCGMST8ZRXGASMQ",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KDY2TM52YQCGMST8ZRXGASMQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KDY2TM52YQCGMST8ZRXGASMQ.png",
+      "description": "Grinning person wearing glasses on webcam",
+      "visual_family": "human reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "no doge content"
+      ]
+    }
+  ]
+}

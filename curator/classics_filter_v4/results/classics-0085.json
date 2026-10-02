@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam scene, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable laughing-man meme reaction."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Ordinary staged photo without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary photo of people, not a recognizable meme."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Distorted webcam portrait of an unknown person."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Comedic human-head horse-body composite."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam pose, not a meme template."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame with no clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer reaction frame, not a broad meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Comedic text sticker reading “soy gay”."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous muscular anime character edit."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Comedic composite of surprised and reclining faces."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Humorous cartoon Among Us character on an office chair."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary photo of a person holding a drink."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Recognizable surprised audience reaction image."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Blurry ordinary person dancing without a clear meme edit."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Comedic photo edit exposing an exaggerated muscular torso."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive cartoon reaction character."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Decorative text graphic without a clear meme."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive drawn character reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary selfie of two people."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam expression, not a recognizable meme."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4029,
+    "input_tokens_details": {
+      "cache_write_tokens": 4026,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1087,
+    "output_tokens_details": {
+      "reasoning_tokens": 419
+    },
+    "total_tokens": 5116
+  },
+  "cost": 0.0010470499999999999
+}

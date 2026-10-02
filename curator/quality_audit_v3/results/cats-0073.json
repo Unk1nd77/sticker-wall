@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "wide-eyed cream cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "crying pink cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "kitten in white hood",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "green figure in witch hat",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 5,
+      "subject": "wide-eyed gray tabby",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "orange cat close-up",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 7,
+      "subject": "cat wearing goggles",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "blurry animal with red nose",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 9,
+      "subject": "pixelated close-up",
+      "category": "uncertain",
+      "confidence": 0.25
+    },
+    {
+      "code": 10,
+      "subject": "smirking tan cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 11,
+      "subject": "white cat with carrot",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "cat with dark glasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "crying white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "close-up brown and white cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "worried tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "sleepy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "dog and cats by fire",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "wide-eyed fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "cat silhouette at sunset",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 20,
+      "subject": "small wide-eyed cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "snowy close-up cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "orange whiskered creature",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 23,
+      "subject": "stretched cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 24,
+      "subject": "cat in wizard costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "cheering white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "dressed-up kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "large-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "kitten looking down",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "pouting close-up cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "smiling cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "upright gray kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "pixelated red creature",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 33,
+      "subject": "white cat with collar",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "tiny cat face",
+      "category": "cats",
+      "confidence": 0.76
+    },
+    {
+      "code": 35,
+      "subject": "cat with human-like face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 36,
+      "subject": "glitchy cartoon cat",
+      "category": "cats",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6123,
+    "input_tokens_details": {
+      "cache_write_tokens": 6120,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1115,
+    "output_tokens_details": {
+      "reasoning_tokens": 327
+    },
+    "total_tokens": 7238
+  },
+  "estimatedCost": 0.0011698000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a00ce3e7e13af6c016abef33b896c87d2bcdccacd0b0e0d8c",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

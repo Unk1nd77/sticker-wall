@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary smiling portrait without a recognizable meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Streamer-like reaction portrait, not a recognizable meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unidentified person with exaggerated hair, but no clear meme context."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Altered streamer-like portrait, not a recognizable broad meme."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Channel-specific celebratory webcam reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer cutout without a recognizable meme template."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer portrait wearing headphones."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Stylized emphatic reaction text works as a sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Uncaptioned distant scene lacks a clear self-contained meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer facepalm webcam frame."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Absurd face-on-pickle composite creates a humorous sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Cartoon reaction image with humorous text."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Exaggerated cartoon expression makes a clear reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable humorous Obama-and-Yoshi composite."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Cropped chat or interface text, not a self-contained meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Goofy, distorted character image functions as a humorous reaction."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Absurd face-and-caption distortion creates a clear joke."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.54,
+      "reason": "Pixelated cartoon-like face; meme context is unclear."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unidentified real-person photo without a clear joke."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary photo of a person posing, without a clear meme edit."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Unidentified portrait with no clear recognizable meme context."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4057,
+    "input_tokens_details": {
+      "cache_write_tokens": 4054,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1272,
+    "output_tokens_details": {
+      "reasoning_tokens": 571
+    },
+    "total_tokens": 5329
+  },
+  "cost": 0.00114305
+}

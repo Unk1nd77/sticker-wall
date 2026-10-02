@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Golden retriever smiling",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Dog with close-up nose",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Dog yawning widely",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Wide-eyed white cartoon dog",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "Cartoon dog yawning",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon dog character",
+      "category": "doge",
+      "confidence": 0.9
+    },
+    {
+      "code": 7,
+      "subject": "Gold cryptocurrency coin",
+      "category": "not_meme",
+      "confidence": 0.97
+    },
+    {
+      "code": 8,
+      "subject": "Laughing cartoon corgi",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 9,
+      "subject": "Armored cartoon dog",
+      "category": "doge",
+      "confidence": 0.9
+    },
+    {
+      "code": 10,
+      "subject": "Small dog close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Brown and white dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Dog with googly eyes",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Dog lying down",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "Cartoon Shiba Inu",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "Hand-drawn dog character",
+      "category": "doge",
+      "confidence": 0.85
+    },
+    {
+      "code": 16,
+      "subject": "Dog wearing headphones",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Dog wearing sunglasses",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Anime dog in costume",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "Dog wearing sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Doge at computer",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Smiling Shiba Inu close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Man with dog ears",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 23,
+      "subject": "Dog laughing close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Wide-bodied dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Small dog beside number",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "Upside-down cartoon dog",
+      "category": "doge",
+      "confidence": 0.86
+    },
+    {
+      "code": 27,
+      "subject": "White dog with large nose",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "White dog with pink nose",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "Cat close-up",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "White dog close-up",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "Dog sitting facing away",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "Dachshund close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Dog holding peeled banana",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Dog with mouth open",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Dog hugging heart",
+      "category": "doge",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6582,
+    "input_tokens_details": {
+      "cache_write_tokens": 6579,
+      "cached_tokens": 0
+    },
+    "output_tokens": 816,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7398
+  },
+  "estimatedCost": 0.0010662,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03c19a75ec3067d0016abef216840887d28d10a85f0a0dd545",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

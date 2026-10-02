@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0887",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3412,
+    "output_tokens_details": {
+      "reasoning_tokens": 2329
+    },
+    "total_tokens": 5487
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HTSE52RR0007BVVDGZB8DQKS",
+      "name": "forsenBOOBA",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HTSE52RR0007BVVDGZB8DQKS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HTSE52RR0007BVVDGZB8DQKS.png",
+      "description": "Bearded man’s cropped reaction face",
+      "visual_family": "Photographic reaction-face meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "Photographic face, not Wojak-style art"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JXZATN25ZW2E7C1K8QNTMB45",
+      "name": "tralalerotralala",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JXZATN25ZW2E7C1K8QNTMB45/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JXZATN25ZW2E7C1K8QNTMB45.png",
+      "description": "Armored shark-like video-game character",
+      "visual_family": "Stylized game creature",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "No clear meme or emote context"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GQ3KHMK0000ERT2YB38Q4SPK",
+      "name": "CooperDog",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GQ3KHMK0000ERT2YB38Q4SPK/4x.webp",
+      "representative": "cache/representatives/7tv_01GQ3KHMK0000ERT2YB38Q4SPK.png",
+      "description": "Illustrated wolf head emblem",
+      "visual_family": "Animal logo illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.97,
+      "flags": [
+        "Logo-like artwork, no clear meme role"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JQQH2FR1N86D781WWJVCRJRZ",
+      "name": "BrainDeath",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JQQH2FR1N86D781WWJVCRJRZ/4x.webp",
+      "representative": "cache/representatives/7tv_01JQQH2FR1N86D781WWJVCRJRZ.png",
+      "description": "Pixelated hooded face in profile",
+      "visual_family": "Pixel-art Wojak-style figure",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.67,
+      "flags": [
+        "Dark, heavily pixelated variant"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01H8S3Z8TG00026Q8KSZWQ3Z5N",
+      "name": "Brainless",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H8S3Z8TG00026Q8KSZWQ3Z5N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H8S3Z8TG00026Q8KSZWQ3Z5N.png",
+      "description": "Small dog making a silly face",
+      "visual_family": "Dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "Dog photo used as a reaction"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01M00WK11PWYWJ7EQVK0Q8Y38V",
+      "name": "Kore67",
+      "family": "wojak",
+      "collectionId": "wojak-5",
+      "collectionName": "Wojak & Chad · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M00WK11PWYWJ7EQVK0Q8Y38V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M00WK11PWYWJ7EQVK0Q8Y38V.png",
+      "description": "Chibi character with six and seven",
+      "visual_family": "Cartoon meme character",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "Not a Wojak-style character"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FRB8PT1G0009P0ATKBZCF8YY",
+      "name": "VoidJak",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FRB8PT1G0009P0ATKBZCF8YY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FRB8PT1G0009P0ATKBZCF8YY.png",
+      "description": "Dark distorted face with glowing features",
+      "visual_family": "Creepy reaction-face edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "No clear Wojak facial design"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GBEK7X6G0008FFXS9EMEFDSQ",
+      "name": "GigaPrincess",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GBEK7X6G0008FFXS9EMEFDSQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GBEK7X6G0008FFXS9EMEFDSQ.png",
+      "description": "Grayscale portrait of a handsome man",
+      "visual_family": "Chad-style Wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.89,
+      "flags": [
+        "Chad-like meme portrait"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H9H6CM1R000BM9CCBQYJV41T",
+      "name": "BoogerGirl",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H9H6CM1R000BM9CCBQYJV41T/4x.webp",
+      "representative": "cache/representatives/7tv_01H9H6CM1R000BM9CCBQYJV41T.png",
+      "description": "Person hiding their face with an arm",
+      "visual_family": "Photographic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "Photographic reaction, not Wojak"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01G7EDS0T000000KEMXPDMR8HT",
+      "name": "CoopHappening",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G7EDS0T000000KEMXPDMR8HT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G7EDS0T000000KEMXPDMR8HT.png",
+      "description": "Serious-looking man in a portrait",
+      "visual_family": "Classic meme portrait",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "Photographic face rather than Wojak art"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HMTJ140R000EAMKVHDGZ70QC",
+      "name": "zoomerE",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HMTJ140R000EAMKVHDGZ70QC/4x.webp",
+      "representative": "cache/representatives/7tv_01HMTJ140R000EAMKVHDGZ70QC.png",
+      "description": "Warped face with exaggerated curly hair",
+      "visual_family": "Wojak-style face edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "Exaggerated facial distortion"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HGKN8PS80002X03F40WTXXS6",
+      "name": "CHADoborn",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HGKN8PS80002X03F40WTXXS6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HGKN8PS80002X03F40WTXXS6.png",
+      "description": "Grayscale face with spiral eyes",
+      "visual_family": "Edited reaction-face meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "Photo edit, not recognizable Wojak art"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GNVP7VN0000FHCX65ZWK4TEH",
+      "name": "GIGAYORU",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GNVP7VN0000FHCX65ZWK4TEH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GNVP7VN0000FHCX65ZWK4TEH.png",
+      "description": "Grayscale illustrated young man’s face",
+      "visual_family": "Manga-style meme illustration",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.61,
+      "flags": [
+        "Not clearly Wojak-derived"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01M1MD907W5H5489XS98FC9607",
+      "name": "coolerdoppelfiddy",
+      "family": "wojak",
+      "collectionId": "wojak-5",
+      "collectionName": "Wojak & Chad · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M1MD907W5H5489XS98FC9607/4x.webp",
+      "representative": "cache/representatives/7tv_01M1MD907W5H5489XS98FC9607.png",
+      "description": "Man in sunglasses raising both middle fingers",
+      "visual_family": "Photographic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "Explicit gesture reaction photo"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01K5K62VNAWDCHFFG9HKFYF749",
+      "name": "zoomer",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K5K62VNAWDCHFFG9HKFYF749/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5K62VNAWDCHFFG9HKFYF749.png",
+      "description": "Blurry man smoking or vaping",
+      "visual_family": "Photographic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "Blurry photo used as a reaction"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JADVRY180000DSQZEJZAN81Z",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JADVRY180000DSQZEJZAN81Z/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JADVRY180000DSQZEJZAN81Z.png",
+      "description": "Neutral grayscale portrait of a young man",
+      "visual_family": "Generic photographic portrait",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.51,
+      "flags": [
+        "No clear meme treatment or Wojak features"
+      ]
+    }
+  ]
+}

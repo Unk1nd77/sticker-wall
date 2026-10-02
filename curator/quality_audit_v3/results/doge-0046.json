@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Brown dog face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Blurry horned dog face",
+      "category": "doge",
+      "confidence": 0.63
+    },
+    {
+      "code": 3,
+      "subject": "Costumed dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Blurry animal on motorcycle",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 5,
+      "subject": "Grinning small dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Smiling tan dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Cartoon dog face",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 8,
+      "subject": "Dog with caption",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "Dog using laptop",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Dog in pirate hat",
+      "category": "doge",
+      "confidence": 0.87
+    },
+    {
+      "code": 11,
+      "subject": "Dog at computer",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Dog in frog hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Dog sticking tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Doge with popcorn",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Dog in applauding audience",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Pixelated Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "White dog close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Smiling Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Puppy with device",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Dog wearing black hat",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 22,
+      "subject": "White dog in darkness",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Puppy with tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Animal reaching toward light",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 25,
+      "subject": "Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Dog wearing glasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Blurry dog profile",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 28,
+      "subject": "Repeated dog faces",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Yawning white dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon Shiba figure",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Anime-style dog in helmet",
+      "category": "doge",
+      "confidence": 0.84
+    },
+    {
+      "code": 32,
+      "subject": "Human-dog face hybrid",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 33,
+      "subject": "Shiba holding hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Muscular cartoon dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Shiba in gray clothing",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Green costumed dog",
+      "category": "doge",
+      "confidence": 0.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6398,
+    "input_tokens_details": {
+      "cache_write_tokens": 6395,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1190,
+    "output_tokens_details": {
+      "reasoning_tokens": 374
+    },
+    "total_tokens": 7588
+  },
+  "estimatedCost": 0.0012348,
+  "model": "gpt-6-luna",
+  "responseId": "resp_05f835d43e6014c9016abef266522087d29e7588cbe0bc9a75",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

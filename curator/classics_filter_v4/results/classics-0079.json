@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable laughing-man meme reaction variant."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer montage with channel-specific text."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Channel-specific streamer graphic."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Stoic anime portrait without a clear reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie, not a recognizable meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.53,
+      "reason": "Ambiguous stylized laughing-man illustration."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unrecognized face cutout without a clear meme template."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Recognizable “Who's gonna carry the boats?” meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unedited entertainment screenshot without a self-contained meme."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary cinematic screenshot."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary real-person reaction shot."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer portrait cutout."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Recognizable Rock thumbs-up reaction image."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary celebrity beach photo."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime drooling reaction sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable Mr. Bean reaction image."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous Pikachu face composite."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary rotated portrait without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Recognizable laughing-man meme reaction variant."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame with incidental writing."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Face-filter distortion without a recognizable meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4400,
+    "input_tokens_details": {
+      "cache_write_tokens": 4397,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1238,
+    "output_tokens_details": {
+      "reasoning_tokens": 589
+    },
+    "total_tokens": 5638
+  },
+  "cost": 0.001168925
+}

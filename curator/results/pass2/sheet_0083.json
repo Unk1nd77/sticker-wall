@@ -1,0 +1,336 @@
+{
+  "sheet_id": "sheet_0083",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3303,
+    "output_tokens_details": {
+      "reasoning_tokens": 2333
+    },
+    "total_tokens": 5377
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HTYFPQFG0007838DQ0AM7P8T",
+      "name": "nya",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HTYFPQFG0007838DQ0AM7P8T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HTYFPQFG0007838DQ0AM7P8T.png",
+      "description": "White rabbit being held",
+      "visual_family": "rabbit",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "not a cat"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HVJQQJJR0000KQWWFXFBE0VV",
+      "name": "meandyou",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HVJQQJJR0000KQWWFXFBE0VV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HVJQQJJR0000KQWWFXFBE0VV.png",
+      "description": "Woman and man facing each other",
+      "visual_family": "people scene",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.56,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GV4Z6T8G000CGWVNBSKSXJ3J",
+      "name": "Radical",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GV4Z6T8G000CGWVNBSKSXJ3J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GV4Z6T8G000CGWVNBSKSXJ3J.png",
+      "description": "Dark dog standing outdoors",
+      "visual_family": "dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "dog image; meme context unclear"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01J548SMEG0001EVC269JT8603",
+      "name": "kitty",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J548SMEG0001EVC269JT8603/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J548SMEG0001EVC269JT8603.png",
+      "description": "Pixel Pikachu facing a small animal",
+      "visual_family": "classic meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "not a cat"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HPCE364G00099F652X8R6ESZ",
+      "name": "huhcat",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HPCE364G00099F652X8R6ESZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HPCE364G00099F652X8R6ESZ.png",
+      "description": "Blurry animal moving across a bed",
+      "visual_family": "unclear animal",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "animal identity unclear"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J8ECPQJR000DNWJ3ST67HFBX",
+      "name": "MYBALS",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J8ECPQJR000DNWJ3ST67HFBX/4x.webp",
+      "representative": "cache/representatives/7tv_01J8ECPQJR000DNWJ3ST67HFBX.png",
+      "description": "Upright animal with mouth wide open",
+      "visual_family": "animal reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "appears non-cat"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HP6Y46QG0000WH1HT606RFMC",
+      "name": "BingusQuieres",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HP6Y46QG0000WH1HT606RFMC/4x.webp",
+      "representative": "cache/representatives/7tv_01HP6Y46QG0000WH1HT606RFMC.png",
+      "description": "Hairless kitten held in a hand",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.97,
+      "flags": []
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JWXVXV6RTFFTF0YQ0TS0SDJF",
+      "name": "Juiiaoiia",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JWXVXV6RTFFTF0YQ0TS0SDJF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JWXVXV6RTFFTF0YQ0TS0SDJF.png",
+      "description": "Blonde anime catgirl emote",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "cat-themed character"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J7ES3308000F98ZYBBPBGX05",
+      "name": "oriana",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01J7ES3308000F98ZYBBPBGX05/4x.webp",
+      "representative": "cache/representatives/7tv_01J7ES3308000F98ZYBBPBGX05.png",
+      "description": "Boy standing outside near houses",
+      "visual_family": "people photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.49,
+      "flags": [
+        "meme role unclear"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01K4NNAF0P6Z08DM00PWN3SFBH",
+      "name": "KISSAHOMIE",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01K4NNAF0P6Z08DM00PWN3SFBH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K4NNAF0P6Z08DM00PWN3SFBH.png",
+      "description": "Two men talking in a room",
+      "visual_family": "people scene",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.68,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HBNMRQA800097ZYZVKYTAK76",
+      "name": "Birthday",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HBNMRQA800097ZYZVKYTAK76/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HBNMRQA800097ZYZVKYTAK76.png",
+      "description": "Kitten wearing a party hat beside cake",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.97,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01K5866TSQC83MAX8C2618AEP8",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K5866TSQC83MAX8C2618AEP8/4x.webp",
+      "representative": "cache/representatives/7tv_01K5866TSQC83MAX8C2618AEP8.png",
+      "description": "Muscular body with an angry cat head",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.89,
+      "flags": [
+        "edited cat meme"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01KRWRJZHSF68YHKFH7F0BN0ER",
+      "name": "Meow",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KRWRJZHSF68YHKFH7F0BN0ER/4x.webp",
+      "representative": "cache/representatives/7tv_01KRWRJZHSF68YHKFH7F0BN0ER.png",
+      "description": "Man wearing headset at a microphone",
+      "visual_family": "people photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.75,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GX4X4JFR000DZQQC8JFXW5SC",
+      "name": "KissaHomie",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GX4X4JFR000DZQQC8JFXW5SC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GX4X4JFR000DZQQC8JFXW5SC.png",
+      "description": "Anime characters kissing",
+      "visual_family": "anime scene",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GPM6AMXR0003D12J5EBETW0J",
+      "name": "falling",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GPM6AMXR0003D12J5EBETW0J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GPM6AMXR0003D12J5EBETW0J.png",
+      "description": "Small animal airborne against a wall",
+      "visual_family": "unclear animal",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.47,
+      "flags": [
+        "animal identity and meme role unclear"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01H472F1XR0005ERYRZDP1S9HA",
+      "name": "kissahomie",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01H472F1XR0005ERYRZDP1S9HA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H472F1XR0005ERYRZDP1S9HA.png",
+      "description": "Two young men, one raising a fist",
+      "visual_family": "people scene",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.51,
+      "flags": [
+        "meme context unclear"
+      ]
+    }
+  ]
+}

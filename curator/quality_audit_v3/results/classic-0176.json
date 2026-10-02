@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pixelated stonks character",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 2,
+      "subject": "close-up winking face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 3,
+      "subject": "pink-haired anime character",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "face inside blue shield",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 5,
+      "subject": "laughing bearded man",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 6,
+      "subject": "please ban me bubble",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "censored profanity symbols",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 8,
+      "subject": "two distorted smiling faces",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 9,
+      "subject": "dancing anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "smirking man with headphones",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 11,
+      "subject": "man wearing headphones",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 12,
+      "subject": "anime stonks character",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "laughing face with moustache",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "row of cartoon people",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "two men facing each other",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 16,
+      "subject": "pale blob wearing headphones",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 17,
+      "subject": "open mouth close-up",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 18,
+      "subject": "man holding food",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 19,
+      "subject": "panda at computer desk",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "round brown rabbit",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "screaming emoji with raised hands",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "smiling man in suit",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "blue geometric SUS logo",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 24,
+      "subject": "two men sharing corn",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Kappa Cola can",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 26,
+      "subject": "man sitting in gaming chair",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 27,
+      "subject": "man with glasses thinking",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 28,
+      "subject": "man raising middle fingers",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "two men kissing",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "black-and-white face with heart",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "pink-haired anime face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "muscular green ogre smiling",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 33,
+      "subject": "man laughing with eyes closed",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "green cartoon creature",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 35,
+      "subject": "black-and-white face wearing cap",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 36,
+      "subject": "three people with caption",
+      "category": "classic",
+      "confidence": 0.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 6240,
+    "input_tokens_details": {
+      "cache_write_tokens": 6237,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1246,
+    "output_tokens_details": {
+      "reasoning_tokens": 452
+    },
+    "total_tokens": 7486
+  },
+  "estimatedCost": 0.001247,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0756c4c0bcfcd558016abef122bbb487d28eb62fda3141a922",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable El Risitas meme reaction."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam frame, not a broad meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary portrait without a clear meme context."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Unclear ordinary-person photo, no evident meme composition."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam smile, not a meme template."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited film still without a self-contained joke."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous sunglasses edit of El Risitas."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Channel-specific streamer portrait."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable humorous sandwich-eating reaction image."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary smiling portrait, no clear meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas face humorously composited onto Pikachu."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable Trollface meme sticker."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Cropped smirking face may be a reaction meme."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous food-face edit of El Risitas."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.74,
+      "reason": "Portrait with wings, without a recognizable meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime crying reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.54,
+      "reason": "Unusual character composite; meme context is unclear."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous illustrated reaction with explicit joke."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary person cutout with a Santa hat."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Comedic shocked reaction paired with a banana."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary person image without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4530,
+    "input_tokens_details": {
+      "cache_write_tokens": 4527,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1159,
+    "output_tokens_details": {
+      "reasoning_tokens": 482
+    },
+    "total_tokens": 5689
+  },
+  "cost": 0.0011456749999999999
+}

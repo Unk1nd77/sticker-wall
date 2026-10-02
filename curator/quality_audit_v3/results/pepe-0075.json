@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pixelated green frog",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 2,
+      "subject": "green frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 3,
+      "subject": "frog with spiky hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "frog pointing at pink shape",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "frog hiding in grass",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "sweating green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "frog wearing cone hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "two frogs in cone hats",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "frog in frog costume",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "frog in tracksuit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "frog praying",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "frog wearing helmet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "smiling frog pointing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "frog in rainbow wig",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "pixelated green frog",
+      "category": "pepe",
+      "confidence": 0.9
+    },
+    {
+      "code": 16,
+      "subject": "frog-headed walking figure",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "crying screaming frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "frog holding shovel",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "stylized creature smoking",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 20,
+      "subject": "frog holding steering wheel",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "flattened frog face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "frog driving toilet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "frog holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "sleepy green frog",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "frog under shoe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "smiling green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "flattened frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "frog wearing glasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "frog in clown wig",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "frog in red costume",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "green frog clasping hands",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 33,
+      "subject": "pixelated frog",
+      "category": "pepe",
+      "confidence": 0.9
+    },
+    {
+      "code": 34,
+      "subject": "frog in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "dark creature with whiskers",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 36,
+      "subject": "frog holding knife",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 5721,
+    "input_tokens_details": {
+      "cache_write_tokens": 5718,
+      "cached_tokens": 0
+    },
+    "output_tokens": 803,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6524
+  },
+  "estimatedCost": 0.0009736,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01984a07266437c5016abef8838b0887d28a79315404152741",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

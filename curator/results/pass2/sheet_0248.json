@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0248",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2657,
+    "output_tokens_details": {
+      "reasoning_tokens": 1647
+    },
+    "total_tokens": 4731
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FEW5R9H0000AFXENGC4QHRTJ",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FEW5R9H0000AFXENGC4QHRTJ/4x.webp",
+      "representative": "cache/representatives/7tv_01FEW5R9H0000AFXENGC4QHRTJ.png",
+      "description": "Green cartoon frog with orange mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe character"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FZT86H9G0000ZQDBNXMY69CX",
+      "name": "Potge",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FZT86H9G0000ZQDBNXMY69CX/4x.webp",
+      "representative": "cache/representatives/7tv_01FZT86H9G0000ZQDBNXMY69CX.png",
+      "description": "Small brown frog-like character with wide eyes",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "appears to be a stylized Pepe variant"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01H79PA5T8000D0YPNS1D4QX6X",
+      "name": "skittycoggers",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01H79PA5T8000D0YPNS1D4QX6X/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H79PA5T8000D0YPNS1D4QX6X.png",
+      "description": "Pink fuzzy ring surrounding a cute cat-like face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "stylized cat emote"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FS5DXZDR000AMK3NYP4X9FMX",
+      "name": "chunghaLUL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FS5DXZDR000AMK3NYP4X9FMX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FS5DXZDR000AMK3NYP4X9FMX.png",
+      "description": "Woman leaning on her hand at a desk",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": [
+        "reaction-style photo"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HS9NNMR8000F1H5THSTY9T1G",
+      "name": "Washed",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HS9NNMR8000F1H5THSTY9T1G/4x.webp",
+      "representative": "cache/representatives/7tv_01HS9NNMR8000F1H5THSTY9T1G.png",
+      "description": "Basketball player posing with hand to ear",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "flags": [
+        "sports reaction image"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01H6PTT6DG0001SD2ZJEM1BQ2Q",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H6PTT6DG0001SD2ZJEM1BQ2Q/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H6PTT6DG0001SD2ZJEM1BQ2Q.png",
+      "description": "Man taking a selfie outdoors in a cap",
+      "visual_family": "unrelated photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.72,
+      "flags": [
+        "no clear meme or emote treatment"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FRKEKGN80008HJJTDFV7AKT9",
+      "name": "POGGERS",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FRKEKGN80008HJJTDFV7AKT9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FRKEKGN80008HJJTDFV7AKT9.png",
+      "description": "Blurry close-up of a dog in a dim room",
+      "visual_family": "dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.58,
+      "flags": [
+        "meme context unclear"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FX9MFW6G000BG9ASHGG5S94X",
+      "name": "Zappa",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FX9MFW6G000BG9ASHGG5S94X/4x.webp",
+      "representative": "cache/representatives/7tv_01FX9MFW6G000BG9ASHGG5S94X.png",
+      "description": "Grayscale cutout of a man's face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "reaction-face sticker"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J8KHNV780001V26HAKQBDHMS",
+      "name": "ShizPog",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J8KHNV780001V26HAKQBDHMS/4x.webp",
+      "representative": "cache/representatives/7tv_01J8KHNV780001V26HAKQBDHMS.png",
+      "description": "Bearded performer pointing toward the viewer",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "cutout reaction sticker"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FXMATVRR000C51Q9M9GQPGPB",
+      "name": "Susge",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FXMATVRR000C51Q9M9GQPGPB/4x.webp",
+      "representative": "cache/representatives/7tv_01FXMATVRR000C51Q9M9GQPGPB.png",
+      "description": "Green frog with drooping eyelids and orange mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe character"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GY8V3280000CAGQJD077H6CH",
+      "name": "BugcatSweat",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GY8V3280000CAGQJD077H6CH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GY8V3280000CAGQJD077H6CH.png",
+      "description": "Blue cartoon cat with white spots",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "stylized cat emote"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01J5DDQ3M00002EA4N4W7AF7Y6",
+      "name": "sus",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01J5DDQ3M00002EA4N4W7AF7Y6/4x.webp",
+      "representative": "cache/representatives/7tv_01J5DDQ3M00002EA4N4W7AF7Y6.png",
+      "description": "Close-up photo of a small animal peeking out",
+      "visual_family": "unrelated animal photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "ordinary animal photo"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FTV3T0WR000BD1R29GW470MX",
+      "name": "SSLOMEGALUL",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTV3T0WR000BD1R29GW470MX/4x.webp",
+      "representative": "cache/representatives/7tv_01FTV3T0WR000BD1R29GW470MX.png",
+      "description": "Round emblem with a purple angular symbol",
+      "visual_family": "logo or icon",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.81,
+      "flags": [
+        "appears to be a generic emblem"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01H739FWGG0007T6XN74ARJ6SZ",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H739FWGG0007T6XN74ARJ6SZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H739FWGG0007T6XN74ARJ6SZ.png",
+      "description": "Woman with a restrained, slightly puzzled expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "reaction-style portrait"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FKE3A3G8000B1FXDJGM9E894",
+      "name": "MegaLUL",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FKE3A3G8000B1FXDJGM9E894/4x.webp",
+      "representative": "cache/representatives/7tv_01FKE3A3G8000B1FXDJGM9E894.png",
+      "description": "Distorted face with a fiery glowing outline",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "expressive reaction emote"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GRM1CHPG00091TEC1A28HTR2",
+      "name": "stonks",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GRM1CHPG00091TEC1A28HTR2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GRM1CHPG00091TEC1A28HTR2.png",
+      "description": "Photorealistic hand making a thumbs-up gesture",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "usable reaction gesture"
+      ]
+    }
+  ]
+}

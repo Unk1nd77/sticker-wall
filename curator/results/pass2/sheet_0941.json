@@ -1,0 +1,338 @@
+{
+  "sheet_id": "sheet_0941",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3471,
+    "output_tokens_details": {
+      "reasoning_tokens": 2004
+    },
+    "total_tokens": 5546
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01K8HQ1FYSSWDZ7SX922DRFXWV",
+      "name": "ZudLive",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K8HQ1FYSSWDZ7SX922DRFXWV/4x.webp",
+      "representative": "cache/representatives/7tv_01K8HQ1FYSSWDZ7SX922DRFXWV.png",
+      "description": "Chat-style UI with username and apple avatar",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "screenshot_ui"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JTWNXMFD5X2G8HS0F85R17K8",
+      "name": "TralaleloTropaLang",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JTWNXMFD5X2G8HS0F85R17K8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JTWNXMFD5X2G8HS0F85R17K8.png",
+      "description": "Surreal shark-like creature seated by window",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "surreal_animal"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FVFM55FG000B05D8JC8TF4QD",
+      "name": "Braindeadge",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FVFM55FG000B05D8JC8TF4QD/4x.webp",
+      "representative": "cache/representatives/7tv_01FVFM55FG000B05D8JC8TF4QD.png",
+      "description": "Pixelated close-up face wearing headphones",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "distorted_photo"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GE7B7ASR0002G1FA1JB1A3R0",
+      "name": "xJerk",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GE7B7ASR0002G1FA1JB1A3R0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GE7B7ASR0002G1FA1JB1A3R0.png",
+      "description": "Cutout of young man gesturing",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "person_reaction"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01J3M2YZH80004BE3DN7Y1GRGZ",
+      "name": "soytag",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J3M2YZH80004BE3DN7Y1GRGZ/4x.webp",
+      "representative": "cache/representatives/7tv_01J3M2YZH80004BE3DN7Y1GRGZ.png",
+      "description": "Black-and-white cartoon cat face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J21Z8M18000A78Z503AX8JVM",
+      "name": "nikomE",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J21Z8M18000A78Z503AX8JVM/4x.webp",
+      "representative": "cache/representatives/7tv_01J21Z8M18000A78Z503AX8JVM.png",
+      "description": "Headphone-wearing man making an intense face",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "person_reaction"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FX0HDY9R0007YZP2DR4NW8Z0",
+      "name": "UkraineSalute",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FX0HDY9R0007YZP2DR4NW8Z0/4x.webp",
+      "representative": "cache/representatives/7tv_01FX0HDY9R0007YZP2DR4NW8Z0.png",
+      "description": "Pepe displayed with a blue-and-yellow flag",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GWA02WQ00002CCPRV6KPX1AC",
+      "name": "myreaction",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GWA02WQ00002CCPRV6KPX1AC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GWA02WQ00002CCPRV6KPX1AC.png",
+      "description": "Man lounging in an open shirt",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "meme_photo"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JZAH5P9C0HJ95NSFF99WW050",
+      "name": "MAYO",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JZAH5P9C0HJ95NSFF99WW050/4x.webp",
+      "representative": "cache/representatives/7tv_01JZAH5P9C0HJ95NSFF99WW050.png",
+      "description": "Grayscale portrait of a smiling man in a cap",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "meme_photo"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GNJA8HXG0004R8S97P0NWHJ5",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GNJA8HXG0004R8S97P0NWHJ5/4x.webp",
+      "representative": "cache/representatives/7tv_01GNJA8HXG0004R8S97P0NWHJ5.png",
+      "description": "Muscular smiling man shown shirtless",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "chad_style"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01K3C38FW9YYPY1J68HQ66FFBZ",
+      "name": "chad",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K3C38FW9YYPY1J68HQ66FFBZ/4x.webp",
+      "representative": "cache/representatives/7tv_01K3C38FW9YYPY1J68HQ66FFBZ.png",
+      "description": "Armored turtle-like fantasy creature",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "fantasy_art"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HCF6NPF80003DZM5HVHF6NBE",
+      "name": "soyjackroko",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HCF6NPF80003DZM5HVHF6NBE/4x.webp",
+      "representative": "cache/representatives/7tv_01HCF6NPF80003DZM5HVHF6NBE.png",
+      "description": "Expressive purple-haired anime character sticker",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "anime_emote"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01JQMDBW44EE5CWJ3MW1XJCZC5",
+      "name": "GlorpenlyFather",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JQMDBW44EE5CWJ3MW1XJCZC5/4x.webp",
+      "representative": "cache/representatives/7tv_01JQMDBW44EE5CWJ3MW1XJCZC5.png",
+      "description": "Green alien wearing sunglasses and equipment",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "cartoon_character"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01JH36239022B6KHJNPWX4B17F",
+      "name": "dwm",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JH36239022B6KHJNPWX4B17F/4x.webp",
+      "representative": "cache/representatives/7tv_01JH36239022B6KHJNPWX4B17F.png",
+      "description": "Blue geometric lettering or logo",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "logo_or_graphic"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01G737W6JG000EFWPT7ER1M0MX",
+      "name": "GIGAXDD",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G737W6JG000EFWPT7ER1M0MX/4x.webp",
+      "representative": "cache/representatives/7tv_01G737W6JG000EFWPT7ER1M0MX.png",
+      "description": "Grayscale bearded face with exaggerated features",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "chad_style"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01K8HP3Y00GZFC5JY1R4SYAEH4",
+      "name": "apel",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K8HP3Y00GZFC5JY1R4SYAEH4/4x.webp",
+      "representative": "cache/representatives/7tv_01K8HP3Y00GZFC5JY1R4SYAEH4.png",
+      "description": "Glossy green apple with a human-like face",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "surreal_object_character"
+      ]
+    }
+  ]
+}

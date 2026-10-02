@@ -1,0 +1,351 @@
+{
+  "sheet_id": "sheet_0091",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3251,
+    "output_tokens_details": {
+      "reasoning_tokens": 2225
+    },
+    "total_tokens": 5325
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FTNWJAZR0004Z31N7KWZR1SF",
+      "name": "OhIArrive",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTNWJAZR0004Z31N7KWZR1SF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FTNWJAZR0004Z31N7KWZR1SF.png",
+      "description": "Wide-eyed anime character with possible cat ears",
+      "visual_family": "anime catgirl",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "illustrated",
+        "catlike features"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FSMFP0X00001Z3WXBKV373Y0",
+      "name": "Kissahomie",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FSMFP0X00001Z3WXBKV373Y0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FSMFP0X00001Z3WXBKV373Y0.png",
+      "description": "Two men smiling in a blurry photo",
+      "visual_family": "photo reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.63,
+      "flags": [
+        "human faces",
+        "reaction image"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01F79X815G0005BGS0Y3M4ASKN",
+      "name": "Kissahomie",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01F79X815G0005BGS0Y3M4ASKN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F79X815G0005BGS0Y3M4ASKN.png",
+      "description": "Cropped photo of a woman in lingerie",
+      "visual_family": "unrelated photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "photographic",
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JP8PAKG7ME6Q7VCHQ9K9KRJM",
+      "name": "WeGlorpThat",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JP8PAKG7ME6Q7VCHQ9K9KRJM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JP8PAKG7ME6Q7VCHQ9K9KRJM.png",
+      "description": "Green alien-like cat with raised paw",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "stylized cat"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01KM54M6QWSA2X4PPYEVCCMJ00",
+      "name": "potato",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KM54M6QWSA2X4PPYEVCCMJ00/4x.webp",
+      "representative": "cache/representatives/7tv_01KM54M6QWSA2X4PPYEVCCMJ00.png",
+      "description": "Small kitten facing another cat",
+      "visual_family": "cat photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "flags": [
+        "cat",
+        "usable reaction image"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J234DXN0000A78Z503AX8N54",
+      "name": "sadfloppy",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J234DXN0000A78Z503AX8N54/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J234DXN0000A78Z503AX8N54.png",
+      "description": "Sad green frog-like character in blue shirt",
+      "visual_family": "Pepe-style frog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "green frog character"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01KX97KECSEKA903WAZPBBVWKF",
+      "name": "FishinthePercolator",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KX97KECSEKA903WAZPBBVWKF/4x.webp",
+      "representative": "cache/representatives/7tv_01KX97KECSEKA903WAZPBBVWKF.png",
+      "description": "Older man making a surprised expression",
+      "visual_family": "reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "human reaction face"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01J32XTXW000010TGGS2Z7R24N",
+      "name": "samurai",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J32XTXW000010TGGS2Z7R24N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J32XTXW000010TGGS2Z7R24N.png",
+      "description": "Unclear close-up of a red object",
+      "visual_family": "unrelated object photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JQW8MN9M9XN3ZDZ50QMJMZMV",
+      "name": "GATO",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JQW8MN9M9XN3ZDZ50QMJMZMV/4x.webp",
+      "representative": "cache/representatives/7tv_01JQW8MN9M9XN3ZDZ50QMJMZMV.png",
+      "description": "Cat highlighted by a red circle and arrow",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "cat",
+        "meme annotation"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01G034S4DR000BX3EKNHDW0Q65",
+      "name": "FRENCHAHOMIE",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G034S4DR000BX3EKNHDW0Q65/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G034S4DR000BX3EKNHDW0Q65.png",
+      "description": "Pepe holding a mushroom-themed character",
+      "visual_family": "Pepe meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FF0RAQ90000EA0BP4E1A79F7",
+      "name": "kissaJisoo",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FF0RAQ90000EA0BP4E1A79F7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FF0RAQ90000EA0BP4E1A79F7.png",
+      "description": "Two women posing together for a selfie",
+      "visual_family": "unrelated photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "photographic",
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01H6V719AR000FDA3GV019WBH1",
+      "name": "Kiss",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H6V719AR000FDA3GV019WBH1/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H6V719AR000FDA3GV019WBH1.png",
+      "description": "Woman posing in a pink top",
+      "visual_family": "unrelated photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "photographic",
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01F9R235AR000FDKMANSA9ZYWD",
+      "name": "Kissahomie",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01F9R235AR000FDKMANSA9ZYWD/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F9R235AR000FDKMANSA9ZYWD.png",
+      "description": "Two distorted cutout reaction faces",
+      "visual_family": "reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": [
+        "edited faces",
+        "meme-style cutouts"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01K2TKP4ZM4T2NDXESG0DMBQZF",
+      "name": "pairofEGGjam",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01K2TKP4ZM4T2NDXESG0DMBQZF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K2TKP4ZM4T2NDXESG0DMBQZF.png",
+      "description": "Repeated cutout of a bald man with glasses",
+      "visual_family": "reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "duplicated face",
+        "reaction sticker"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01G1GV7EAG000AV7A16CPW2HDC",
+      "name": "Cat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G1GV7EAG000AV7A16CPW2HDC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G1GV7EAG000AV7A16CPW2HDC.png",
+      "description": "Anime girl with feline-looking ears",
+      "visual_family": "anime catgirl",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "illustrated",
+        "catlike ears"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01HCDAWXFR000DSG2AQ3KBWEAX",
+      "name": "catCRYJAM",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HCDAWXFR000DSG2AQ3KBWEAX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HCDAWXFR000DSG2AQ3KBWEAX.png",
+      "description": "Blurry cropped close-up with a blue curve",
+      "visual_family": "unclear image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.31,
+      "flags": [
+        "heavily cropped",
+        "subject unclear"
+      ]
+    }
+  ]
+}

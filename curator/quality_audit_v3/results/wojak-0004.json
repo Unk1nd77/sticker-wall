@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Flexing figure with yellow hair",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 2,
+      "subject": "Beanie-wearing sad face",
+      "category": "wojak",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Creature under a bicycle",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 4,
+      "subject": "Crying fast-food worker",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Context shirt man",
+      "category": "wojak",
+      "confidence": 0.97
+    },
+    {
+      "code": 6,
+      "subject": "Two-tone smiling face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Bearded side-profile face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "Distorted dark silhouette",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 9,
+      "subject": "Serious bearded man",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 10,
+      "subject": "Glasses-wearing blank face",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "Wide-grinning pale face",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "Grinning muscular bearded man",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "Screaming headphone-wearing man",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 14,
+      "subject": "Muscular man pointing at disco ball",
+      "category": "wojak",
+      "confidence": 0.93
+    },
+    {
+      "code": 15,
+      "subject": "Anime character with red eyes",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 16,
+      "subject": "Beanie-wearing sad face",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Smiling suited man with alarm",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 18,
+      "subject": "Glasses-wearing facepalm man",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "Stylized bearded man looking down",
+      "category": "wojak",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed grinning face",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 21,
+      "subject": "Serious bearded man",
+      "category": "wojak",
+      "confidence": 0.85
+    },
+    {
+      "code": 22,
+      "subject": "Crying man with glasses",
+      "category": "wojak",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "Glasses-wearing man shouting",
+      "category": "wojak",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Muscular man portrait",
+      "category": "wojak",
+      "confidence": 0.85
+    },
+    {
+      "code": 25,
+      "subject": "Large GOON text",
+      "category": "not_meme",
+      "confidence": 0.74
+    },
+    {
+      "code": 26,
+      "subject": "Man gently touching his face",
+      "category": "wojak",
+      "confidence": 0.79
+    },
+    {
+      "code": 27,
+      "subject": "Crocodile-shaped airplane",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 28,
+      "subject": "Bearded man in helmet and sunglasses",
+      "category": "wojak",
+      "confidence": 0.83
+    },
+    {
+      "code": 29,
+      "subject": "Two people embracing",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 30,
+      "subject": "Muscular torso against rainbow stripes",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 31,
+      "subject": "Cartoon frowning man",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 32,
+      "subject": "Man adjusting his jacket outdoors",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 33,
+      "subject": "Long-haired man in a tie",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 34,
+      "subject": "Sunglasses-wearing anime man",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 35,
+      "subject": "Serious bearded man close-up",
+      "category": "wojak",
+      "confidence": 0.8
+    },
+    {
+      "code": 36,
+      "subject": "Smiling man wearing headphones",
+      "category": "wojak",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6511,
+    "input_tokens_details": {
+      "cache_write_tokens": 6508,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1199,
+    "output_tokens_details": {
+      "reasoning_tokens": 342
+    },
+    "total_tokens": 7710
+  },
+  "estimatedCost": 0.0012506,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0df4929a3e55370c016abef951775887d295f5dda6e39bc336",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

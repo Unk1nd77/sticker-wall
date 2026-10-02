@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "person raising hands",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 2,
+      "subject": "costumed dance performers",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 3,
+      "subject": "red game crewmate",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "cheering anime character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 5,
+      "subject": "bearded man pointing",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 6,
+      "subject": "Wojak-headed creatures",
+      "category": "wojak",
+      "confidence": 0.86
+    },
+    {
+      "code": 7,
+      "subject": "man laughing close-up",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 8,
+      "subject": "bearded man gesturing",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 9,
+      "subject": "distorted open-mouthed face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 10,
+      "subject": "small cartoon face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 11,
+      "subject": "man with coffee mug",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 12,
+      "subject": "cartoon eyes and lips",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 13,
+      "subject": "paired smiling faces",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 14,
+      "subject": "distorted face collage",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "smiling helmeted character",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 16,
+      "subject": "blue-haired anime character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 17,
+      "subject": "red horned creature",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 18,
+      "subject": "man in dark suit",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 19,
+      "subject": "smirking young man",
+      "category": "wojak",
+      "confidence": 0.65
+    },
+    {
+      "code": 20,
+      "subject": "Sonic the Hedgehog",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 21,
+      "subject": "expressive SpongeBob scene",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "shouting young man",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 23,
+      "subject": "yellow normie text",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 24,
+      "subject": "distorted grinning face",
+      "category": "troll",
+      "confidence": 0.84
+    },
+    {
+      "code": 25,
+      "subject": "yellow boomer text",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 26,
+      "subject": "man in suit reacting",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "wide-eyed cartoon face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 28,
+      "subject": "man laughing in hat",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 29,
+      "subject": "young man wearing black hat",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "headphone-wearing man shouting",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 31,
+      "subject": "anime characters kissing",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 32,
+      "subject": "smirking man behind wall",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 33,
+      "subject": "person with caption text",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 34,
+      "subject": "smiling man close-up",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 35,
+      "subject": "sparkling yellow-tinted face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "purple cartoon rabbit",
+      "category": "classic",
+      "confidence": 0.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 6212,
+    "input_tokens_details": {
+      "cache_write_tokens": 6209,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1241,
+    "output_tokens_details": {
+      "reasoning_tokens": 449
+    },
+    "total_tokens": 7453
+  },
+  "estimatedCost": 0.0012417,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0ad32dbab625e922016abef00d7ce087d28c68b2921836e6da",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

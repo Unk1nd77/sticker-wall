@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Sausage with human face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "Older man in cap",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 3,
+      "subject": "Blonde anime character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "Surprised woman wearing headphones",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "Patrick Star laughing",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pixelated distorted face",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 7,
+      "subject": "Man holding a bird",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 8,
+      "subject": "Patrick Star smirking",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Open-mouthed monkey",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 10,
+      "subject": "Shouting bald man",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 11,
+      "subject": "Smirking anime character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "Celebrating yellow cartoon creature",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "Red text saying I'm stupid",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 14,
+      "subject": "Smiling man in sunglasses",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 15,
+      "subject": "Smirking man in dark shirt",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 16,
+      "subject": "Man making a shushing gesture",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 17,
+      "subject": "Two men facing each other",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 18,
+      "subject": "Man with curly hair",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 19,
+      "subject": "Text beside potatoes",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 20,
+      "subject": "Laughing mustached man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 21,
+      "subject": "Man sipping orange drink",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "Bearded man laughing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "Woman preparing food",
+      "category": "not_meme",
+      "confidence": 0.68
+    },
+    {
+      "code": 24,
+      "subject": "Pixelated grayscale face",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 25,
+      "subject": "Man giving thumbs up",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "Open-mouthed anime character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "Woman with straw and phone",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 28,
+      "subject": "Man sitting with a bowl",
+      "category": "not_meme",
+      "confidence": 0.69
+    },
+    {
+      "code": 29,
+      "subject": "Blonde anime character with goggles",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 30,
+      "subject": "Large game character raising arms",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 31,
+      "subject": "Laughing white-haired anime character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "Man wearing glasses and headphones",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 33,
+      "subject": "Blushing anime character smiling",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "Red crewmate with hearts",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Two men with a parrot",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 36,
+      "subject": "Pixelated man making a face",
+      "category": "classic",
+      "confidence": 0.77
+    }
+  ],
+  "usage": {
+    "input_tokens": 6339,
+    "input_tokens_details": {
+      "cache_write_tokens": 6336,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1291,
+    "output_tokens_details": {
+      "reasoning_tokens": 478
+    },
+    "total_tokens": 7630
+  },
+  "estimatedCost": 0.0012794000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03e7b36eecaf4e72016abef05008b487d29b29e7747ea77492",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "rainbow-tinted man thinking",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 2,
+      "subject": "anime face with huge mouth",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "fuzzy orange bear meme",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 4,
+      "subject": "abstract green spiral shape",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 5,
+      "subject": "shocked man with raised arms",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "two expressive yellow emojis",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "two anime faces kissing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 8,
+      "subject": "cartoon duck wearing a cap",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 9,
+      "subject": "exaggerated smiling face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 10,
+      "subject": "cartoon horned creature",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 11,
+      "subject": "anime girl face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "cartoon character in blue beret",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 13,
+      "subject": "person yelling at a microphone",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "mustached face with pink hair",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 15,
+      "subject": "smiling round cartoon face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 16,
+      "subject": "cartoon insect face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 17,
+      "subject": "man sitting in a car",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 18,
+      "subject": "man eating from a spoon",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 19,
+      "subject": "young man's face with score",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 20,
+      "subject": "laughing emoji collage",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "distorted man's grimacing face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "pink game crewmate",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "laughing mustached face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "smiling face on a pumpkin",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 25,
+      "subject": "shirtless man posing outdoors",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 26,
+      "subject": "distorted laughing face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "round cartoon animal face",
+      "category": "uncertain",
+      "confidence": 0.56
+    },
+    {
+      "code": 28,
+      "subject": "laughing mustached face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "man wearing colorful headphones",
+      "category": "not_meme",
+      "confidence": 0.75
+    },
+    {
+      "code": 30,
+      "subject": "man making an exaggerated scream",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "two chimpanzees kissing",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 32,
+      "subject": "bored man resting on his hand",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 33,
+      "subject": "anime girl hiding in her sleeves",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "distorted man's face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 35,
+      "subject": "winking game character giving thumbs-up",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 36,
+      "subject": "blurry open mouth close-up",
+      "category": "uncertain",
+      "confidence": 0.44
+    }
+  ],
+  "usage": {
+    "input_tokens": 6354,
+    "input_tokens_details": {
+      "cache_write_tokens": 6351,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1264,
+    "output_tokens_details": {
+      "reasoning_tokens": 443
+    },
+    "total_tokens": 7618
+  },
+  "estimatedCost": 0.0012674000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04baa73f40737660016abef0e41da087d2a2b6974b80986e4e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

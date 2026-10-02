@@ -1,0 +1,20 @@
+{
+  "7tv:01F6MYGA9R000F76KNAAV8Z5SG": {
+    "status": "recovered",
+    "url": "https://cdn.7tv.app/emote/01F6MYGA9R000F76KNAAV8Z5SG/4x_static.webp",
+    "check": {
+      "url": "https://cdn.7tv.app/emote/01F6MYGA9R000F76KNAAV8Z5SG/4x_static.webp",
+      "error": "No visible/nonuniform frame",
+      "kind": "empty"
+    },
+    "recoveryAttempts": [
+      {
+        "url": "https://cdn.7tv.app/emote/01F6MYGA9R000F76KNAAV8Z5SG/4x.webp",
+        "http": 200,
+        "frames": 8,
+        "bytes": 25648
+      }
+    ],
+    "newUrl": "/assets/recovered/7tv_01F6MYGA9R000F76KNAAV8Z5SG.webp"
+  }
+}

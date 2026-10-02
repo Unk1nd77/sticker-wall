@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "stylized handsome male face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "blushing man with pink bow",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "glasses-wearing bearded man",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 4,
+      "subject": "hooded pale cartoon figure",
+      "category": "wojak",
+      "confidence": 0.79
+    },
+    {
+      "code": 5,
+      "subject": "smirking meme face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "muscular man in red tank top",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 7,
+      "subject": "pixelated screaming face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 8,
+      "subject": "pixelated blocky human face",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 9,
+      "subject": "man wearing dark sunglasses",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 10,
+      "subject": "beanie-wearing man smoking",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "glasses-wearing man with orange hair",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "surprised bespectacled man",
+      "category": "wojak",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "man with sunglasses and mustache",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 14,
+      "subject": "cartoon man over a photo face",
+      "category": "wojak",
+      "confidence": 0.79
+    },
+    {
+      "code": 15,
+      "subject": "blurred serious male face",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 16,
+      "subject": "cartoon baby lying in bed",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 17,
+      "subject": "wide-mouthed bucktoothed creature",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 18,
+      "subject": "shiny humanoid figure",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 19,
+      "subject": "simple cartoon figure waving",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "blue-faced caricature holding a phone",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 21,
+      "subject": "long-haired anime-style man",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 22,
+      "subject": "bearded blue cartoon bird",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 23,
+      "subject": "smiling block-shaped cartoon head",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 24,
+      "subject": "muscular bald man portrait",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 25,
+      "subject": "distorted bearded male face",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 26,
+      "subject": "serious bald male portrait",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 27,
+      "subject": "glasses-wearing man in cap and headphones",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 28,
+      "subject": "bearded muscular male portrait",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 29,
+      "subject": "smiling bearded male face",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "line-drawn man with caption",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 31,
+      "subject": "distorted face above blue shirt",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 32,
+      "subject": "man shown on webcam",
+      "category": "uncertain",
+      "confidence": 0.54
+    },
+    {
+      "code": 33,
+      "subject": "bearded muscular male face",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 34,
+      "subject": "cartoon bearded man with knit cap",
+      "category": "wojak",
+      "confidence": 0.72
+    },
+    {
+      "code": 35,
+      "subject": "muscular mustached male portrait",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 36,
+      "subject": "green cartoon bald man",
+      "category": "wojak",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6312,
+    "input_tokens_details": {
+      "cache_write_tokens": 6309,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1290,
+    "output_tokens_details": {
+      "reasoning_tokens": 423
+    },
+    "total_tokens": 7602
+  },
+  "estimatedCost": 0.0012762000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0701af0036c4ed4f016abef97ad8c887d2a0d14d421bf1dac3",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe with fiery eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe in a suit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Pepe with Soon text",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pepe holding a can",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe gesturing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pepe at a desk",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Screaming Pepe parody",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Pepe with crossed arms",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Simple cartoon frog",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 13,
+      "subject": "Monochrome troll face",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "Santa Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe with cookie",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Two kissing Pepes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Pepe in a tall hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Surprised Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pepe with holiday lights",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Pepe in gray wig",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Pepe at computer monitors",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Angry green cartoon face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 25,
+      "subject": "Pepe in cardboard box",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Costumed Pepe character",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "Pepe making OK gesture",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe with cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Pepe with bananas",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Laughing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Costumed rodent character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 34,
+      "subject": "Blue and green figure",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 35,
+      "subject": "Pepe doing push-up",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "Smiling Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6398,
+    "input_tokens_details": {
+      "cache_write_tokens": 6395,
+      "cached_tokens": 0
+    },
+    "output_tokens": 819,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7217
+  },
+  "estimatedCost": 0.0010493000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_063a7c7e1f6d8a85016abef89ab81c87d2b8a2a059661e9666",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

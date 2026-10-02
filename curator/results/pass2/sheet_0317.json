@@ -1,0 +1,326 @@
+{
+  "sheet_id": "sheet_0317",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H3JJKP78000FQ795X5PG2ESP",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H3JJKP78000FQ795X5PG2ESP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H3JJKP78000FQ795X5PG2ESP.png",
+      "description": "Close-up white cat looking upward",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01H78PQ590000FPB9DY6Y6CZJ4",
+      "name": "SHRUGGERS",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H78PQ590000FPB9DY6Y6CZJ4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H78PQ590000FPB9DY6Y6CZJ4.png",
+      "description": "Purple-haired anime girl in pink outfit",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "anime_emote"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HDET025R0004NXXSMKYF0Z1D",
+      "name": "t2x2sus",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HDET025R0004NXXSMKYF0Z1D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HDET025R0004NXXSMKYF0Z1D.png",
+      "description": "Blurry person bending over in a room",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "reaction_clip"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GFPWD1AG0000AWZ7NZDRG09B",
+      "name": "Madgeclap",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GFPWD1AG0000AWZ7NZDRG09B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GFPWD1AG0000AWZ7NZDRG09B.png",
+      "description": "Grinning frog-like cartoon with raised hands",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "stylized_pepe"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01F9H7TFJ80000DB1K3RWW4H0Z",
+      "name": "sus",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01F9H7TFJ80000DB1K3RWW4H0Z/4x.webp",
+      "representative": "cache/representatives/7tv_01F9H7TFJ80000DB1K3RWW4H0Z.png",
+      "description": "Wide-eyed pale kitten staring ahead",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J4ZQJ8M800026B027ATZYWYG",
+      "name": "PogFish",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J4ZQJ8M800026B027ATZYWYG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J4ZQJ8M800026B027ATZYWYG.png",
+      "description": "Black-and-white photo of open-mouthed baby birds",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.6,
+      "flags": [
+        "animal_reaction"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01G2FPFAR80001PJPE0DMT50QT",
+      "name": "keh",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G2FPFAR80001PJPE0DMT50QT/4x.webp",
+      "representative": "cache/representatives/7tv_01G2FPFAR80001PJPE0DMT50QT.png",
+      "description": "Extremely blurry orange-and-white face-like image",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.46,
+      "flags": [
+        "very_blurry"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01G9WR84QR00008MB3KBGE10E9",
+      "name": "OMEGALUL",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G9WR84QR00008MB3KBGE10E9/4x.webp",
+      "representative": "cache/representatives/7tv_01G9WR84QR00008MB3KBGE10E9.png",
+      "description": "Round red wax seal in a metal holder",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "isolated_object"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GPWAEH60000BGP5H3DVAQMVQ",
+      "name": "pedroDance",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GPWAEH60000BGP5H3DVAQMVQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GPWAEH60000BGP5H3DVAQMVQ.png",
+      "description": "Person posing indoors in a purple jacket",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HRC6XYHG0002CEEGWVSC2CH8",
+      "name": "nyanyanya",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HRC6XYHG0002CEEGWVSC2CH8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HRC6XYHG0002CEEGWVSC2CH8.png",
+      "description": "White-haired anime girl holding her hands together",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "anime_emote"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GCY2JVV00009N691JHSHDRX6",
+      "name": "duckRolls",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GCY2JVV00009N691JHSHDRX6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GCY2JVV00009N691JHSHDRX6.png",
+      "description": "Cluster of round pale cartoon chicks",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "cartoon_emote"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GC1GVWC800064MD6CKX7K4FP",
+      "name": "ShakerSus",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GC1GVWC800064MD6CKX7K4FP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GC1GVWC800064MD6CKX7K4FP.png",
+      "description": "Angry orange pixel-art animal face",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.58,
+      "flags": [
+        "animal_identity_unclear",
+        "pixel_art"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01HGF0GWAR0001QA8Q4DJBRWMX",
+      "name": "Kapp",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HGF0GWAR0001QA8Q4DJBRWMX/4x.webp",
+      "representative": "cache/representatives/7tv_01HGF0GWAR0001QA8Q4DJBRWMX.png",
+      "description": "Black-and-white cutout of a smirking man's face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.93,
+      "flags": [
+        "reaction_face"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FD91AEG00005YCVRXRSN01H5",
+      "name": "nyanCringe",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FD91AEG00005YCVRXRSN01H5/4x.webp",
+      "representative": "cache/representatives/7tv_01FD91AEG00005YCVRXRSN01H5.png",
+      "description": "Close-up anime face with uneasy grimace",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "anime_reaction"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01HAF8KHM00004CB92YXKWK68F",
+      "name": "Kappa",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HAF8KHM00004CB92YXKWK68F/4x.webp",
+      "representative": "cache/representatives/7tv_01HAF8KHM00004CB92YXKWK68F.png",
+      "description": "Gray game container labeled KAPPA",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.74,
+      "flags": [
+        "isolated_game_object"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JYA13CX336TXDVZDYKXHXVA6",
+      "name": "aah",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01JYA13CX336TXDVZDYKXHXVA6/4x.webp",
+      "representative": "cache/representatives/7tv_01JYA13CX336TXDVZDYKXHXVA6.png",
+      "description": "Small pixelated green frog with pink mouth",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "frog_emote",
+        "not_recognizably_pepe"
+      ]
+    }
+  ]
+}

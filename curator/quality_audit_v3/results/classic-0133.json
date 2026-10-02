@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Smiling animated race car",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "Crude blue car with feet",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 3,
+      "subject": "Grayscale face wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 4,
+      "subject": "Man's face on cartoon body",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 5,
+      "subject": "Open-mouthed otter",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "Grayscale laughing face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Cartoon crewmate character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "Two men facing off",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 9,
+      "subject": "Grinning checkered clown",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "Smiling man's face on blue shape",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 11,
+      "subject": "Cartoon figure wearing headphones",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "Two animated wolf characters",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "Wide-eyed cartoon chicken",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "Animated man smoking",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 15,
+      "subject": "Smirking bearded man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 16,
+      "subject": "Two men on a webcam",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 17,
+      "subject": "Baby face with gray beard",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "Excited anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "Man with microphone and headset",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "Sleepy red-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 21,
+      "subject": "Man looking down beside jar",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 22,
+      "subject": "Laughing man with dyed hair",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 23,
+      "subject": "Man with skeptical expression",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 24,
+      "subject": "Man in blue costume hood",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 25,
+      "subject": "Round brown object with pink bow",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 26,
+      "subject": "Man singing into microphone",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 27,
+      "subject": "Bearded man wearing a hat",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 28,
+      "subject": "Men raising drinks in a room",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 29,
+      "subject": "Smiling face in sunglasses",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon orange animal face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 31,
+      "subject": "Person reaching toward a chair",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "Man reacting in gaming chair",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 33,
+      "subject": "Two men in a comedic scene",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 34,
+      "subject": "Man eating a pile of food",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "Pixelated face on a screen",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 36,
+      "subject": "Saluting man with eyepatch",
+      "category": "classic",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 5893,
+    "input_tokens_details": {
+      "cache_write_tokens": 5890,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1241,
+    "output_tokens_details": {
+      "reasoning_tokens": 422
+    },
+    "total_tokens": 7134
+  },
+  "estimatedCost": 0.0012098000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0025f7f7683c5e29016abef09bcc1c87d2b7ad5732bd5e098d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

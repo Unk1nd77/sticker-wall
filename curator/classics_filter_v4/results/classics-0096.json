@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable humorous text meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Generic superhero mask icon, not a meme reaction."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.68,
+      "reason": "Unedited photo of an unidentified person."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.73,
+      "reason": "Distorted portrait lacks a recognizable meme template."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam laughter."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Ordinary person's photo with decorative text."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer reaction shot."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous El Risitas costume edit."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Captioned humorous dog meme."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Humorous face composite in a cartoon costume."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Unedited photo without a clear meme joke."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unidentified person's expressive photo, without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer sleeping on webcam."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unedited event photo, not a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Uncontextualized video still without a clear meme joke."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Goofy cartoon character with a humorous face composite."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Unedited photo without a clear meme joke."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Channel-specific streamer photograph."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam laughter."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4328,
+    "input_tokens_details": {
+      "cache_write_tokens": 4325,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1234,
+    "output_tokens_details": {
+      "reasoning_tokens": 586
+    },
+    "total_tokens": 5562
+  },
+  "cost": 0.001157925
+}

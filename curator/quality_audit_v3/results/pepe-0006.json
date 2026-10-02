@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Green blushing blob face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 2,
+      "subject": "Pepe in pink airplane",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Distorted red reaction face",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 4,
+      "subject": "Wide-eyed green frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Mustached frog in top hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Green frog face",
+      "category": "pepe",
+      "confidence": 1.0
+    },
+    {
+      "code": 7,
+      "subject": "Dancing frog character",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Wizard frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Santa frog with microphone",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Shouting frog character",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Frog face in toilet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Thinking frog character",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Screaming frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Frog in pink costume",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Smiling frog character",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Frog holding flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Exposed-brain frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Frog playing saxophone",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Frog in pumpkin costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Frog beside large planet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Red horned frog face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "Pumpkin costume blob face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 23,
+      "subject": "Frog wearing metal mask",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pixel frog in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Frog wearing sunglasses",
+      "category": "pepe",
+      "confidence": 1.0
+    },
+    {
+      "code": 26,
+      "subject": "Frog in trash can",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Frog with spiky yellow hair",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "Smirking frog face",
+      "category": "pepe",
+      "confidence": 1.0
+    },
+    {
+      "code": 29,
+      "subject": "Wizard frog on broom",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Green blushing blob face",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 31,
+      "subject": "Grinning frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Frog emerging from water",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Green frog face",
+      "category": "pepe",
+      "confidence": 1.0
+    },
+    {
+      "code": 34,
+      "subject": "Blank-faced frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Small frog beside dark shape",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 36,
+      "subject": "Frog wearing dark hat",
+      "category": "pepe",
+      "confidence": 1.0
+    }
+  ],
+  "usage": {
+    "input_tokens": 6140,
+    "input_tokens_details": {
+      "cache_write_tokens": 6137,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1060,
+    "output_tokens_details": {
+      "reasoning_tokens": 231
+    },
+    "total_tokens": 7200
+  },
+  "estimatedCost": 0.001144,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0dbbdfd89256303e016abef7b8c07c87d2b22515f66ac85147",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

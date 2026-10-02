@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam with headset, microphone, and visible streaming setup."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam streamer with headset, microphone, and green-screen room."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Esports player at gaming station wearing headset; ordinary event photograph."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Arbitrary text graphic, not a recognizable meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Real-person portrait; no clear ordinary streaming setup or meme context."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer wearing headset in a room."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Unfamiliar portrait with expressive face; meme context is unclear."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Casual streamer-room image of two people, not a clear template."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer frame with headphones and gaming setup."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Real-person photo with humorous expression, but meme recognition is uncertain."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam with headset, microphone, and gaming chair."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.79,
+      "reason": "Humorous gesture in ordinary webcam setting; global meme status unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Dark ordinary webcam frame of a person, without recognizable meme template."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer wearing headset and microphone."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "Real-person photograph; humorous context is possible but uncertain."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.76,
+      "reason": "Isolated expressive portrait; no clear template or streaming context."
+    },
+    {
+      "code": 17,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Isolated real-person portrait; meme recognition is uncertain."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.77,
+      "reason": "Isolated portrait of an unknown person; context is unclear."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam room frame with microphone arm and person."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Unusual black-and-white intimate image; meme context is unclear."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.82,
+      "reason": "Edited reaction portrait, but no recognizable verified template match."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Recording setup with microphone and headphones; ordinary non-template person."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer in gaming chair with headset and visible room setup."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam with headphones and gaming chair."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5721,
+    "input_tokens_details": {
+      "cache_write_tokens": 5718,
+      "cached_tokens": 0
+    },
+    "output_tokens": 755,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6476
+  },
+  "cost": 0.0010925499999999999
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited film still without a self-contained meme."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary reaction shot, not a recognizable broad meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime character reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unclear ordinary photo; no evident self-contained meme."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 1,
+      "reason": "Matches the verified El Risitas laughing-face reference."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable El Risitas laughing reaction cutout."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Sports photo without a clear meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary cutout portrait, not a recognized meme character."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary person cutout without a clear meme edit."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Generic thumbs-up portrait, not a recognizable meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Streamer-like portrait with a simple doodle, not a broad meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "TikTok portrait with an expression, not a clear meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Ordinary reaction photo without a recognizable meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable Dwayne Johnson raised-eyebrow reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 1,
+      "reason": "Recognizable Stonks meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary person photo without a meme edit."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable sinister-smile reaction meme image."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable Tingus meme text."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous edited sign meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer cutout portrait, not a broad meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4258,
+    "input_tokens_details": {
+      "cache_write_tokens": 4255,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1083,
+    "output_tokens_details": {
+      "reasoning_tokens": 404
+    },
+    "total_tokens": 5341
+  },
+  "cost": 0.0010736749999999998
+}

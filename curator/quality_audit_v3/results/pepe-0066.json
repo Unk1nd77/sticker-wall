@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe with blue butterfly",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Waving Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Hands forming heart",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Pepe in medical helmet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Smiling Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Upside-down distorted Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Pepe faces and legs",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Embarrassed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Blurry smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "Flag-colored Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Crying Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Thinking Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe smoking cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Blurry open mouth",
+      "category": "uncertain",
+      "confidence": 0.4
+    },
+    {
+      "code": 17,
+      "subject": "Praying Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Pepe in black cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Colorful grinning Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Shushing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Muscular Pepe running",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Bandaged Pepe smoking",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Pepe in astronaut helmet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe in military helmet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Pepe in raincoat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Meme collage with Pepe",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "Pixelated Pepe with flower",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Pepe under starry sky",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Pepe with chocolate bar",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Masked Pepe running",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Pepe in gray sweater",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Wide-mouthed Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Sleepy Pepe with teddy",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Blurry Pepe in pink hood",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "Pixelated Pepe",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 36,
+      "subject": "Blue-tinted Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6411,
+    "input_tokens_details": {
+      "cache_write_tokens": 6408,
+      "cached_tokens": 0
+    },
+    "output_tokens": 819,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7230
+  },
+  "estimatedCost": 0.0010505999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00d10747c8c77b5b016abef8685c0087d28fefff9e85bbc55c",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

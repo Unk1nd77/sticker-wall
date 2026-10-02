@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0098",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3001,
+    "output_tokens_details": {
+      "reasoning_tokens": 1985
+    },
+    "total_tokens": 5075
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JR40X77EHHPEPF9Y4QJQ37RP",
+      "name": "oida",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JR40X77EHHPEPF9Y4QJQ37RP/4x.webp",
+      "representative": "cache/representatives/7tv_01JR40X77EHHPEPF9Y4QJQ37RP.png",
+      "description": "White “OIDA!” reaction text on black",
+      "visual_family": "text-based reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "text-only"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01K3HH4EX0SN2E7F1V1SPJ3PQ6",
+      "name": "kissanimo",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01K3HH4EX0SN2E7F1V1SPJ3PQ6/4x.webp",
+      "representative": "cache/representatives/7tv_01K3HH4EX0SN2E7F1V1SPJ3PQ6.png",
+      "description": "Two men puckering toward each other",
+      "visual_family": "photo reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "human faces"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FXFKPK10000BG9ASHGG5SJFK",
+      "name": "OBIAD",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FXFKPK10000BG9ASHGG5SJFK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FXFKPK10000BG9ASHGG5SJFK.png",
+      "description": "Pixelated yellow smiling character waving",
+      "visual_family": "generic pixel emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "pixelated"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JAXKZXR3QTX70F9G2BABXPDA",
+      "name": "KloppAngry",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JAXKZXR3QTX70F9G2BABXPDA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JAXKZXR3QTX70F9G2BABXPDA.png",
+      "description": "Man in dark clothing among a crowd",
+      "visual_family": "crowd reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.63,
+      "flags": [
+        "low-resolution photo"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JVNPD1Q3BAS4T15HV1R532YZ",
+      "name": "catJAMtt",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01JVNPD1Q3BAS4T15HV1R532YZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JVNPD1Q3BAS4T15HV1R532YZ.png",
+      "description": "Cropped red shape with diagonal stripe",
+      "visual_family": "unidentified graphic fragment",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "unidentifiable"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01JZET0GVXFVT2S8AYH7D5C7SA",
+      "name": "splits",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JZET0GVXFVT2S8AYH7D5C7SA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JZET0GVXFVT2S8AYH7D5C7SA.png",
+      "description": "Simple green smiling figure with blue body",
+      "visual_family": "generic cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not recognizably feline"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GJCHR12800097KBG0E708T8H",
+      "name": "dingusExistential",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GJCHR12800097KBG0E708T8H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJCHR12800097KBG0E708T8H.png",
+      "description": "Big-eyed masked game character in red",
+      "visual_family": "video game character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.9,
+      "flags": [
+        "Shy Guy-like character"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01G2Z2AXR0000BZSKRTC3NGC2Q",
+      "name": "meow",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G2Z2AXR0000BZSKRTC3NGC2Q/4x.webp",
+      "representative": "cache/representatives/7tv_01G2Z2AXR0000BZSKRTC3NGC2Q.png",
+      "description": "Dark-haired anime girl raising a fist",
+      "visual_family": "anime reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "anime-style"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H0YXTEZ80007779TR98GK9C6",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H0YXTEZ80007779TR98GK9C6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H0YXTEZ80007779TR98GK9C6.png",
+      "description": "Blurry anime girl with pale headwear",
+      "visual_family": "anime reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.65,
+      "flags": [
+        "low-resolution"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01J09TAZ9R000FBQ6P8Y1AMCXE",
+      "name": "WifeyWubsburpcat",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J09TAZ9R000FBQ6P8Y1AMCXE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J09TAZ9R000FBQ6P8Y1AMCXE.png",
+      "description": "Glasses-wearing anime catgirl smiling",
+      "visual_family": "anime cat emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "flags": [
+        "cat-themed"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GZ829B080007Y85B7FZ8194D",
+      "name": "Floppy",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GZ829B080007Y85B7FZ8194D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GZ829B080007Y85B7FZ8194D.png",
+      "description": "Dog sitting on pavement, viewed from behind",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.52,
+      "flags": [
+        "meme treatment unclear"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GWS6PTF8000C46XGHG17VYVK",
+      "name": "siiathighs",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GWS6PTF8000C46XGHG17VYVK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GWS6PTF8000C46XGHG17VYVK.png",
+      "description": "Pepe frog raising one arm",
+      "visual_family": "Pepe emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01H14KNKVR0007779TR98GMC4A",
+      "name": "floppyPls",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H14KNKVR0007779TR98GMC4A/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H14KNKVR0007779TR98GMC4A.png",
+      "description": "Cutout portrait of a neutral-faced man",
+      "visual_family": "human reaction sticker",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.65,
+      "flags": [
+        "isolated portrait"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J8HZX1G00009MAMR2DZMH0XM",
+      "name": "KittyWaitingToJam",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J8HZX1G00009MAMR2DZMH0XM/4x.webp",
+      "representative": "cache/representatives/7tv_01J8HZX1G00009MAMR2DZMH0XM.png",
+      "description": "Close-up cat with dark circular eyes",
+      "visual_family": "cat meme image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "cat"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01KEJWR4EZ61TEHR5G8RQC8JHH",
+      "name": "lpm",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KEJWR4EZ61TEHR5G8RQC8JHH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KEJWR4EZ61TEHR5G8RQC8JHH.png",
+      "description": "Green pixelated figure with indistinct features",
+      "visual_family": "unclear green cartoon figure",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "possible character variant"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01KMY1HJVVMK2W3XM9N2R2MPHB",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KMY1HJVVMK2W3XM9N2R2MPHB/4x.webp",
+      "representative": "cache/representatives/7tv_01KMY1HJVVMK2W3XM9N2R2MPHB.png",
+      "description": "Small cat wearing a helmet and uniform",
+      "visual_family": "cat character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.97,
+      "flags": [
+        "costumed cat"
+      ]
+    }
+  ]
+}

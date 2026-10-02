@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "close-up black and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "orange cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "blurry pink close-up",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 4,
+      "subject": "wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "yawning tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "costumed cat crouching",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "pixelated animal in green costume",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 8,
+      "subject": "black cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "muscular cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "pink cat saluting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "cartoon furry creature",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 12,
+      "subject": "kitten reaching for string",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "two cats with drool",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "simple cartoon cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "close-up cat nose",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "cat with toy bricks",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "cat wearing fuzzy hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "blurry cat with arms out",
+      "category": "cats",
+      "confidence": 0.85
+    },
+    {
+      "code": 20,
+      "subject": "front-facing cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "yawning cat close-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "cat peeking from blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Hello Kitty character",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "smirking orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "simple smiling cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "caracal in grass",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "pink plush creature face",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 28,
+      "subject": "black cat peeking around doorway",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "sleepy tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "close-up gray cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "tabby cat looking down",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "wide-eyed tabby and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "cropped cat face",
+      "category": "cats",
+      "confidence": 0.86
+    },
+    {
+      "code": 34,
+      "subject": "blurry cat making a face",
+      "category": "cats",
+      "confidence": 0.9
+    },
+    {
+      "code": 35,
+      "subject": "cropped blue face",
+      "category": "uncertain",
+      "confidence": 0.31
+    },
+    {
+      "code": 36,
+      "subject": "curled-up animated animal",
+      "category": "uncertain",
+      "confidence": 0.47
+    }
+  ],
+  "usage": {
+    "input_tokens": 6229,
+    "input_tokens_details": {
+      "cache_write_tokens": 6226,
+      "cached_tokens": 0
+    },
+    "output_tokens": 960,
+    "output_tokens_details": {
+      "reasoning_tokens": 155
+    },
+    "total_tokens": 7189
+  },
+  "estimatedCost": 0.0011029000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b4118317048c641016abef34cb78087d2a3521df3b574b1ce",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

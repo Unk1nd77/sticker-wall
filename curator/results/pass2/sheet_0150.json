@@ -1,0 +1,341 @@
+{
+  "sheet_id": "sheet_0150",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3002,
+    "output_tokens_details": {
+      "reasoning_tokens": 2006
+    },
+    "total_tokens": 5076
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01GJWWP5880001PB4SEH5C46MQ",
+      "name": "karpatka",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GJWWP5880001PB4SEH5C46MQ/4x.webp",
+      "representative": "cache/representatives/7tv_01GJWWP5880001PB4SEH5C46MQ.png",
+      "description": "Isolated slice of powdered lemon cake",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "unrelated_food_image"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GTKPTTDR000F54AV8GPAK2A8",
+      "name": "Sus",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GTKPTTDR000F54AV8GPAK2A8/4x.webp",
+      "representative": "cache/representatives/7tv_01GTKPTTDR000F54AV8GPAK2A8.png",
+      "description": "Squinting dog with a humorous expression",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "dog_meme"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FYYMBTDG000CH428M62XHJ0V",
+      "name": "Nyah",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FYYMBTDG000CH428M62XHJ0V/4x.webp",
+      "representative": "cache/representatives/7tv_01FYYMBTDG000CH428M62XHJ0V.png",
+      "description": "Yellow cartoon cat making a cute face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "cat_emote"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01H72CTRVG00099ABHS7REE8SV",
+      "name": "kekw",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H72CTRVG00099ABHS7REE8SV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H72CTRVG00099ABHS7REE8SV.png",
+      "description": "Webcam close-up of a man in a beanie",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "reaction_face"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01G3PFV5V00000CYEX22PC4YYD",
+      "name": "omegaDMG",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G3PFV5V00000CYEX22PC4YYD/4x.webp",
+      "representative": "cache/representatives/7tv_01G3PFV5V00000CYEX22PC4YYD.png",
+      "description": "Circular graphic with purple DMG text",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "logo_or_icon"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GC7W63K80004YFGF3Z2SXYRE",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GC7W63K80004YFGF3Z2SXYRE/4x.webp",
+      "representative": "cache/representatives/7tv_01GC7W63K80004YFGF3Z2SXYRE.png",
+      "description": "Pink dotted frog-like character with bulging eyes",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "stylized_frog_meme"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GYG599NR000AKYFVFHFJFDJS",
+      "name": "nyam",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GYG599NR000AKYFVFHFJFDJS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GYG599NR000AKYFVFHFJFDJS.png",
+      "description": "Very dark profile view of a person indoors",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "ambiguous_photo",
+        "low_visibility"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01J974X4F8000EWF9H6ZW33CSG",
+      "name": "Nyanhai",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J974X4F8000EWF9H6ZW33CSG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J974X4F8000EWF9H6ZW33CSG.png",
+      "description": "Chibi anime cat girl with ears and tail",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "cat_character_emote"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GFFWWBJR0005J7PGJ8ADMNMY",
+      "name": "noway",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GFFWWBJR0005J7PGJ8ADMNMY/4x.webp",
+      "representative": "cache/representatives/7tv_01GFFWWBJR0005J7PGJ8ADMNMY.png",
+      "description": "Shocked green animated character with orange detail",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.66,
+      "flags": [
+        "expressive_character"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FGARY29000021TQRJX35MANH",
+      "name": "Kapp",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FGARY29000021TQRJX35MANH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FGARY29000021TQRJX35MANH.png",
+      "description": "Orange-tinted close-up of a man reacting",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "reaction_face"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01G4X25TW00000WR66TMYTCPK7",
+      "name": "STONK",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G4X25TW00000WR66TMYTCPK7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G4X25TW00000WR66TMYTCPK7.png",
+      "description": "Two men standing over a pile of money",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "meme_like_scene"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01F16WWP40000BN42J006MA1E7",
+      "name": "egDealer",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01F16WWP40000BN42J006MA1E7/4x.webp",
+      "representative": "cache/representatives/7tv_01F16WWP40000BN42J006MA1E7.png",
+      "description": "Green Pepe character looking sideways",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01HTGVT2200007838DQ0AM6HB9",
+      "name": "sad",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HTGVT2200007838DQ0AM6HB9/4x.webp",
+      "representative": "cache/representatives/7tv_01HTGVT2200007838DQ0AM6HB9.png",
+      "description": "Grainy monochrome hollow-eyed face profile",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "wojak_style"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FQ9KT1X000025PEJN91R3WKQ",
+      "name": "KEKWBored",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FQ9KT1X000025PEJN91R3WKQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FQ9KT1X000025PEJN91R3WKQ.png",
+      "description": "Seated man leaning forward with hand near face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "reaction_image"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01KV42TJ9H1S2RS5PC3GNTBMMG",
+      "name": "BigChud",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KV42TJ9H1S2RS5PC3GNTBMMG/4x.webp",
+      "representative": "cache/representatives/7tv_01KV42TJ9H1S2RS5PC3GNTBMMG.png",
+      "description": "Comically enlarged shirtless torso with small face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.65,
+      "flags": [
+        "edited_human_image"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FY4QYW98000BH1HKPGP0QMK5",
+      "name": "OMEGALULLYMPUS",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FY4QYW98000BH1HKPGP0QMK5/4x.webp",
+      "representative": "cache/representatives/7tv_01FY4QYW98000BH1HKPGP0QMK5.png",
+      "description": "Olympus wordmark with a blue circular emblem",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "brand_logo"
+      ]
+    }
+  ]
+}

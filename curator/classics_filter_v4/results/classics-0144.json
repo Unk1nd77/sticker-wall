@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary photo of a person; no clear meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a recognized meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a recognized meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Streamer portrait with a channel-specific drawn edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unedited film still without a clear meme context."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer photo holding a mug."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer reaction with channel-specific numbers."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer image with a cat."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer screenshot, not a broadly recognized meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Streamer cutout over flames; no recognizable meme template."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer room screenshot without a self-contained meme."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Comically distorted smiling face presented as a meme reaction."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer image with a simple channel-specific edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Glitched streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Person's surprised expression alone is not a clear meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Distinctive cartoon reaction face."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Edited streamer portrait, not a recognizable meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer screenshot with unrelated cartoon overlays."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary webcam reaction, not a recognized meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam grimace."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Recognizable Ronaldo drink-placement meme moment."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4460,
+    "input_tokens_details": {
+      "cache_write_tokens": 4457,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1173,
+    "output_tokens_details": {
+      "reasoning_tokens": 498
+    },
+    "total_tokens": 5633
+  },
+  "cost": 0.0011439249999999998
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary expressive-person photo; no clear meme template or joke."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Local streamer-style webcam reaction, not a recognized meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary smiling portrait, not a recognizable meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unedited TV or event reaction screenshot without a clear meme."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Humorous armed edit of a recognizable laughing-man meme figure."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Comically distorted Batman-mask reaction image."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary person dancing outdoors; no clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Obvious humorous distortion of the laughing-man meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Text-only image, not a meme sticker image."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary screaming-person photo without a clear meme edit."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unedited film screenshot without a self-contained meme."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme reaction."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Recognizable sad-face reaction meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Unedited ordinary reaction screenshot, not clearly a meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary person photo without a recognizable meme composition."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Humorous armed edit of the recognizable laughing-man meme."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer cutout over gameplay; channel-specific reaction."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Recognizable meme character in a reaction portrait."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Comically distorted face creates a clear humorous edit."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Low-resolution webcam portrait without a clear meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4587,
+    "input_tokens_details": {
+      "cache_write_tokens": 4584,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1147,
+    "output_tokens_details": {
+      "reasoning_tokens": 455
+    },
+    "total_tokens": 5734
+  },
+  "cost": 0.0011468
+}

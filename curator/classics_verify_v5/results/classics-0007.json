@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary webcam portrait with headphones, lacking recognizable template composition."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam frame with headset and visible streaming-room decor."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Headset, boom microphone, and gaming chair identify an ordinary streamer frame."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer webcam frame with headset and room background."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Headset-wearing streamer reaction, not a verified reference composition."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Casual streamer interaction in a room, without clear meme-template framing."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Cutout portrait and sunglasses suggest a meme edit; template is unclear."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Obvious streaming setup with chair, headphones, and microphone."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Cutout of an ordinary headset-wearing streamer, without recognizable meme context."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary person captured in a room, without meme-template treatment."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Webcam portrait in a gaming chair; no recognizable meme composition."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Ambiguous real-person photo with an unusual expression and unclear context."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer-room frame showing a person posing in front of equipment."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Streamer reaction embedded in gameplay footage and streaming overlays."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Headset-wearing streamer webcam image, not a verified reference match."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.6,
+      "reason": "Dramatic close-up photo; meme recognition or streaming context is uncertain."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame with headset and visible room."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Unclear low-quality reaction portrait; possible meme or ordinary webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Unusual full-body pose may be humorous, but context is unclear."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Captioned reaction image with deliberately humorous meme presentation."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Costumed, edited reaction portrait presented as recognizable meme art."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.61,
+      "reason": "Expressive real-person photo; meme context remains ambiguous."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer in a visible room setup, without recognizable meme-template composition."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Cutout reaction portrait; unclear whether this is established meme art."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5720,
+    "input_tokens_details": {
+      "cache_write_tokens": 5717,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1235,
+    "output_tokens_details": {
+      "reasoning_tokens": 460
+    },
+    "total_tokens": 6955
+  },
+  "cost": 0.001332425
+}

@@ -1,0 +1,334 @@
+{
+  "sheet_id": "sheet_0196",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2847,
+    "output_tokens_details": {
+      "reasoning_tokens": 1841
+    },
+    "total_tokens": 4921
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01G8S1Z9AR0008JPMM2TGY03YJ",
+      "name": "among-us-twerking",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G8S1Z9AR0008JPMM2TGY03YJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G8S1Z9AR0008JPMM2TGY03YJ.png",
+      "description": "Dark cartoon figure wearing a small hat",
+      "visual_family": "unclear cartoon character",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "No clearly recognizable meme character"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FDGHZ3CR00033K9TR1TF8TB5",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FDGHZ3CR00033K9TR1TF8TB5/4x.webp",
+      "representative": "cache/representatives/7tv_01FDGHZ3CR00033K9TR1TF8TB5.png",
+      "description": "Black-and-white rage comic face at a table",
+      "visual_family": "classic rage comic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.94,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FM7Q6RR0000D6HG894PC5GDB",
+      "name": "OMEGALOOOOL",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FM7Q6RR0000D6HG894PC5GDB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FM7Q6RR0000D6HG894PC5GDB.png",
+      "description": "Plain dark circular shape with a pale rim",
+      "visual_family": "unrelated abstract graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.87,
+      "flags": [
+        "No clear meme or emote role"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HBS2J31R0006PBX22QNNWSJK",
+      "name": "MUG",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HBS2J31R0006PBX22QNNWSJK/4x.webp",
+      "representative": "cache/representatives/7tv_01HBS2J31R0006PBX22QNNWSJK.png",
+      "description": "White mug decorated with small illustrations",
+      "visual_family": "product-style illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "Ordinary mug graphic"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HCATCQ0G0003DZM5HVHF5KE2",
+      "name": "TopazSTONKS",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HCATCQ0G0003DZM5HVHF5KE2/4x.webp",
+      "representative": "cache/representatives/7tv_01HCATCQ0G0003DZM5HVHF5KE2.png",
+      "description": "Chibi anime character surrounded by sparkles",
+      "visual_family": "anime/game emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "No more specific listed family"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FP0J83Z0000EJT2EVEY3HKZ9",
+      "name": "BORPABEINGCONSUMEDBYOMEGORPA",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FP0J83Z0000EJT2EVEY3HKZ9/4x.webp",
+      "representative": "cache/representatives/7tv_01FP0J83Z0000EJT2EVEY3HKZ9.png",
+      "description": "Green Pepe-like face in a circular frame",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": [
+        "Recognizable Pepe-like features"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GT8SKE400004J62EZBADJK9N",
+      "name": "HeWasForced",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GT8SKE400004J62EZBADJK9N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GT8SKE400004J62EZBADJK9N.png",
+      "description": "Close-up of a squinting cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "Cat reaction image"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GTHENNV8000EBPCJBPM15E0Z",
+      "name": "CLOGGERS",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GTHENNV8000EBPCJBPM15E0Z/4x.webp",
+      "representative": "cache/representatives/7tv_01GTHENNV8000EBPCJBPM15E0Z.png",
+      "description": "Pepe face emerging from a toilet bowl",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "Recognizable Pepe composite"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FG6ZCEG800047CPSV86K3YTV",
+      "name": "JJ",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FG6ZCEG800047CPSV86K3YTV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FG6ZCEG800047CPSV86K3YTV.png",
+      "description": "Man giving a stern reaction in a video still",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": []
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FTSRS1DG0009YYXC2F22VKZ0",
+      "name": "lulWut",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTSRS1DG0009YYXC2F22VKZ0/4x.webp",
+      "representative": "cache/representatives/7tv_01FTSRS1DG0009YYXC2F22VKZ0.png",
+      "description": "Green Pepe face with a tired expression",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "Recognizable Pepe"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01H1E4RVP8000554R0FQ9PRSWR",
+      "name": "chickroll",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01H1E4RVP8000554R0FQ9PRSWR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H1E4RVP8000554R0FQ9PRSWR.png",
+      "description": "Pixel-art white chicken with a tiny red figure",
+      "visual_family": "pixel-art emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.66,
+      "flags": [
+        "Niche character, but sticker-like"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FNC91088000FZADBM40VP5SX",
+      "name": "nyannJam",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FNC91088000FZADBM40VP5SX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FNC91088000FZADBM40VP5SX.png",
+      "description": "Pink-haired anime character with cat ears",
+      "visual_family": "generic anime portrait",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "No clear emote or meme treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FS0WHKEG0005FHRFCCZBTVYS",
+      "name": "WHY",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FS0WHKEG0005FHRFCCZBTVYS/4x.webp",
+      "representative": "cache/representatives/7tv_01FS0WHKEG0005FHRFCCZBTVYS.png",
+      "description": "Small yellow cartoon figure touching its head",
+      "visual_family": "classic cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "Expressive gesture"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J074DFX0000396FKBWMCHWZV",
+      "name": "nagPedro",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J074DFX0000396FKBWMCHWZV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J074DFX0000396FKBWMCHWZV.png",
+      "description": "Man seated with both hands raised",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": []
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GGM7HXPR000F979ZZQY09Y6C",
+      "name": "lulw",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GGM7HXPR000F979ZZQY09Y6C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GGM7HXPR000F979ZZQY09Y6C.png",
+      "description": "Older man writing at a meeting table",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "Photo-based reaction image"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GZ5ST63R000C8WQAWBHRPKFK",
+      "name": "CrashLUL",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GZ5ST63R000C8WQAWBHRPKFK/4x.webp",
+      "representative": "cache/representatives/7tv_01GZ5ST63R000C8WQAWBHRPKFK.png",
+      "description": "Red creature with an enormous open mouth",
+      "visual_family": "classic reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "Exaggerated screaming expression"
+      ]
+    }
+  ]
+}

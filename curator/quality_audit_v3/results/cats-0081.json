@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Text meme character",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 2,
+      "subject": "Surprised cat with brain",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Cat with broad muzzle",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 4,
+      "subject": "Pixel art cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "Green cartoon cat creature",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 6,
+      "subject": "Wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Pink cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Crying gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Black cat loaf",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Blushing cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Rainbow wizard cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Cat beside watermelon",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Fluffy gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cat in bear hood",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Black and white cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "Pixelated animal close-up",
+      "category": "uncertain",
+      "confidence": 0.41
+    },
+    {
+      "code": 20,
+      "subject": "Cat with cigarette",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Wizard cat with lightning",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Yawning white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Tabby cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cropped yellow cat face",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 25,
+      "subject": "Raccoon in circular frame",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "Cartoon cat and glass",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 27,
+      "subject": "Close-up white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Cat in costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "White cat portrait",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Distorted cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "Pink cartoon creature",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 33,
+      "subject": "Black and white cat with caption",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Pixel art cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "Surprised cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Cat wearing Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6066,
+    "input_tokens_details": {
+      "cache_write_tokens": 6063,
+      "cached_tokens": 0
+    },
+    "output_tokens": 967,
+    "output_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "total_tokens": 7033
+  },
+  "estimatedCost": 0.0010900999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b8af08f612c336f016abef350af7887d280cf12e9c60dff2a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

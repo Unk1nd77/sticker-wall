@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe in Belgian hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pirate Pepe flag",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Small Pepe with arrows",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Pepe poker player",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Bearded Pepe portrait",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe in cowboy hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Sick Pepe with thermometer",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Masked anime character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "Pepe in cowboy hat",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Green cartoon frog face",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 12,
+      "subject": "Pepe reading paper",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Blurry frog in sunglasses",
+      "category": "pepe",
+      "confidence": 0.75
+    },
+    {
+      "code": 14,
+      "subject": "Pepe sticking out tongue",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "Stretched Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Flag-faced cartoon character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "Pepe in yellow raincoat",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 19,
+      "subject": "Pepe with plus sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Distorted grinning Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Green hand holding lighter",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 22,
+      "subject": "Blushing Pepe in bucket",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 23,
+      "subject": "Pepe with rope",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Bread-shaped Pepe face",
+      "category": "pepe",
+      "confidence": 0.93
+    },
+    {
+      "code": 25,
+      "subject": "Pepe pizza chef",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Simple green cartoon figure",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 27,
+      "subject": "Pepe holding crystal",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Pepe holding cross",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Pepe with umbrella",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe in turkey costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Pepe firing beams",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Pepe wearing VR headset",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 33,
+      "subject": "Cartoon mouse character",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 34,
+      "subject": "Pepe in brown robe",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 35,
+      "subject": "Pepe riding quad bike",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Open-mouthed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6328,
+    "input_tokens_details": {
+      "cache_write_tokens": 6325,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1275,
+    "output_tokens_details": {
+      "reasoning_tokens": 455
+    },
+    "total_tokens": 7603
+  },
+  "estimatedCost": 0.0012703000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04070520104036fe016abef8f3706c87d28e2f545e03dda033",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

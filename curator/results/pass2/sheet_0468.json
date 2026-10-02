@@ -1,0 +1,329 @@
+{
+  "sheet_id": "sheet_0468",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H64734V00009MJF5Y97DFSD1",
+      "name": "dobeg",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H64734V00009MJF5Y97DFSD1/4x.webp",
+      "representative": "cache/representatives/7tv_01H64734V00009MJF5Y97DFSD1.png",
+      "description": "Dimly lit person holding a bright flame",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KH3X87QS5J49D9VCNVH651BW",
+      "name": "Shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KH3X87QS5J49D9VCNVH651BW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KH3X87QS5J49D9VCNVH651BW.png",
+      "description": "Wide-eyed mustached man staring at camera",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "reaction face"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K6X61KTQQNK2H6F2NAQEAVDC",
+      "name": "stolec",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K6X61KTQQNK2H6F2NAQEAVDC/4x.webp",
+      "representative": "cache/representatives/7tv_01K6X61KTQQNK2H6F2NAQEAVDC.png",
+      "description": "Squinting cat beneath a short caption",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "captioned cat"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KHFRJJH8Z92NGGAFDFNQYYM5",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KHFRJJH8Z92NGGAFDFNQYYM5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KHFRJJH8Z92NGGAFDFNQYYM5.png",
+      "description": "Close-up dog with tongue hanging out",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "expressive dog"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JGMHJ6QD6HQF334FFX8W8SB0",
+      "name": "VENOM",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JGMHJ6QD6HQF334FFX8W8SB0/4x.webp",
+      "representative": "cache/representatives/7tv_01JGMHJ6QD6HQF334FFX8W8SB0.png",
+      "description": "Close-up of gray rendered character's lower body",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.68,
+      "flags": [
+        "unclear subject"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01KRWC59GCBKVP563ZR2303TGR",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KRWC59GCBKVP563ZR2303TGR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KRWC59GCBKVP563ZR2303TGR.png",
+      "description": "Two people in a dim party photo",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "unrelated photo"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01K1Q94VFGVBE5TVES9HB77N0Y",
+      "name": "MCTWERK",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K1Q94VFGVBE5TVES9HB77N0Y/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K1Q94VFGVBE5TVES9HB77N0Y.png",
+      "description": "Cropped black outfit with red trim",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.89,
+      "flags": [
+        "partial subject"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01J4QWKM580008DAM5HZ50H5ZM",
+      "name": "ICastDaddySpringtrap",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J4QWKM580008DAM5HZ50H5ZM/4x.webp",
+      "representative": "cache/representatives/7tv_01J4QWKM580008DAM5HZ50H5ZM.png",
+      "description": "Wizard-hatted cartoon character beside seated game mascot",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "character composite"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01HCC9MKW0000DSG2AQ3KBW6XW",
+      "name": "doge",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HCC9MKW0000DSG2AQ3KBW6XW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HCC9MKW0000DSG2AQ3KBW6XW.png",
+      "description": "Helmeted figure in a dark outdoor scene",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.51,
+      "flags": [
+        "possible game reaction image"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HJ56ZXZR000BYEJVE2JB1CPV",
+      "name": "BigDog",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HJ56ZXZR000BYEJVE2JB1CPV/4x.webp",
+      "representative": "cache/representatives/7tv_01HJ56ZXZR000BYEJVE2JB1CPV.png",
+      "description": "Golfer gesturing toward camera with caption",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "captioned reaction image"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FX0QHRX0000ASC1GQNZR3MKV",
+      "name": "rimochOPPA",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FX0QHRX0000ASC1GQNZR3MKV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FX0QHRX0000ASC1GQNZR3MKV.png",
+      "description": "Seated person bending forward over a desk",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G7SFBCC8000AZHM5CT7YNS22",
+      "name": "DistinguishedCat",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G7SFBCC8000AZHM5CT7YNS22/4x.webp",
+      "representative": "cache/representatives/7tv_01G7SFBCC8000AZHM5CT7YNS22.png",
+      "description": "Wide-eyed cat in tuxedo raising a glass",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "edited cat"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01H43CR9SG0009J22KZ7X6E8Z1",
+      "name": "Dog",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H43CR9SG0009J22KZ7X6E8Z1/4x.webp",
+      "representative": "cache/representatives/7tv_01H43CR9SG0009J22KZ7X6E8Z1.png",
+      "description": "Blurry small dog looking toward camera",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.59,
+      "flags": [
+        "ordinary dog photo",
+        "possible reaction image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GJF4M94G000BVJGY34G8C13M",
+      "name": "Awoo",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GJF4M94G000BVJGY34G8C13M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJF4M94G000BVJGY34G8C13M.png",
+      "description": "Laughing anime character wearing a yellow helmet",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GE7DKH900002G1FA1JB1A435",
+      "name": "sup",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GE7DKH900002G1FA1JB1A435/4x.webp",
+      "representative": "cache/representatives/7tv_01GE7DKH900002G1FA1JB1A435.png",
+      "description": "Round-faced dog staring directly into camera",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "flags": [
+        "dog reaction face"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FX9DWBMR00019X49G26ZBWCZ",
+      "name": "justDOIT",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FX9DWBMR00019X49G26ZBWCZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FX9DWBMR00019X49G26ZBWCZ.png",
+      "description": "Small cutout of a standing man",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "human meme cutout"
+      ]
+    }
+  ]
+}

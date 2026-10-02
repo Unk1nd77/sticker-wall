@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "bearded man in dark hat",
+      "category": "wojak",
+      "confidence": 0.83
+    },
+    {
+      "code": 2,
+      "subject": "man kissing a hand",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 3,
+      "subject": "yellow-haired cartoon profile",
+      "category": "wojak",
+      "confidence": 0.72
+    },
+    {
+      "code": 4,
+      "subject": "bearded man in water",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "smiling bearded man",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 6,
+      "subject": "distorted man in blue shirt",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 7,
+      "subject": "glasses-wearing frog face",
+      "category": "pepe",
+      "confidence": 0.79
+    },
+    {
+      "code": 8,
+      "subject": "animated woman on screen",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 9,
+      "subject": "man in dim room",
+      "category": "wojak",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "smiling muscular man",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 11,
+      "subject": "bald man with glasses",
+      "category": "wojak",
+      "confidence": 0.86
+    },
+    {
+      "code": 12,
+      "subject": "crying man in sunglasses",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 13,
+      "subject": "pixelated pale face",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "three stylized animal faces",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 15,
+      "subject": "man in patterned beanie",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 16,
+      "subject": "blue-tinted bald face",
+      "category": "wojak",
+      "confidence": 0.85
+    },
+    {
+      "code": 17,
+      "subject": "devil-costumed cartoon figure",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 18,
+      "subject": "simple line-drawn figure",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 19,
+      "subject": "bearded man with pink wig",
+      "category": "wojak",
+      "confidence": 0.87
+    },
+    {
+      "code": 20,
+      "subject": "smoking man in beanie",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 21,
+      "subject": "expressionless bald face",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 22,
+      "subject": "pink-haired anime woman",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 23,
+      "subject": "bearded man saying yes",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 24,
+      "subject": "smug bald man with glasses",
+      "category": "wojak",
+      "confidence": 0.87
+    },
+    {
+      "code": 25,
+      "subject": "screaming woman and bearded man",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "smiling muscular man",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "two-tone face with smirk",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "pixelated muscular character",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 29,
+      "subject": "black silhouetted figure",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 30,
+      "subject": "distressed anime character",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 31,
+      "subject": "shouting man in headwrap",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 32,
+      "subject": "stylized face with long hair",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 33,
+      "subject": "pixelated dark creature",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 34,
+      "subject": "cartoon dog in helmet",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 35,
+      "subject": "smoking man in black beanie",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "muscular man with headphones",
+      "category": "classic",
+      "confidence": 0.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 6253,
+    "input_tokens_details": {
+      "cache_write_tokens": 6250,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1226,
+    "output_tokens_details": {
+      "reasoning_tokens": 393
+    },
+    "total_tokens": 7479
+  },
+  "estimatedCost": 0.0012383000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09b41779fdefd800016abef984d82087d2beab8ac0158c5476",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary portrait without a recognizable meme template or humorous edit."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable El Risitas laughing reaction image."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Unusual face-on-cartoon composite; meme context is unclear."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Recognizable El Risitas meme character with a humorous pose."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime-style character sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary selfie with a novelty filter, not a recognizable meme."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Blurry ordinary outdoor footage without a clear meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary smiling portrait without a recognizable meme context."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Recognizable exaggerated shocked reaction image."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary selfie of a laughing person."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary photo without a clear meme composition."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Humorous face-and-clapping-hands reaction composite."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Cartoon character in a deliberately comic action pose."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable cartoon character reaction sticker."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Channel-specific streamer reaction rather than a broad meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "El Risitas reaction image paired with a question mark."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Clear facepalm reaction composition."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary interview screenshot without a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "El Risitas laughing reaction with a thumbs-up."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Humorous elderly-face edit with conspicuous added features."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Unedited cutout portrait without a recognizable meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable El Risitas meme character close-up."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4560,
+    "input_tokens_details": {
+      "cache_write_tokens": 4557,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1264,
+    "output_tokens_details": {
+      "reasoning_tokens": 574
+    },
+    "total_tokens": 5824
+  },
+  "cost": 0.001201925
+}

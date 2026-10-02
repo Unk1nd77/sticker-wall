@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pixel cat with rainbow trail",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Close-up pale cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "Cat crouching under furniture",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 4,
+      "subject": "Pixelated white ghost",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 5,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Kitten in costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Cat with glowing red eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Kitten among pink blossoms",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Cats lounging together",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Anime girl with cat ears",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 13,
+      "subject": "Brown animal facing forward",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 14,
+      "subject": "Cat beside plush shark",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Small fluffy kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Cat beside raised finger",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cartoon cat with speech bubble",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "Close-up gray tabby cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Small bulldog beside buttons",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 20,
+      "subject": "Close-up white and orange cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "Cat wearing a collar",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Blurry small animal",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 23,
+      "subject": "Animal in a nightcap",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 24,
+      "subject": "Stylized yellow animal face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 25,
+      "subject": "Round tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "Brown animal with pointed ears",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 27,
+      "subject": "Simple white animal drawing",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 28,
+      "subject": "Blurry blue animal close-up",
+      "category": "uncertain",
+      "confidence": 0.3
+    },
+    {
+      "code": 29,
+      "subject": "Surprised close-up cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Cat skidding across floor",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "Pale cat beside blue object",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "Animal face in circular frame",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 33,
+      "subject": "Cat with red lettering",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Cat edited as anime character",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 35,
+      "subject": "Close-up orange and white kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Waving cartoon cat",
+      "category": "cats",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6240,
+    "input_tokens_details": {
+      "cache_write_tokens": 6237,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1038,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 7278
+  },
+  "estimatedCost": 0.001143,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fd9ec14f6ae01e0016abef365da3087d28691abbd5424d7a5",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

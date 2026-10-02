@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "anime boy in profile",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "person riding bicycle",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 3,
+      "subject": "man beside computer and food",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 4,
+      "subject": "red costumed character in hardhat",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "dinosaur with man's face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 6,
+      "subject": "anime girl wearing headphones",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "man outdoors with serious expression",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 8,
+      "subject": "bearded man with wide eyes",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 9,
+      "subject": "woman making a subtle expression",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 10,
+      "subject": "blue-painted face laughing",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 11,
+      "subject": "two men kissing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "man with dog body",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "man screaming in chair",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 14,
+      "subject": "split composite of two faces",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 15,
+      "subject": "man yelling with eyes shut",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "man's head in toilet",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "seal peeking from water",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 18,
+      "subject": "person dancing among Minion decorations",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 19,
+      "subject": "woman smiling at camera",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 20,
+      "subject": "two men seated together",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 21,
+      "subject": "anime woman with text overlay",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "man's surprised open-mouth face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 23,
+      "subject": "smiling man's face cutout",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 24,
+      "subject": "cartoon raccoon face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 25,
+      "subject": "man kissing small yellow object",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 26,
+      "subject": "smiling game character",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 27,
+      "subject": "streamer grimacing at microphone",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 28,
+      "subject": "text on plain background",
+      "category": "not_meme",
+      "confidence": 0.87
+    },
+    {
+      "code": 29,
+      "subject": "person opening mouth toward object",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 30,
+      "subject": "hands clinking beer mugs",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 31,
+      "subject": "cartoon yellow face with tongue out",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 32,
+      "subject": "yellow character behind bars",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 33,
+      "subject": "cartoon Sonic face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "distorted smiling man's face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 35,
+      "subject": "map with Chad lettering",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 36,
+      "subject": "man asleep in a seat",
+      "category": "uncertain",
+      "confidence": 0.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 6209,
+    "input_tokens_details": {
+      "cache_write_tokens": 6206,
+      "cached_tokens": 0
+    },
+    "output_tokens": 809,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7018
+  },
+  "estimatedCost": 0.0010254,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0caf3d24f5e4deb7016abeefd9c3a087d2b35780cbfd9afcb7",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

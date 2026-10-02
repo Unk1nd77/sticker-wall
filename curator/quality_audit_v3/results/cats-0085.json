@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blue bow-wearing cartoon creature",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 2,
+      "subject": "sleepy flat-faced cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "blurry pug dog",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "wide-eyed gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "cross-eyed Siamese cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "suited cat eating snack",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "cat sitting in cup",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "orange blob in carrot hat",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 9,
+      "subject": "upright white-and-brown cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "wide-eyed fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "reclining tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "close-up wide-eyed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "laughing tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "wide-eyed black-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "fluffy white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "tabby cat giving thumbs-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "screaming cat pointing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "gray cat beside arm",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "screaming cat pointing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "deadpan orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "open-mouthed fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "smiling cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "yawning white cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "pouting fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "blank-faced white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "upright orange-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "laughing gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "cat with drawn hairstyle",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "white cat with overlaid text",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "reclining fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "cat dressed as witch",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "cat licking paw",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "sleepy orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "close-up tabby kitten",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 5939,
+    "input_tokens_details": {
+      "cache_write_tokens": 5936,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1037,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 6976
+  },
+  "estimatedCost": 0.0011124000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0cf3b84bad430c1d016abef35a83d487d2a18f38f94e97c510",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait with headphones."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam reaction, not a meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary smiling webcam shot."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Humorous brain-exposed head edit with exaggerated expression."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer wearing a mask and headphones; no clear meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer posing for webcam, not a recognizable meme."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Comedic anime-character composite with a real face."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Cropped real-person portrait without a clear meme context."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer webcam reaction, not a recognized reaction template."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary esports celebration photo."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive cute cartoon reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam expression."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer posing in costume, not a clear meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Person presenting a bottle; no recognizable meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary photo of a person looking aside."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer in clown makeup, without a clear meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Distinctive expressive cartoon character sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Person holding a drink; no clear meme edit or template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam frame, not a recognizable meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam reaction, not a universal meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4343,
+    "input_tokens_details": {
+      "cache_write_tokens": 4340,
+      "cached_tokens": 0
+    },
+    "output_tokens": 948,
+    "output_tokens_details": {
+      "reasoning_tokens": 268
+    },
+    "total_tokens": 5291
+  },
+  "cost": 0.0010168
+}

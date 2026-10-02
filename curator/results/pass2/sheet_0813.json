@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0813",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2960,
+    "output_tokens_details": {
+      "reasoning_tokens": 1932
+    },
+    "total_tokens": 5035
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HV5GVM400004P2K5H6V0TEV7",
+      "name": "boomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HV5GVM400004P2K5H6V0TEV7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HV5GVM400004P2K5H6V0TEV7.png",
+      "description": "Small cutout of a person in an odd pose",
+      "visual_family": "unrelated human image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GWBWBX7G00009ETQQ96VATXH",
+      "name": "GIGACHAR",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GWBWBX7G00009ETQQ96VATXH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GWBWBX7G00009ETQQ96VATXH.png",
+      "description": "Smiling gray cartoon character face",
+      "visual_family": "cartoon character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HNAMH2PG0008W39XZBE64NEE",
+      "name": "GIGAHOWARD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HNAMH2PG0008W39XZBE64NEE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HNAMH2PG0008W39XZBE64NEE.png",
+      "description": "Muscular cat edited in grayscale",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "cat meme"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HY96V9XR0001WWQ8ZKWKM908",
+      "name": "clueless",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HY96V9XR0001WWQ8ZKWKM908/4x.webp",
+      "representative": "cache/representatives/7tv_01HY96V9XR0001WWQ8ZKWKM908.png",
+      "description": "Classic exaggerated rage-comic face",
+      "visual_family": "troll",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "troll",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "rage-comic face"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01K6NE36NZKT1XRZ0K7RYJ1754",
+      "name": "glorpBoomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K6NE36NZKT1XRZ0K7RYJ1754/4x.webp",
+      "representative": "cache/representatives/7tv_01K6NE36NZKT1XRZ0K7RYJ1754.png",
+      "description": "Green cat with alien-like antennae",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "cat edit"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01K7PJ24QAD198SNP2H33ACYGW",
+      "name": "BRAINROT",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K7PJ24QAD198SNP2H33ACYGW/4x.webp",
+      "representative": "cache/representatives/7tv_01K7PJ24QAD198SNP2H33ACYGW.png",
+      "description": "Woman smiling and making hand signs",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01H4JZARRG000DCS41MMNNZCSV",
+      "name": "Brain-Lag-Mio112",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H4JZARRG000DCS41MMNNZCSV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H4JZARRG000DCS41MMNNZCSV.png",
+      "description": "Blushing chibi character in cat-themed hood",
+      "visual_family": "anime-style emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FCTC8SX0000AFCATET7NGRA7",
+      "name": "vojakos",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FCTC8SX0000AFCATET7NGRA7/4x.webp",
+      "representative": "cache/representatives/7tv_01FCTC8SX0000AFCATET7NGRA7.png",
+      "description": "Blurry portrait of a person wearing a helmet",
+      "visual_family": "unrelated human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FNJ6S2WR000FZADBM40VPYEA",
+      "name": "BopMeru",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FNJ6S2WR000FZADBM40VPYEA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FNJ6S2WR000FZADBM40VPYEA.png",
+      "description": "Shocked anime-style face",
+      "visual_family": "anime reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H0AZA4ZR0009MA8AR7W7YP2N",
+      "name": "MGIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H0AZA4ZR0009MA8AR7W7YP2N/4x.webp",
+      "representative": "cache/representatives/7tv_01H0AZA4ZR0009MA8AR7W7YP2N.png",
+      "description": "Smiling man wearing a red fez",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FTC19R10000C2JH1E2C63AX3",
+      "name": "gigacat",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTC19R10000C2JH1E2C63AX3/4x.webp",
+      "representative": "cache/representatives/7tv_01FTC19R10000C2JH1E2C63AX3.png",
+      "description": "Heavily distorted stretched cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "cat meme"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G1EVAEW00004HRYQV6CK14Q4",
+      "name": "boom1",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G1EVAEW00004HRYQV6CK14Q4/4x.webp",
+      "representative": "cache/representatives/7tv_01G1EVAEW00004HRYQV6CK14Q4.png",
+      "description": "Purple three-dimensional BO lettering",
+      "visual_family": "text graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.74,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01G78J4G9000000KEMXPDMQTPQ",
+      "name": "MarceCHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G78J4G9000000KEMXPDMQTPQ/4x.webp",
+      "representative": "cache/representatives/7tv_01G78J4G9000000KEMXPDMQTPQ.png",
+      "description": "Muscular red-haired anime character",
+      "visual_family": "unrelated anime artwork",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01H9HAP0H80009YA933BGJ9H81",
+      "name": "forsenHypercoomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H9HAP0H80009YA933BGJ9H81/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H9HAP0H80009YA933BGJ9H81.png",
+      "description": "Dark figure with glowing red eyes",
+      "visual_family": "edited reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not visibly wojak"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FH7TA00G0005GJFNYMPTPCRY",
+      "name": "DoomerGirl",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FH7TA00G0005GJFNYMPTPCRY/4x.webp",
+      "representative": "cache/representatives/7tv_01FH7TA00G0005GJFNYMPTPCRY.png",
+      "description": "Melancholy pale woman with dark hair",
+      "visual_family": "wojak-style doomer girl",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "doomer-girl style"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GTGQXVT0000DY5BPCJX9E29G",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GTGQXVT0000DY5BPCJX9E29G/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GTGQXVT0000DY5BPCJX9E29G.png",
+      "description": "Anime girl standing in a beam of light",
+      "visual_family": "unrelated anime screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    }
+  ]
+}

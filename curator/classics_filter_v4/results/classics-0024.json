@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Humorous muscular-man edit with an exaggerated meme-like composition."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Unedited photo of a person eating; no clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Unedited broadcast reaction, not a recognizable meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Ordinary portrait without a clear meme context."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer webcam image with a festive hat."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable humorous “ban me” speech-bubble sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous POGGERS caption edit of an exaggerated reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Expressive anime character sticker with a playful pose."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Humorous sunglasses edit of verified reference meme."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary photo of two people smiling together."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime crying reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable shocked Joey reaction image."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unedited cutout portrait without a recognizable meme expression."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary photo of two people embracing."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Cropped portrait without a clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary person portrait, likely webcam imagery."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction face."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unedited live-action yelling shot without clear meme context."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Blurry streamer webcam cutout."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Channel ban notification screenshot."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Unedited television image, not a clear meme composition."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unedited promotional-looking portrait without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4170,
+    "input_tokens_details": {
+      "cache_write_tokens": 4167,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1189,
+    "output_tokens_details": {
+      "reasoning_tokens": 505
+    },
+    "total_tokens": 5359
+  },
+  "cost": 0.001115675
+}

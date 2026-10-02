@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Cat beside rising chart",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "Kitten shushing",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Masked animal face",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 5,
+      "subject": "Wide-eyed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Cat giving thumbs up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Close-up kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Cats lounging together",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "Fluffy kitten sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Cat with prayer hands",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Pink creature with outstretched limbs",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 12,
+      "subject": "Upside-down fluffy cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Dark furry animal face",
+      "category": "uncertain",
+      "confidence": 0.56
+    },
+    {
+      "code": 14,
+      "subject": "Cat with glowing red eyes",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Winking cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Kitten in a bath",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Cat on game controller",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Tiny kitten being held",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "Cat beside fist emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Sleeping cat with plush toy",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "Cat standing on food",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Kitten with drawn eyebrows",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Tiny cartoon cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "Grinning animal with pointing hand",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 25,
+      "subject": "Close-up squinting cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Pixelated dinosaur",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Piglet with caption",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 28,
+      "subject": "Cat with fiery hair",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "Cat in orange costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Kitten on striped bedding",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "Dancing cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Two affectionate cartoon cats",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Cat in a pudding dish",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Blue cartoon creature",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 35,
+      "subject": "Cat face with shrugging hands",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 36,
+      "subject": "Small fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6168,
+    "input_tokens_details": {
+      "cache_write_tokens": 6165,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1081,
+    "output_tokens_details": {
+      "reasoning_tokens": 296
+    },
+    "total_tokens": 7249
+  },
+  "estimatedCost": 0.0011573000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a00c0c778888031016abef37955a087d2b7e06f2ce13fc4c4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

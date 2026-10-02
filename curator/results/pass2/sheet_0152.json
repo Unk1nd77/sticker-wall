@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0152",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2768,
+    "output_tokens_details": {
+      "reasoning_tokens": 1773
+    },
+    "total_tokens": 4842
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01G05Q18Y80002CSRM1J6EVMQN",
+      "name": "nyah",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G05Q18Y80002CSRM1J6EVMQN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G05Q18Y80002CSRM1J6EVMQN.png",
+      "description": "Anime woman in black outfit posing",
+      "visual_family": "generic anime art",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme or reaction context"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HB1DTDP0000CK4GBCA21FD7C",
+      "name": "xddbusiness",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HB1DTDP0000CK4GBCA21FD7C/4x.webp",
+      "representative": "cache/representatives/7tv_01HB1DTDP0000CK4GBCA21FD7C.png",
+      "description": "Frog-headed businessman with briefcase",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "recognizable Pepe-style frog"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GZ92F62R000BEPXF74J09831",
+      "name": "BottomG",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GZ92F62R000BEPXF74J09831/4x.webp",
+      "representative": "cache/representatives/7tv_01GZ92F62R000BEPXF74J09831.png",
+      "description": "Close-up selfie of bearded man",
+      "visual_family": "unrelated photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GAS4504R000FA9TTX5XH4ME9",
+      "name": "PerroWaton",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GAS4504R000FA9TTX5XH4ME9/4x.webp",
+      "representative": "cache/representatives/7tv_01GAS4504R000FA9TTX5XH4ME9.png",
+      "description": "Blurry animal in a tracksuit",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "animal meme sticker"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01H5XVYY080009MJF5Y97DEJ8C",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H5XVYY080009MJF5Y97DEJ8C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H5XVYY080009MJF5Y97DEJ8C.png",
+      "description": "Low-resolution photo of light-colored dog",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear dog-meme treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01G2AD04RG000F57GFZ0G1QMJR",
+      "name": "LETSAGO",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G2AD04RG000F57GFZ0G1QMJR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G2AD04RG000F57GFZ0G1QMJR.png",
+      "description": "Exaggerated comic face with huge teeth",
+      "visual_family": "troll",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "troll",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.89,
+      "flags": [
+        "rage-comic style"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HXZZSCAG000D003F0JJ2Z9GE",
+      "name": "Kappa",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HXZZSCAG000D003F0JJ2Z9GE/4x.webp",
+      "representative": "cache/representatives/7tv_01HXZZSCAG000D003F0JJ2Z9GE.png",
+      "description": "Gold animal face with human features",
+      "visual_family": "ambiguous animal emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "animal type and meme reference unclear"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HDVZ3XQ000026GMQ12QT7DMY",
+      "name": "ABOBApog",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HDVZ3XQ000026GMQ12QT7DMY/4x.webp",
+      "representative": "cache/representatives/7tv_01HDVZ3XQ000026GMQ12QT7DMY.png",
+      "description": "Frog wearing a dark suit",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable Pepe-style frog"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FJC6SNGG000FZHS49NWQRTW2",
+      "name": "omegaKEK",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FJC6SNGG000FZHS49NWQRTW2/4x.webp",
+      "representative": "cache/representatives/7tv_01FJC6SNGG000FZHS49NWQRTW2.png",
+      "description": "Flattened, distorted animal face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "distorted cat-like emote"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FSGH438000038GDBZ91HSE45",
+      "name": "NyaNya",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FSGH438000038GDBZ91HSE45/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FSGH438000038GDBZ91HSE45.png",
+      "description": "Smiling anime cat-eared girl",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "cat-eared character emote"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01F7C3GX180001B9CZXYZ1DC90",
+      "name": "Krappa",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01F7C3GX180001B9CZXYZ1DC90/4x.webp",
+      "representative": "cache/representatives/7tv_01F7C3GX180001B9CZXYZ1DC90.png",
+      "description": "Monochrome hand-drawn face",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "Wojak-style drawing"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HG13CA58000DHPKFNKZQAJCS",
+      "name": "AWESOME",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HG13CA58000DHPKFNKZQAJCS/4x.webp",
+      "representative": "cache/representatives/7tv_01HG13CA58000DHPKFNKZQAJCS.png",
+      "description": "Yellow cartoon face with surprised expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "reaction-style emote"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01HP969N2G00019S1VK97Z2Z70",
+      "name": "KratosHappy",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HP969N2G00019S1VK97Z2Z70/4x.webp",
+      "representative": "cache/representatives/7tv_01HP969N2G00019S1VK97Z2Z70.png",
+      "description": "Bearded game character grinning",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "recognizable reaction image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GNWK0TBG000EEE94S665M57B",
+      "name": "Kappacas",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GNWK0TBG000EEE94S665M57B/4x.webp",
+      "representative": "cache/representatives/7tv_01GNWK0TBG000EEE94S665M57B.png",
+      "description": "Young man making an intense expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "reaction-photo meme"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01HDKTGX2R0008G4X3BRAYC903",
+      "name": "Ryan",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HDKTGX2R0008G4X3BRAYC903/4x.webp",
+      "representative": "cache/representatives/7tv_01HDKTGX2R0008G4X3BRAYC903.png",
+      "description": "Chat message reading “yeah I'm french”",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "chat-style joke"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FHZGFVWR000ES8S5GWFKBERT",
+      "name": "KEIKW",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FHZGFVWR000ES8S5GWFKBERT/4x.webp",
+      "representative": "cache/representatives/7tv_01FHZGFVWR000ES8S5GWFKBERT.png",
+      "description": "Purple-haired anime girl with subdued expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.63,
+      "flags": [
+        "anime reaction emote"
+      ]
+    }
+  ]
+}

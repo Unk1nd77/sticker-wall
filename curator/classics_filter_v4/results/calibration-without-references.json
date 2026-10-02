@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Headset-wearing person; no recognizable broad meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary person covering their face; no clear meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer-like portrait without a recognizable meme context."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary close-up portrait with no clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat interface screenshot, not a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame, not a broad meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam portrait with no clear meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "TV interview screenshot without a self-contained meme."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary portrait cutout, not a recognizable meme."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Laughing portrait without a clearly recognizable meme template."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Recognizable El Risitas laughing reaction image."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable El Risitas laughing reaction image."
+    }
+  ],
+  "usage": {
+    "input_tokens": 2164,
+    "input_tokens_details": {
+      "cache_write_tokens": 2161,
+      "cached_tokens": 0
+    },
+    "output_tokens": 673,
+    "output_tokens_details": {
+      "reasoning_tokens": 310
+    },
+    "total_tokens": 2837
+  },
+  "cost": 0.0006069249999999999
+}

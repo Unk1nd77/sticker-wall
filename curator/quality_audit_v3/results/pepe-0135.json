@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe in pink costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe in black hat",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 3,
+      "subject": "Pepe sitting on toilet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe with pencil and goggles",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Santa Pepe grinning",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe wearing letter cap",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "Pepe beneath striped flag",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Flattened Pepe on toilet",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Pepe holding name sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Pepe wearing round glasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pepe sitting in chair",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Pepe raising arms",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Green cartoon figure in space",
+      "category": "pepe",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "Pepe holding yellow flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe in animal hood",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Sad Pepe close-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Angry Pepe close-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Pepe sitting in blue outfit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Pepe holding steaming mug",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Pepe holding game controller",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pepe with dramatic hair",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Pepe sitting with cigarette",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "Blushing Pepe posing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe holding name sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Green Pepe with trunk",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 26,
+      "subject": "Pepe conducting orchestra",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe wearing sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Pepe wearing headset",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Praying Pepe figures",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Pepe wearing cowboy hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Muscular Pepe in briefs",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Pepe under umbrella",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Glitched Pepe face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 35,
+      "subject": "Pepe with curly hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Blue Pepe close-up",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6353,
+    "input_tokens_details": {
+      "cache_write_tokens": 6350,
+      "cached_tokens": 0
+    },
+    "output_tokens": 930,
+    "output_tokens_details": {
+      "reasoning_tokens": 95
+    },
+    "total_tokens": 7283
+  },
+  "estimatedCost": 0.0011003000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f89caec4638ba9f016abef933012087d28472b70dd76264be",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

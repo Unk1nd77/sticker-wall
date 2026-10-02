@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe behind bars",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe holding a flower",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Worried Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe with toy lightsabers",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Costumed Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Pepe with closed eyes",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 7,
+      "subject": "Pirate Pepe with eyepatch",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 8,
+      "subject": "Pepe face close-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Winking Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Muscular green cartoon blob",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 11,
+      "subject": "Pepe waving",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Pepe-headed kangaroo",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "Red horned cartoon face",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 14,
+      "subject": "Headphone-wearing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe celebrating money",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Pepe with a flag",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Blurry smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "Pepe in winter clothing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Pepe figures around a fire",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 21,
+      "subject": "Pepe under a high heel",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Pepe hiding behind a book",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Pepe aiming a rifle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Simple green frowning character",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 25,
+      "subject": "Pepe holding a straw",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Pepe in a Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Pepe in a bee costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe holding a cross",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Blurry distorted face",
+      "category": "uncertain",
+      "confidence": 0.36
+    },
+    {
+      "code": 30,
+      "subject": "Pepe in an American flag outfit",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Smiling Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Pepe in falling snow",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "Blurry crying green character",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 34,
+      "subject": "Sad character on a swing",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 35,
+      "subject": "Standing Pepe figure",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Pepe seated in a chair",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6427,
+    "input_tokens_details": {
+      "cache_write_tokens": 6424,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1090,
+    "output_tokens_details": {
+      "reasoning_tokens": 248
+    },
+    "total_tokens": 7517
+  },
+  "estimatedCost": 0.0011877,
+  "model": "gpt-6-luna",
+  "responseId": "resp_064ab135269fd605016abef880d78c87d2b70d825c31d2fefa",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

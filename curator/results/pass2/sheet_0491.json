@@ -1,0 +1,336 @@
+{
+  "sheet_id": "sheet_0491",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2565,
+    "output_tokens_details": {
+      "reasoning_tokens": 1552
+    },
+    "total_tokens": 4640
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01J3VACK10000DF3H93GN6FNAH",
+      "name": "Swolle5JAMMIN",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J3VACK10000DF3H93GN6FNAH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J3VACK10000DF3H93GN6FNAH.png",
+      "description": "Toad playing a small guitar",
+      "visual_family": "Mario video game character",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "recognizable_character"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JRGDATYXHNM7W07NGVXXB75V",
+      "name": "YouHaveNoRealFriendsAndYouWillDieAlone",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JRGDATYXHNM7W07NGVXXB75V/4x.webp",
+      "representative": "cache/representatives/7tv_01JRGDATYXHNM7W07NGVXXB75V.png",
+      "description": "Blurry close-up of a man's face",
+      "visual_family": "human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.61,
+      "flags": [
+        "low_resolution"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01M1ERB20VG6SEP6AZA9KEE1YR",
+      "name": "TambuWine",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M1ERB20VG6SEP6AZA9KEE1YR/4x.webp",
+      "representative": "cache/representatives/7tv_01M1ERB20VG6SEP6AZA9KEE1YR.png",
+      "description": "Cartoon rabbit holding a wine glass",
+      "visual_family": "cute animal illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "no_clear_meme_context"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FVQDVJV00001S38MZTEMBKBY",
+      "name": "ssibalSmash",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FVQDVJV00001S38MZTEMBKBY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FVQDVJV00001S38MZTEMBKBY.png",
+      "description": "Webcam portrait of a man wearing headphones",
+      "visual_family": "human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JT1PA7CNVSWWG757PTK9T54B",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JT1PA7CNVSWWG757PTK9T54B/4x.webp",
+      "representative": "cache/representatives/7tv_01JT1PA7CNVSWWG757PTK9T54B.png",
+      "description": "Dachshund sitting on a chair",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01KKZB9Z985469QVK8SPZSBQRC",
+      "name": "emo",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KKZB9Z985469QVK8SPZSBQRC/4x.webp",
+      "representative": "cache/representatives/7tv_01KKZB9Z985469QVK8SPZSBQRC.png",
+      "description": "Close-up dog wearing a dark shirt",
+      "visual_family": "dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": []
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GH6WMQNR000B2EFYDKFDDPYW",
+      "name": "pes",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GH6WMQNR000B2EFYDKFDDPYW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GH6WMQNR000B2EFYDKFDDPYW.png",
+      "description": "Heavily blurred animal face",
+      "visual_family": "possibly dog image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.42,
+      "flags": [
+        "very_blurry",
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GN2ZEM2G0009JT5QRKKCMW0H",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GN2ZEM2G0009JT5QRKKCMW0H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GN2ZEM2G0009JT5QRKKCMW0H.png",
+      "description": "Illustrated glass of whiskey",
+      "visual_family": "drink illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "unrelated_object"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GM989MY8000018EH920DMHB6",
+      "name": "Tobi",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GM989MY8000018EH920DMHB6/4x.webp",
+      "representative": "cache/representatives/7tv_01GM989MY8000018EH920DMHB6.png",
+      "description": "Expressive dog head cutout",
+      "visual_family": "dog reaction sticker",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": []
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GCMV6YX00002K9B2FDRY6XA6",
+      "name": "Dogre",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GCMV6YX00002K9B2FDRY6XA6/4x.webp",
+      "representative": "cache/representatives/7tv_01GCMV6YX00002K9B2FDRY6XA6.png",
+      "description": "Dark image of a reclining figure",
+      "visual_family": "unclear reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.39,
+      "flags": [
+        "subject_unclear",
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01G4P1D0YG000FQPNSY52VFGHB",
+      "name": "nikita2005",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G4P1D0YG000FQPNSY52VFGHB/4x.webp",
+      "representative": "cache/representatives/7tv_01G4P1D0YG000FQPNSY52VFGHB.png",
+      "description": "Close-up selfie of a young man",
+      "visual_family": "ordinary portrait photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.87,
+      "flags": [
+        "no_clear_meme_context"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01JVZP4Y7D6NQW2PPD3M8G1X1T",
+      "name": "dogHi",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JVZP4Y7D6NQW2PPD3M8G1X1T/4x.webp",
+      "representative": "cache/representatives/7tv_01JVZP4Y7D6NQW2PPD3M8G1X1T.png",
+      "description": "Puppy raising its paw outdoors",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J7MGNX4R000F98ZYBBPBH9A2",
+      "name": "washington",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J7MGNX4R000F98ZYBBPBH9A2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J7MGNX4R000F98ZYBBPBH9A2.png",
+      "description": "Small puppy being held in a hand",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.85,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GP4GGX8R000BJMDXKHDBYVGE",
+      "name": "CheersFuck",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GP4GGX8R000BJMDXKHDBYVGE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GP4GGX8R000BJMDXKHDBYVGE.png",
+      "description": "Hand holding a Pepsi can",
+      "visual_family": "product photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.96,
+      "flags": [
+        "unrelated_product"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01H1ARX7HG0004Y11NXW5E0CER",
+      "name": "WetDog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H1ARX7HG0004Y11NXW5E0CER/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H1ARX7HG0004Y11NXW5E0CER.png",
+      "description": "Dimly lit video game scene",
+      "visual_family": "video game screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no_clear_meme_context"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JYZA8QNDEQZ1HPER9QY7EK7K",
+      "name": "DoggoneTired",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JYZA8QNDEQZ1HPER9QY7EK7K/4x.webp",
+      "representative": "cache/representatives/7tv_01JYZA8QNDEQZ1HPER9QY7EK7K.png",
+      "description": "Puppy in a red collar looking upward",
+      "visual_family": "dog reaction sticker",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": []
+    }
+  ]
+}

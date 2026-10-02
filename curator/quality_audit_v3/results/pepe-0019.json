@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blurry green frog face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 2,
+      "subject": "Pepe giving a thumbs-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "sad Pepe with tears",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe holding a shoe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pepe in orange suit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "crying Pepe holding boombox",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "blushing Pepe in a hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pepe with megaphone",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "grinning Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Pepe with face paint",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Pepe under crossed-out sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Pepe holding a cross",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 13,
+      "subject": "unimpressed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Pepe beside letter F",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "back of Pepe's head",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 16,
+      "subject": "crying Pepe in a pit",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "bloodshot Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "hand holding an axe",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 19,
+      "subject": "Pepe wearing flag costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Pepe holding a gun",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Pepe sitting with a drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "flattened Pepe figure",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "Pepe holding a radish",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "cartoon creature in blue shirt",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 26,
+      "subject": "blue-backed green figure",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 27,
+      "subject": "green frog face",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "running crying Pepe",
+      "category": "pepe",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "distorted Pepe at keyboard",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 30,
+      "subject": "Pepe in helmet and goggles",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "blurry green frog face",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "frog peeking into scenery",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 33,
+      "subject": "Pepe in straw hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Pepe in Santa hat",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 35,
+      "subject": "crying Pepe hugging teddy bear",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "close-up Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6125,
+    "input_tokens_details": {
+      "cache_write_tokens": 6122,
+      "cached_tokens": 0
+    },
+    "output_tokens": 839,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6964
+  },
+  "estimatedCost": 0.001032,
+  "model": "gpt-6-luna",
+  "responseId": "resp_06804f8d88226bec016abef7dc3f4887d2b56d35f2e259ac3e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

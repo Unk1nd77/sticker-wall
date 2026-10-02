@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer reaction frame."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Dark dramatic footage, not a recognizable meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary television scene without a clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Tinted portrait alone is not a recognizable meme."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary close-up photo of a person."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer cutout reaction, not a broad meme template."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous edited celebrity reaction with caption and arrow."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary video-call screenshot."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable humorous reaction text sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comically distorted face-and-body sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Comically distorted face-and-body sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Recognizable face-off reaction image used as a meme."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Humorous face-on-body cutout edit."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited game screenshot without a self-contained meme."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary live-action portrait, not a recognizable meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam scene."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer screenshot without a clear meme edit."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Humorous variant of the verified laughing-man meme reference."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary cutout portrait without a clear joke."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous face composite in a cartoon hood."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4342,
+    "input_tokens_details": {
+      "cache_write_tokens": 4339,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1106,
+    "output_tokens_details": {
+      "reasoning_tokens": 444
+    },
+    "total_tokens": 5448
+  },
+  "cost": 0.001095675
+}

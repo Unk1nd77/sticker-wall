@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Small dog beside can",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Dog in dark suit",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Small dog on flag",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 4,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Dog beside beer bottle",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Blushing cartoon dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "Wide-eyed dog and doodle",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Angry-looking Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Close-up tan dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "Dog with tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Shiba Inu with gun",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Close-up brown dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Shiba Inu beside hand",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Human face on dog",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "Blushing cartoon Shiba",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Dachshund in sailor hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Blurred dog face",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "Dog in hoodie and headphones",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Dog with duck bill",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Dog with sideways glance",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Stretching Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Shiba Inu holding chin",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Dog wearing dark wig",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Small dog praying",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Close-up panting dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Puppy with pixel hand",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Shiba Inu with arms out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Shiba Inu with eyebrows",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Dog licking nose",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Small dog on floor",
+      "category": "doge",
+      "confidence": 0.82
+    },
+    {
+      "code": 31,
+      "subject": "Cartoon Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Black dog baring teeth",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "Shiba Inu in sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Dog wearing cowboy hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Close-up dog eye",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 36,
+      "subject": "Blurry standing dog",
+      "category": "doge",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6585,
+    "input_tokens_details": {
+      "cache_write_tokens": 6582,
+      "cached_tokens": 0
+    },
+    "output_tokens": 967,
+    "output_tokens_details": {
+      "reasoning_tokens": 136
+    },
+    "total_tokens": 7552
+  },
+  "estimatedCost": 0.001142,
+  "model": "gpt-6-luna",
+  "responseId": "resp_003f3a204b0d01b4016abef2043ed487d2abcefa81a6411299",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

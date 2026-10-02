@@ -1,0 +1,345 @@
+{
+  "sheet_id": "sheet_0048",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2445,
+    "output_tokens_details": {
+      "reasoning_tokens": 1466
+    },
+    "total_tokens": 4519
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FD0Z6PZ8000D7YZS1BVP43WX",
+      "name": "KISSAHOMIE",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FD0Z6PZ8000D7YZS1BVP43WX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FD0Z6PZ8000D7YZS1BVP43WX.png",
+      "description": "Two men leaning close in a reaction scene",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HSFVG10R000EC84JVSGF2XMX",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HSFVG10R000EC84JVSGF2XMX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HSFVG10R000EC84JVSGF2XMX.png",
+      "description": "Gray cat leaning over a person",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "cat_photo"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01KNA6KK04ZJY1KFYCWBK7V3QV",
+      "name": "Alarasi",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KNA6KK04ZJY1KFYCWBK7V3QV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KNA6KK04ZJY1KFYCWBK7V3QV.png",
+      "description": "Man patting his head in reaction",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HC9816N00003RS1AH84EPNFH",
+      "name": "glorpArrive",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HC9816N00003RS1AH84EPNFH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HC9816N00003RS1AH84EPNFH.png",
+      "description": "Blue galaxy and star field",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "space_image"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GWHX2ADR00009ETQQ96VBDC7",
+      "name": "kittywheelie",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GWHX2ADR00009ETQQ96VBDC7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GWHX2ADR00009ETQQ96VBDC7.png",
+      "description": "Small fluffy dog balancing on a toy",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "playful_dog"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01G72WN1D8000EFWPT7ER1KZS7",
+      "name": "JederDasSeine",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G72WN1D8000EFWPT7ER1KZS7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G72WN1D8000EFWPT7ER1KZS7.png",
+      "description": "Man making a comic selfie expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.61,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JV81TQ5SZSJSYET5RSZQD38K",
+      "name": "catJAMbg",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01JV81TQ5SZSJSYET5RSZQD38K/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JV81TQ5SZSJSYET5RSZQD38K.png",
+      "description": "Rough-edged tricolor flag graphic",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "flag"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JWS58SAD4PYRHSMQ1V1ERFF2",
+      "name": "ICANTcum",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JWS58SAD4PYRHSMQ1V1ERFF2/4x.webp",
+      "representative": "cache/representatives/7tv_01JWS58SAD4PYRHSMQ1V1ERFF2.png",
+      "description": "Facepalm emoji over a green frog face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "pepe",
+        "composite"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H075ZKS00006GZBF1HAMAZ42",
+      "name": "catJAMMING",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H075ZKS00006GZBF1HAMAZ42/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H075ZKS00006GZBF1HAMAZ42.png",
+      "description": "Close-up of a pale cat face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "flags": [
+        "cat"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GMH0ZX08000AARCP7GWR0D8H",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GMH0ZX08000AARCP7GWR0D8H/4x.webp",
+      "representative": "cache/representatives/7tv_01GMH0ZX08000AARCP7GWR0D8H.png",
+      "description": "Very blurry possible animal face",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.38,
+      "flags": [
+        "blurry"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HAJEVZCR0005HE0A9M4YZ805",
+      "name": "Floppin",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HAJEVZCR0005HE0A9M4YZ805/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HAJEVZCR0005HE0A9M4YZ805.png",
+      "description": "Person holding their head in alarm",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01KGAN05NNK74PJY81DPVTHMP4",
+      "name": "olekJAM",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KGAN05NNK74PJY81DPVTHMP4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KGAN05NNK74PJY81DPVTHMP4.png",
+      "description": "Young person shown in a webcam-style portrait",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.66,
+      "flags": [
+        "generic_portrait"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01JEQEGA2MAD3W51H6N3V1WT4M",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JEQEGA2MAD3W51H6N3V1WT4M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JEQEGA2MAD3W51H6N3V1WT4M.png",
+      "description": "Yawning cat wearing large headphones",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "cat",
+        "headphones"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01K7A0JRZBCSDHWS59HS3BABA8",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K7A0JRZBCSDHWS59HS3BABA8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K7A0JRZBCSDHWS59HS3BABA8.png",
+      "description": "Blurry cat-like figure amid colored lights",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.62,
+      "flags": [
+        "blurry",
+        "possible_dance_edit"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01KNJPT7VRPMHJW06D54Q1DXGQ",
+      "name": "Oiba",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KNJPT7VRPMHJW06D54Q1DXGQ/4x.webp",
+      "representative": "cache/representatives/7tv_01KNJPT7VRPMHJW06D54Q1DXGQ.png",
+      "description": "Dog face beside the text “Oiba”",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "dog_meme",
+        "text"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01KC9467THYKXPJJ5WCSN88ZC0",
+      "name": "ofiara",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KC9467THYKXPJJ5WCSN88ZC0/4x.webp",
+      "representative": "cache/representatives/7tv_01KC9467THYKXPJJ5WCSN88ZC0.png",
+      "description": "Small dog wearing a Santa outfit",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.74,
+      "flags": [
+        "dog_photo",
+        "holiday_costume"
+      ]
+    }
+  ]
+}

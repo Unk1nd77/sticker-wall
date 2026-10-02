@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam reaction, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Esports player photo, not a self-contained meme."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Decorative text graphic without a recognizable meme composition."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary selfie of an unknown person."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Dramatic film still without a clear meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable humorous Ronaldo and green fruit edit."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous edited version of the verified laughing-man meme."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Blurry portrait is ambiguous; no clear meme template visible."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam cutout, not a recognizable meme character."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary person portrait without a clear meme edit."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Recognizable actor portrait, but no humorous meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame, not a meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam reaction, not a meme template."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Unclear unusual pose; no recognizable meme composition."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous edit of the verified laughing-man meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.64,
+      "reason": "Unclear black-and-white portrait; meme identity is ambiguous."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable humorous 'I'm stupid' text meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Ambiguous photo; no clear self-contained meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary person laughing, without a recognizable meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary outdoor portrait, not a clear meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary selfie, not a recognizable meme template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer crying on webcam, not a meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4429,
+    "input_tokens_details": {
+      "cache_write_tokens": 4426,
+      "cached_tokens": 0
+    },
+    "output_tokens": 705,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5134
+  },
+  "cost": 0.0009060499999999999
+}

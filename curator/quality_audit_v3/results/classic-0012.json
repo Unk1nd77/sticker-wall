@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Two pixel astronaut characters",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Red-haired anime woman laughing",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Close-up laughing man",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 4,
+      "subject": "Pink-haired anime woman",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Two people kissing",
+      "category": "not_meme",
+      "confidence": 0.83
+    },
+    {
+      "code": 6,
+      "subject": "Blonde chibi anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.59
+    },
+    {
+      "code": 8,
+      "subject": "Woman beside pink mascot",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 9,
+      "subject": "Close-up laughing man",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 10,
+      "subject": "Man with blue tear marks",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "Serious-looking man",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 12,
+      "subject": "Teal-haired blushing character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Man laughing",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "Green blob character",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 15,
+      "subject": "Bearded man in sunglasses",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 16,
+      "subject": "Man listening with headphones",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 17,
+      "subject": "Man shrugging",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 18,
+      "subject": "Red arrow and text",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "Panda holding a wine glass",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Blurry pink and purple shape",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 21,
+      "subject": "Anime face with open mouth",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Man making a surprised expression",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 23,
+      "subject": "Yellow cartoon character reacting",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Red astronaut wearing underwear",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Sleepy teal-haired character",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "Close-up laughing man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Shy Guy news anchor",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Wide-eyed orange emoji",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "Blurry man in red shirt",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 30,
+      "subject": "Teal-haired anime girl holding phone",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "Yellow laughing emoji",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "Monochrome anime girl smiling",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "Cartoon bee with a human face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "Man with a shocked expression",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 35,
+      "subject": "Red astronaut character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Handwritten profane message",
+      "category": "classic",
+      "confidence": 0.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 6309,
+    "input_tokens_details": {
+      "cache_write_tokens": 6306,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1164,
+    "output_tokens_details": {
+      "reasoning_tokens": 365
+    },
+    "total_tokens": 7473
+  },
+  "estimatedCost": 0.0012129,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03c3a34b9d7645fa016abeef1fa20087d2a51cefa1a81b69b2",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

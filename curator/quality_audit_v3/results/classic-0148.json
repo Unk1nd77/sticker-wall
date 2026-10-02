@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Wide-eyed man with hands behind head",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 2,
+      "subject": "Green leafy blob with open mouth",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 3,
+      "subject": "Close-up surprised man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "Bamboozle text with cartoon eyes",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 5,
+      "subject": "Cartoon figure bent forward",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 6,
+      "subject": "Smiling face in furry animal hood",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 7,
+      "subject": "Pixelated white curved shape",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 8,
+      "subject": "Close-up open mouth with red hat",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 9,
+      "subject": "Green cartoon creature with open mouth",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 10,
+      "subject": "Smiling sunflower character",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 11,
+      "subject": "Cartoon donkey standing",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 12,
+      "subject": "Red pixelated game character",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 13,
+      "subject": "Anime character in animal costume",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "Close-up open mouth",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 15,
+      "subject": "Man making a strange gesture",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 16,
+      "subject": "Question marks over a face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 17,
+      "subject": "Simple smiling blob face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "Man in sunglasses holding bottle",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 19,
+      "subject": "Wide-eyed crying cartoon sponge",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 20,
+      "subject": "Purple-lit face in darkness",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 21,
+      "subject": "Red cartoon ball with text",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 22,
+      "subject": "Grinning cartoon maple leaf",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "Moai statue character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 24,
+      "subject": "Animated character looking at phone",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 25,
+      "subject": "Speech bubble saying please ban me",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 26,
+      "subject": "Droopy cartoon dog with strawberries",
+      "category": "doge",
+      "confidence": 0.78
+    },
+    {
+      "code": 27,
+      "subject": "Light blue game crewmate",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 28,
+      "subject": "Close-up red pointed shape",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 29,
+      "subject": "Crying seal face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "Smiling grayscale animated face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 31,
+      "subject": "Pixelated cartoon face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 32,
+      "subject": "Man standing with arms outstretched",
+      "category": "not_meme",
+      "confidence": 0.8
+    },
+    {
+      "code": 33,
+      "subject": "Cartoon hands holding bong",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 34,
+      "subject": "Man with exaggerated grin",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "Pink cartoon winged creature",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 36,
+      "subject": "Kissing face emoji with heart",
+      "category": "classic",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6370,
+    "input_tokens_details": {
+      "cache_write_tokens": 6367,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1388,
+    "output_tokens_details": {
+      "reasoning_tokens": 564
+    },
+    "total_tokens": 7758
+  },
+  "estimatedCost": 0.001331,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a651355e798838e016abef0cb94a487d2938460757b6e8375",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "small dog indoors",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "green cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "red furry close-up",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 5,
+      "subject": "cartoon cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 6,
+      "subject": "cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "grumpy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "angry kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "orange cat being held",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "hairless cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "blurry cat in circle",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 15,
+      "subject": "cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "pixel art cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "cat in straw hat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "cat meme screenshot",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 20,
+      "subject": "wide-eyed cat with emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "cartoon cat in sunglasses",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "anime characters kissing",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "cat in sombrero",
+      "category": "cats",
+      "confidence": 0.79
+    },
+    {
+      "code": 24,
+      "subject": "close-up black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "pixel art cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "black cat showing teeth",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "pink cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "cat in winter hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "cat wearing headphones",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "caracal outdoors",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "green-tinted cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "cat lying on back",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "child dressed as king",
+      "category": "not_meme",
+      "confidence": 0.78
+    },
+    {
+      "code": 35,
+      "subject": "kitten with caption",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "blurry animal on furniture",
+      "category": "uncertain",
+      "confidence": 0.48
+    }
+  ],
+  "usage": {
+    "input_tokens": 6195,
+    "input_tokens_details": {
+      "cache_write_tokens": 6192,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1118,
+    "output_tokens_details": {
+      "reasoning_tokens": 346
+    },
+    "total_tokens": 7313
+  },
+  "estimatedCost": 0.0011785,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0612bd063df14c48016abef299aec887d286c230ea23e2cf90",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

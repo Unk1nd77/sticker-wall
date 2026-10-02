@@ -1,0 +1,336 @@
+{
+  "sheet_id": "sheet_0095",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3783,
+    "output_tokens_details": {
+      "reasoning_tokens": 2787
+    },
+    "total_tokens": 5857
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HYB3XQXG000A9JQ25Y1DFJX1",
+      "name": "floppybrohyper",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HYB3XQXG000A9JQ25Y1DFJX1/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HYB3XQXG000A9JQ25Y1DFJX1.png",
+      "description": "Orange horned cartoon cat sitting",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01J044FDQ00008F7Q2Z41K4A7G",
+      "name": "ofiara",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01J044FDQ00008F7Q2Z41K4A7G/4x.webp",
+      "representative": "cache/representatives/7tv_01J044FDQ00008F7Q2Z41K4A7G.png",
+      "description": "Small white dog in an indoor photo",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "plain_photo"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01H3MY0WW80008TR9VS7H7HM4V",
+      "name": "Kissahomie",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01H3MY0WW80008TR9VS7H7HM4V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H3MY0WW80008TR9VS7H7HM4V.png",
+      "description": "Two men in a close-up interaction",
+      "visual_family": "unclear human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01J916J0ER000EWF9H6ZW32QA8",
+      "name": "niemowgitjakniesiedziales",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J916J0ER000EWF9H6ZW32QA8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J916J0ER000EWF9H6ZW32QA8.png",
+      "description": "Two men seated at a sports event",
+      "visual_family": "unclear human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.47,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HK17QGS00006DB9442FZ5CT1",
+      "name": "KISSAHOMIE",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HK17QGS00006DB9442FZ5CT1/4x.webp",
+      "representative": "cache/representatives/7tv_01HK17QGS00006DB9442FZ5CT1.png",
+      "description": "Two women kissing under magenta lighting",
+      "visual_family": "human photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GQDZKWM80007BB6WVSGP8YCJ",
+      "name": "Kissasimply",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01GQDZKWM80007BB6WVSGP8YCJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQDZKWM80007BB6WVSGP8YCJ.png",
+      "description": "Cropped faces and hand against black",
+      "visual_family": "unclear human image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.38,
+      "flags": [
+        "unusual_crop"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GG9BZ40R000FQEZPH4EEHY6G",
+      "name": "OiMateWannaFight",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GG9BZ40R000FQEZPH4EEHY6G/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GG9BZ40R000FQEZPH4EEHY6G.png",
+      "description": "Yellow cartoon animal wearing boxing gloves",
+      "visual_family": "cartoon animal",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.72,
+      "flags": [
+        "unrelated_illustration"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FJVZZQZ0000E100ZQ63RFSTX",
+      "name": "FloppaPong",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FJVZZQZ0000E100ZQ63RFSTX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FJVZZQZ0000E100ZQ63RFSTX.png",
+      "description": "Small table-tennis game scene",
+      "visual_family": "game image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FWC5Q3T0000EFCFJ99X9MVB4",
+      "name": "catPunch",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FWC5Q3T0000EFCFJ99X9MVB4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FWC5Q3T0000EFCFJ99X9MVB4.png",
+      "description": "Very blurry indoor scene",
+      "visual_family": "unclear photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.39,
+      "flags": [
+        "subject_unclear"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01JWXW10A9ZPEWNKPS0S0PW1KV",
+      "name": "WAJAJA",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JWXW10A9ZPEWNKPS0S0PW1KV/4x.webp",
+      "representative": "cache/representatives/7tv_01JWXW10A9ZPEWNKPS0S0PW1KV.png",
+      "description": "Cat in sombrero pointing at viewer",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KF9MKKWTX4A24JZ6S8PGXDQZ",
+      "name": "MEOW",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KF9MKKWTX4A24JZ6S8PGXDQZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KF9MKKWTX4A24JZ6S8PGXDQZ.png",
+      "description": "Close-up of a solemn cheetah",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.81,
+      "flags": [
+        "cat_meme_style"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HZ3FVDDR0008S1C6EMG4J1TK",
+      "name": "kissahomie",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HZ3FVDDR0008S1C6EMG4J1TK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HZ3FVDDR0008S1C6EMG4J1TK.png",
+      "description": "Colorful frog-like characters embracing",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.89,
+      "flags": [
+        "recognizable_pepe_style"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01H4157BPG0000CP2A4HVNXYB5",
+      "name": "helloThere",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H4157BPG0000CP2A4HVNXYB5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H4157BPG0000CP2A4HVNXYB5.png",
+      "description": "Indoor stairwell with scattered objects",
+      "visual_family": "ordinary photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FM4Q4GRR000B3TR3VAP7T76H",
+      "name": "FloppaSit",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FM4Q4GRR000B3TR3VAP7T76H/4x.webp",
+      "representative": "cache/representatives/7tv_01FM4Q4GRR000B3TR3VAP7T76H.png",
+      "description": "Dog-headed figure seated on a human body",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "dog_head_composite"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GXVYSMSG000BAMTF8J2X1Y3P",
+      "name": "LetsKiss",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GXVYSMSG000BAMTF8J2X1Y3P/4x.webp",
+      "representative": "cache/representatives/7tv_01GXVYSMSG000BAMTF8J2X1Y3P.png",
+      "description": "Green frog holding a lets-kiss sign",
+      "visual_family": "other meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "frog_emote"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01H351TT580000XRQSVQBP633Y",
+      "name": "pocalunek",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H351TT580000XRQSVQBP633Y/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H351TT580000XRQSVQBP633Y.png",
+      "description": "Pair of yellow pixelated smiling faces",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "pixel_emoticons"
+      ]
+    }
+  ]
+}

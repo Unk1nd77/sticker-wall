@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Purple cartoon creature",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 2,
+      "subject": "Pregnant-looking small dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Dog wearing straw hat",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 4,
+      "subject": "Orange Pepe-style face",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 5,
+      "subject": "Beaver-like figure in wig",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 6,
+      "subject": "Small dog in straw hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Wide-eyed black dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Dog wrapped in purple cloth",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Dog wearing toy propeller hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Running group of puppies",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Dog dressed as hot dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Cropped pixel-art character",
+      "category": "uncertain",
+      "confidence": 0.29
+    },
+    {
+      "code": 14,
+      "subject": "Dog holding a cigar",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Squinting Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Crying dog with text",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Muscular dog in purple wrap",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Cartoon dog in yellow jacket",
+      "category": "doge",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "Two small dogs together",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 20,
+      "subject": "Close-up Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Red block lettering",
+      "category": "not_meme",
+      "confidence": 0.76
+    },
+    {
+      "code": 22,
+      "subject": "Close-up puppy face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Two cattle in a field",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 24,
+      "subject": "Snarling Chihuahua in sweater",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "White puppy in shirt",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "Smiling Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Shiba Inu beside green light",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Side-profile Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Screaming dog and pointing hand",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 30,
+      "subject": "Dog with raised eyebrows",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 31,
+      "subject": "Long-faced animal close-up",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 32,
+      "subject": "Wide-eyed Chihuahua",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Fluffy dog sitting outdoors",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "Close-up puppy face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Shiba Inu on a swing",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Scruffy dog with wide eyes",
+      "category": "doge",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6409,
+    "input_tokens_details": {
+      "cache_write_tokens": 6406,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1208,
+    "output_tokens_details": {
+      "reasoning_tokens": 367
+    },
+    "total_tokens": 7617
+  },
+  "estimatedCost": 0.0012449000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_014a6a4569b89f9e016abef2558ab487d2a35c5f6c9f7dfc4a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

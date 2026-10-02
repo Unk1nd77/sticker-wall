@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Humorous Among Us mashup with an exaggerated face."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame with chat overlay."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Meme-style collage pairs a gamer image with a stoic quote."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Absurd edited game scene with a face and anthropomorphic fries."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Unedited close-up of an ordinary person."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker with humorous brainrot text."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer portrait cutout without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Empty gaming chair and room."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Absurd Wojak-style edit kissing a pear."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer close-up."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Unedited dramatic media still, not a clear meme template."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam or bedroom scene."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer reaction face from a webcam."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.61,
+      "reason": "Could be a recognizable reaction image, but context is unclear."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie without a meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer laughing in an ordinary webcam shot."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer portrait making an expression."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Dark, ordinary streamer webcam frame."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.52,
+      "reason": "Pixelated dancing figure; meme context is not identifiable."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.8,
+      "reason": "Anime reaction image with a humorous visual setup."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Explosion image paired with humorous cheers text."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4544,
+    "input_tokens_details": {
+      "cache_write_tokens": 4541,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1112,
+    "output_tokens_details": {
+      "reasoning_tokens": 437
+    },
+    "total_tokens": 5656
+  },
+  "cost": 0.001123925
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer reaction, not a recognizable meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Sports broadcast frame without a clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary actor portrait without a clear meme joke."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer webcam reaction, not a meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Uncontextualized text, not a recognizable meme image."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive anime character reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Streamer portrait without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous edit of the verified laughing-man meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer room image without a recognizable meme."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Santa-themed edit of the verified laughing-man meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary webcam portrait without a clear meme joke."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Stylized version of the verified laughing-man meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Pointing edit of the verified laughing-man meme."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.73,
+      "reason": "Unclear ordinary-person image without a recognizable meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Ordinary person photo without a clear meme joke."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable Megamind reaction meme with humorous text."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary video-call frame without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable humorous reaction phrase sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer webcam image, not a broad meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "TV still without a clearly self-contained meme joke."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorous pixelated sunglasses edit of a reaction face."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4242,
+    "input_tokens_details": {
+      "cache_write_tokens": 4239,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1150,
+    "output_tokens_details": {
+      "reasoning_tokens": 462
+    },
+    "total_tokens": 5392
+  },
+  "cost": 0.001105175
+}

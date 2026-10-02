@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Recognizable humorous wolf agreement meme."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable laughing-man meme face in a humorous crop."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary photo without a clear meme edit or joke."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary sports broadcast portrait."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Uncontextualized photo, with no clear meme joke."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Unedited dramatic film portrait."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam smile."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme face."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable humorous anime stonks reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer reaction frame."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Unclear ordinary photo, without a distinct meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam portrait with a costume filter."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous cartoon edit with exaggerated eyes and gesture."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unedited portrait without a self-contained meme joke."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary person cutout, with no clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited grayscale portrait."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary celebrity photograph without a humorous edit."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous crying-face composite with a cartoon cat overlay."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary person making a stop gesture."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Uncontextualized pixelated photo, with no visible meme joke."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Expressive ordinary portrait without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4515,
+    "input_tokens_details": {
+      "cache_write_tokens": 4512,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1260,
+    "output_tokens_details": {
+      "reasoning_tokens": 586
+    },
+    "total_tokens": 5775
+  },
+  "cost": 0.0011943
+}

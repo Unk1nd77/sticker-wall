@@ -1,0 +1,337 @@
+{
+  "sheet_id": "sheet_0395",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3874,
+    "output_tokens_details": {
+      "reasoning_tokens": 2890
+    },
+    "total_tokens": 5949
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H44XETV00008GK19N4Z1192B",
+      "name": "cheemsmar",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H44XETV00008GK19N4Z1192B/4x.webp",
+      "representative": "cache/representatives/7tv_01H44XETV00008GK19N4Z1192B.png",
+      "description": "Stylized blue canine head emote",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "generic canine illustration"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01H0SQNM9R0005HNCSM10SYJEQ",
+      "name": "CAUGHT",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H0SQNM9R0005HNCSM10SYJEQ/4x.webp",
+      "representative": "cache/representatives/7tv_01H0SQNM9R0005HNCSM10SYJEQ.png",
+      "description": "Yellow smiley with raised hands",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01J5QCEDHR000CCRB4T3Y0R59B",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J5QCEDHR000CCRB4T3Y0R59B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J5QCEDHR000CCRB4T3Y0R59B.png",
+      "description": "Man seated at a computer webcam",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "ordinary screenshot"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01G3EF6TXG0004KFXXGTW7QE05",
+      "name": "DOPE",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G3EF6TXG0004KFXXGTW7QE05/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G3EF6TXG0004KFXXGTW7QE05.png",
+      "description": "Blurry photo of two people standing",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01M2X38CGZQXVJ8G0ZX726BN1D",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01M2X38CGZQXVJ8G0ZX726BN1D/4x.webp",
+      "representative": "cache/representatives/7tv_01M2X38CGZQXVJ8G0ZX726BN1D.png",
+      "description": "Close-up portrait of a young man",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.46,
+      "flags": [
+        "possible reaction image"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HY0Y0VA0000D003F0JJ2ZB7V",
+      "name": "Dogo",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HY0Y0VA0000D003F0JJ2ZB7V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HY0Y0VA0000D003F0JJ2ZB7V.png",
+      "description": "Blurry close-up of a dog with mouth open",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.53,
+      "flags": [
+        "low-resolution photo",
+        "meme treatment unclear"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01KAR55NS7DBD1JNS7C20JA9N9",
+      "name": "DOGGED",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KAR55NS7DBD1JNS7C20JA9N9/4x.webp",
+      "representative": "cache/representatives/7tv_01KAR55NS7DBD1JNS7C20JA9N9.png",
+      "description": "Dog reaction edited with a telephone",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "08",
+      "id": "7tv:01K3S0DXCAH1T8RKN09PNHQ78D",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K3S0DXCAH1T8RKN09PNHQ78D/4x.webp",
+      "representative": "cache/representatives/7tv_01K3S0DXCAH1T8RKN09PNHQ78D.png",
+      "description": "Cutout of a small tan puppy",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.79,
+      "flags": [
+        "generic dog sticker"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FJ5HTSB0000CABD5DKA91BCS",
+      "name": "DogLookingSussyAndDaredevil",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FJ5HTSB0000CABD5DKA91BCS/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FJ5HTSB0000CABD5DKA91BCS.png",
+      "description": "Blurry close-up of a pink creature",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.32,
+      "flags": [
+        "subject unclear",
+        "very low resolution"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GWZQY7D0000529MZ6PCSQKTV",
+      "name": "doge",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GWZQY7D0000529MZ6PCSQKTV/4x.webp",
+      "representative": "cache/representatives/7tv_01GWZQY7D0000529MZ6PCSQKTV.png",
+      "description": "Pixelated dog face with heart eyes",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.97,
+      "flags": []
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HRMKWGPG000BKJ8Q2KW47VV4",
+      "name": "dogs",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HRMKWGPG000BKJ8Q2KW47VV4/4x.webp",
+      "representative": "cache/representatives/7tv_01HRMKWGPG000BKJ8Q2KW47VV4.png",
+      "description": "Comic panel with large letter overlays",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "meme context unclear"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GZH6TSD8000AV6PHYMKWYXSH",
+      "name": "ShibaEEEH",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GZH6TSD8000AV6PHYMKWYXSH/4x.webp",
+      "representative": "cache/representatives/7tv_01GZH6TSD8000AV6PHYMKWYXSH.png",
+      "description": "Smiling bearded man wearing orange cap",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "reaction-style cutout"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FZ57V9ZR0003BMT7G3FYVWT2",
+      "name": "romanovaCheeks",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FZ57V9ZR0003BMT7G3FYVWT2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FZ57V9ZR0003BMT7G3FYVWT2.png",
+      "description": "Woman pointing at her cheeks",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "webcam reaction"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01K36W336RATM3AZW2B62V9WR2",
+      "name": "DoggoSad",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K36W336RATM3AZW2B62V9WR2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K36W336RATM3AZW2B62V9WR2.png",
+      "description": "Curly dog photographed in a shop",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "ordinary dog photo"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01K5AR1RADH7PKNYT48HTRAKW9",
+      "name": "MAGIC",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K5AR1RADH7PKNYT48HTRAKW9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5AR1RADH7PKNYT48HTRAKW9.png",
+      "description": "Small Chihuahua staring at the camera",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "ordinary dog photo",
+        "possible reaction sticker"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GDPTQA7G0002SYXSRJMSB19E",
+      "name": "Dodge",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GDPTQA7G0002SYXSRJMSB19E/4x.webp",
+      "representative": "cache/representatives/7tv_01GDPTQA7G0002SYXSRJMSB19E.png",
+      "description": "Green cartoon car with frog-like face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "Pepe-like face"
+      ]
+    }
+  ]
+}

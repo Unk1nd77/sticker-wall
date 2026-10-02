@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer in costume; no recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous face composite on a lemon."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Funny face edit on a cartoon character."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary person captured in a casual scene."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer laughing in a room."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary portrait without a clear meme context."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unknown person in an ordinary photo cutout."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Expressive anime character sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous googly-eye edit of a reaction photo."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam-style portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Pixelated exaggerated face; meme context is unclear."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Film still without a clear meme edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Unedited scene with no self-contained joke."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a broad meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous face composite on a cartoon animal."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Text graphic without a recognizable meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Generic heart icon, not a meme reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable laughing-man reaction image."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Photo reaction edited with a humorous speech bubble."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4444,
+    "input_tokens_details": {
+      "cache_write_tokens": 4441,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1109,
+    "output_tokens_details": {
+      "reasoning_tokens": 456
+    },
+    "total_tokens": 5553
+  },
+  "cost": 0.0011099249999999999
+}

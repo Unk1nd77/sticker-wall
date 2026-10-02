@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Head on bicycle",
+      "category": "classic",
+      "confidence": 0.39
+    },
+    {
+      "code": 2,
+      "subject": "Distorted black and white face",
+      "category": "troll",
+      "confidence": 0.68
+    },
+    {
+      "code": 3,
+      "subject": "Wide-mouthed screaming face",
+      "category": "troll",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "Simple smirking face",
+      "category": "troll",
+      "confidence": 0.61
+    },
+    {
+      "code": 5,
+      "subject": "Cropped grinning face",
+      "category": "troll",
+      "confidence": 0.72
+    },
+    {
+      "code": 6,
+      "subject": "Glasses-wearing man screaming",
+      "category": "wojak",
+      "confidence": 0.83
+    },
+    {
+      "code": 7,
+      "subject": "Pixelated monstrous face",
+      "category": "classic",
+      "confidence": 0.45
+    },
+    {
+      "code": 8,
+      "subject": "Stick figure reacting",
+      "category": "classic",
+      "confidence": 0.56
+    },
+    {
+      "code": 9,
+      "subject": "No trolling sign",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Grinning face on wood",
+      "category": "troll",
+      "confidence": 0.95
+    },
+    {
+      "code": 11,
+      "subject": "Green grinning frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Abstract colored bars",
+      "category": "not_meme",
+      "confidence": 0.92
+    },
+    {
+      "code": 13,
+      "subject": "Shaded smirking face",
+      "category": "troll",
+      "confidence": 0.85
+    },
+    {
+      "code": 14,
+      "subject": "Grinning face with text",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Angry grimacing face",
+      "category": "troll",
+      "confidence": 0.75
+    },
+    {
+      "code": 16,
+      "subject": "Grinning face in tuxedo",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Raised-brow meme face",
+      "category": "troll",
+      "confidence": 0.77
+    },
+    {
+      "code": 18,
+      "subject": "Stacked TNT blocks",
+      "category": "not_meme",
+      "confidence": 0.91
+    },
+    {
+      "code": 19,
+      "subject": "Grinning garlic bulb",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "Red blob with face",
+      "category": "classic",
+      "confidence": 0.55
+    },
+    {
+      "code": 21,
+      "subject": "Mustached man in top hat",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 22,
+      "subject": "Blurry grinning face",
+      "category": "troll",
+      "confidence": 0.81
+    },
+    {
+      "code": 23,
+      "subject": "Laughing man face",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 24,
+      "subject": "Smug closed-eye face",
+      "category": "troll",
+      "confidence": 0.82
+    },
+    {
+      "code": 25,
+      "subject": "Screaming face with text",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Devil-horned grinning face",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "Shadowed smirking face",
+      "category": "troll",
+      "confidence": 0.82
+    },
+    {
+      "code": 28,
+      "subject": "Wide-mouthed laughing face",
+      "category": "troll",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "Smirking troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Exaggerated laughing face",
+      "category": "troll",
+      "confidence": 0.92
+    },
+    {
+      "code": 31,
+      "subject": "Blank round meme face",
+      "category": "troll",
+      "confidence": 0.78
+    },
+    {
+      "code": 32,
+      "subject": "Broad-grinning troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Anime girl with scarf",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 34,
+      "subject": "Anime trollface composite",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "Flag-colored grinning face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pixelated winking face",
+      "category": "classic",
+      "confidence": 0.66
+    }
+  ],
+  "usage": {
+    "input_tokens": 6172,
+    "input_tokens_details": {
+      "cache_write_tokens": 6169,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1340,
+    "output_tokens_details": {
+      "reasoning_tokens": 504
+    },
+    "total_tokens": 7512
+  },
+  "estimatedCost": 0.0012872,
+  "model": "gpt-6-luna",
+  "responseId": "resp_042ee59b7ba8954c016abef9b7b71887d283f6f391fd21a59d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

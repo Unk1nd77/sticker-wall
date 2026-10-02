@@ -1,0 +1,326 @@
+{
+  "sheet_id": "sheet_0360",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01J1SZPQN00009X8NKB0YNKQ1S",
+      "name": "STOLEN",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J1SZPQN00009X8NKB0YNKQ1S/4x.webp",
+      "representative": "cache/representatives/7tv_01J1SZPQN00009X8NKB0YNKQ1S.png",
+      "description": "Large STOLEN text on black",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "text_only"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HRD183RG000E6CRVZHEAP21M",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HRD183RG000E6CRVZHEAP21M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HRD183RG000E6CRVZHEAP21M.png",
+      "description": "Person resting chin on hand in webcam shot",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FKYEE45G000F3BGNNF3YRJT0",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FKYEE45G000F3BGNNF3YRJT0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FKYEE45G000F3BGNNF3YRJT0.png",
+      "description": "Two cartoon beer mugs clinking",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "celebration_emote"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JWZ8S05KNM3DN0KT4JT40FJ4",
+      "name": "ShiyanScare",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JWZ8S05KNM3DN0KT4JT40FJ4/4x.webp",
+      "representative": "cache/representatives/7tv_01JWZ8S05KNM3DN0KT4JT40FJ4.png",
+      "description": "Person reacting with mouth open and hand on head",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01KR03WHGQ66XRGQ310AB520GR",
+      "name": "shigato",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KR03WHGQ66XRGQ310AB520GR/4x.webp",
+      "representative": "cache/representatives/7tv_01KR03WHGQ66XRGQ310AB520GR.png",
+      "description": "Low-angle selfie with a neutral expression",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.58,
+      "flags": [
+        "possible_reaction_photo"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HS9Q974R0008EJM05NVB553W",
+      "name": "KirikoCheers",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HS9Q974R0008EJM05NVB553W/4x.webp",
+      "representative": "cache/representatives/7tv_01HS9Q974R0008EJM05NVB553W.png",
+      "description": "Cheering anime character holding colorful objects",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "anime_emote"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HXZ1NMFG000DCY2WF9NRYAME",
+      "name": "dodep",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HXZ1NMFG000DCY2WF9NRYAME/4x.webp",
+      "representative": "cache/representatives/7tv_01HXZ1NMFG000DCY2WF9NRYAME.png",
+      "description": "Screenshot of a chat message in Cyrillic",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "chat_screenshot"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FTGECYBG0009FNT3YE4023TB",
+      "name": "BlueAPPEAR1",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTGECYBG0009FNT3YE4023TB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FTGECYBG0009FNT3YE4023TB.png",
+      "description": "Smiling blue cartoon creature with rounded limbs",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "cartoon_emote"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JSN0AZHTTYV5FCJ135F1Y9Y6",
+      "name": "dancin",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JSN0AZHTTYV5FCJ135F1Y9Y6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JSN0AZHTTYV5FCJ135F1Y9Y6.png",
+      "description": "Two tiny pale cat figures",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": []
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H73XH3280001YFXG4H4JPD00",
+      "name": "DKING",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H73XH3280001YFXG4H4JPD00/4x.webp",
+      "representative": "cache/representatives/7tv_01H73XH3280001YFXG4H4JPD00.png",
+      "description": "Cutout face with rolled eyes and open mouth",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "human_reaction"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GVGY4R7R000BVF0PK1A7CBEW",
+      "name": "jeremiah",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GVGY4R7R000BVF0PK1A7CBEW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GVGY4R7R000BVF0PK1A7CBEW.png",
+      "description": "White cat against a dark red patterned background",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FAAYP4V80002D9X9DY59XPYX",
+      "name": "dogeCoin",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FAAYP4V80002D9X9DY59XPYX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FAAYP4V80002D9X9DY59XPYX.png",
+      "description": "Pixel-art coin-bodied Nyan Cat flying across blue",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "pixel_art",
+        "nyan_cat_variant"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GPSWM3TG0001KTNGTPD05KDP",
+      "name": "WIDIFY3",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GPSWM3TG0001KTNGTPD05KDP/4x.webp",
+      "representative": "cache/representatives/7tv_01GPSWM3TG0001KTNGTPD05KDP.png",
+      "description": "Elongated white animal shape pointing right",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "hard_to_identify"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01KFCH2BKC723FPSBWCGX53ZWJ",
+      "name": "SUPERGO",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01KFCH2BKC723FPSBWCGX53ZWJ/4x.webp",
+      "representative": "cache/representatives/7tv_01KFCH2BKC723FPSBWCGX53ZWJ.png",
+      "description": "Screaming face with bright starburst eyes",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "human_reaction",
+        "edited_eyes"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01M1TNFEPCN45VNWJKM0S29D3E",
+      "name": "eggbonk",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M1TNFEPCN45VNWJKM0S29D3E/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M1TNFEPCN45VNWJKM0S29D3E.png",
+      "description": "Egg-shaped white dog beside a Doge cutout",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "composite"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FRHPVNN00007ABTNBF6YK2TD",
+      "name": "OhIDrippin",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FRHPVNN00007ABTNBF6YK2TD/4x.webp",
+      "representative": "cache/representatives/7tv_01FRHPVNN00007ABTNBF6YK2TD.png",
+      "description": "Illustrated cat wearing glasses and a patterned jacket",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.92,
+      "flags": [
+        "costumed_cat"
+      ]
+    }
+  ]
+}

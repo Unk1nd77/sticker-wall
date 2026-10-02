@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer posing in a room; no clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary selfie with a drink."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Humorous laser-eyes edit creates a clear reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam expression, not a recognized meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait with a minor overlay."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unrecognized real-person cutout in a novelty hat."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer face cutout, not a recognizable meme."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Unrecognized real-person screaming portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unedited group scene without a self-contained meme."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary real-person portrait with unusual hair."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary close-up selfie, not a recognized meme."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Absurd costume and cat-paw props make a clear humorous image."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited film or television frame, not a self-contained meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime-style cartoon sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Unrecognized real-person reaction shot."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam image."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4427,
+    "input_tokens_details": {
+      "cache_write_tokens": 4424,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1050,
+    "output_tokens_details": {
+      "reasoning_tokens": 377
+    },
+    "total_tokens": 5477
+  },
+  "cost": 0.0010783
+}

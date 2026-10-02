@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "kitten in pink outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "sleeping orange kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "close-up cat muzzle",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "blue-lit cat close-up",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 7,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "cat wearing orange hat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "pixelated cat and dog",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "cat beside knife",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "blurry cartoon animal",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 13,
+      "subject": "cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "cat lying on bed",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "big-eyed cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "orange kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "cat on cushion",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 19,
+      "subject": "cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "white cat loaf",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "animal holding snack bag",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 22,
+      "subject": "cat resting on floor",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 23,
+      "subject": "tabby cat standing",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "blushing small dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 25,
+      "subject": "cat peeking from hood",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "white cat close-up",
+      "category": "cats",
+      "confidence": 0.9
+    },
+    {
+      "code": 27,
+      "subject": "cat wearing purple bandana",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "cat in rainbow wig",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "kitten in Santa hat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "surprised cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "red panda face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 32,
+      "subject": "cat under blanket",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 33,
+      "subject": "sleeping kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "cartoon cat character",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 36,
+      "subject": "green chubby creature",
+      "category": "classic",
+      "confidence": 0.63
+    }
+  ],
+  "usage": {
+    "input_tokens": 6309,
+    "input_tokens_details": {
+      "cache_write_tokens": 6306,
+      "cached_tokens": 0
+    },
+    "output_tokens": 772,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7081
+  },
+  "estimatedCost": 0.0010169,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09c5a7f6b00855ac016abef2ec1da087d2ab0f86b0c611103a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

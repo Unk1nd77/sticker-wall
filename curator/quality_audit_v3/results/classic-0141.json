@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man wearing headset",
+      "category": "not_meme",
+      "confidence": 0.69
+    },
+    {
+      "code": 2,
+      "subject": "angry man with headset",
+      "category": "wojak",
+      "confidence": 0.77
+    },
+    {
+      "code": 3,
+      "subject": "shouting bearded man",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 4,
+      "subject": "men playing table game",
+      "category": "not_meme",
+      "confidence": 0.66
+    },
+    {
+      "code": 5,
+      "subject": "man with curly hair",
+      "category": "not_meme",
+      "confidence": 0.69
+    },
+    {
+      "code": 6,
+      "subject": "pink-haired cat-eared character",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "yellow Pikachu-like creature",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 8,
+      "subject": "man in red headband",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 9,
+      "subject": "grinning young man",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 10,
+      "subject": "shouting anime character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 11,
+      "subject": "man wearing cat paws",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 12,
+      "subject": "anime character holding cup",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "purple cartoon backside",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 14,
+      "subject": "bearded man in tuxedo",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 15,
+      "subject": "woman wearing headset",
+      "category": "not_meme",
+      "confidence": 0.68
+    },
+    {
+      "code": 16,
+      "subject": "pink-haired anime face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 17,
+      "subject": "glowing beer mug emblem",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 18,
+      "subject": "grinning anime creature holding bottle",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 19,
+      "subject": "bearded man wearing headset",
+      "category": "not_meme",
+      "confidence": 0.66
+    },
+    {
+      "code": 20,
+      "subject": "angry round cartoon face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 21,
+      "subject": "wide-eyed elf character",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 22,
+      "subject": "pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 23,
+      "subject": "shouting man in blue shirt",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 24,
+      "subject": "shadowy face with orange eyes",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 25,
+      "subject": "grinning cartoon face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 26,
+      "subject": "worried orange emoji face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "SpongeBob and Patrick",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "sleepy anime character",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 29,
+      "subject": "fantasy ogre face",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 30,
+      "subject": "man looking downward",
+      "category": "not_meme",
+      "confidence": 0.7
+    },
+    {
+      "code": 31,
+      "subject": "man wearing headset",
+      "category": "not_meme",
+      "confidence": 0.66
+    },
+    {
+      "code": 32,
+      "subject": "angry green blob on fire",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 33,
+      "subject": "pink cartoon bear with text",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 34,
+      "subject": "cartoon anglerfish",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "woman with earbud",
+      "category": "not_meme",
+      "confidence": 0.67
+    },
+    {
+      "code": 36,
+      "subject": "crying cartoon bear",
+      "category": "classic",
+      "confidence": 0.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 6192,
+    "input_tokens_details": {
+      "cache_write_tokens": 6189,
+      "cached_tokens": 0
+    },
+    "output_tokens": 808,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7000
+  },
+  "estimatedCost": 0.0010232000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_055a3fef261c3493016abef0b6f30887d2ab0b23f66fe29f0b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

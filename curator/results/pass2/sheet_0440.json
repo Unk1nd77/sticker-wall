@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0440",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2554,
+    "output_tokens_details": {
+      "reasoning_tokens": 1541
+    },
+    "total_tokens": 4629
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H1JPS4CG000EV5EQ0G7E2TAF",
+      "name": "shibaPeak",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H1JPS4CG000EV5EQ0G7E2TAF/4x.webp",
+      "representative": "cache/representatives/7tv_01H1JPS4CG000EV5EQ0G7E2TAF.png",
+      "description": "Smiling man in a blue cap",
+      "visual_family": "human reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "human reaction image"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KEBG4CW4C2E0MD6PPQ3MP561",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KEBG4CW4C2E0MD6PPQ3MP561/4x.webp",
+      "representative": "cache/representatives/7tv_01KEBG4CW4C2E0MD6PPQ3MP561.png",
+      "description": "Anime girl holding a sword",
+      "visual_family": "anime character art",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K9PBHFD9CA7AJJBX3H6B7T3R",
+      "name": "AraghSagi",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K9PBHFD9CA7AJJBX3H6B7T3R/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K9PBHFD9CA7AJJBX3H6B7T3R.png",
+      "description": "Hands holding a large liquor bottle",
+      "visual_family": "product or photo cutout",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01K7ASN9DKC48JNDVX23QMCEKC",
+      "name": "Prost",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K7ASN9DKC48JNDVX23QMCEKC/4x.webp",
+      "representative": "cache/representatives/7tv_01K7ASN9DKC48JNDVX23QMCEKC.png",
+      "description": "Man reacting while holding a large cup",
+      "visual_family": "human reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HB09EBP00004CB92YXKWPR9Y",
+      "name": "doggo",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HB09EBP00004CB92YXKWPR9Y/4x.webp",
+      "representative": "cache/representatives/7tv_01HB09EBP00004CB92YXKWPR9Y.png",
+      "description": "Blurry white dog looking at camera",
+      "visual_family": "dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "dog reaction"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GK7AB0E0000BM0MD47WCD0AR",
+      "name": "DogLookingEmbarrassed",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GK7AB0E0000BM0MD47WCD0AR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GK7AB0E0000BM0MD47WCD0AR.png",
+      "description": "Brown dog looking upward",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01KHBZMMFSK4VVBGHQYJFZ9N76",
+      "name": "ShiBored",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KHBZMMFSK4VVBGHQYJFZ9N76/4x.webp",
+      "representative": "cache/representatives/7tv_01KHBZMMFSK4VVBGHQYJFZ9N76.png",
+      "description": "Bearded man wearing a red cap",
+      "visual_family": "human reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "expressive human reaction"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HMEHYJ5G000CCTN7937R5C9Y",
+      "name": "LumenPB2",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HMEHYJ5G000CCTN7937R5C9Y/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HMEHYJ5G000CCTN7937R5C9Y.png",
+      "description": "Dog wearing headphones at a microphone",
+      "visual_family": "dog meme image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "flags": [
+        "dog in humorous setup"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01KXNKX9D27TC0R0SMEPJ4711F",
+      "name": "ShiraSpeed",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KXNKX9D27TC0R0SMEPJ4711F/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KXNKX9D27TC0R0SMEPJ4711F.png",
+      "description": "Man reaction beside anime character",
+      "visual_family": "composite reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "reaction composite"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HAHAX29G000EY75ATHMF8AX8",
+      "name": "LifeIsGood",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HAHAX29G000EY75ATHMF8AX8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HAHAX29G000EY75ATHMF8AX8.png",
+      "description": "Dog sitting beside food outdoors",
+      "visual_family": "dog meme image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "humorous dog scene"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01G7JD7FHR0003EG3F712GRCSJ",
+      "name": "DoggoLeave",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G7JD7FHR0003EG3F712GRCSJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G7JD7FHR0003EG3F712GRCSJ.png",
+      "description": "Dog standing on a grassy path",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01KKW9ZG01HESQQ4PKF7BMJJV5",
+      "name": "STOLEN",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KKW9ZG01HESQQ4PKF7BMJJV5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KKW9ZG01HESQQ4PKF7BMJJV5.png",
+      "description": "Glowing text reading “STOLEN!”",
+      "visual_family": "text reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.89,
+      "flags": [
+        "meme-style text sticker"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FG246DDG0003V31D4DMQNFEE",
+      "name": "CheemsFU",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FG246DDG0003V31D4DMQNFEE/4x.webp",
+      "representative": "cache/representatives/7tv_01FG246DDG0003V31D4DMQNFEE.png",
+      "description": "Cartoon face and hand making a rude gesture",
+      "visual_family": "cartoon reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "gesture reaction"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01J5R90RB00004T9N89VMKMZ2V",
+      "name": "ElShibe",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J5R90RB00004T9N89VMKMZ2V/4x.webp",
+      "representative": "cache/representatives/7tv_01J5R90RB00004T9N89VMKMZ2V.png",
+      "description": "Plush dog wearing sunglasses and sombrero",
+      "visual_family": "dog character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.7,
+      "flags": [
+        "dog-like character"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GTKY7PG8000F430NZMB7DXJR",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GTKY7PG8000F430NZMB7DXJR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GTKY7PG8000F430NZMB7DXJR.png",
+      "description": "Dog looking toward camera at a doorway",
+      "visual_family": "possibly humorous dog photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "meme context unclear"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FQD5072R0009PR221EXEC86P",
+      "name": "BONKThis",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FQD5072R0009PR221EXEC86P/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FQD5072R0009PR221EXEC86P.png",
+      "description": "Dog sitting with a sword",
+      "visual_family": "dog meme sticker",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "flags": [
+        "humorous dog cutout"
+      ]
+    }
+  ]
+}

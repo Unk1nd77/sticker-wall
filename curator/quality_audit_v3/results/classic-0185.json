@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Two people kissing",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 2,
+      "subject": "Anime bunny girl",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 3,
+      "subject": "Pixel smiley in Santa hat",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "Two men facing closely",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 5,
+      "subject": "Wide-eyed man",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 6,
+      "subject": "Anime girl making a face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Person shouting",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 8,
+      "subject": "Headset-wearing man pointing",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "Woman with cartoon thought bubble",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 10,
+      "subject": "Pink-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 11,
+      "subject": "Headset-wearing bearded man",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 12,
+      "subject": "Fish with face overlay",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "Purple crowned cartoon creature",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 14,
+      "subject": "Distorted smiling face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Anime character drooling",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 16,
+      "subject": "Wide-eyed pink-haired cartoon girl",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "Cartoon person at computer",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 18,
+      "subject": "Anime character with googly eyes",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 19,
+      "subject": "Man holding phone",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 20,
+      "subject": "Woman grimacing",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "Seated young man portrait",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 22,
+      "subject": "Headset-wearing person waving",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 23,
+      "subject": "Blurry frowning face",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 24,
+      "subject": "Orange cartoon creature",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 25,
+      "subject": "Distorted smiling person",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "Headset-wearing man with pickaxe",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 27,
+      "subject": "Green cartoon owl",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 28,
+      "subject": "Two men facing closely",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 29,
+      "subject": "Headset-wearing mustached man",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "Watermelon-patterned crocodile",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 31,
+      "subject": "Cartoon pony raising hooves",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 32,
+      "subject": "Pixelated BOOMER text",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 33,
+      "subject": "Costumed hero leaning over",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 34,
+      "subject": "Shocked yellow emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Small brown animal waving",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "Distorted smiling face close-up",
+      "category": "classic",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6079,
+    "input_tokens_details": {
+      "cache_write_tokens": 6076,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1160,
+    "output_tokens_details": {
+      "reasoning_tokens": 360
+    },
+    "total_tokens": 7239
+  },
+  "estimatedCost": 0.0011879000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0ce101fbb13dbf03016abef13ff45c87d2a806d86d31477590",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Beanie-wearing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Cat over Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Crying Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Face-painted person",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 7,
+      "subject": "Green humanoid with wig",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 8,
+      "subject": "Winking Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Dark game object with text",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 10,
+      "subject": "Cowboy and green monster",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 11,
+      "subject": "Pirate-hat cartoon animal",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 12,
+      "subject": "Crying Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Anime woman drinking",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "Blue bird in shirt",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 15,
+      "subject": "Pepe holding knife",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Questioning Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 3050,
+    "input_tokens_details": {
+      "cache_write_tokens": 3047,
+      "cached_tokens": 0
+    },
+    "output_tokens": 544,
+    "output_tokens_details": {
+      "reasoning_tokens": 177
+    },
+    "total_tokens": 3594
+  },
+  "estimatedCost": 0.000577,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00eaa6887c22d86d016abef94740e087d29144fba83f0a4a10",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,334 @@
+{
+  "sheet_id": "sheet_0189",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2455,
+    "output_tokens_details": {
+      "reasoning_tokens": 1478
+    },
+    "total_tokens": 4529
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HTA5W7N00004PQK0CR95YB2H",
+      "name": "raccoonJam",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HTA5W7N00004PQK0CR95YB2H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HTA5W7N00004PQK0CR95YB2H.png",
+      "description": "Circular close-up photo of a raccoon",
+      "visual_family": "animal photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "No clear meme treatment"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FKC7BA4G000E100ZQ63RH966",
+      "name": "OMEGALULiguess",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FKC7BA4G000E100ZQ63RH966/4x.webp",
+      "representative": "cache/representatives/7tv_01FKC7BA4G000E100ZQ63RH966.png",
+      "description": "Extreme close-up of a Pepe face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01J6F6E1XG000B1N2JYV35MQHJ",
+      "name": "LuL",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01J6F6E1XG000B1N2JYV35MQHJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J6F6E1XG000B1N2JYV35MQHJ.png",
+      "description": "Smiling man in a dark suit",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "Recognizable reaction image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GKC918B00000YHSK5RA4HRD9",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GKC918B00000YHSK5RA4HRD9/4x.webp",
+      "representative": "cache/representatives/7tv_01GKC918B00000YHSK5RA4HRD9.png",
+      "description": "Man laughing with eyes squeezed shut",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "Reaction meme"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GNC4JX0R0009JQ8KP7FW0K5R",
+      "name": "omE",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GNC4JX0R0009JQ8KP7FW0K5R/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GNC4JX0R0009JQ8KP7FW0K5R.png",
+      "description": "Man looking sideways in a white shirt",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "Reaction image"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01G68KRVWG000BR8211PS46M54",
+      "name": "SUS",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G68KRVWG000BR8211PS46M54/4x.webp",
+      "representative": "cache/representatives/7tv_01G68KRVWG000BR8211PS46M54.png",
+      "description": "Orange public trash bin outdoors",
+      "visual_family": "object photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.95,
+      "flags": [
+        "No clear meme or emote role"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GTT3R3E0000DV7Q5AT8W0X79",
+      "name": "perritopanson",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GTT3R3E0000DV7Q5AT8W0X79/4x.webp",
+      "representative": "cache/representatives/7tv_01GTT3R3E0000DV7Q5AT8W0X79.png",
+      "description": "Close-up photo of a wide-eyed pug",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "Expressive dog reaction image"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FXBKN4VR000E970J8M04R0JK",
+      "name": "Rasge",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FXBKN4VR000E970J8M04R0JK/4x.webp",
+      "representative": "cache/representatives/7tv_01FXBKN4VR000E970J8M04R0JK.png",
+      "description": "Pepe frog head with a cigarette",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FBCEH6600004CMZNTV0HEZSB",
+      "name": "LULW",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01FBCEH6600004CMZNTV0HEZSB/4x.webp",
+      "representative": "cache/representatives/7tv_01FBCEH6600004CMZNTV0HEZSB.png",
+      "description": "Man’s face edited onto a Bowser body",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "flags": [
+        "Meme-style character edit"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HY4MZTHR000396FKBWMCD2AM",
+      "name": "pedropedro",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HY4MZTHR000396FKBWMCD2AM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HY4MZTHR000396FKBWMCD2AM.png",
+      "description": "Anime-style game character portrait",
+      "visual_family": "game illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "No clear meme or emote role"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FKF3RH00000B1FXDJGM9EDG8",
+      "name": "Kippa",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FKF3RH00000B1FXDJGM9EDG8/4x.webp",
+      "representative": "cache/representatives/7tv_01FKF3RH00000B1FXDJGM9EDG8.png",
+      "description": "Cutout grayscale portrait of a man",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "Reaction-face sticker"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GRBVZH18000EP1S8Q17GMBEJ",
+      "name": "BAUSING",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GRBVZH18000EP1S8Q17GMBEJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GRBVZH18000EP1S8Q17GMBEJ.png",
+      "description": "Blurry game score reading zero four zero",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.87,
+      "flags": [
+        "Gaming stat meme"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01G757VVZ00009H0PZMRY83D20",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G757VVZ00009H0PZMRY83D20/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G757VVZ00009H0PZMRY83D20.png",
+      "description": "Cropped view of boots on rocky ground",
+      "visual_family": "cinematic image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "No clear meme or emote role"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FZ986YAG000CDB2YM8X7YJMR",
+      "name": "BadJoke",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FZ986YAG000CDB2YM8X7YJMR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FZ986YAG000CDB2YM8X7YJMR.png",
+      "description": "Two men facing each other in a dim room",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "Reaction-style film still"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01HW2SEJE000025GNME6G23NMW",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HW2SEJE000025GNME6G23NMW/4x.webp",
+      "representative": "cache/representatives/7tv_01HW2SEJE000025GNME6G23NMW.png",
+      "description": "Pepe frog face with a smirking expression",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GQJSA5CR0006PSJTP7W8C8HT",
+      "name": "singepog",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GQJSA5CR0006PSJTP7W8C8HT/4x.webp",
+      "representative": "cache/representatives/7tv_01GQJSA5CR0006PSJTP7W8C8HT.png",
+      "description": "Brown frog character with a wide-open mouth",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "Pepe-derived frog design"
+      ]
+    }
+  ]
+}

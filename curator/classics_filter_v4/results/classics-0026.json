@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer interaction, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable humorous arm-wrestling Chad-style meme composition."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary portrait of a person wearing sunglasses."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer selfie with a cat filter, not a broad meme."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous edit of the recognizable Chad-style image."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Drawn anime character sticker with a playful basketball gag."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Channel-specific streamer webcam reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam cutout."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Streamer reaction screenshot with caption, not a broad template."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Uncaptioned ordinary video moment, not a clear meme."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Absurd humorous human-animal composite."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Obvious humorous cutout composite on a wheelchair."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive laughing anime reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Distinctive anime character sticker with a playful expression."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Obvious humorous distortion of a recognizable cartoon character."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary anime scene without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.75,
+      "reason": "Unidentified real-person reaction without a recognizable meme context."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary sunglasses portrait, not a meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam image with an ordinary expression."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Portrait with costume accessories, no clear meme composition."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Uncaptioned video screenshot without a self-contained meme."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Playful anime reaction sticker with a humorous hot-dog gag."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Expressive illustrated character sticker with animal features."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4400,
+    "input_tokens_details": {
+      "cache_write_tokens": 4397,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1070,
+    "output_tokens_details": {
+      "reasoning_tokens": 374
+    },
+    "total_tokens": 5470
+  },
+  "cost": 0.001084925
+}

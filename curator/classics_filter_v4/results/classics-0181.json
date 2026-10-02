@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Gameplay statistics screenshot, not a self-contained meme."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam frame, despite the motion."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unrecognized real-person reaction portrait, not a known template."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer and game interface screenshot."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Comically distorted old-man reaction image."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Suit-wearing capybara meeting gag."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer portrait, not a meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer smiling in an ordinary webcam shot."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer facepalm portrait, not a recognized template."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat moderation screenshot without a meme image."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous cutout-face composite on a cartoon figure."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer selfie."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Exaggerated humorous facial reaction close-up."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Room and stream overlay screenshot."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam frame with unrelated overlay text."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Distorted streamer portrait, not a recognizable meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4329,
+    "input_tokens_details": {
+      "cache_write_tokens": 4326,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1042,
+    "output_tokens_details": {
+      "reasoning_tokens": 388
+    },
+    "total_tokens": 5371
+  },
+  "cost": 0.00106205
+}

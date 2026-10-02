@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Cat in lab coat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Yawning white dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "Blue blurry close-up",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 4,
+      "subject": "Two blurry pale shapes",
+      "category": "uncertain",
+      "confidence": 0.18
+    },
+    {
+      "code": 5,
+      "subject": "White kitten in hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Kitten on motorcycle",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Blurry animal close-up",
+      "category": "uncertain",
+      "confidence": 0.25
+    },
+    {
+      "code": 8,
+      "subject": "Blurry gray animal",
+      "category": "uncertain",
+      "confidence": 0.31
+    },
+    {
+      "code": 9,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Tabby cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pixelated cat face",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 12,
+      "subject": "Anime characters kissing",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 13,
+      "subject": "Squat tabby cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 14,
+      "subject": "Blurry dark cat",
+      "category": "cats",
+      "confidence": 0.74
+    },
+    {
+      "code": 15,
+      "subject": "Blue-eyed Siamese cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Sleepy kitten with scribble",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Upside-down small dog",
+      "category": "doge",
+      "confidence": 0.71
+    },
+    {
+      "code": 19,
+      "subject": "Blurry kitten crouching",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 20,
+      "subject": "Cat on patterned background",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "Red distorted cartoon face",
+      "category": "classic",
+      "confidence": 0.55
+    },
+    {
+      "code": 22,
+      "subject": "Sleeping curled-up cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Cat giving thumbs up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Orange cat with caption",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Wide-eyed tan animal face",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 26,
+      "subject": "Grumpy gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Angry cartoon cat on fire",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Cat in costume helmet",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Pixelated kitten face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Fluffy kitten lying down",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Cat on turntable",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Cat in a costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Cat wearing chef hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Cat with clown nose",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Small brown animal eating",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 36,
+      "subject": "Cat wearing Santa hat",
+      "category": "cats",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6095,
+    "input_tokens_details": {
+      "cache_write_tokens": 6092,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1072,
+    "output_tokens_details": {
+      "reasoning_tokens": 282
+    },
+    "total_tokens": 7167
+  },
+  "estimatedCost": 0.0011455,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fb7eb9d3f1ea521016abef36a3bf887d2bcb4dfb27a1f1670",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

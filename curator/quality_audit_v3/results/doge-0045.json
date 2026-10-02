@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Shiba with phone",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "Close-up brown dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "Shiba by chair",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Stretched Shiba figure",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 5,
+      "subject": "Blurry white dog face",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 6,
+      "subject": "Pixelated running dog",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 7,
+      "subject": "Smiling Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Dog wearing pink cap",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 9,
+      "subject": "Grinning white dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "Smiling dog with raised hands",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 11,
+      "subject": "Dog with glasses and emoji",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "Wide-eyed white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Sleepy dog peeking",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "Fluffy dog face",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "Cartoon Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Close-up brown dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "Dog wearing cowboy hat",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "Shiba with heart",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Cartoon spotted cow",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "Close-up dog nose",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 21,
+      "subject": "Close-up puppy face",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 22,
+      "subject": "Dog holding flower",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Person and dog indoors",
+      "category": "doge",
+      "confidence": 0.8
+    },
+    {
+      "code": 24,
+      "subject": "Bulldog with tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Long flat fish face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 26,
+      "subject": "Brown dog looking down",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "Dog with antlers",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "Shiba with bared teeth",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Cartoon black dog",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 30,
+      "subject": "Laughing Shiba",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Dog in lineup",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "Smiling dog with fangs",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Dog wearing glasses",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Dog in white outfit",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "Doge face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Dog facing fan",
+      "category": "doge",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6341,
+    "input_tokens_details": {
+      "cache_write_tokens": 6338,
+      "cached_tokens": 0
+    },
+    "output_tokens": 815,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7156
+  },
+  "estimatedCost": 0.0010416,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0ee473b5f6563e75016abef261f51887d28f3a799201592d5b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

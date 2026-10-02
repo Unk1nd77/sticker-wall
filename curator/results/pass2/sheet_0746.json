@@ -1,0 +1,347 @@
+{
+  "sheet_id": "sheet_0746",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2954,
+    "output_tokens_details": {
+      "reasoning_tokens": 1852
+    },
+    "total_tokens": 5029
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01KWK7FQPZAAWW04C1AE1N4KQT",
+      "name": "memoSCUBA",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KWK7FQPZAAWW04C1AE1N4KQT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KWK7FQPZAAWW04C1AE1N4KQT.png",
+      "description": "Man awkwardly leaning beside a bed",
+      "visual_family": "Candid human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "not_wojak",
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01H2HKN6QR000CSD8YGJ3QQTME",
+      "name": "wifeSoy",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H2HKN6QR000CSD8YGJ3QQTME/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H2HKN6QR000CSD8YGJ3QQTME.png",
+      "description": "Woman making a subtle webcam expression",
+      "visual_family": "Human webcam reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01JF1NQ6ZG0WWCTNGDYC5NTT5Y",
+      "name": "baryonPoint",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JF1NQ6ZG0WWCTNGDYC5NTT5Y/4x.webp",
+      "representative": "cache/representatives/7tv_01JF1NQ6ZG0WWCTNGDYC5NTT5Y.png",
+      "description": "Man in cap posing with outstretched arm",
+      "visual_family": "Human pose reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HKNTF3N00008SZZRPHBEZPAY",
+      "name": "porterChadded",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HKNTF3N00008SZZRPHBEZPAY/4x.webp",
+      "representative": "cache/representatives/7tv_01HKNTF3N00008SZZRPHBEZPAY.png",
+      "description": "Extreme close-up of a smug smiling face",
+      "visual_family": "Human reaction photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01KSRYR6TGZG6XKJ2NMCTEXSHK",
+      "name": "FRANKSONATRA",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KSRYR6TGZG6XKJ2NMCTEXSHK/4x.webp",
+      "representative": "cache/representatives/7tv_01KSRYR6TGZG6XKJ2NMCTEXSHK.png",
+      "description": "Frank Sinatra image with playful caption",
+      "visual_family": "Classic celebrity meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.92,
+      "flags": [
+        "not_wojak",
+        "text_overlay"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01KW5WTZFPK4E37MY7N0AN4295",
+      "name": "!doomed",
+      "family": "wojak",
+      "collectionId": "wojak-5",
+      "collectionName": "Wojak & Chad · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KW5WTZFPK4E37MY7N0AN4295/4x.webp",
+      "representative": "cache/representatives/7tv_01KW5WTZFPK4E37MY7N0AN4295.png",
+      "description": "Golden C-3PO character bust",
+      "visual_family": "Science-fiction character image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "not_wojak",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FS5FR4R8000AMK3NYP4X9G2M",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FS5FR4R8000AMK3NYP4X9G2M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FS5FR4R8000AMK3NYP4X9G2M.png",
+      "description": "Very dark, indistinct animal-like figure",
+      "visual_family": "Dark photo or video still",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.38,
+      "flags": [
+        "low_visibility",
+        "content_unclear"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FHE3NM9R00007JF8Q9REPWQ3",
+      "name": "boOMEr",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FHE3NM9R00007JF8Q9REPWQ3/4x.webp",
+      "representative": "cache/representatives/7tv_01FHE3NM9R00007JF8Q9REPWQ3.png",
+      "description": "Bearded older man giving a wide-eyed look",
+      "visual_family": "Human reaction photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J3BE6W10000CM1CRFP81RY28",
+      "name": "trumpmewing",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J3BE6W10000CM1CRFP81RY28/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J3BE6W10000CM1CRFP81RY28.png",
+      "description": "Blurry portrait of a man making a face",
+      "visual_family": "Politician reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01JA9VW68G00097ANXJVTBS6DH",
+      "name": "AnAbundanceOfMotherlove",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JA9VW68G00097ANXJVTBS6DH/4x.webp",
+      "representative": "cache/representatives/7tv_01JA9VW68G00097ANXJVTBS6DH.png",
+      "description": "Cutout portrait of an elderly woman looking upward",
+      "visual_family": "Human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JW9DGQ1GE7BW2JXV4Y5M4HC6",
+      "name": "YOULITTLE",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JW9DGQ1GE7BW2JXV4Y5M4HC6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JW9DGQ1GE7BW2JXV4Y5M4HC6.png",
+      "description": "Homer Simpson grabs Bart by the throat",
+      "visual_family": "The Simpsons meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FW696YGG000087VQP9406F8R",
+      "name": "ListenChad",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FW696YGG000087VQP9406F8R/4x.webp",
+      "representative": "cache/representatives/7tv_01FW696YGG000087VQP9406F8R.png",
+      "description": "Black-and-white portrait wearing headphones",
+      "visual_family": "Musician portrait photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.75,
+      "flags": [
+        "not_wojak",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01KNHYVY03EVYAS0KAB24PBJ6B",
+      "name": "BoogermanHappy",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KNHYVY03EVYAS0KAB24PBJ6B/4x.webp",
+      "representative": "cache/representatives/7tv_01KNHYVY03EVYAS0KAB24PBJ6B.png",
+      "description": "Pixelated grinning rage-comic face",
+      "visual_family": "Trollface and rage comic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "troll",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HTRJQDT0000ED7XZG6NXM3Y4",
+      "name": "glorpChad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HTRJQDT0000ED7XZG6NXM3Y4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HTRJQDT0000ED7XZG6NXM3Y4.png",
+      "description": "Green cartoon alien with a frowning expression",
+      "visual_family": "Cartoon alien emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "not_wojak"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01J7TAEQGR000ER1XP7Z542ZGC",
+      "name": "aotDeadass",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J7TAEQGR000ER1XP7Z542ZGC/4x.webp",
+      "representative": "cache/representatives/7tv_01J7TAEQGR000ER1XP7Z542ZGC.png",
+      "description": "Dark skull-faced figure with red details",
+      "visual_family": "Horror or fantasy character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "not_wojak",
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JRT3W2RK5KDXP66NBRRCMQMS",
+      "name": "BombardinoCrocodilo",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JRT3W2RK5KDXP66NBRRCMQMS/4x.webp",
+      "representative": "cache/representatives/7tv_01JRT3W2RK5KDXP66NBRRCMQMS.png",
+      "description": "Airplane edited with a crocodile-like nose",
+      "visual_family": "Surreal aircraft photomontage",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.72,
+      "flags": [
+        "not_wojak",
+        "no_clear_meme_treatment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0451",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2642,
+    "output_tokens_details": {
+      "reasoning_tokens": 1619
+    },
+    "total_tokens": 4717
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01K1MA89FFEEP73GFXNH4R2VK0",
+      "name": "HyperShuba",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K1MA89FFEEP73GFXNH4R2VK0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K1MA89FFEEP73GFXNH4R2VK0.png",
+      "description": "Anime character holding a large white bird",
+      "visual_family": "anime illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.89,
+      "flags": [
+        "unrelated illustration"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KDPE9YK9B6VWFWV5J6BRD13H",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KDPE9YK9B6VWFWV5J6BRD13H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KDPE9YK9B6VWFWV5J6BRD13H.png",
+      "description": "Dark figure beside a blue and red flag",
+      "visual_family": "flag/photo image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K7F4THKK75HAWMS7ZEHZK6EF",
+      "name": "doggo",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K7F4THKK75HAWMS7ZEHZK6EF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K7F4THKK75HAWMS7ZEHZK6EF.png",
+      "description": "Cute white cartoon animal with blue eyes",
+      "visual_family": "cute animal emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "appears rabbit-like, not doge"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01F728PAA8000F7ZM31E7ZQY0J",
+      "name": "Dogege",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01F728PAA8000F7ZM31E7ZQY0J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F728PAA8000F7ZM31E7ZQY0J.png",
+      "description": "Green Pepe frog with wide eyes",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GQAV894R000DXPT9P91R7VME",
+      "name": "Doggo",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GQAV894R000DXPT9P91R7VME/4x.webp",
+      "representative": "cache/representatives/7tv_01GQAV894R000DXPT9P91R7VME.png",
+      "description": "Side-eyed brown and white dog",
+      "visual_family": "dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "dog meme treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FXH4EQTR00008ESA6MZCGY7T",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FXH4EQTR00008ESA6MZCGY7T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FXH4EQTR00008ESA6MZCGY7T.png",
+      "description": "Person in a cap with Cheers text",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": []
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FHBG1GJ00008T926GQR9T0J0",
+      "name": "ehMole",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FHBG1GJ00008T926GQR9T0J0/4x.webp",
+      "representative": "cache/representatives/7tv_01FHBG1GJ00008T926GQR9T0J0.png",
+      "description": "Close-up portrait of a light-colored puppy",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.63,
+      "flags": [
+        "could be used as a dog emote"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01M223K9T1N445F6JPVDJZJZYV",
+      "name": "shipbang",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01M223K9T1N445F6JPVDJZJZYV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M223K9T1N445F6JPVDJZJZYV.png",
+      "description": "Person wearing glasses in a dark room",
+      "visual_family": "person photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GX64751G000FRDHR6A82TQ4C",
+      "name": "jakeStressed",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GX64751G000FRDHR6A82TQ4C/4x.webp",
+      "representative": "cache/representatives/7tv_01GX64751G000FRDHR6A82TQ4C.png",
+      "description": "Orange cartoon dog character sitting",
+      "visual_family": "cartoon dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "recognizable dog-character emote"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GRKZ6NC00005B4ASYN4F5ED2",
+      "name": "shibari",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GRKZ6NC00005B4ASYN4F5ED2/4x.webp",
+      "representative": "cache/representatives/7tv_01GRKZ6NC00005B4ASYN4F5ED2.png",
+      "description": "Anime girl in a dark outfit",
+      "visual_family": "anime character art",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01G4ZM70QG000CRWJ70G8FSZ7G",
+      "name": "pogE",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G4ZM70QG000CRWJ70G8FSZ7G/4x.webp",
+      "representative": "cache/representatives/7tv_01G4ZM70QG000CRWJ70G8FSZ7G.png",
+      "description": "Distorted close-up face making a silly expression",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01KAW14R872ZA9PA98ZY6CJQ91",
+      "name": "MurphyJudge",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KAW14R872ZA9PA98ZY6CJQ91/4x.webp",
+      "representative": "cache/representatives/7tv_01KAW14R872ZA9PA98ZY6CJQ91.png",
+      "description": "Small dog jumping with its paws raised",
+      "visual_family": "dog photo cutout",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.61,
+      "flags": [
+        "generic dog cutout; meme use unclear"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01HD1WY7F8000ASHCBYHWC8MHE",
+      "name": "dogear",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HD1WY7F8000ASHCBYHWC8MHE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HD1WY7F8000ASHCBYHWC8MHE.png",
+      "description": "Puppy sleeping on a laptop keyboard",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01KRESMBGM9WYWV8SK9S79JZPX",
+      "name": "dogboy",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KRESMBGM9WYWV8SK9S79JZPX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KRESMBGM9WYWV8SK9S79JZPX.png",
+      "description": "Anime boy rubbing tears from his eyes",
+      "visual_family": "anime reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": []
+    },
+    {
+      "code": "15",
+      "id": "7tv:01H4BHNBQ00004RTBXCJFRV0RB",
+      "name": "Dodge",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H4BHNBQ00004RTBXCJFRV0RB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H4BHNBQ00004RTBXCJFRV0RB.png",
+      "description": "Blurry close-up of a person's head",
+      "visual_family": "low-quality photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "rendered but indistinct; not visibly corrupt"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GEJKPNN80007GP4GFJM7DSWR",
+      "name": "HappyArrive",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GEJKPNN80007GP4GFJM7DSWR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GEJKPNN80007GP4GFJM7DSWR.png",
+      "description": "Small dog standing in a grassy field",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    }
+  ]
+}

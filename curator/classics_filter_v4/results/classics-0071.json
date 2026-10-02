@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam portrait, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Exaggerated drawn angry reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited anime scene without a self-contained meme."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous text sticker with glitch styling."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local webcam frame, not a broader meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer reaction shot without a recognizable meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive drawn character reaction sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary photo of a person, no clear meme context."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Recognizable chibi anime reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary selfie, without a clear humorous meme edit."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Cute drawn character presented as a humorous sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Pixelated anime character with an expressive reaction."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer portrait, not a recognizable meme."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary selfie with no clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unedited real-person photo, not a recognizable meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Obvious humorous facial distortion."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime character reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam cutout, not a broader meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited portrait without a self-contained meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie in a costume hood."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4185,
+    "input_tokens_details": {
+      "cache_write_tokens": 4182,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1000,
+    "output_tokens_details": {
+      "reasoning_tokens": 333
+    },
+    "total_tokens": 5185
+  },
+  "cost": 0.00102305
+}

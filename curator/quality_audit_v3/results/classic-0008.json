@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "shirtless man wearing sunglasses",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 2,
+      "subject": "cartoon girl with antler-like hair",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 3,
+      "subject": "rainbow text and red heart",
+      "category": "not_meme",
+      "confidence": 0.92
+    },
+    {
+      "code": 4,
+      "subject": "man posing with success caption",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 5,
+      "subject": "cute round bear drinking",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "smiling man in yellow shirt",
+      "category": "uncertain",
+      "confidence": 0.62
+    },
+    {
+      "code": 7,
+      "subject": "grinning human skull",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 8,
+      "subject": "green reindeer-costumed round character",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 9,
+      "subject": "man laughing close-up",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 10,
+      "subject": "woman laughing close-up",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 11,
+      "subject": "blonde cartoon profile saying oui",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 12,
+      "subject": "anime courtroom attorney",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "distressed man with caption",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "cartoon starfish vomiting",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "anime girl laughing",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "smiling young man face",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 17,
+      "subject": "anime girl holding beer",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "wide-eyed Minion",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "young man looking upward",
+      "category": "uncertain",
+      "confidence": 0.63
+    },
+    {
+      "code": 20,
+      "subject": "cartoon fox wearing glasses",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 21,
+      "subject": "anime characters close together",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 22,
+      "subject": "angry yellow emoji face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "young man making a face",
+      "category": "uncertain",
+      "confidence": 0.67
+    },
+    {
+      "code": 24,
+      "subject": "man dancing in plaid jacket",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 25,
+      "subject": "open-mouthed shoebill bird",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "skeptical yellow emoji face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "open smiling mouth close-up",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 28,
+      "subject": "baby with surprised expression",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "meme face and pixel tools",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 30,
+      "subject": "pixel smiley faces and beer mugs",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "German-flag cartoon character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 32,
+      "subject": "man making a sideways expression",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 33,
+      "subject": "SpongeBob making a goofy pose",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "tearful shaggy cartoon dog",
+      "category": "doge",
+      "confidence": 0.78
+    },
+    {
+      "code": 35,
+      "subject": "pixelated Sonic the Hedgehog",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 36,
+      "subject": "woman wearing glasses and headphones",
+      "category": "uncertain",
+      "confidence": 0.62
+    }
+  ],
+  "usage": {
+    "input_tokens": 6081,
+    "input_tokens_details": {
+      "cache_write_tokens": 6078,
+      "cached_tokens": 0
+    },
+    "output_tokens": 824,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6905
+  },
+  "estimatedCost": 0.0010201000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0dd7d295c127a716016abeef152a2c87d2908dc7f1a37b1e7e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

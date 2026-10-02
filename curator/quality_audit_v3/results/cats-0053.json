@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Flaming white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Blurry face with text",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 4,
+      "subject": "Blurry white animal",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 5,
+      "subject": "Cat raising paw",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Rainbow MEOW lettering",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 7,
+      "subject": "Small furry animal",
+      "category": "classic",
+      "confidence": 0.56
+    },
+    {
+      "code": 8,
+      "subject": "Distorted brown animal face",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 9,
+      "subject": "Spotted cat lounging",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Smiling hairless cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Fold-eared kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Small gray kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Cartoon cat crouching",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Cat in pointed hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Cat with edited eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Cat with drawn mustache",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Black and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Close-up kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Cat wearing wizard hat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Small animal at keyboard",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 24,
+      "subject": "Close-up frowning cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "White cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Cat against sunset",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "Cat grooming itself",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Pixelated cat with flames",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Cat peeking through wall",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon character with sword",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 31,
+      "subject": "Cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Blushing cartoon face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 33,
+      "subject": "Seated hairless cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Small animal hiding behind chair",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 35,
+      "subject": "Pixel Hello Kitty pair",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pixelated white cat",
+      "category": "cats",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6354,
+    "input_tokens_details": {
+      "cache_write_tokens": 6351,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1219,
+    "output_tokens_details": {
+      "reasoning_tokens": 434
+    },
+    "total_tokens": 7573
+  },
+  "estimatedCost": 0.0012449000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_069405111ee38e5b016abef2ff4f6487d298d28b387cf8ec20",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

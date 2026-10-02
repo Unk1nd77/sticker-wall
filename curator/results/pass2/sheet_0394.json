@@ -1,0 +1,338 @@
+{
+  "sheet_id": "sheet_0394",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2984,
+    "output_tokens_details": {
+      "reasoning_tokens": 1961
+    },
+    "total_tokens": 5059
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01GWN6JW7G000EGXGKMEJP6133",
+      "name": "DoggoStare",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GWN6JW7G000EGXGKMEJP6133/4x.webp",
+      "representative": "cache/representatives/7tv_01GWN6JW7G000EGXGKMEJP6133.png",
+      "description": "Close-up photograph of a golden retriever puppy",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.89,
+      "flags": [
+        "plain pet photo"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KNHQP2MXPXXTEKMV444RHDQ3",
+      "name": "swollenWu",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KNHQP2MXPXXTEKMV444RHDQ3/4x.webp",
+      "representative": "cache/representatives/7tv_01KNHQP2MXPXXTEKMV444RHDQ3.png",
+      "description": "Man looking directly at camera with a deadpan expression",
+      "visual_family": "human reaction photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "reaction-image style"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FT6DH04G0008ZP3BBCPVTBJ1",
+      "name": "GIGA60",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FT6DH04G0008ZP3BBCPVTBJ1/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FT6DH04G0008ZP3BBCPVTBJ1.png",
+      "description": "Grayscale side-profile close-up of a man",
+      "visual_family": "human reaction photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "cropped reaction image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FWAWKR0G0002J70JYJ7NADY9",
+      "name": "DogegeM",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FWAWKR0G0002J70JYJ7NADY9/4x.webp",
+      "representative": "cache/representatives/7tv_01FWAWKR0G0002J70JYJ7NADY9.png",
+      "description": "Green Pepe frog with a skeptical expression",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JYHJTR28VX3KNP1ZZXHW3Y0Q",
+      "name": "Shira",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JYHJTR28VX3KNP1ZZXHW3Y0Q/4x.webp",
+      "representative": "cache/representatives/7tv_01JYHJTR28VX3KNP1ZZXHW3Y0Q.png",
+      "description": "Expressive orange cartoon character wearing a flower",
+      "visual_family": "cartoon reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "animated character"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01M0EX20VXSYT9G3T2PS16NYXV",
+      "name": "DEGGOB",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M0EX20VXSYT9G3T2PS16NYXV/4x.webp",
+      "representative": "cache/representatives/7tv_01M0EX20VXSYT9G3T2PS16NYXV.png",
+      "description": "Color-inverted portrait of a man leaning forward",
+      "visual_family": "edited human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "negative color effect"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01KVHQ4PW296TG73VBMRBVSN4P",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KVHQ4PW296TG73VBMRBVSN4P/4x.webp",
+      "representative": "cache/representatives/7tv_01KVHQ4PW296TG73VBMRBVSN4P.png",
+      "description": "Small shaggy dog sitting on a wooden deck",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "plain pet photo"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01H5MQJ7Y80006756FGXW8HK1H",
+      "name": "OSZALAL",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H5MQJ7Y80006756FGXW8HK1H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H5MQJ7Y80006756FGXW8HK1H.png",
+      "description": "Man laughing at a computer in a headset",
+      "visual_family": "webcam reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "human reaction"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01HKAPNZE00001T7TBK04864AS",
+      "name": "buenificationNation",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HKAPNZE00001T7TBK04864AS/4x.webp",
+      "representative": "cache/representatives/7tv_01HKAPNZE00001T7TBK04864AS.png",
+      "description": "Yellow flag design with a small Doge portrait",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "Doge-themed flag"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HR1WV2TG000264035KP5PP8B",
+      "name": "PawSlap",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HR1WV2TG000264035KP5PP8B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HR1WV2TG000264035KP5PP8B.png",
+      "description": "Man facing a panting dog indoors",
+      "visual_family": "dog reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "dog-and-human reaction"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01H5KK2TGR000FZB3GRZ3RAN0W",
+      "name": "DogeBros",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H5KK2TGR000FZB3GRZ3RAN0W/4x.webp",
+      "representative": "cache/representatives/7tv_01H5KK2TGR000FZB3GRZ3RAN0W.png",
+      "description": "Two Shiba dogs dressed as Mario characters",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": [
+        "Shiba dogs"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G4KSRHJG00017DACY0P9BE94",
+      "name": "yup",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G4KSRHJG00017DACY0P9BE94/4x.webp",
+      "representative": "cache/representatives/7tv_01G4KSRHJG00017DACY0P9BE94.png",
+      "description": "Dog nose looming close to the camera",
+      "visual_family": "dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "comically close perspective"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J74QZRER0004C8HA5QGJ318N",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J74QZRER0004C8HA5QGJ318N/4x.webp",
+      "representative": "cache/representatives/7tv_01J74QZRER0004C8HA5QGJ318N.png",
+      "description": "Close-up photograph of a brown puppy",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.85,
+      "flags": [
+        "plain pet photo"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HMTK1C80000E18J5SCAHM49N",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HMTK1C80000E18J5SCAHM49N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HMTK1C80000E18J5SCAHM49N.png",
+      "description": "Blushing anime-style character sticker",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "non-dog character"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GT23DNT00000ZMA1SVXGHKS4",
+      "name": "NecoCLAP",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GT23DNT00000ZMA1SVXGHKS4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GT23DNT00000ZMA1SVXGHKS4.png",
+      "description": "Small cartoon character posed in purple clothing",
+      "visual_family": "cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "non-dog character"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GSVZX5SR0000B2571TD8TPZ0",
+      "name": "dogeDanceKFC",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GSVZX5SR0000B2571TD8TPZ0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GSVZX5SR0000B2571TD8TPZ0.png",
+      "description": "Cartoon dog dancing with chicken drumsticks",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "dog emote"
+      ]
+    }
+  ]
+}

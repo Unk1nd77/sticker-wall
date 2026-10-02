@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry orange face-like object",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 2,
+      "subject": "Blue cartoon sea creature",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 3,
+      "subject": "Gray cartoon seal",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 4,
+      "subject": "Blue cartoon character walking",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 5,
+      "subject": "Dog face wearing glasses",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "Pink-haired anime character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 7,
+      "subject": "Man with glowing ear",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 8,
+      "subject": "Goofy orange with human face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 9,
+      "subject": "Cat beside excited dog",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 10,
+      "subject": "Man in purple-lit streamer setup",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 11,
+      "subject": "Man gesturing beside genius text",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 12,
+      "subject": "Smiling bearded man",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 13,
+      "subject": "Text saying you're cooked",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 14,
+      "subject": "Man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 15,
+      "subject": "Concerned cartoon pony",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 16,
+      "subject": "Close-up laughing man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 17,
+      "subject": "Intense close-up man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 18,
+      "subject": "Dog-eared cartoon character",
+      "category": "doge",
+      "confidence": 0.77
+    },
+    {
+      "code": 19,
+      "subject": "Person in pink bedroom outfit",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 20,
+      "subject": "Exaggerated grinning face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 21,
+      "subject": "Man in white hoodie",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 22,
+      "subject": "Smiling man with pixel wine glass",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "Man making stern expression",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 24,
+      "subject": "Bearded man close-up",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 25,
+      "subject": "Man wearing headphones smiling",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 26,
+      "subject": "Red-haired cartoon with beer",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "Cartoon person with heart eyes",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 28,
+      "subject": "Muscular blue cartoon bird",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "Anime character with cat ears",
+      "category": "cats",
+      "confidence": 0.9
+    },
+    {
+      "code": 30,
+      "subject": "Anime character with horns",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 31,
+      "subject": "Yellow crewmate character",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 32,
+      "subject": "Man laughing with mouth open",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 33,
+      "subject": "Pixelated brown squirrel",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 34,
+      "subject": "Yellow face with glasses",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 35,
+      "subject": "Bearded man making a face",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 36,
+      "subject": "Smirking yellow emoji face",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6269,
+    "input_tokens_details": {
+      "cache_write_tokens": 6266,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1230,
+    "output_tokens_details": {
+      "reasoning_tokens": 423
+    },
+    "total_tokens": 7499
+  },
+  "estimatedCost": 0.0012419,
+  "model": "gpt-6-luna",
+  "responseId": "resp_098537172b89196f016abef194b60087d2a8466bb2cb0b8f0e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

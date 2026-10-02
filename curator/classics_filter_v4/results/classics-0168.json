@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Recognizable laughing-man reaction image."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.72,
+      "reason": "Ordinary face with a helmet overlay; no clear meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.75,
+      "reason": "Humorous, self-contained sticker text."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary person holding a bottle; no recognizable meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary webcam-style reaction portrait."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive cartoon character reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Expressive anime-style character reaction."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.69,
+      "reason": "Unclear TV reaction portrait, not a recognizable template."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Recognizable comedic character reaction cutout."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer gameplay composite without a clear meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Face cutout alone lacks a clear meme composition."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Unrelated chart-style logo."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Distorted face, but no recognizable meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable “still water” skull meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary celebrity selfie, not a meme composition."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Recognizable meme-style caricature reaction."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4487,
+    "input_tokens_details": {
+      "cache_write_tokens": 4484,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1217,
+    "output_tokens_details": {
+      "reasoning_tokens": 558
+    },
+    "total_tokens": 5704
+  },
+  "cost": 0.0011692999999999999
+}

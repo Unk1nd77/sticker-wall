@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Generic downward-trend arrow graphic, not a meme."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Streamer-style portrait without a recognizable meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Expressive real-person portrait, not a recognizable meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Channel-specific streamer image with caption."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary reaction shot, not a clear meme template."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Recognizable awkward-smirk reaction image."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous anime collage with exaggerated absurdity."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous composite of two people kissing."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Streamer portrait in a costume, without clear meme context."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Exaggerated anime shock reaction."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Streamer-like portrait without a clear humorous edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary photo of a man holding a drink."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous real-face composite on a devilish cartoon character."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary interview photo, not a meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Comically distorted face with oversized cartoon features."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam shot in costume."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Cartoon anime interaction suitable as a humorous sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Strongly distorted caricature with exaggerated laughing expression."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer-style portrait without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4315,
+    "input_tokens_details": {
+      "cache_write_tokens": 4312,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1059,
+    "output_tokens_details": {
+      "reasoning_tokens": 389
+    },
+    "total_tokens": 5374
+  },
+  "cost": 0.0010688
+}

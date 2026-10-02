@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam reaction, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unrecognized face-and-wall composite without a clear meme joke."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Captioned reaction image presents a clear humorous joke."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary smiling portrait without a meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Humorous distortion of the verified laughing-man meme."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable laughing-man meme image variant."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Playful mushroom sticker with humorous text."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Laughing portrait resembles a meme reaction, but identity is unclear."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Comical disguise filter creates an obvious visual joke."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Caption turns the webcam image into a recognizable reaction joke."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer portrait without a meme edit."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous cartoon character eating in an exaggerated pose."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man reference."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous face composite using the verified laughing-man meme."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Absurd character-face composite makes a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam reaction from an unrecognized person."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary portrait without a recognizable meme context."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Uncaptioned real-life scene without a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer-and-anime split screen lacks a clear meme joke."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Absurd face-in-apple composite is a clear humorous edit."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary face obscured by text, with no clear meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Unusual wine-glass composite, but its meme context is unclear."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary full-body webcam image without a meme joke."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4731,
+    "input_tokens_details": {
+      "cache_write_tokens": 4728,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1429,
+    "output_tokens_details": {
+      "reasoning_tokens": 718
+    },
+    "total_tokens": 6160
+  },
+  "cost": 0.0013058
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Cat wearing round glasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Blurred cat on bedding",
+      "category": "cats",
+      "confidence": 0.86
+    },
+    {
+      "code": 3,
+      "subject": "Cat with red nose",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Cat cuddling stuffed toy",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Wide-eyed folded-ear cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Fuzzy green costumed creature",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 7,
+      "subject": "Small cat lying down",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 8,
+      "subject": "Kitten held upright",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Cat wearing dark hood",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Cat held in a hand",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 11,
+      "subject": "Blurry close-up animal face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 12,
+      "subject": "Gray cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Blurry cartoon cat face",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "Yawning cat with pointing hand",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Cat held with arms out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Cat in blue outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Person facing animal muzzle",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 18,
+      "subject": "Close-up white cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Close-up open animal mouth",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 20,
+      "subject": "Cat holding a rifle",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Large-eyed cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Kitten lying in bed",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Cat making shushing gesture",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cat wearing round glasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Kitten dressed as chef",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Stylized yellow cartoon face",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 27,
+      "subject": "Orange kitten close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Two cats tucked in blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Smiling kitten with paws up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Two people in colorful costumes",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 31,
+      "subject": "Wide-eyed black-and-white kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Floating cat silhouette",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 33,
+      "subject": "Kitten raising both paws",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Cat with narrowed eyes",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Blurry black-and-white cat",
+      "category": "cats",
+      "confidence": 0.74
+    },
+    {
+      "code": 36,
+      "subject": "Dog with exaggerated open mouth",
+      "category": "doge",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6539,
+    "input_tokens_details": {
+      "cache_write_tokens": 6536,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1112,
+    "output_tokens_details": {
+      "reasoning_tokens": 305
+    },
+    "total_tokens": 7651
+  },
+  "estimatedCost": 0.0012099,
+  "model": "gpt-6-luna",
+  "responseId": "resp_029db0a5a1216b0e016abef2b2f43487d2b0d9d8174dd786fb",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

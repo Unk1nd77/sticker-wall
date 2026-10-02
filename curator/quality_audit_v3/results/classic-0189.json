@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man carrying a table",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 2,
+      "subject": "man resting chin on hand",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 3,
+      "subject": "man making a gesture",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 4,
+      "subject": "two cartoon banana faces",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 5,
+      "subject": "cartoon clown",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "cartoon character hugging a cat",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 7,
+      "subject": "man wearing large glasses",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 8,
+      "subject": "anime girl eating",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 9,
+      "subject": "blonde woman in a chair",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 10,
+      "subject": "insult text screenshot",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 11,
+      "subject": "man speaking into microphone",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 12,
+      "subject": "man sticking out tongue",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 13,
+      "subject": "long-haired man smiling",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "yellow cartoon dog",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "political collage with man",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 16,
+      "subject": "man holding a glass",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 17,
+      "subject": "anime girl with raised hands",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 18,
+      "subject": "cartoon dog and anime girl",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 19,
+      "subject": "armored warrior shouting",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 20,
+      "subject": "blond man looking sideways",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 21,
+      "subject": "purple-haired anime character",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 22,
+      "subject": "angry chibi girl",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 23,
+      "subject": "anime catgirl smiling",
+      "category": "cats",
+      "confidence": 0.86
+    },
+    {
+      "code": 24,
+      "subject": "cartoon woman holding a drink",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 25,
+      "subject": "blurry person wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 26,
+      "subject": "dog beside anime character",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 27,
+      "subject": "man in a suit",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 28,
+      "subject": "anime girl with rabbit ears",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 29,
+      "subject": "man gesturing in a chair",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 30,
+      "subject": "woman crouching forward",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 31,
+      "subject": "glowing anime character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 32,
+      "subject": "man with sunglasses on forehead",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 33,
+      "subject": "man in a game landscape",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 34,
+      "subject": "animated brown cylinder character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 35,
+      "subject": "elderly woman wiping her eye",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 36,
+      "subject": "pixelated exaggerated face",
+      "category": "troll",
+      "confidence": 0.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 6181,
+    "input_tokens_details": {
+      "cache_write_tokens": 6178,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1286,
+    "output_tokens_details": {
+      "reasoning_tokens": 488
+    },
+    "total_tokens": 7467
+  },
+  "estimatedCost": 0.0012610999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fc83ec09e4fca6a016abef1499b8087d291382f93c934b10b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

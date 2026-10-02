@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Green frog in yellow hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Frog in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Frog behind bars",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Clown frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Flattened frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Frog in rocky setting",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Crying flag-faced frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Frog riding motorcycle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Frog in pink costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Two green frog characters",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Smiling frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Frog smoking cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Frog holding torch",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Frog praying with hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Frog in rocky setting",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Frog covering one eye",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Frog face in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Sleepy frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Smiling frog in suit",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "Frog-eyed gas mask",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Frog in sombrero and glasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Frog with blue feather",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Frog at podium",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Frog holding black can",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Frog raising arms",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Frog in animal costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Red horned frog character",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Frog in red winter hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Frog holding pumpkin",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Frog in red knit hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Frog with pineapple eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Frog in black hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Frog holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Frog in hard hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Green character with flags",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 36,
+      "subject": "Frog pointing at viewer",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6079,
+    "input_tokens_details": {
+      "cache_write_tokens": 6076,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1089,
+    "output_tokens_details": {
+      "reasoning_tokens": 253
+    },
+    "total_tokens": 7168
+  },
+  "estimatedCost": 0.0011524,
+  "model": "gpt-6-luna",
+  "responseId": "resp_06bfb29f831b018a016abef91a1cf087d291cdd42208a3f025",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

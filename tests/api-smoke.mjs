@@ -10,5 +10,5 @@ const blocked=await api('place',{requestId:crypto.randomUUID(),stickerId:'legacy
 const cat=await api('catalog');const cases=cat.collections.filter(c=>c.family!=='genesis');const selected=[...new Map(cases.map(c=>[c.family,c])).values()];
 const drops=await Promise.all(selected.map(c=>api('open',{requestId:crypto.randomUUID(),collectionId:c.id})));drops.forEach((d,i)=>assert.equal(d.sticker.collectionId,selected[i].id));
 const after=await api('state');assert.equal(after.balance,state.balance-selected.reduce((n,c)=>n+c.cost,0));
-const opening={requestId:crypto.randomUUID(),collectionId:'genesis'};const [d1,d2]=await Promise.all([api('open',opening),api('open',opening)]);assert.equal(d1.sticker.id,d2.sticker.id);assert.equal((await api('state')).balance,after.balance-99);
+const replayCase=cat.collections[0];const opening={requestId:crypto.randomUUID(),collectionId:replayCase.id};const [d1,d2]=await Promise.all([api('open',opening),api('open',opening)]);assert.equal(d1.sticker.id,d2.sticker.id);assert.equal((await api('state')).balance,after.balance-replayCase.cost);
 console.log('PASS: authoritative size/HP, 24h shield, no spend on shield, placement replay, six distinct family drops, concurrent spending, opening replay');

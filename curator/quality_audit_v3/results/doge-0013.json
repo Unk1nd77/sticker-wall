@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up brown dog face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Black dog holding gun",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Dog wearing helmet with rifle",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Beige odd creature with rifle",
+      "category": "classic",
+      "confidence": 0.54
+    },
+    {
+      "code": 5,
+      "subject": "Pixelated raccoon with open mouth",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 6,
+      "subject": "Yellow cartoon dog and blue cat",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Small dog with caption",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Dog wearing fake eyelashes",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Fluffy dog wearing hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Squished fluffy dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Blue-tinted dog laughing",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Crying puppy with caption",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Side-eye Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Dog wearing sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Doge-shaped bird logo",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "Smiling fluffy white dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Small dog stretching forward",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Sitting Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Small black and tan dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Cartoon dog with open mouth",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Shiba Inu with colorful socks",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Dog with tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Puppy looking sideways",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Cartoon Shiba surrounded by money",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Side-eye corgi face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Puppy with caption",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Cartoon dog in red jacket",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 28,
+      "subject": "Distorted close-up dog face",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 29,
+      "subject": "White dog wearing tie",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon dog holding drink",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Black and white dog head",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Black dog outdoors",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "Dog wearing red cap",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Blurry animal face with blue tongue",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 35,
+      "subject": "Squashed brown dog face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Black and tan dog face",
+      "category": "doge",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6413,
+    "input_tokens_details": {
+      "cache_write_tokens": 6410,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "reasoning_tokens": 335
+    },
+    "total_tokens": 7593
+  },
+  "estimatedCost": 0.0012313000000000003,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0d6c9189cf02ff19016abef20ae5d887d2a898cd21adb55e6c",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

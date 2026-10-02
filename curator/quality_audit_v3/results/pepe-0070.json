@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "rainbow parrot face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 2,
+      "subject": "Pepe first message",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "laughing face on Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "open-mouth green frog",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 5,
+      "subject": "sad Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "green human-faced plant",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 7,
+      "subject": "droopy-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "smirking Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Pepe in blue crewmate suit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "animal lawyers at laptops",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 11,
+      "subject": "crying Pepe eating burger",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "blushing green frog",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 13,
+      "subject": "purple angry reaction face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "cartoon dog face",
+      "category": "doge",
+      "confidence": 0.9
+    },
+    {
+      "code": 15,
+      "subject": "blue creature with tiny eye",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 16,
+      "subject": "green frog in flame hat",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 17,
+      "subject": "gray duck face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 18,
+      "subject": "sad Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "pixelated Pepe face",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "black textured frog face",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 21,
+      "subject": "frog businessman at chart",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "yellow-haired cartoon frog",
+      "category": "pepe",
+      "confidence": 0.93
+    },
+    {
+      "code": 23,
+      "subject": "Pepe holding no offense sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe in black cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "green toilet character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "snowman with blue mouth",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 28,
+      "subject": "pixelated man on toilet",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 29,
+      "subject": "pumpkin Pepe face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "blurred brown face",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 31,
+      "subject": "wide-mouthed blue character",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 32,
+      "subject": "banana-shaped smiling face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 33,
+      "subject": "red cartoon creature",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 34,
+      "subject": "frog licking red object",
+      "category": "pepe",
+      "confidence": 0.93
+    },
+    {
+      "code": 35,
+      "subject": "grinning trollface frog",
+      "category": "troll",
+      "confidence": 0.9
+    },
+    {
+      "code": 36,
+      "subject": "droopy-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6255,
+    "input_tokens_details": {
+      "cache_write_tokens": 6252,
+      "cached_tokens": 0
+    },
+    "output_tokens": 807,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7062
+  },
+  "estimatedCost": 0.001029,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0bdd7d6cd33ad1b3016abef872691087d2a8dc80c996ecc57a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

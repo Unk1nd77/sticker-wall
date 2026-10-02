@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Young man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 2,
+      "subject": "Bearded man holding cigar",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 3,
+      "subject": "Text message screenshot with face",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 4,
+      "subject": "Grinning man in hat",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 5,
+      "subject": "Two bundled cartoon figures",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 6,
+      "subject": "Wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Blushing face in heart frame",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 8,
+      "subject": "Sunglasses face on beer bottle",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 9,
+      "subject": "Woman wearing headset",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 10,
+      "subject": "Chibi anime girl lying down",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 11,
+      "subject": "Two cartoon rabbits",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 12,
+      "subject": "Yellow cartoon bird face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 13,
+      "subject": "Surprised purple-haired anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 14,
+      "subject": "Smiling bearded man on webcam",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 15,
+      "subject": "Computer screen and brain rot text",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 16,
+      "subject": "Two clinking beer mugs",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 17,
+      "subject": "Cartoon elf in squat pose",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 18,
+      "subject": "Man with shocked open mouth",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 19,
+      "subject": "Man looking at screen",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 20,
+      "subject": "Face with black eyes edit",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 21,
+      "subject": "Man making surprised face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 22,
+      "subject": "Anime girl dancing in space",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 23,
+      "subject": "Man raising glass in toast",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 24,
+      "subject": "Social media post screenshot",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 25,
+      "subject": "Bearded man holding mug",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 26,
+      "subject": "Video game character close-up",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 27,
+      "subject": "Boy biting finger",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "Man grimacing on webcam",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 29,
+      "subject": "Man yelling at computer",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "Man wearing headset with eyes closed",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 31,
+      "subject": "Orange cartoon person meditating",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 32,
+      "subject": "Man with drawn baldness outline",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 33,
+      "subject": "Man wearing black hat and glasses",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 34,
+      "subject": "Cartoon frog wearing propeller hat",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 35,
+      "subject": "Man wearing headset on webcam",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 36,
+      "subject": "SpongeBob and Squidward laughing",
+      "category": "classic",
+      "confidence": 0.95
+    }
+  ],
+  "usage": {
+    "input_tokens": 6239,
+    "input_tokens_details": {
+      "cache_write_tokens": 6236,
+      "cached_tokens": 0
+    },
+    "output_tokens": 817,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7056
+  },
+  "estimatedCost": 0.0010324000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_06bf1dd9d19fd05e016abef142613087d28d35fba576b7ce5d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

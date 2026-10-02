@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "kitten in cooking pot",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "cat wearing beanie smoking",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "pink kitten with text",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "anime catgirl reaction",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "white cat standing",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "black cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "pixelated cat face",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 8,
+      "subject": "bread with a face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 9,
+      "subject": "cartoon cat and dog",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 10,
+      "subject": "Hello Kitty rude gesture",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "grumpy gray cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "sleeping tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Siamese cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "blurry seated cat",
+      "category": "cats",
+      "confidence": 0.85
+    },
+    {
+      "code": 15,
+      "subject": "cat in rapper outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "pixelated face wearing glasses",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 17,
+      "subject": "anime catgirl salute",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "anime person with cat ears",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 19,
+      "subject": "simple cartoon cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "cat on glowing keyboard",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "yellow cartoon cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "cheering cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "pink cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "cartoon cat with cup",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "smiling tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "black cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "close-up white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "yawning orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "two cartoon dogs hugging",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "pink kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "dancing cat with edited face",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 32,
+      "subject": "close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "orange long-haired cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "close-up white cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "cartoon Dalmatian dog",
+      "category": "doge",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6243,
+    "input_tokens_details": {
+      "cache_write_tokens": 6240,
+      "cached_tokens": 0
+    },
+    "output_tokens": 781,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7024
+  },
+  "estimatedCost": 0.0010148000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0c780f5aacf389cd016abef2a6f0e487d2863b4626a5944102",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

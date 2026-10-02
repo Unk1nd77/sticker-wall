@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cartoon dog licking honey",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "blurry seated dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "chubby tan dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "dog taking selfie",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "smiling white dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "masked dog with knife",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "cartoon dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "dog lying on couch",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "close-up dog nose",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "pixelated shouting dog",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "blurry dog face",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 12,
+      "subject": "plush character in sombrero",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 13,
+      "subject": "close-up Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "pixelated costumed dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "person-dog composite",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 16,
+      "subject": "dog-headed goldfish",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "animated worried dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "suited Shiba smoking cigar",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "dog and person in cockpit",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 20,
+      "subject": "cartoon squirrel characters",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "cartoon snarling wolf",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 22,
+      "subject": "close-up brown dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "pixelated laughing dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "cartoon dogs playing",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "dog with raised paws",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "cartoon dog urinating",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "cartoon cat behind window",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "service dog being held",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "wide-eyed brown dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "dog-faced cartoon creature",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "grinning cartoon animal",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 32,
+      "subject": "rainbow-colored pug",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "small dog in costume",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Doge meme comparison",
+      "category": "doge",
+      "confidence": 1.0
+    },
+    {
+      "code": 35,
+      "subject": "dog lying beside brush",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Doberman beside cartoon cat",
+      "category": "doge",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 5822,
+    "input_tokens_details": {
+      "cache_write_tokens": 5819,
+      "cached_tokens": 0
+    },
+    "output_tokens": 814,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6636
+  },
+  "estimatedCost": 0.0009892,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0920e202affd7b62016abef26ded9087d2aa3d588739072995",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Black cat face silhouette",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "Cat wearing wizard hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Blushing cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Sitting gray tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Close-up cat sticking tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Tabby cat with unusual body",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "Cat wearing red cap",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Small cat being held",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Gray tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Tiny pixelated character",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 11,
+      "subject": "Cat holding cigarette",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Small animal face on toilet",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 14,
+      "subject": "Long-legged black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Close-up wide-eyed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Antenna-headed creature",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 17,
+      "subject": "White cartoon blob",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 18,
+      "subject": "Green antenna-headed creature",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 19,
+      "subject": "Orange cartoon cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Cat wearing party hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Cat at computer microphone",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Small fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Squinting cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "White cat with open mouth",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Black cartoon cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "Cat raising a paw",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Small orange kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Angry cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Repeated open-mouthed cats",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Line-drawn sitting cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Cropped antenna-headed creature",
+      "category": "classic",
+      "confidence": 0.56
+    },
+    {
+      "code": 32,
+      "subject": "Dog in suit and tie",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 33,
+      "subject": "Black kitten being held",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Close-up spotted cat",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "Cat wearing a hood",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Garfield cartoon character",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6311,
+    "input_tokens_details": {
+      "cache_write_tokens": 6308,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1100,
+    "output_tokens_details": {
+      "reasoning_tokens": 313
+    },
+    "total_tokens": 7411
+  },
+  "estimatedCost": 0.0011810999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0888d4a5eafab2d3016abef285e08087d2ae0a644c3f08f4fe",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

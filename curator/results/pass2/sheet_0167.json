@@ -1,0 +1,330 @@
+{
+  "sheet_id": "sheet_0167",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01KFBT3PRQEEX6RCBM38YQWWR7",
+      "name": "sus",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KFBT3PRQEEX6RCBM38YQWWR7/4x.webp",
+      "representative": "cache/representatives/7tv_01KFBT3PRQEEX6RCBM38YQWWR7.png",
+      "description": "Small dog with “kinda sus” meme caption",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "captioned_dog_meme"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GYK54QW80002NHAXYEPPW63G",
+      "name": "Hecus",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GYK54QW80002NHAXYEPPW63G/4x.webp",
+      "representative": "cache/representatives/7tv_01GYK54QW80002NHAXYEPPW63G.png",
+      "description": "Masked video-game soldier aiming a rifle",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.65,
+      "flags": [
+        "game_character",
+        "meme_role_unclear"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HVKYM4R80000KQWWFXFBE3NG",
+      "name": "VegettaSadge",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HVKYM4R80000KQWWFXFBE3NG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HVKYM4R80000KQWWFXFBE3NG.png",
+      "description": "Anime character looking upward in the rain",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "flags": [
+        "reaction_meme"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HQ2FJM6G000FVSYCMNYV2MNZ",
+      "name": "StreamerNoPrendio",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HQ2FJM6G000FVSYCMNYV2MNZ/4x.webp",
+      "representative": "cache/representatives/7tv_01HQ2FJM6G000FVSYCMNYV2MNZ.png",
+      "description": "Sad-looking puppy with Spanish caption",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": [
+        "captioned_dog_meme"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HJ6BJE1G000DQX3MV0V8S5MH",
+      "name": "POGGERS",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HJ6BJE1G000DQX3MV0V8S5MH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HJ6BJE1G000DQX3MV0V8S5MH.png",
+      "description": "Wide-eyed Pepe with red clown nose",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "pepe_variant"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FS0BRYK80005FHRFCCZBTSAW",
+      "name": "POGGIES",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FS0BRYK80005FHRFCCZBTSAW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FS0BRYK80005FHRFCCZBTSAW.png",
+      "description": "Wide-mouthed Pepe raising one arm",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "pepe_variant"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HYZRG0Q8000396FKBWMCF10T",
+      "name": "pedroExploit",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HYZRG0Q8000396FKBWMCF10T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HYZRG0Q8000396FKBWMCF10T.png",
+      "description": "Smiling eyes beneath oversized white headwear",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "human_face_emote"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GXK0E5B80001ZE95C93HJN6K",
+      "name": "adcRickroll",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01GXK0E5B80001ZE95C93HJN6K/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GXK0E5B80001ZE95C93HJN6K.png",
+      "description": "Small anime-style character in a maid outfit",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "generic_character_art"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GDQHB5A80006N3W65ANSFY65",
+      "name": "KEKW",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GDQHB5A80006N3W65ANSFY65/4x.webp",
+      "representative": "cache/representatives/7tv_01GDQHB5A80006N3W65ANSFY65.png",
+      "description": "Close-up of a broadly smiling face",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "human_face_emote"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01G54SH7V0000097ESMQ84D62C",
+      "name": "POGGERS",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G54SH7V0000097ESMQ84D62C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G54SH7V0000097ESMQ84D62C.png",
+      "description": "Group of dancing pallbearers outdoors",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "coffin_dance_meme"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FWQCJ8R00007SGPMW6AKFZYE",
+      "name": "sadge",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FWQCJ8R00007SGPMW6AKFZYE/4x.webp",
+      "representative": "cache/representatives/7tv_01FWQCJ8R00007SGPMW6AKFZYE.png",
+      "description": "Side-glancing Pepe with a worried expression",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "pepe_variant"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HH07VAXR000FX4BZV6HBSB9F",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HH07VAXR000FX4BZV6HBSB9F/4x.webp",
+      "representative": "cache/representatives/7tv_01HH07VAXR000FX4BZV6HBSB9F.png",
+      "description": "Blue-haired pixel-art character in colorful clothes",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.61,
+      "flags": [
+        "pixel_art",
+        "meme_role_unclear"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01HBRZ9P7G0000G4QMYTWPWZS9",
+      "name": "BEEF",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HBRZ9P7G0000G4QMYTWPWZS9/4x.webp",
+      "representative": "cache/representatives/7tv_01HBRZ9P7G0000G4QMYTWPWZS9.png",
+      "description": "Pixelated cartoon meat with bones protruding",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "food_icon"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01JVS86DKHE7W18DHEW75H6Q5H",
+      "name": "pog",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01JVS86DKHE7W18DHEW75H6Q5H/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JVS86DKHE7W18DHEW75H6Q5H.png",
+      "description": "Bearded man's wide-eyed close-up reaction",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.81,
+      "flags": [
+        "human_face_emote"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GDGX0HJR0005G87496Q4TBSB",
+      "name": "VeryDrama",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GDGX0HJR0005G87496Q4TBSB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GDGX0HJR0005G87496Q4TBSB.png",
+      "description": "Seated man leaning forward with intense expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "human_reaction_emote"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GF4M59N0000DZ3CYDB1JNQXQ",
+      "name": "COGGERSL",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GF4M59N0000DZ3CYDB1JNQXQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GF4M59N0000DZ3CYDB1JNQXQ.png",
+      "description": "Wide-mouthed Pepe shaped like a gear",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "pepe_variant"
+      ]
+    }
+  ]
+}

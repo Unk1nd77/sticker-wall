@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Wide-eyed kitten with raised tail",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Cat wearing a keffiyeh",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Cat in devil horns making hush gesture",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Large cat sitting in office chair",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Blurry animal behind bars",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 6,
+      "subject": "Blurry distorted cat",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 7,
+      "subject": "Cat dressed in a business suit",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 8,
+      "subject": "Close-up wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "Kitten wearing headphones",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Abstract blurry black-and-white shape",
+      "category": "uncertain",
+      "confidence": 0.2
+    },
+    {
+      "code": 11,
+      "subject": "Extreme close-up of a cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "Pig-headed figure in a suit",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 13,
+      "subject": "Kitten lying on its back",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Blurry pixelated green creature",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 15,
+      "subject": "Close-up of a pale bird",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 16,
+      "subject": "Round-faced white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Close-up of an orange tabby",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "Black animal peeking from circle",
+      "category": "classic",
+      "confidence": 0.56
+    },
+    {
+      "code": 19,
+      "subject": "Squat flattened cat",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "Kitten lying sideways",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Cat pictured on a jam jar",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Close-up of a raccoon",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 23,
+      "subject": "Cartoon dog with open mouth",
+      "category": "doge",
+      "confidence": 0.67
+    },
+    {
+      "code": 24,
+      "subject": "Pointing cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Red horned cartoon creature",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 26,
+      "subject": "Cat stretching with mouth open",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Cat watching a small object",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Pixelated white cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "Cat wearing headphones and bunny ears",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "White cat with watery eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Grinning animal with clapping icon",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 32,
+      "subject": "Kitten holding a fish toy",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Fluffy cat sitting in dim light",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "Cat with bright blue anime hair",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Small dark cat on stairway",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 36,
+      "subject": "Cat standing under patterned object",
+      "category": "cats",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6282,
+    "input_tokens_details": {
+      "cache_write_tokens": 6279,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1213,
+    "output_tokens_details": {
+      "reasoning_tokens": 377
+    },
+    "total_tokens": 7495
+  },
+  "estimatedCost": 0.0012347,
+  "model": "gpt-6-luna",
+  "responseId": "resp_07f0d10b87b22705016abef2cdff0c87d2a065f3f1824e25e9",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

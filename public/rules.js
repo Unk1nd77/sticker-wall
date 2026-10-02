@@ -1,11 +1,32 @@
 export const WORLD_SIZE = 32000;
 export const RARITIES = {
  common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,value:10,damage:10,size:92},
- rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,value:200,damage:40,size:124},
- epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,value:1000,damage:100,size:172},
- legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,value:5000,damage:250,size:220},
- mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,value:15000,damage:500,size:264}
+ rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,value:200,damage:200,size:124},
+ epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,value:1000,damage:1000,size:172},
+ legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,value:5000,damage:5000,size:220},
+ mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,value:15000,damage:15000,size:264}
 };
+// Preserve every owned copy while collapsing confirmed image aliases to one ID.
+export function canonicalInventory(inventory,byId){
+ const result={};
+ for(const [id,count] of Object.entries(inventory)){
+  const identity=byId.get(id)?.visualIdentity;
+  const target=identity&&byId.has(identity)?identity:id;
+  result[target]=(result[target]||0)+count;
+ }
+ return result;
+}
+export function stickerImageRect(sticker,width,height,size){
+ const bounds=sticker?.renderBounds;
+ let x=0,y=0,w=width,h=height;
+ if(bounds&&bounds.sourceWidth>0&&bounds.sourceHeight>0){
+  const sx=width/bounds.sourceWidth,sy=height/bounds.sourceHeight;
+  const candidate=[bounds.x*sx,bounds.y*sy,bounds.width*sx,bounds.height*sy];
+  if(candidate.every(Number.isFinite)&&candidate[0]>=0&&candidate[1]>=0&&candidate[2]>0&&candidate[3]>0&&candidate[0]+candidate[2]<=width&&candidate[1]+candidate[3]<=height)[x,y,w,h]=candidate;
+ }
+ const scale=size/Math.max(w,h),dw=w*scale,dh=h*scale;
+ return [x,y,w,h,-dw/2,-dh/2,dw,dh];
+}
 export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),h=p.size/2;return [[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
 // Separating-axis test: the visible rotated sticker footprint, not its bounding circle.
 export function overlaps(a,b){const aa=corners(a),bb=corners(b);for(const poly of [aa,bb])for(let i=0;i<4;i++){const p=poly[i],q=poly[(i+1)%4],axis=[q[1]-p[1],p[0]-q[0]],project=v=>v[0]*axis[0]+v[1]*axis[1],av=aa.map(project),bv=bb.map(project);if(Math.max(...av)<=Math.min(...bv)||Math.max(...bv)<=Math.min(...av))return false;}return true;}
@@ -14,7 +35,11 @@ export function placementOutcome(proposal,placed,sticker,now){
  const shielded=hits.filter(p=>p.shieldUntil>now).sort((a,b)=>b.layer-a.layer)[0];
  if(shielded)return {kind:'shield',target:shielded,remaining:shielded.shieldUntil-now};
  const target=hits.filter(p=>p.hp>0).sort((a,b)=>b.layer-a.layer)[0];
- if(target)return {kind:'attack',target,damage:Math.min(target.hp,sticker.damage),hp:Math.max(0,target.hp-sticker.damage)};
+ if(target){
+  const damage=Math.min(target.hp,sticker.hp);
+  const hp=target.hp-damage,attackerHp=sticker.hp-damage;
+  return {kind:attackerHp>0?'conquer':'attack',target,damage,hp,attackerHp};
+ }
  return {kind:'place'};
 }
 export function weightedPick(pool,random=Math.random){

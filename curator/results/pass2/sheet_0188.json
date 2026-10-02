@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0188",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3012,
+    "output_tokens_details": {
+      "reasoning_tokens": 2044
+    },
+    "total_tokens": 5086
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01G24F4DX8000F57GFZ0G1Q9K4",
+      "name": "SadCoffee",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G24F4DX8000F57GFZ0G1Q9K4/4x.webp",
+      "representative": "cache/representatives/7tv_01G24F4DX8000F57GFZ0G1Q9K4.png",
+      "description": "Green Pepe drinking from a cup",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KGHTW56Q34V5E0NXPJ6Z1Q41",
+      "name": "fofoco",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KGHTW56Q34V5E0NXPJ6Z1Q41/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KGHTW56Q34V5E0NXPJ6Z1Q41.png",
+      "description": "Wojak-style men gathered around a table",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "wojak_style"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GXF83VCG0003BCM1GX657FVK",
+      "name": "LETSFUCKINGGO",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GXF83VCG0003BCM1GX657FVK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GXF83VCG0003BCM1GX657FVK.png",
+      "description": "Muscular, green-haired anime fighter yelling",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.73,
+      "flags": [
+        "anime_reaction"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GSGJ3FRR000ATKPDC46E9JFT",
+      "name": "linkrollingontreadmill",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GSGJ3FRR000ATKPDC46E9JFT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GSGJ3FRR000ATKPDC46E9JFT.png",
+      "description": "Small green cartoon character running on treadmill",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.58,
+      "flags": [
+        "stylized_character"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HW06KV68000EDDXWEVGYB9ZJ",
+      "name": "pedroJAM",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HW06KV68000EDDXWEVGYB9ZJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HW06KV68000EDDXWEVGYB9ZJ.png",
+      "description": "Close-up of a fuzzy dark animal",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.49,
+      "flags": [
+        "possible_animal_reaction"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GHNVC2DR00070F3BBJDWHHP7",
+      "name": "sad",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GHNVC2DR00070F3BBJDWHHP7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GHNVC2DR00070F3BBJDWHHP7.png",
+      "description": "Small animal photographed beside a plank",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.81,
+      "flags": [
+        "ordinary_photo"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HA326EAG000BNMZK2KZG74NX",
+      "name": "amongus-pink1",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HA326EAG000BNMZK2KZG74NX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HA326EAG000BNMZK2KZG74NX.png",
+      "description": "Pink Among Us crewmate viewed from behind",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "among_us"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JTX4RXZSP30EHF2K1HZAM1K0",
+      "name": "kanaTeehee",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01JTX4RXZSP30EHF2K1HZAM1K0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JTX4RXZSP30EHF2K1HZAM1K0.png",
+      "description": "Smiling red-haired anime girl portrait",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.68,
+      "flags": [
+        "anime_reaction"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FECE4FF8000FR0PC38FM244A",
+      "name": "horseGeSad",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FECE4FF8000FR0PC38FM244A/4x.webp",
+      "representative": "cache/representatives/7tv_01FECE4FF8000FR0PC38FM244A.png",
+      "description": "Green Pepe-like creature with elongated snout",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "recognizable_pepe_variant"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FN29YEYG000EXJQ7MWJVRPZ0",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FN29YEYG000EXJQ7MWJVRPZ0/4x.webp",
+      "representative": "cache/representatives/7tv_01FN29YEYG000EXJQ7MWJVRPZ0.png",
+      "description": "Blurry yellow anxious-face character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "reaction_emote"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01H24X5PG8000651A0D191B9E4",
+      "name": "Kapap",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H24X5PG8000651A0D191B9E4/4x.webp",
+      "representative": "cache/representatives/7tv_01H24X5PG8000651A0D191B9E4.png",
+      "description": "Two grayscale faces peeking from a yellow shape",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.67,
+      "flags": [
+        "meme_edit"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GAWTY8RR0007VXAFENF5KX9W",
+      "name": "POG",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01GAWTY8RR0007VXAFENF5KX9W/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GAWTY8RR0007VXAFENF5KX9W.png",
+      "description": "Smiling man shown as a cutout reaction",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.63,
+      "flags": [
+        "reaction_cutout"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01K5SJCWXQG78HQDW59S3K17ET",
+      "name": "LMAOOO",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01K5SJCWXQG78HQDW59S3K17ET/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5SJCWXQG78HQDW59S3K17ET.png",
+      "description": "Cartoon underwater scene with goggled characters",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "cartoon_reaction"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GM2CK898000200M4GGZ69YRR",
+      "name": "STOOOONKS",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GM2CK898000200M4GGZ69YRR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GM2CK898000200M4GGZ69YRR.png",
+      "description": "Pig beside a rising green arrow",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "meme_edit"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FY7EBB5R00097X2PH7FSEMMM",
+      "name": "OMEGALUL",
+      "family": "classic",
+      "collectionId": "classic-4",
+      "collectionName": "Internet Classics · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FY7EBB5R00097X2PH7FSEMMM/4x.webp",
+      "representative": "cache/representatives/7tv_01FY7EBB5R00097X2PH7FSEMMM.png",
+      "description": "Extreme crop of an anime-style pink form",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "unusable_crop"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GA5J28T8000AR6ST1E9C2FDM",
+      "name": "watching",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GA5J28T8000AR6ST1E9C2FDM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GA5J28T8000AR6ST1E9C2FDM.png",
+      "description": "Man framed by a screen with green overlay",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.61,
+      "flags": [
+        "reaction_image"
+      ]
+    }
+  ]
+}

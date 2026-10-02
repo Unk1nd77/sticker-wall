@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blue cartoon cat with flower",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "small cat on bed",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "cat rolling on its back",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "ginger cat walking",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "close-up cat face",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "cat with toy fish",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "black cat on carpet",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 8,
+      "subject": "cat tumbling indoors",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 9,
+      "subject": "cat walking at night",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "green fuzzy creature holding mug",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 11,
+      "subject": "yawning cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "kitten licking hand",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "white cat before explosion",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "pink cat close-up",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "wide-eyed cat in goggles",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "cat curled up",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 17,
+      "subject": "cat beneath snowflakes",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "two people touching tongues",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 19,
+      "subject": "two distorted cats",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 20,
+      "subject": "kitten wrapped in pink cloth",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "purple cartoon creature with drink",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 22,
+      "subject": "cat behind glass",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 23,
+      "subject": "close-up mouth with fangs",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 24,
+      "subject": "close-up sleepy cat",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 25,
+      "subject": "standing cat with outstretched paws",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "cat leaning over bathtub",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 27,
+      "subject": "tabby cat sitting",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "sleepy gray and white kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "extreme close-up cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "gray and white cat with paw raised",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "sketched cats kissing",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 32,
+      "subject": "kitten with open mouth",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "black cartoon cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "fluffy gray cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "white cat standing upright",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 36,
+      "subject": "orange and white cat sitting",
+      "category": "cats",
+      "confidence": 0.95
+    }
+  ],
+  "usage": {
+    "input_tokens": 6109,
+    "input_tokens_details": {
+      "cache_write_tokens": 6106,
+      "cached_tokens": 0
+    },
+    "output_tokens": 789,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6898
+  },
+  "estimatedCost": 0.0010054,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0429aa4a3e3637c0016abef340727c87d2af0b99af0361a3a5",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

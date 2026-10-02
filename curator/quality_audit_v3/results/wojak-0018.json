@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Bearded man at computer",
+      "category": "uncertain",
+      "confidence": 0.62
+    },
+    {
+      "code": 2,
+      "subject": "Mushroom-headed cartoon woman",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 3,
+      "subject": "Brooding muscular man",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 4,
+      "subject": "Red-haired surprised meme face",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 5,
+      "subject": "Sunglasses-wearing meme face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 6,
+      "subject": "Man flexing with headphones",
+      "category": "uncertain",
+      "confidence": 0.62
+    },
+    {
+      "code": 7,
+      "subject": "Pixel-art man with mustache",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "White figure wearing sunglasses",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 9,
+      "subject": "Muscular man portrait",
+      "category": "uncertain",
+      "confidence": 0.68
+    },
+    {
+      "code": 10,
+      "subject": "Pale figure surrounded by cats",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 11,
+      "subject": "Smug crowned ghost",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "Bearded smiling meme face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "Angry pixel-art man",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 14,
+      "subject": "Grumpy animated character",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 15,
+      "subject": "Glasses-wearing bee meme",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Two cartoon people facing",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 17,
+      "subject": "Pixel-art screaming monster",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 18,
+      "subject": "Screaming bespectacled meme man",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 19,
+      "subject": "Group of suited meme men",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "Blue-tinted bespectacled meme face",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "Crying bald meme face",
+      "category": "wojak",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Gray cartoon face close-up",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 23,
+      "subject": "Row of bespectacled meme men",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "Bodybuilder flexing arms",
+      "category": "uncertain",
+      "confidence": 0.66
+    },
+    {
+      "code": 25,
+      "subject": "Bearded open-mouthed meme face",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "Muscular man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.68
+    },
+    {
+      "code": 27,
+      "subject": "Stoic meme face with text",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 28,
+      "subject": "Anime man wearing sunglasses",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 29,
+      "subject": "Broad-faced cartoon man",
+      "category": "wojak",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "Black-and-white man's face",
+      "category": "uncertain",
+      "confidence": 0.65
+    },
+    {
+      "code": 31,
+      "subject": "Cartoon man staring at phone",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 32,
+      "subject": "Sunglasses-wearing meme face",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "Smiling bearded meme face",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 34,
+      "subject": "Muscular man posing with arms spread",
+      "category": "uncertain",
+      "confidence": 0.67
+    },
+    {
+      "code": 35,
+      "subject": "Red-haired cartoon facepalm",
+      "category": "troll",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "Anime-style muscular man",
+      "category": "classic",
+      "confidence": 0.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 5951,
+    "input_tokens_details": {
+      "cache_write_tokens": 5948,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1282,
+    "output_tokens_details": {
+      "reasoning_tokens": 429
+    },
+    "total_tokens": 7233
+  },
+  "estimatedCost": 0.0012361,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01dc5626a60c3bbb016abef984265c87d2905cc8bd0bcdd7ea",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

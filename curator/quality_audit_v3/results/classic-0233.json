@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "person dabbing with text",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 2,
+      "subject": "two men at computers",
+      "category": "not_meme",
+      "confidence": 0.77
+    },
+    {
+      "code": 3,
+      "subject": "man in sunglasses posing",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 4,
+      "subject": "muscular polar bear",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "arms-crossed man",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 6,
+      "subject": "man wearing headset",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 7,
+      "subject": "monkey kissing alien",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "two anime women kissing",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "smiling steam locomotive",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 10,
+      "subject": "wide-eyed man wearing headset",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 11,
+      "subject": "headphone-wearing sloth",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "man sipping drink",
+      "category": "not_meme",
+      "confidence": 0.73
+    },
+    {
+      "code": 13,
+      "subject": "muscular bodybuilder posing",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 14,
+      "subject": "man with exaggerated smile",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 15,
+      "subject": "confused man in cap",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 16,
+      "subject": "man reacting at microphone",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 17,
+      "subject": "simple anime cat face",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 18,
+      "subject": "shocked cartoon man with text",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "anime girl with loading symbol",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "cartoon face with large nose",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 21,
+      "subject": "man wearing pixel sunglasses",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 22,
+      "subject": "crying anime character",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "flexed muscular arm",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "anime cat-eared character",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 25,
+      "subject": "man holding spoon",
+      "category": "not_meme",
+      "confidence": 0.64
+    },
+    {
+      "code": 26,
+      "subject": "simple outlined cartoon figure",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 27,
+      "subject": "Pikachu in pink underwear",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "close-up man making face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 29,
+      "subject": "man shouting with headset",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "cartoon dog holding glass",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "excited cartoon character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 32,
+      "subject": "pixel microphone and smiley",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 33,
+      "subject": "muscular dinosaur",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "blue fantasy character",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 35,
+      "subject": "sloth in yellow costume",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "woman with headset and raised fists",
+      "category": "classic",
+      "confidence": 0.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6195,
+    "input_tokens_details": {
+      "cache_write_tokens": 6192,
+      "cached_tokens": 0
+    },
+    "output_tokens": 794,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6989
+  },
+  "estimatedCost": 0.0010165,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0266ca523f78d14d016abef1d9d22c87d29efc37312f67eae7",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer dancing in a webcam shot."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer thumbnail, not a recognizable meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Ordinary person in a room; no clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable expressive Dragon Ball character."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam with chat overlay."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comically distorted screaming-face reaction image."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary photo of two people."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches verified laughing-man reference."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous person-in-a-bowl composite."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Blurry ordinary person; no clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Exaggerated anime shouting reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary TikTok video frame."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous human-face-on-dog composite."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer webcam with a cat-face filter."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Comically distorted screaming-face edit."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary webcam portrait with no clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4184,
+    "input_tokens_details": {
+      "cache_write_tokens": 4181,
+      "cached_tokens": 0
+    },
+    "output_tokens": 954,
+    "output_tokens_details": {
+      "reasoning_tokens": 317
+    },
+    "total_tokens": 5138
+  },
+  "cost": 0.000999925
+}

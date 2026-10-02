@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam laughing."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Humorous text-over-image meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer portrait with an ordinary grimace."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam in a costume."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable anime reaction character."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Recognizable laughing-man meme image."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary photo of an angry-looking person."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary sleeping-person photo."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer face cutout without a meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Unrecognized ordinary portrait, not a broad meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Channel-specific people posing with drinks."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Absurd composite creates a clear visual joke."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Text-only screenshot without a self-contained visual meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Comedic anime reaction-face edit."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unknown real-person face without a clear meme edit."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Pixelated streamer webcam reaction."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Photo edited with an absurd glowing-ear effect."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Clearly distorted humorous face on a lemon."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4430,
+    "input_tokens_details": {
+      "cache_write_tokens": 4427,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1053,
+    "output_tokens_details": {
+      "reasoning_tokens": 415
+    },
+    "total_tokens": 5483
+  },
+  "cost": 0.001080175
+}

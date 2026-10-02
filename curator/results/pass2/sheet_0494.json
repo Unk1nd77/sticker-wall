@@ -1,0 +1,341 @@
+{
+  "sheet_id": "sheet_0494",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3419,
+    "output_tokens_details": {
+      "reasoning_tokens": 2407
+    },
+    "total_tokens": 5494
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01G5SAKGN8000AM0RPEKKRCAE5",
+      "name": "shimaThink",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G5SAKGN8000AM0RPEKKRCAE5/4x.webp",
+      "representative": "cache/representatives/7tv_01G5SAKGN8000AM0RPEKKRCAE5.png",
+      "description": "White-haired anime girl in bunny hood",
+      "visual_family": "anime sticker art",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JY622RHSHCDNZ0ZFC1AQJ6TB",
+      "name": "NumiSlap",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JY622RHSHCDNZ0ZFC1AQJ6TB/4x.webp",
+      "representative": "cache/representatives/7tv_01JY622RHSHCDNZ0ZFC1AQJ6TB.png",
+      "description": "Glowing-eyed purple anime character",
+      "visual_family": "anime reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01KRCAX28E965KEE61PGDAEWEW",
+      "name": "Shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KRCAX28E965KEE61PGDAEWEW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KRCAX28E965KEE61PGDAEWEW.png",
+      "description": "Masked figure at a gaming setup",
+      "visual_family": "internet reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HA5A787G000F2XW2TSDAQFMJ",
+      "name": "shiraLooking",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HA5A787G000F2XW2TSDAQFMJ/4x.webp",
+      "representative": "cache/representatives/7tv_01HA5A787G000F2XW2TSDAQFMJ.png",
+      "description": "Back view of white-haired animal-eared character",
+      "visual_family": "anime character sticker",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "animal-eared character"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GCD7MD4000056Z5R14NPVMSM",
+      "name": "diesofcringe",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GCD7MD4000056Z5R14NPVMSM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GCD7MD4000056Z5R14NPVMSM.png",
+      "description": "Anime girl with eyes closed",
+      "visual_family": "anime reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J9FPTEPR0009FK91XEVHGBBV",
+      "name": "ICastOctoDaddy",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J9FPTEPR0009FK91XEVHGBBV/4x.webp",
+      "representative": "cache/representatives/7tv_01J9FPTEPR0009FK91XEVHGBBV.png",
+      "description": "Pink wizard frog beside underwater creature",
+      "visual_family": "Pepe/Peepo emote composite",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "composite"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JPSCHCJ22WYFT6KC1CYNA501",
+      "name": "gofman",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JPSCHCJ22WYFT6KC1CYNA501/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JPSCHCJ22WYFT6KC1CYNA501.png",
+      "description": "Dim image of man sitting on couch",
+      "visual_family": "unclear photo reaction",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.49,
+      "flags": [
+        "low-light",
+        "photo-based"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HQQTS5RG000B71BA0EE775Z9",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HQQTS5RG000B71BA0EE775Z9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HQQTS5RG000B71BA0EE775Z9.png",
+      "description": "Headset-wearing man shouting at camera",
+      "visual_family": "reaction meme photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01HA2VGTCG000F2XW2TSDAQ1XQ",
+      "name": "swoleDance",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HA2VGTCG000F2XW2TSDAQ1XQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HA2VGTCG000F2XW2TSDAQ1XQ.png",
+      "description": "Muscular body with cat head and gestures",
+      "visual_family": "edited cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "composite"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HW3DKF50000A7JCW03YXZNZ5",
+      "name": "fixthis",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HW3DKF50000A7JCW03YXZNZ5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HW3DKF50000A7JCW03YXZNZ5.png",
+      "description": "Man's face with “FIX THIS SHIT” caption",
+      "visual_family": "captioned reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.9,
+      "flags": [
+        "text"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01M37QMQ0R74ED6F53YDC2RQWC",
+      "name": "ShigaJam",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M37QMQ0R74ED6F53YDC2RQWC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M37QMQ0R74ED6F53YDC2RQWC.png",
+      "description": "Very dark image of a person",
+      "visual_family": "unclear low-light image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.42,
+      "flags": [
+        "low-light"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G4VZ704G0000WR66TMYTCM56",
+      "name": "Corndog1",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G4VZ704G0000WR66TMYTCM56/4x.webp",
+      "representative": "cache/representatives/7tv_01G4VZ704G0000WR66TMYTCM56.png",
+      "description": "Cropped orange object with long handle",
+      "visual_family": "unidentified object graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "heavily cropped"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GCN0DJY0000EXFG0ZT5HK9QA",
+      "name": "DOGEJAM112x112",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GCN0DJY0000EXFG0ZT5HK9QA/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GCN0DJY0000EXFG0ZT5HK9QA.png",
+      "description": "Close-up cartoon cat face",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "cropped"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01JMSWB6TPX651Y8QYCYVDCJ6P",
+      "name": "yoge",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JMSWB6TPX651Y8QYCYVDCJ6P/4x.webp",
+      "representative": "cache/representatives/7tv_01JMSWB6TPX651Y8QYCYVDCJ6P.png",
+      "description": "Wide-eyed wizard frog emote",
+      "visual_family": "Pepe/Peepo variant",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "costumed character"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01JWHC4EP1YPS0FPXAV89RK4MW",
+      "name": "DOG",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JWHC4EP1YPS0FPXAV89RK4MW/4x.webp",
+      "representative": "cache/representatives/7tv_01JWHC4EP1YPS0FPXAV89RK4MW.png",
+      "description": "Brown plush bear cutout",
+      "visual_family": "bear photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.81,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01HZDP3GE00005W8H9YKVEPSYD",
+      "name": "ICastUdderNips",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HZDP3GE00005W8H9YKVEPSYD/4x.webp",
+      "representative": "cache/representatives/7tv_01HZDP3GE00005W8H9YKVEPSYD.png",
+      "description": "Wizard frog paired with anime image",
+      "visual_family": "Pepe/Peepo emote composite",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "composite"
+      ]
+    }
+  ]
+}

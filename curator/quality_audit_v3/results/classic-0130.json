@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "white-haired anime face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "green and purple game characters",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "man making silly face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "man touching shoulder",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 5,
+      "subject": "small upside-down cartoon character",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 6,
+      "subject": "yawning dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 7,
+      "subject": "woman with mouth open",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 8,
+      "subject": "man with heart eyes",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "round leaf-topped cartoon creature",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 10,
+      "subject": "glowing shocked face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "crying anime character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "cartoon character lying down",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 13,
+      "subject": "wide-mouthed red face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 14,
+      "subject": "man in pink shirt",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 15,
+      "subject": "armed Minion jail card",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "large white Korean text",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 17,
+      "subject": "cropped smiling face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 18,
+      "subject": "pixelated smiling face and text",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "red handwritten text",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 20,
+      "subject": "wide-eyed anime face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "man making surprised face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "blurry man shouting",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 23,
+      "subject": "small red game character",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 24,
+      "subject": "Bluey characters reacting",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 25,
+      "subject": "two people facing each other",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 26,
+      "subject": "blue grinning emoji face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "white Russian text",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 28,
+      "subject": "panda with laughing human face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "neutral man in front of blinds",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 30,
+      "subject": "distorted worried cartoon face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 31,
+      "subject": "round leaf-topped cartoon creature",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 32,
+      "subject": "purple-haired anime character pointing",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "stretched webcam face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 34,
+      "subject": "animal scene with agreement text",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "open-mouthed green frog toy",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "man peeking through white circle",
+      "category": "classic",
+      "confidence": 0.84
+    }
+  ],
+  "usage": {
+    "input_tokens": 5866,
+    "input_tokens_details": {
+      "cache_write_tokens": 5863,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1268,
+    "output_tokens_details": {
+      "reasoning_tokens": 467
+    },
+    "total_tokens": 7134
+  },
+  "estimatedCost": 0.0012205999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b29c27b3d51de21016abef090a87487d28d67a6159d058f72",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

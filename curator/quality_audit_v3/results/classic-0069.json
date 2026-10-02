@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cartoon mouse with folded paws",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 2,
+      "subject": "woman making claw hands",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 3,
+      "subject": "headphone-wearing man with raised hands",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 4,
+      "subject": "muscular pink-haired character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 5,
+      "subject": "bearded man surrounded by hearts",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 6,
+      "subject": "man holding a wine glass",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 7,
+      "subject": "red BAN text",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 8,
+      "subject": "young man at a microphone",
+      "category": "not_meme",
+      "confidence": 0.62
+    },
+    {
+      "code": 9,
+      "subject": "person making middle fingers",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 10,
+      "subject": "angry anime character",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 11,
+      "subject": "man with headphones and rolled eyes",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "hands clinking drinks",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 13,
+      "subject": "crude cartoon face with gray hair",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 14,
+      "subject": "smiling pink cartoon pony",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "close-up of a person's face",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 16,
+      "subject": "distorted grinning face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "angry cartoon person in cap",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "curly-haired man with beard",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 19,
+      "subject": "woman making a grimace",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 20,
+      "subject": "wide-eyed person",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 21,
+      "subject": "blurry smiling white animal",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 22,
+      "subject": "white cartoon face with dark eyes",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 23,
+      "subject": "bearded man with hands clasped",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 24,
+      "subject": "man dancing with crossed arms",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 25,
+      "subject": "split-shaded anime face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 26,
+      "subject": "man wearing large headphones",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "man with rolled eyes",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 28,
+      "subject": "anime face with tongue out",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "bearded man wearing headphones",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 30,
+      "subject": "red horned reaction face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "man seated at a table",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 32,
+      "subject": "muscular cartoon figure",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 33,
+      "subject": "wide-eyed woman leaning forward",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 34,
+      "subject": "smiling woman wearing headphones",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 35,
+      "subject": "bearded man making hand goggles",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 36,
+      "subject": "grimacing fighter in a ring",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6299,
+    "input_tokens_details": {
+      "cache_write_tokens": 6296,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1255,
+    "output_tokens_details": {
+      "reasoning_tokens": 437
+    },
+    "total_tokens": 7554
+  },
+  "estimatedCost": 0.0012574,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0206dbc79f143851016abeefe027bc87d2ad12697f935beb69",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

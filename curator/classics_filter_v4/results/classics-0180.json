@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam gesture, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Costumed portrait; no recognizable meme character or joke."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Uncaptioned TV scene without a self-contained meme."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shrug."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Absurd text overlay makes this a humorous edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam split-screen."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Celebrity photo without a clear meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer portrait, not a broad meme template."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam close-up."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime illustration with hearts."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Person drinking wine; no clear meme joke."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous facial distortion edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Uncaptioned TV reaction shot, not a self-contained meme."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Cartoon reaction sticker with humorous text."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Anime reaction sticker with loading indicator."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Streamer portrait with glasses overlay, not a broad meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Isolated ordinary portrait without a clear joke."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary close-up portrait, not a recognizable meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Channel-specific webcam reaction."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Distorted streamer portrait, not a recognizable meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4400,
+    "input_tokens_details": {
+      "cache_write_tokens": 4397,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1070,
+    "output_tokens_details": {
+      "reasoning_tokens": 410
+    },
+    "total_tokens": 5470
+  },
+  "cost": 0.001084925
+}

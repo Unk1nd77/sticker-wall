@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cream cat reaching upward",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "blurry cat close-up",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 3,
+      "subject": "open-mouthed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "tabby cat standing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "pink and beige cropped shape",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 6,
+      "subject": "cat wearing pants",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "cat behind middle finger emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "snowy cat close-up",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed cat holding a shield",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 10,
+      "subject": "purple cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Hello Kitty waving",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "orange kitten standing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "upright orange-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "cat in a beret and mustache",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "pixel cat beside a yellow face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "two wide-eyed cats drooling",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "close-up kitten face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "squinting orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "open-mouthed cat with popcorn",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "black cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "cat with glasses and raised finger",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "white kitten in a top hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "black cat silhouette",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "cat close-up against game scenery",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 25,
+      "subject": "open-mouthed white-and-tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "pixelated pale animal figure",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 27,
+      "subject": "wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "white cat holding a packet",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "gray cat with toy gun",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "cat beside waving hand emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "close-up cat with sweat emoji",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "cat chin against starry background",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 33,
+      "subject": "fluffy white cat from behind",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "kitten wearing headphones and bow",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "black kitten peeking from blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "squinting gray tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6254,
+    "input_tokens_details": {
+      "cache_write_tokens": 6251,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1059,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 7313
+  },
+  "estimatedCost": 0.0011549000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_089410a6c9984cb2016abef27d861087d281b3c286cd211d13",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

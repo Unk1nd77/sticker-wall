@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer gameplay reaction, not a broad meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer group reaction footage."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary clip of a person dancing."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer portrait with no recognizable meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified El Risitas laughing-face reference."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Streamer reaction portrait, not a recognizable meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Possibly a reaction-meme image; template is unclear."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorously exaggerated cartoon scream reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable meme-style Chad comparison composition."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime chibi reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary celebrity image, not a meme edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary person in a video still."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Distorted webcam face without a recognizable meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unedited TV scene without a self-contained meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unclear ordinary video still, not a recognizable meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Clear humorous phone-prank composite."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam shot, not a broad meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer reaction portrait, not a broad meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary celebrity portrait."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary selfie without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4486,
+    "input_tokens_details": {
+      "cache_write_tokens": 4483,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1078,
+    "output_tokens_details": {
+      "reasoning_tokens": 413
+    },
+    "total_tokens": 5564
+  },
+  "cost": 0.001099675
+}

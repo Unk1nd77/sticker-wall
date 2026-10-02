@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "orange wide-eyed cartoon creature",
+      "category": "classic",
+      "confidence": 0.57
+    },
+    {
+      "code": 2,
+      "subject": "man wearing headset and cap",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 3,
+      "subject": "grayscale man with drawn mouth",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 4,
+      "subject": "Wario with raised hands",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "angry red emoji face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "red Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "side view of car",
+      "category": "not_meme",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "wide-eyed man in dim light",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 9,
+      "subject": "cartoon potato with steam",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 10,
+      "subject": "Mr. Krabs close-up",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "man stretching sunglasses",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 12,
+      "subject": "smiling yellow face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 13,
+      "subject": "crying cartoon woman",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "surprised man in red shirt",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 15,
+      "subject": "muscular cartoon man",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 16,
+      "subject": "blurry pixelated cartoon figure",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 17,
+      "subject": "anime girl with animal ears",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 18,
+      "subject": "anxious blonde anime girl",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 19,
+      "subject": "pixelated yellow cartoon creature",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 20,
+      "subject": "man wearing headset",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 21,
+      "subject": "distorted open mouth",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 22,
+      "subject": "black-haired anime girl",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "distorted smiling face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 24,
+      "subject": "shirtless anime man",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 25,
+      "subject": "man inside black hole composite",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "crying woman's face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "two dancing cartoon women",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 28,
+      "subject": "teary face covering mouth",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "green-haired chibi character",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 30,
+      "subject": "blonde anime girl with cat ears",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 31,
+      "subject": "cartoon fox standing upright",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 32,
+      "subject": "white kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "red fuzzy tabletop object",
+      "category": "uncertain",
+      "confidence": 0.33
+    },
+    {
+      "code": 34,
+      "subject": "man pointing at viewer",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 35,
+      "subject": "person seated in gaming chair",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 36,
+      "subject": "close-up of a young person",
+      "category": "uncertain",
+      "confidence": 0.41
+    }
+  ],
+  "usage": {
+    "input_tokens": 6311,
+    "input_tokens_details": {
+      "cache_write_tokens": 6308,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1295,
+    "output_tokens_details": {
+      "reasoning_tokens": 484
+    },
+    "total_tokens": 7606
+  },
+  "estimatedCost": 0.0012786,
+  "model": "gpt-6-luna",
+  "responseId": "resp_08562f3071fb5877016abef11ac1e087d2875da3ea72963736",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

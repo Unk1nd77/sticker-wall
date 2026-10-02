@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blurry smiling man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 2,
+      "subject": "blue-haired anime girl",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "smiling man at computer",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 4,
+      "subject": "bearded man smiling",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 5,
+      "subject": "smirking man in tuxedo",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "screaming small animals",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 7,
+      "subject": "cartoon snail wearing hat",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 8,
+      "subject": "red rose",
+      "category": "not_meme",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "bearded man staring upward",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 10,
+      "subject": "bearded man in hood",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 11,
+      "subject": "man laughing close-up",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 12,
+      "subject": "smirking face cutout",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 13,
+      "subject": "yellow skeptical face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 14,
+      "subject": "man shouting with eyepatch",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 15,
+      "subject": "red SUS lettering",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 16,
+      "subject": "crying anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 17,
+      "subject": "muscular man with glasses",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "person shrugging indoors",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 19,
+      "subject": "hands opening roasted turkey",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 20,
+      "subject": "screaming emoji with hands",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "anime man saying sorry",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "wide-eyed meme face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "man holding heart paddle",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 24,
+      "subject": "bearded man with caption",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 25,
+      "subject": "pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "blurry white-haired anime face",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 27,
+      "subject": "angry red blob face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "smiling thumbs-up emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "bald man with caption",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 30,
+      "subject": "two men kissing",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "man in pink costume",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 32,
+      "subject": "green pickle crewmate",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "smiling cartoon creature",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 34,
+      "subject": "lemon with human face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 35,
+      "subject": "smiling man wearing earbuds",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 36,
+      "subject": "anime catgirl laughing",
+      "category": "cats",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6025,
+    "input_tokens_details": {
+      "cache_write_tokens": 6022,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1143,
+    "output_tokens_details": {
+      "reasoning_tokens": 347
+    },
+    "total_tokens": 7168
+  },
+  "estimatedCost": 0.001174,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03d0c0f5ce150a4b016abeef76500087d2bf10f6760594b7fa",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

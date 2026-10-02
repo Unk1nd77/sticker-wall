@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam paired with channel-specific avatar."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive angry anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary celebrity portrait without a meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unedited film still without a clear meme joke."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Universally recognizable reverse-card meme."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Distinctive distressed anime reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Humorous animal image with a lollipop."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable stonks meme composition."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive anime patting reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Unclear whether this is a humorous character edit."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Text-only humorous meme about abandonment."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable dramatic crying reaction image."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Standalone upward graph without a meme joke."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Standalone downward graph without a meme joke."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous typing edit of verified laughing-man meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Obscure real-person portrait, not a clear meme."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable Rick Astley dancing meme cutout."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable American Psycho smirk reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous dog composite using verified laughing face."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unedited film reaction still without a clear meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive excited anime reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Humorous text sticker requesting a ban."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4572,
+    "input_tokens_details": {
+      "cache_write_tokens": 4569,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1046,
+    "output_tokens_details": {
+      "reasoning_tokens": 390
+    },
+    "total_tokens": 5618
+  },
+  "cost": 0.001094425
+}

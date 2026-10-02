@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry pixelated face",
+      "category": "uncertain",
+      "confidence": 0.23
+    },
+    {
+      "code": 2,
+      "subject": "Shaded grinning meme face",
+      "category": "troll",
+      "confidence": 0.88
+    },
+    {
+      "code": 3,
+      "subject": "Blurry blue cartoon face",
+      "category": "uncertain",
+      "confidence": 0.18
+    },
+    {
+      "code": 4,
+      "subject": "Blank outlined meme face",
+      "category": "wojak",
+      "confidence": 0.76
+    },
+    {
+      "code": 5,
+      "subject": "Winged grinning meme face",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Simple outlined meme face",
+      "category": "wojak",
+      "confidence": 0.73
+    },
+    {
+      "code": 7,
+      "subject": "Muscular smug cartoon man",
+      "category": "wojak",
+      "confidence": 0.86
+    },
+    {
+      "code": 8,
+      "subject": "Man wearing trollface shirt",
+      "category": "troll",
+      "confidence": 0.85
+    },
+    {
+      "code": 9,
+      "subject": "Frog holding a gun",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 10,
+      "subject": "Grinning face in tuxedo",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Wide grinning meme face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Red horned cartoon face",
+      "category": "wojak",
+      "confidence": 0.72
+    },
+    {
+      "code": 13,
+      "subject": "Simple smiling blob face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 14,
+      "subject": "Sad meme face in car",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "Smirking cartoon face",
+      "category": "troll",
+      "confidence": 0.7
+    },
+    {
+      "code": 16,
+      "subject": "Distorted grinning face",
+      "category": "troll",
+      "confidence": 0.68
+    },
+    {
+      "code": 17,
+      "subject": "Grinning suited character",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "Grinning money-eyed character",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Grinning blocky character",
+      "category": "troll",
+      "confidence": 0.9
+    },
+    {
+      "code": 20,
+      "subject": "Screaming rage face",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 21,
+      "subject": "Santa-hat grinning stick figure",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "Blond-haired faceless cartoon",
+      "category": "classic",
+      "confidence": 0.55
+    },
+    {
+      "code": 23,
+      "subject": "Grinning cat in hoodie",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Angry gamer at computer",
+      "category": "wojak",
+      "confidence": 0.83
+    },
+    {
+      "code": 25,
+      "subject": "Crying rage face",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "Grinning face with text",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Trollface stick figure",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pixelated orange grinning face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 29,
+      "subject": "Red spiky monster face",
+      "category": "classic",
+      "confidence": 0.57
+    },
+    {
+      "code": 30,
+      "subject": "Wide-eyed rage face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 31,
+      "subject": "Shouting genius meme face",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 32,
+      "subject": "Sleepy stick figure face",
+      "category": "wojak",
+      "confidence": 0.66
+    },
+    {
+      "code": 33,
+      "subject": "Smug frowning meme face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "Grinning face on game character",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Distorted grinning man's face",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 36,
+      "subject": "Brown wide-grinning meme face",
+      "category": "troll",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6302,
+    "input_tokens_details": {
+      "cache_write_tokens": 6299,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1340,
+    "output_tokens_details": {
+      "reasoning_tokens": 495
+    },
+    "total_tokens": 7642
+  },
+  "estimatedCost": 0.0013002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04d2e28a738d400e016abef9c616fc87d2b53304004fcd763e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

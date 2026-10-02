@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up reddish cat face",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 2,
+      "subject": "Blurry pale animal close-up",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 3,
+      "subject": "White animal with open mouth",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 4,
+      "subject": "Cat with finger to nose",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 5,
+      "subject": "Close-up tabby cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Blue cartoon cat face",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 7,
+      "subject": "Flopped tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 8,
+      "subject": "Cat wearing blue wig",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 9,
+      "subject": "Upside-down calico cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Standing tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Blurry cat yelling",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 12,
+      "subject": "Cat beside job application",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Blurred face with blue tear",
+      "category": "uncertain",
+      "confidence": 0.36
+    },
+    {
+      "code": 14,
+      "subject": "Cat sitting upright",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "White kitten being held",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Wide-eyed black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "White cat near hand",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 19,
+      "subject": "Cartoon cat in Santa outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Pink cartoon creature smiling",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 21,
+      "subject": "Pink cartoon character lying down",
+      "category": "classic",
+      "confidence": 0.54
+    },
+    {
+      "code": 22,
+      "subject": "Cartoon cat in scarf",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "Black cartoon cat silhouette",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "Blurry small animal face",
+      "category": "uncertain",
+      "confidence": 0.31
+    },
+    {
+      "code": 25,
+      "subject": "Pixel art tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "Orange cat wearing chef hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Close-up squinting cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Black cat on blue background",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Close-up orange and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon dark figure with cat ears",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 31,
+      "subject": "Drawn unimpressed cat face",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 32,
+      "subject": "Cat inside cheese costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Blurred glowing face shape",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 34,
+      "subject": "Pink cartoon cat with hearts",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "Meditating black cat facing wolf",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "Wide-eyed cartoon animal face",
+      "category": "classic",
+      "confidence": 0.56
+    }
+  ],
+  "usage": {
+    "input_tokens": 6382,
+    "input_tokens_details": {
+      "cache_write_tokens": 6379,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1083,
+    "output_tokens_details": {
+      "reasoning_tokens": 271
+    },
+    "total_tokens": 7465
+  },
+  "estimatedCost": 0.0011797,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0c333020ff3cb744016abef358d98487d29e3ea453bc836786",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

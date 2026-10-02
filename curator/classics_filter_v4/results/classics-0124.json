@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary real-person portrait without a clear meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous cartoon wedding composition suitable as a reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Local streamer webcam portrait, not a recognized meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Anime scene has a humorous, self-contained meme composition."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of a person, without a clear meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unrecognized real-person image without a clear humorous meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Obvious humorous distortion of a group portrait."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary real-person portrait without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer portraits, not a meme composition."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat screenshot without a self-contained visual meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary real-person photo; gesture alone does not establish a meme."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat screenshot without a self-contained visual meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary real-person portrait without a clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Recognizable pointing pose, but meme-template identity is unclear."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous composite distortion of a real-person image."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Blurry webcam portrait without a clear meme edit."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Shushing pose may be a reaction meme, but template is unclear."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive, sticker-like cartoon character."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.52,
+      "reason": "Distorted portrait may be a meme edit, but context is unclear."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame, not a meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4114,
+    "input_tokens_details": {
+      "cache_write_tokens": 4111,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1219,
+    "output_tokens_details": {
+      "reasoning_tokens": 512
+    },
+    "total_tokens": 5333
+  },
+  "cost": 0.001123675
+}

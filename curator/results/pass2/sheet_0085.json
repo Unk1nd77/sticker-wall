@@ -1,0 +1,330 @@
+{
+  "sheet_id": "sheet_0085",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2290,
+    "output_tokens_details": {
+      "reasoning_tokens": 1303
+    },
+    "total_tokens": 4364
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H2JW077R000FCKRAR6G8N5ZB",
+      "name": "KissaOhne",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H2JW077R000FCKRAR6G8N5ZB/4x.webp",
+      "representative": "cache/representatives/7tv_01H2JW077R000FCKRAR6G8N5ZB.png",
+      "description": "Two illustrated men kissing in headphones",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01H70A7XBG000BMS2P16C5CC21",
+      "name": "PlaneAHomie",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H70A7XBG000BMS2P16C5CC21/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H70A7XBG000BMS2P16C5CC21.png",
+      "description": "Faint marks on a gray cloudy background",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "no clear meme or emote content"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K5JR9P8ARCR8V9V8KQP5VGRB",
+      "name": "popcat",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01K5JR9P8ARCR8V9V8KQP5VGRB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5JR9P8ARCR8V9V8KQP5VGRB.png",
+      "description": "Close-up anime girl with mismatched eyes",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "anime reaction-style image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KQMVR4XGEP3K9MC9KAQY26YY",
+      "name": "uhcat",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KQMVR4XGEP3K9MC9KAQY26YY/4x.webp",
+      "representative": "cache/representatives/7tv_01KQMVR4XGEP3K9MC9KAQY26YY.png",
+      "description": "Blurry dog face with tongue out",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.89,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01J65SCX5R00026B027ATG1ETQ",
+      "name": "Halloween",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J65SCX5R00026B027ATG1ETQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J65SCX5R00026B027ATG1ETQ.png",
+      "description": "Decorative Halloween pumpkins and witch hat",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.84,
+      "flags": [
+        "decorative seasonal artwork"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J7FAAMDG000B1D1RMBW3JT9B",
+      "name": "gatoGordo",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J7FAAMDG000B1D1RMBW3JT9B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J7FAAMDG000B1D1RMBW3JT9B.png",
+      "description": "Cat sitting in a room",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "flags": []
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FMRXWN4G00068STSDCEP4NW8",
+      "name": "TupacJam",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FMRXWN4G00068STSDCEP4NW8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FMRXWN4G00068STSDCEP4NW8.png",
+      "description": "Shirtless man posing before a crowd",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "meme-style reaction image"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01G9QMWZ6R000AVVERAV3GQ5XW",
+      "name": "RonBasilKiss",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01G9QMWZ6R000AVVERAV3GQ5XW/4x.webp",
+      "representative": "cache/representatives/7tv_01G9QMWZ6R000AVVERAV3GQ5XW.png",
+      "description": "Two illustrated anime characters kissing",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "sticker-like anime artwork"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H3JKSTXR000ENZBD66Q17TVN",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H3JKSTXR000ENZBD66Q17TVN/4x.webp",
+      "representative": "cache/representatives/7tv_01H3JKSTXR000ENZBD66Q17TVN.png",
+      "description": "Horse sitting upright on grass",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "unusual animal pose"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H08E5D98000B348YG2ZJ526J",
+      "name": "CatJamSad",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H08E5D98000B348YG2ZJ526J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H08E5D98000B348YG2ZJ526J.png",
+      "description": "Heavily pixelated close-up of an unclear shape",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.34,
+      "flags": [
+        "subject not identifiable"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GQD90N2G00023EFT95G0N9XE",
+      "name": "catEat",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GQD90N2G00023EFT95G0N9XE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQD90N2G00023EFT95G0N9XE.png",
+      "description": "Close-up cat face with a puzzled expression",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G5SFF5480009C64PMWP6Y0Y6",
+      "name": "manuellsen",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G5SFF5480009C64PMWP6Y0Y6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G5SFF5480009C64PMWP6Y0Y6.png",
+      "description": "Man in orange shirt looking sideways",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "reaction-style photo"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J5TNTRK000082PCYH2WBMYG8",
+      "name": "kissaBocchi",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J5TNTRK000082PCYH2WBMYG8/4x.webp",
+      "representative": "cache/representatives/7tv_01J5TNTRK000082PCYH2WBMYG8.png",
+      "description": "Winking anime girl with pink hair",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "anime reaction-style image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HPREXZC80009V37317AFKYZ9",
+      "name": "floppa",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HPREXZC80009V37317AFKYZ9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HPREXZC80009V37317AFKYZ9.png",
+      "description": "Brown dog making a wide-eyed expression",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": []
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FEJARVH8000EM7RFQAJ798DB",
+      "name": "catJAMDISCO",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FEJARVH8000EM7RFQAJ798DB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FEJARVH8000EM7RFQAJ798DB.png",
+      "description": "Blue fuzzy side-profile animal, possibly a cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.63,
+      "flags": [
+        "stylized subject"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JG7QQEC6RCVNVHN7R4JV1EAY",
+      "name": "vacation",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JG7QQEC6RCVNVHN7R4JV1EAY/4x.webp",
+      "representative": "cache/representatives/7tv_01JG7QQEC6RCVNVHN7R4JV1EAY.png",
+      "description": "Kitten in a sunhat with beach drinks",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.94,
+      "flags": [
+        "cat-themed novelty image"
+      ]
+    }
+  ]
+}

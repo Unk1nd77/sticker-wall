@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Humorous cartoon reaction sticker with exaggerated pose and hearts."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Holiday overlay on an ordinary real-person portrait."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Channel-specific streamer portrait, not a recognizable meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer reaction shot, not a broadly recognized meme."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary real-person portrait without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Cartoon reaction sticker with exaggerated flames and expression."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer yelling cutout, not a recognized meme character."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer holiday costume portrait without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.8,
+      "reason": "Self-contained humorous graphic with dramatic meme-style text."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Real-person portrait without a clear recognizable meme edit."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Blurry local streamer webcam footage."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Exaggerated cartoon anger reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unedited playing cards without a self-contained meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer reaction portrait, not a broadly recognized meme."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary person photo without a clear humorous meme edit."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer flexing in an ordinary webcam frame."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4255,
+    "input_tokens_details": {
+      "cache_write_tokens": 4252,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1006,
+    "output_tokens_details": {
+      "reasoning_tokens": 325
+    },
+    "total_tokens": 5261
+  },
+  "cost": 0.0010348
+}

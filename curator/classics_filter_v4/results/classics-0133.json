@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Simple arrow-and-label joke sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Unedited film scene, not a clear meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer portrait, not a broad meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary real-person smiling photo."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Could be a recognizable reaction image, but unclear."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unedited television reaction shot."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited film scene without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary photo of people, no clear meme edit."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Cropped ordinary real-person photo."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unclear live-action scene, not a self-contained meme."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive chibi character sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Ordinary real-person photo with no clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable rage-comic-style meme face."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited film portrait, not a clear meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous distortion of a real-person image."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Smiling portrait without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer at microphone, not a broad meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unedited television image with subtitle."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Edited portrait with an obvious eyepatch gag."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4643,
+    "input_tokens_details": {
+      "cache_write_tokens": 4640,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1238,
+    "output_tokens_details": {
+      "reasoning_tokens": 572
+    },
+    "total_tokens": 5881
+  },
+  "cost": 0.0011993
+}

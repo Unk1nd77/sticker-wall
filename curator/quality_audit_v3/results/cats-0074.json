@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blue stylized cat face",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 2,
+      "subject": "Cat wearing yellow hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Close-up gray cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Open-mouthed close-up cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 5,
+      "subject": "Orange cat in costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Curled cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Small cat with red ribbon",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Wide-eyed cat in sombrero",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Pixelated white cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 11,
+      "subject": "Sleeping cream-colored cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Two small kittens",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Cropped fluffy cat",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "Two sleeping kittens",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Two anime-style women",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 16,
+      "subject": "Happy cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cat peeking from loaf",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Blurry orange-and-white cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "Wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Sleepy fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Grumpy kitten close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Cat sticking out tongue",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Cat peeking over fabric",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cat with raised paws",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Blurry orange cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Cat with floating colored balls",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pink animal on striped blanket",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 29,
+      "subject": "Cat holding orange object",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 30,
+      "subject": "Rainbow-filtered cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "Fluffy white cat on back",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Orange kitten crouching",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Two cats with small flame",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Squinting orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Blushing cat with hearts",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6110,
+    "input_tokens_details": {
+      "cache_write_tokens": 6107,
+      "cached_tokens": 0
+    },
+    "output_tokens": 982,
+    "output_tokens_details": {
+      "reasoning_tokens": 186
+    },
+    "total_tokens": 7092
+  },
+  "estimatedCost": 0.001102,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0cb7061f3d02c6ab016abef33f124087d2a5fc67d393a716c2",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

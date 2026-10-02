@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable El Risitas laughing-face reaction."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary person photo with decorative heart overlays."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unedited portrait without a recognizable meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Cartoon reaction sticker with humorous LOL graphic."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary interview photo, not a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary webcam-style facepalm portrait."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Self-contained humorous text sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Mustached sunglasses face; meme-template connection is unclear."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited cutout portrait of an ordinary person."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "El Risitas laughing-face composite in a cow costume."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Humorous animal plush reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Clearly distorted cartoon face used as a humorous reaction."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer portrait holding champagne; no clear meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Absurd animal-headed character composite."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Stylized portrait with comic props; meme context is ambiguous."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Unedited event-stage screenshot without a clear meme."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable El Risitas laughing reaction."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime laughing reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous El Risitas face composite."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime crying reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Humorous Bugs Bunny-style face composite."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Cartoon anime reaction sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4500,
+    "input_tokens_details": {
+      "cache_write_tokens": 4497,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1084,
+    "output_tokens_details": {
+      "reasoning_tokens": 421
+    },
+    "total_tokens": 5584
+  },
+  "cost": 0.001104425
+}

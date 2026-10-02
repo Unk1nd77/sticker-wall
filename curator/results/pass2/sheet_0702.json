@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0702",
+  "family": "troll",
+  "expected_category": "troll",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3139,
+    "output_tokens_details": {
+      "reasoning_tokens": 2070
+    },
+    "total_tokens": 5214
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JJJZ3WGRQAQYZCJ0C3EB4FPP",
+      "name": "FUUUUU",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JJJZ3WGRQAQYZCJ0C3EB4FPP/4x.webp",
+      "representative": "cache/representatives/7tv_01JJJZ3WGRQAQYZCJ0C3EB4FPP.png",
+      "description": "Decorative bubble lettering on black",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "Text graphic without a clear meme or emote role"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FFFVCATR0009CAK0J1468G4J",
+      "name": "DonkAngry",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FFFVCATR0009CAK0J1468G4J/4x.webp",
+      "representative": "cache/representatives/7tv_01FFFVCATR0009CAK0J1468G4J.png",
+      "description": "Angry yellow-and-green Pepe variant",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "Recognizable Pepe-derived character"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FPJPE6780008ZYPTDH5TYPM8",
+      "name": "ApexRage",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FPJPE6780008ZYPTDH5TYPM8/4x.webp",
+      "representative": "cache/representatives/7tv_01FPJPE6780008ZYPTDH5TYPM8.png",
+      "description": "Ornate armored fantasy character sticker",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "No clear internet meme or emote identity"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01J330K44G000B0BGAHHBZK0S3",
+      "name": "snapOopsie",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J330K44G000B0BGAHHBZK0S3/4x.webp",
+      "representative": "cache/representatives/7tv_01J330K44G000B0BGAHHBZK0S3.png",
+      "description": "Deadpool making a quiet gesture",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.92,
+      "flags": [
+        "Recognizable character reaction emote"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JDR72Z780ZVCWN51EEE3H69J",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JDR72Z780ZVCWN51EEE3H69J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JDR72Z780ZVCWN51EEE3H69J.png",
+      "description": "Blurry scene of a person kneeling",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "Could be a reaction image, but context is unclear"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FEVSS7Q0000BDM0J4R7YM545",
+      "name": "Pepetf",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FEVSS7Q0000BDM0J4R7YM545/4x.webp",
+      "representative": "cache/representatives/7tv_01FEVSS7Q0000BDM0J4R7YM545.png",
+      "description": "Green Pepe face with a trollish grin",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "Recognizable Pepe design despite the grin"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HVDRC6WR0003WZ2809JJMF3Q",
+      "name": "bugcatPokeSquish",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HVDRC6WR0003WZ2809JJMF3Q/4x.webp",
+      "representative": "cache/representatives/7tv_01HVDRC6WR0003WZ2809JJMF3Q.png",
+      "description": "Blue cartoon creature being pressed down",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "Appears to be a reaction-style character sticker"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GNTW5EFG0008C5XFF5STGCER",
+      "name": "lycTAPP",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GNTW5EFG0008C5XFF5STGCER/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GNTW5EFG0008C5XFF5STGCER.png",
+      "description": "Blue-and-white character waving",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.56,
+      "flags": [
+        "Character emote; no troll imagery visible"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GXQSTRHG0009W1WFBVH662W6",
+      "name": "xqcSmash",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GXQSTRHG0009W1WFBVH662W6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GXQSTRHG0009W1WFBVH662W6.png",
+      "description": "Very blurry image of a moving person",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "May be a reaction clip, but meme context is not evident"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H1Q3XQMG000D9DEP10Z91K81",
+      "name": "Rage",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H1Q3XQMG000D9DEP10Z91K81/4x.webp",
+      "representative": "cache/representatives/7tv_01H1Q3XQMG000D9DEP10Z91K81.png",
+      "description": "Chibi anime character showing frustration",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "Expressive non-troll character emote"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JCZ7J5EDYG31QSW60M8Q1REK",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JCZ7J5EDYG31QSW60M8Q1REK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JCZ7J5EDYG31QSW60M8Q1REK.png",
+      "description": "Woman seated at a desk on webcam",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.57,
+      "flags": [
+        "Appears to be a streamer reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01JHMT4RKFJDZ996YG5WR66M25",
+      "name": "Rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JHMT4RKFJDZ996YG5WR66M25/4x.webp",
+      "representative": "cache/representatives/7tv_01JHMT4RKFJDZ996YG5WR66M25.png",
+      "description": "Wide-eyed man with an exaggerated grin",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "Expressive reaction face, not Trollface"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01JRZ645GDCT26QSGNDNJC2CTB",
+      "name": "Rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JRZ645GDCT26QSGNDNJC2CTB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JRZ645GDCT26QSGNDNJC2CTB.png",
+      "description": "Streamer smiling at a computer",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "Streamer reaction image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FGYASM3R000DR9KT6H0R2AMH",
+      "name": "InfiniteSocialCredit",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FGYASM3R000DR9KT6H0R2AMH/4x.webp",
+      "representative": "cache/representatives/7tv_01FGYASM3R000DR9KT6H0R2AMH.png",
+      "description": "Social Credit graphic with upward arrow",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.92,
+      "flags": [
+        "Recognizable social-credit meme, not a troll derivative"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01JC66QX99ARS4JZT5H5VPTT8F",
+      "name": "RAGE",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JC66QX99ARS4JZT5H5VPTT8F/4x.webp",
+      "representative": "cache/representatives/7tv_01JC66QX99ARS4JZT5H5VPTT8F.png",
+      "description": "White cartoon cat with a small smile",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "Cat emote"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01K3NDQ7AW1FW06ENCPN1P66DN",
+      "name": "pudgeTroll",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K3NDQ7AW1FW06ENCPN1P66DN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K3NDQ7AW1FW06ENCPN1P66DN.png",
+      "description": "Pixelated angry face with green hair",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.57,
+      "flags": [
+        "Resembles an angry Wojak-style face"
+      ]
+    }
+  ]
+}

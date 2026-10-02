@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "laughing man",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 2,
+      "subject": "shark-headed suited figure",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 3,
+      "subject": "young man with heart text",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 4,
+      "subject": "pink-haired anime catgirl",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "distressed anime man",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 6,
+      "subject": "grinning bald character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "smiling cow-headed figure",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 8,
+      "subject": "black game crewmate",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "laughing person wearing headphones",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 10,
+      "subject": "grinning cartoon character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 11,
+      "subject": "distorted close-up face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "person reclining in chair",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 13,
+      "subject": "man in bunny hood",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 14,
+      "subject": "crying anime character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "waving monkey",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 16,
+      "subject": "angry yellow emoji",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "cartoon dog in chair",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "muscular blue bird",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "person in cow costume",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "person holding leaf to nose",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 21,
+      "subject": "two anime girls facing",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 22,
+      "subject": "man at microphone",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 23,
+      "subject": "round small rodent",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "distorted smiling face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 25,
+      "subject": "shocked person with glasses",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "surprised bearded man",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 27,
+      "subject": "face with edited fanged mouth",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "distorted grayscale face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 29,
+      "subject": "sleeping man",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 30,
+      "subject": "bearded man making a face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 31,
+      "subject": "red bird-headed suited figure",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 32,
+      "subject": "face with vampire fangs",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 33,
+      "subject": "man spreading his arms",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 34,
+      "subject": "yellow face in green hat",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 35,
+      "subject": "cartoon bearded man pointing",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 36,
+      "subject": "blue-faced anime cat",
+      "category": "cats",
+      "confidence": 0.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 6324,
+    "input_tokens_details": {
+      "cache_write_tokens": 6321,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1161,
+    "output_tokens_details": {
+      "reasoning_tokens": 369
+    },
+    "total_tokens": 7485
+  },
+  "estimatedCost": 0.0012129,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0c375f36e22a921b016abef07eb3bc87d2b877c724df16aa32",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

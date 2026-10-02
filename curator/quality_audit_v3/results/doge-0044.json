@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "close-up beagle face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "dog wearing tall hat",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "long-haired Chihuahua",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "small dog looking upward",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "cat in blue goggles",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Corgi with loading icon",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Doge with pixel sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Doge with helmet and hammer",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "blurry Doge with text",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 10,
+      "subject": "close-up smiling Doge",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "dog with unusual body",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "purple-tinted dog face",
+      "category": "doge",
+      "confidence": 0.84
+    },
+    {
+      "code": 13,
+      "subject": "standing Doge figure",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "dog in robe with popcorn",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "pixel-art white dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Doge with bunny ears",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "simple cartoon dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "fluffy dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Doge in grassy scene",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "fluffy animal face",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 21,
+      "subject": "Doge head portrait",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "blurry dog standing",
+      "category": "doge",
+      "confidence": 0.78
+    },
+    {
+      "code": 23,
+      "subject": "dog being petted",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "dog in tracksuit",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "cartoon dog pirate face",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 26,
+      "subject": "cartoon animal with glasses",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 27,
+      "subject": "cartoon dog in green shirt",
+      "category": "doge",
+      "confidence": 0.9
+    },
+    {
+      "code": 28,
+      "subject": "yellow long-eared creature",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 29,
+      "subject": "puppy on cigarette",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 30,
+      "subject": "dog in tracksuit",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "small dog in red shorts",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "howling husky face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "dog snout looking upward",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "dark dog with floppy ears",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 35,
+      "subject": "Doge beside beer glass",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "wide-eyed Doge face",
+      "category": "doge",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6341,
+    "input_tokens_details": {
+      "cache_write_tokens": 6338,
+      "cached_tokens": 0
+    },
+    "output_tokens": 827,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7168
+  },
+  "estimatedCost": 0.0010475999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b8a761b404f7207016abef2608b7087d2a99d6a320446c1a1",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

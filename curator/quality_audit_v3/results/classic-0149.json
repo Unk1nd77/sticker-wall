@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Laughing pointing emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Person beside exercise wheel",
+      "category": "not_meme",
+      "confidence": 0.86
+    },
+    {
+      "code": 3,
+      "subject": "Tiny person pushing boulder",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "Smiling man in apron",
+      "category": "uncertain",
+      "confidence": 0.67
+    },
+    {
+      "code": 5,
+      "subject": "Man’s face on cartoon shape",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "Arch-shaped baked object",
+      "category": "not_meme",
+      "confidence": 0.83
+    },
+    {
+      "code": 7,
+      "subject": "Man in tuxedo smiling",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 8,
+      "subject": "Red-haired anime reaction",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 9,
+      "subject": "Thoughtful chimpanzee",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 10,
+      "subject": "White cartoon bear yelling",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 11,
+      "subject": "Pixelated surprised face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "Man wearing party hat",
+      "category": "uncertain",
+      "confidence": 0.68
+    },
+    {
+      "code": 13,
+      "subject": "Masked creature in helmet",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 14,
+      "subject": "Man with glowing laser eyes",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 15,
+      "subject": "Hamster beside game queue",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 16,
+      "subject": "Anime character among game figures",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "Smiling yellow cartoon figure",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 18,
+      "subject": "Purple-haired catgirl",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 19,
+      "subject": "Surprised man in tank top",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed cartoon deer",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 21,
+      "subject": "Dazed SpongeBob",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "Purple-haired anime character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 23,
+      "subject": "Man flexing his arm",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 24,
+      "subject": "Cartoon character in red cap",
+      "category": "pepe",
+      "confidence": 0.74
+    },
+    {
+      "code": 25,
+      "subject": "Close-up laughing man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "Wide-eyed cartoon fox",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "Mickey Mouse laughing",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Angry red emoji",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "Person pointing at mouth",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "Exaggerated anime woman",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "Pixel Nyan Cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Grinning man in helmet",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 33,
+      "subject": "SpongeBob with Pepe-like face",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 34,
+      "subject": "Angry yellow emoji",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "Laughing crying emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Red Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.95
+    }
+  ],
+  "usage": {
+    "input_tokens": 6279,
+    "input_tokens_details": {
+      "cache_write_tokens": 6276,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1232,
+    "output_tokens_details": {
+      "reasoning_tokens": 427
+    },
+    "total_tokens": 7511
+  },
+  "estimatedCost": 0.0012439,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0db445461d697cf0016abef0cd03ac87d2a9f4e5c1e7b8ecba",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

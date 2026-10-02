@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Purple blocky symbol",
+      "category": "not_meme",
+      "confidence": 0.92
+    },
+    {
+      "code": 2,
+      "subject": "Laughing man face",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 3,
+      "subject": "Wide-eyed cartoon chicken",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "My father left me text",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 5,
+      "subject": "Orange blob with brown circle",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 6,
+      "subject": "Huge open mouth",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 7,
+      "subject": "Please ban me text",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 8,
+      "subject": "Red minus five symbol",
+      "category": "not_meme",
+      "confidence": 0.9
+    },
+    {
+      "code": 9,
+      "subject": "Smiling woman with glasses",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 10,
+      "subject": "Masked cartoon woman thumbs up",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 11,
+      "subject": "Man in cap and glasses",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 12,
+      "subject": "Long-eared rabbit meme",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "Laughing anime man",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 14,
+      "subject": "Pixelated walking banana",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 15,
+      "subject": "Wide-eyed blond face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 16,
+      "subject": "Smiling bearded man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 17,
+      "subject": "Man in car with text",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "Woman laughing in profile",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 19,
+      "subject": "Man with drawn-on features",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "Blurry man gesturing",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 21,
+      "subject": "Pink-haired anime catgirl",
+      "category": "cats",
+      "confidence": 0.81
+    },
+    {
+      "code": 22,
+      "subject": "Red-haired anime woman",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 23,
+      "subject": "Pixelated horned creature",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 24,
+      "subject": "Anime girl with sign",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 25,
+      "subject": "Man wearing clown makeup",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 26,
+      "subject": "Person in yellow suit",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 27,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 28,
+      "subject": "Orange cartoon figure and pumpkin",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 29,
+      "subject": "Face embedded in hamburger",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 30,
+      "subject": "Oiii speech bubble",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 31,
+      "subject": "Man's face with anime hair",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 32,
+      "subject": "Smiling yellow emoji face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 33,
+      "subject": "Close-up cartoon dog's nose",
+      "category": "doge",
+      "confidence": 0.73
+    },
+    {
+      "code": 34,
+      "subject": "Cartoon blue hedgehog running",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 35,
+      "subject": "Surprised man face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 36,
+      "subject": "Laughing man in Santa hat",
+      "category": "classic",
+      "confidence": 0.82
+    }
+  ],
+  "usage": {
+    "input_tokens": 6139,
+    "input_tokens_details": {
+      "cache_write_tokens": 6136,
+      "cached_tokens": 0
+    },
+    "output_tokens": 800,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6939
+  },
+  "estimatedCost": 0.0010138999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04192cdca7b34ee7016abeefccf9e487d2b8ef384988f3b7d0",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

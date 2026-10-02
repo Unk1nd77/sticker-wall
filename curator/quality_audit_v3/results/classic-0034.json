@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Thin grayscale humanoid",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 2,
+      "subject": "Man raising hands",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 3,
+      "subject": "Man reclined in headset",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 4,
+      "subject": "Red Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Wide black eye face",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 6,
+      "subject": "Man holding tissue",
+      "category": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "code": 7,
+      "subject": "Distorted face in water",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 8,
+      "subject": "Serious grayscale man",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 9,
+      "subject": "Anime shirt graphic",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 10,
+      "subject": "Pikachu and white creature",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 11,
+      "subject": "Distorted laughing face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 12,
+      "subject": "Close-up mustached man",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 13,
+      "subject": "Chad birthday composite",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "Smiling SpongeBob character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "code": 16,
+      "subject": "Man wearing Santa hat",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 17,
+      "subject": "Mike Wazowski character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Santa-edited laughing face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 19,
+      "subject": "Blurry figure wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 20,
+      "subject": "Two men with bald head",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 21,
+      "subject": "Anime girl in scarf",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 22,
+      "subject": "Man reacting in interview",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 23,
+      "subject": "High-contrast human face",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 24,
+      "subject": "Anime girl close-up",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 25,
+      "subject": "Man with headset and bottle",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 26,
+      "subject": "Round seal with small feet",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 27,
+      "subject": "Distorted face with open mouth",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 28,
+      "subject": "Anime manga scene",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 29,
+      "subject": "Man wearing sunglasses",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 30,
+      "subject": "Crowd of yellow emoji faces",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 31,
+      "subject": "Close-up fish with open mouth",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 32,
+      "subject": "Fox-costumed Among Us character",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 33,
+      "subject": "Man shrugging with arms raised",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 34,
+      "subject": "Smirking cartoon person",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 35,
+      "subject": "Laughing child",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "Man in cap with open mouth",
+      "category": "classic",
+      "confidence": 0.8
+    }
+  ],
+  "usage": {
+    "input_tokens": 6008,
+    "input_tokens_details": {
+      "cache_write_tokens": 6005,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1222,
+    "output_tokens_details": {
+      "reasoning_tokens": 421
+    },
+    "total_tokens": 7230
+  },
+  "estimatedCost": 0.0012118000000000003,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0236b8b5fe29e1d2016abeef6c3ca087d290650dd2f7433905",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

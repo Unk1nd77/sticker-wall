@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man moving in room",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 2,
+      "subject": "men reacting on screen",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 3,
+      "subject": "excited anime girl",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "cropped red object",
+      "category": "not_meme",
+      "confidence": 0.72
+    },
+    {
+      "code": 5,
+      "subject": "woman holding glass",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 6,
+      "subject": "laughing mustached face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "two anime girls",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "grinning face figure",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 9,
+      "subject": "Derpy pony meme",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "girl in bird costume",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "screaming poop emoji",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "red cylindrical object",
+      "category": "not_meme",
+      "confidence": 0.84
+    },
+    {
+      "code": 13,
+      "subject": "blushing anime girl",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "bearded man face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 15,
+      "subject": "yellow nerd emoji",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "clown face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "yellow-tinted man's face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 18,
+      "subject": "rabbit superhero mashup",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "man wearing headphones",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 20,
+      "subject": "man with cat filter",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 21,
+      "subject": "man wearing glasses",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 22,
+      "subject": "black-and-white man's portrait",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 23,
+      "subject": "outlined circular symbol",
+      "category": "not_meme",
+      "confidence": 0.68
+    },
+    {
+      "code": 24,
+      "subject": "mustached face drawing",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 25,
+      "subject": "fish with caption",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "crying penguin face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "laughing man's face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 28,
+      "subject": "pixelated orange characters",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 29,
+      "subject": "hand gripping object",
+      "category": "uncertain",
+      "confidence": 0.59
+    },
+    {
+      "code": 30,
+      "subject": "cat beside race cars",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "pink outlined symbol",
+      "category": "not_meme",
+      "confidence": 0.64
+    },
+    {
+      "code": 32,
+      "subject": "serious game character",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 33,
+      "subject": "smiling mustached man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "man's surprised profile",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 35,
+      "subject": "anime men embracing",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "raccoon in blue cap",
+      "category": "classic",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 5653,
+    "input_tokens_details": {
+      "cache_write_tokens": 5650,
+      "cached_tokens": 0
+    },
+    "output_tokens": 776,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6429
+  },
+  "estimatedCost": 0.0009533,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0bacac2f6427fa71016abef12c6ee487d28dd1d2192d2ea1ad",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man with cheese phone",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 2,
+      "subject": "laughing man in glasses",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 3,
+      "subject": "woman adjusting headphones",
+      "category": "not_meme",
+      "confidence": 0.63
+    },
+    {
+      "code": 4,
+      "subject": "man at gaming setup",
+      "category": "not_meme",
+      "confidence": 0.79
+    },
+    {
+      "code": 5,
+      "subject": "laughing mustached man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "laughing older man",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 7,
+      "subject": "screaming anime catgirl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "wide-eyed worried man",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 9,
+      "subject": "fish wearing sombrero",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "surprised man with microphone",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 11,
+      "subject": "anime character eating",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 12,
+      "subject": "man making skeptical face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 13,
+      "subject": "man wearing headphones",
+      "category": "not_meme",
+      "confidence": 0.62
+    },
+    {
+      "code": 14,
+      "subject": "man with cat-ear accessories",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 15,
+      "subject": "cartoon alien at window",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 16,
+      "subject": "wide-mouthed surprised woman",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "man standing in suit",
+      "category": "not_meme",
+      "confidence": 0.84
+    },
+    {
+      "code": 18,
+      "subject": "man eating a chip",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 19,
+      "subject": "grotesque cartoon creature",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 20,
+      "subject": "pale red-eyed character",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 21,
+      "subject": "man with glowing cheeks",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "person with oversized mouth",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 23,
+      "subject": "blue-tinted webcam man",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 24,
+      "subject": "red normie text",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 25,
+      "subject": "man on cartoon turtle body",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "suited cartoon figure with arrow",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "rainbow-colored screaming face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "person with oversized mouth",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 29,
+      "subject": "smiling anime girl",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "pixelated distorted face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 31,
+      "subject": "laughing bearded man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 32,
+      "subject": "laughing bearded man",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 33,
+      "subject": "angry Kirby",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "man with puzzled expression",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 35,
+      "subject": "close-up cartoon face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 36,
+      "subject": "animated rabbit character",
+      "category": "classic",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 5923,
+    "input_tokens_details": {
+      "cache_write_tokens": 5920,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1216,
+    "output_tokens_details": {
+      "reasoning_tokens": 420
+    },
+    "total_tokens": 7139
+  },
+  "estimatedCost": 0.0012003000000000003,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01cf19d2156d6657016abef1374bc887d2a3cd618fc0eb2e8b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Streamer caricature with hearts, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary photo of a person holding a drink."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unedited scene without a recognizable meme composition."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer photo, not a recognizable meme reaction."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer face cutout, not a recognized meme character."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary close-up photo of a person."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie, not a recognizable meme."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unrecognized real-person reaction photo."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam frame, despite the surprised expression."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer reaction photo, not a known meme template."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Pixelated streamer photo without a clear meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer face cutout, not a recognized meme character."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Streamer face with exaggerated eyes, not a recognizable meme."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable Pablo Escobar waiting meme scene."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer webcam reaction, not a recognized meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer portrait with an ordinary smile."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Streamer photo gag, not a recognizable meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer laughing with a drink, not a known meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer portrait with makeup, not a recognizable meme."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Expressive anime character reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Meme-themed brainrot text sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4515,
+    "input_tokens_details": {
+      "cache_write_tokens": 4512,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1038,
+    "output_tokens_details": {
+      "reasoning_tokens": 352
+    },
+    "total_tokens": 5553
+  },
+  "cost": 0.0010833
+}

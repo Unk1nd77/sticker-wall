@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "sleepy kitten face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "colorful antenna creatures",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 3,
+      "subject": "cat wearing gaming headset",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "tabby cat resting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "cat with question mark",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "distorted cat face",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "cat face with caption",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "distorted close-up cat face",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 11,
+      "subject": "kitten holding finger",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "open-mouthed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "cat turned away",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 14,
+      "subject": "pixelated animal face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 15,
+      "subject": "small fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "grumpy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "cat hiding its face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "cartoon cat holding hearts",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "cat peeking through opening",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "cat peeking from blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "smirking cat close-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "green antenna creature praying",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "upright small cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 24,
+      "subject": "laughing tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "white cat under clothing",
+      "category": "cats",
+      "confidence": 0.76
+    },
+    {
+      "code": 26,
+      "subject": "cat licking camera",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "squinting tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "blurry cat close-up",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 29,
+      "subject": "cat peering close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "reclining orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "extreme close-up cat nose",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 33,
+      "subject": "cat standing upright",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "extreme close-up cat nose",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 35,
+      "subject": "black cat in cardboard box",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "cat in orange costume",
+      "category": "cats",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6455,
+    "input_tokens_details": {
+      "cache_write_tokens": 6452,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1044,
+    "output_tokens_details": {
+      "reasoning_tokens": 253
+    },
+    "total_tokens": 7499
+  },
+  "estimatedCost": 0.0011675,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00d4a3a907ad4581016abef2748a1887d2ad5ba0d4a03c269f",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

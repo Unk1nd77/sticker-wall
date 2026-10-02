@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "drawn face on muscular body",
+      "category": "wojak",
+      "confidence": 0.72
+    },
+    {
+      "code": 2,
+      "subject": "bearded man with dark glasses",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 3,
+      "subject": "serious grayscale male portrait",
+      "category": "wojak",
+      "confidence": 0.67
+    },
+    {
+      "code": 4,
+      "subject": "wide grinning drawn face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 5,
+      "subject": "wide grinning drawn face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 6,
+      "subject": "simple white drawn figure",
+      "category": "wojak",
+      "confidence": 0.68
+    },
+    {
+      "code": 7,
+      "subject": "green pointed-ear cartoon face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 8,
+      "subject": "bearded man banned meme banner",
+      "category": "wojak",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "somber grayscale male portrait",
+      "category": "wojak",
+      "confidence": 0.66
+    },
+    {
+      "code": 10,
+      "subject": "bearded man among frog faces",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 11,
+      "subject": "flame-haired anime face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 12,
+      "subject": "man seated at computer",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 13,
+      "subject": "drawn face holding a controller",
+      "category": "troll",
+      "confidence": 0.69
+    },
+    {
+      "code": 14,
+      "subject": "drawn man with glasses",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "bearded face in blue hood",
+      "category": "wojak",
+      "confidence": 0.93
+    },
+    {
+      "code": 16,
+      "subject": "smirking drawn face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 17,
+      "subject": "short-haired man in tracksuit",
+      "category": "wojak",
+      "confidence": 0.78
+    },
+    {
+      "code": 18,
+      "subject": "man with crossed arms",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 19,
+      "subject": "bearded man in blue shirt",
+      "category": "wojak",
+      "confidence": 0.84
+    },
+    {
+      "code": 20,
+      "subject": "drawn man with glasses",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "wine glass beside stone head",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 22,
+      "subject": "bearded man wearing a hat",
+      "category": "wojak",
+      "confidence": 0.8
+    },
+    {
+      "code": 23,
+      "subject": "drawn man with glasses",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 24,
+      "subject": "colorful stylized bearded man",
+      "category": "wojak",
+      "confidence": 0.87
+    },
+    {
+      "code": 25,
+      "subject": "smiling bearded face with cigar",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 26,
+      "subject": "gray expressionless face",
+      "category": "wojak",
+      "confidence": 0.82
+    },
+    {
+      "code": 27,
+      "subject": "illustrated smiling bearded man",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "white cartoon figure beside person",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 29,
+      "subject": "group wearing drawn face masks",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 30,
+      "subject": "crying Pepe frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "grinning bearded man",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "drawn man with glasses and open mouth",
+      "category": "wojak",
+      "confidence": 0.89
+    },
+    {
+      "code": 33,
+      "subject": "wide-eyed man in red cap",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 34,
+      "subject": "smiling drawn man with brown hair",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 35,
+      "subject": "wide-eyed face with open mouth",
+      "category": "wojak",
+      "confidence": 0.68
+    },
+    {
+      "code": 36,
+      "subject": "man with icy hair and beard",
+      "category": "wojak",
+      "confidence": 0.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 6297,
+    "input_tokens_details": {
+      "cache_write_tokens": 6294,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1295,
+    "output_tokens_details": {
+      "reasoning_tokens": 438
+    },
+    "total_tokens": 7592
+  },
+  "estimatedCost": 0.0012772,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0768310788312916016abef9669c4887d28d3c6e7ef6fc2d7e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

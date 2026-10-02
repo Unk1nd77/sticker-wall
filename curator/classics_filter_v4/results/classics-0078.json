@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unedited portrait without a clear meme context."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Unusual pot-and-face graphic, but meme context is unclear."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Exaggerated laughing-man reaction image."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.81,
+      "reason": "Humorous DOG-and-tortoise visual pun."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer portrait dressed in a game-themed overlay."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Captioned humorous brainrot meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Unedited photo without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Anime character portrait with little visible reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Uncaptioned live-action scene screenshot."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous edit of the verified laughing-man meme."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Anime composite using the verified laughing-man face."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Cutout variant of the verified laughing-man meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary smiling portrait, not a verified meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous pot-and-text wordplay graphic."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Exaggerated edit of the verified laughing-man meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Distorted selfie without a recognizable meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary smiling portrait."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Text-only reaction graphic with unclear meme recognition."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Anime character screenshot with a subdued expression."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable humorous suspicious-user meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4141,
+    "input_tokens_details": {
+      "cache_write_tokens": 4138,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1135,
+    "output_tokens_details": {
+      "reasoning_tokens": 470
+    },
+    "total_tokens": 5276
+  },
+  "cost": 0.00108505
+}

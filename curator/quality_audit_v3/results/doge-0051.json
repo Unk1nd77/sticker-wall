@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cartoon dog with tongue out",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "dog photo in folder",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 3,
+      "subject": "small dog in red sweater",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "dog in green costume",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 5,
+      "subject": "snarling small dog",
+      "category": "doge",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 1393,
+    "input_tokens_details": {
+      "cache_write_tokens": 1390,
+      "cached_tokens": 0
+    },
+    "output_tokens": 214,
+    "output_tokens_details": {
+      "reasoning_tokens": 82
+    },
+    "total_tokens": 1607
+  },
+  "estimatedCost": 0.0002463,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e3657f3d02358f3016abef2701f5c87d297f83d76a5446e29",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

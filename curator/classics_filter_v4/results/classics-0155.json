@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary portrait of an obscure person."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Local streamer webcam shot."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Extreme humorous distortion, but source is not a recognizable meme."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unidentified people in a TV clip; no clear meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Channel-specific streamer screenshot with text."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Unclear stylized character; no obvious meme context."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam shot with food."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive animated character reaction."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary monochrome portrait, not a clear meme."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary cutout photo of a surprised person."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Unedited photo of a person seated."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous edit of the verified laughing-man reference."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Clearly edited, exaggerated screaming reaction image."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Ordinary facepalm photo without a clear meme edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer portrait with a simple facial edit."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited banana illustration without a meme or reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable cartoon character with an expressive reaction."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Unedited podcast screenshot."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary cutout portrait of a person."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer cutout."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Recognizable Patrick Bateman reaction image."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Expressive film still, but meme-template status is unclear."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Local podcast webcam shot."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4357,
+    "input_tokens_details": {
+      "cache_write_tokens": 4354,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1100,
+    "output_tokens_details": {
+      "reasoning_tokens": 430
+    },
+    "total_tokens": 5457
+  },
+  "cost": 0.00109455
+}

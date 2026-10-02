@@ -1,0 +1,341 @@
+{
+  "sheet_id": "sheet_0688",
+  "family": "troll",
+  "expected_category": "troll",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3301,
+    "output_tokens_details": {
+      "reasoning_tokens": 1827
+    },
+    "total_tokens": 5376
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FVK5CAWG0001S38MZTEMBCN8",
+      "name": "monteMarioKart",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FVK5CAWG0001S38MZTEMBCN8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FVK5CAWG0001S38MZTEMBCN8.png",
+      "description": "Gameplay screenshot with interface overlays",
+      "visual_family": "video game screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "game_screenshot"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GQRTWXT80008D30FETHENQ35",
+      "name": "FUUUUTTTTUUUURRRREEEE",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GQRTWXT80008D30FETHENQ35/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQRTWXT80008D30FETHENQ35.png",
+      "description": "Upside-down cartoon squid in a bed",
+      "visual_family": "classic cartoon meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "recognizable_cartoon"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01J1AP08JG000DX4MZBQSYHF9A",
+      "name": "megastream2",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J1AP08JG000DX4MZBQSYHF9A/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J1AP08JG000DX4MZBQSYHF9A.png",
+      "description": "Two men seated outdoors at a table",
+      "visual_family": "ordinary photograph",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KD6V8T43Z1T156H6RRXZ1JA2",
+      "name": "Alerted",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KD6V8T43Z1T156H6RRXZ1JA2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KD6V8T43Z1T156H6RRXZ1JA2.png",
+      "description": "Distorted yellow cartoon character with limbs",
+      "visual_family": "classic cartoon meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "cartoon_edit"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01KAQ235TEG9F04ZHD34PZS7NN",
+      "name": "TrollFaceWtf",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KAQ235TEG9F04ZHD34PZS7NN/4x.webp",
+      "representative": "cache/representatives/7tv_01KAQ235TEG9F04ZHD34PZS7NN.png",
+      "description": "Fuzzy face with googly eyes and large nose",
+      "visual_family": "reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "comedic_expression"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HNQPHVB00006RPMN10Z69C04",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HNQPHVB00006RPMN10Z69C04/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HNQPHVB00006RPMN10Z69C04.png",
+      "description": "Smiling man wearing headphones on camera",
+      "visual_family": "streamer reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "reaction_image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FRBXB100000CX2YMMPEBH58B",
+      "name": "Y4bbyW",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FRBXB100000CX2YMMPEBH58B/4x.webp",
+      "representative": "cache/representatives/7tv_01FRBXB100000CX2YMMPEBH58B.png",
+      "description": "Blurry monochrome smiling face with dark headband",
+      "visual_family": "ambiguous rage-style face",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "low_resolution",
+        "possible_troll_derivative"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JN7REYMF0AEH132WFEY262TV",
+      "name": "filDerp",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JN7REYMF0AEH132WFEY262TV/4x.webp",
+      "representative": "cache/representatives/7tv_01JN7REYMF0AEH132WFEY262TV.png",
+      "description": "White-haired anime character with cat ears",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "cat-eared_character"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J3RHEBXR0003Y10NN74KWPYG",
+      "name": "WhoA",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J3RHEBXR0003Y10NN74KWPYG/4x.webp",
+      "representative": "cache/representatives/7tv_01J3RHEBXR0003Y10NN74KWPYG.png",
+      "description": "Dark fluffy cat with glowing markings",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "cat_image"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01KPE5Q97B8N5T6EBREG10ZNNZ",
+      "name": "DerpyCry",
+      "family": "troll",
+      "collectionId": "troll-4",
+      "collectionName": "Trollface & Rage · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KPE5Q97B8N5T6EBREG10ZNNZ/4x.webp",
+      "representative": "cache/representatives/7tv_01KPE5Q97B8N5T6EBREG10ZNNZ.png",
+      "description": "Blue illustrated blob creature sticker",
+      "visual_family": "cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "illustrated_sticker"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JT1ZPM7V5NDTGDS9AJY2NF2D",
+      "name": "LuisTF",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JT1ZPM7V5NDTGDS9AJY2NF2D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JT1ZPM7V5NDTGDS9AJY2NF2D.png",
+      "description": "Long-haired character in a game scene",
+      "visual_family": "video game screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "game_screenshot"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G5FJP980000CGRBPNMP6B3VX",
+      "name": "DerpiPot",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G5FJP980000CGRBPNMP6B3VX/4x.webp",
+      "representative": "cache/representatives/7tv_01G5FJP980000CGRBPNMP6B3VX.png",
+      "description": "Man's face composited onto a cartoon shape",
+      "visual_family": "photo-composite meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "face_composite"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FRCBW2TR000B2Q7TXMREN437",
+      "name": "TrollDespair",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FRCBW2TR000B2Q7TXMREN437/4x.webp",
+      "representative": "cache/representatives/7tv_01FRCBW2TR000B2Q7TXMREN437.png",
+      "description": "High-contrast portrait of an older man",
+      "visual_family": "reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "expressive_portrait"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FMVGR2V000068STSDCEP4Z3S",
+      "name": "meguSTEER",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FMVGR2V000068STSDCEP4Z3S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FMVGR2V000068STSDCEP4Z3S.png",
+      "description": "Woman in a webcam-style portrait",
+      "visual_family": "ambiguous webcam image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "no_obvious_meme_treatment"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01JQZ8QXMC5SF1GSSVRB5D3YEY",
+      "name": "Pikaderp",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JQZ8QXMC5SF1GSSVRB5D3YEY/4x.webp",
+      "representative": "cache/representatives/7tv_01JQZ8QXMC5SF1GSSVRB5D3YEY.png",
+      "description": "Distorted wide-eyed Pikachu face",
+      "visual_family": "classic character meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "recognizable_character_edit"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01K91G79X2MYWATEWB879EH811",
+      "name": "gerp",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K91G79X2MYWATEWB879EH811/4x.webp",
+      "representative": "cache/representatives/7tv_01K91G79X2MYWATEWB879EH811.png",
+      "description": "Heavily stretched face in a dark frame",
+      "visual_family": "distorted reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "face_distortion"
+      ]
+    }
+  ]
+}

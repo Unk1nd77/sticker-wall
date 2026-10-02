@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "running brown horse",
+      "category": "not_meme",
+      "confidence": 0.85
+    },
+    {
+      "code": 2,
+      "subject": "crude wide-eyed cartoon face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 3,
+      "subject": "blurry open-mouthed face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 4,
+      "subject": "Spanish text banner",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 5,
+      "subject": "distressed anime character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 6,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 7,
+      "subject": "yellow bespectacled cartoon face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "split distorted smiling face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "anime girl with cat ears",
+      "category": "cats",
+      "confidence": 0.77
+    },
+    {
+      "code": 10,
+      "subject": "tearful woman holding cloth",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 11,
+      "subject": "surprised anime face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 12,
+      "subject": "pink figure facing laptop",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 13,
+      "subject": "anime character close-up",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 14,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 15,
+      "subject": "pink round cartoon creature",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 16,
+      "subject": "two men interacting",
+      "category": "classic",
+      "confidence": 0.56
+    },
+    {
+      "code": 17,
+      "subject": "woman making a reaction face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 18,
+      "subject": "red crewmate character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "two men arm wrestling",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "small blue cartoon alien",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "cow-headed ring creature",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "pixelated waving cartoon face",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 23,
+      "subject": "laughing face stick figure",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 24,
+      "subject": "man wearing dark sunglasses",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 25,
+      "subject": "person with cat-face filter",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 26,
+      "subject": "man beside cartoon shapes",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 27,
+      "subject": "anime girl with basketball",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 28,
+      "subject": "man shouting into microphone",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "smiling man in chair",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 30,
+      "subject": "chibi anime character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 31,
+      "subject": "frightened man with caption",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 32,
+      "subject": "person wearing green face mask",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 33,
+      "subject": "cropped anime character",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 34,
+      "subject": "human-faced animal composite",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 35,
+      "subject": "man seated in wheelchair",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 36,
+      "subject": "wide-mouthed cartoon poop",
+      "category": "classic",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6110,
+    "input_tokens_details": {
+      "cache_write_tokens": 6107,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1314,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 7424
+  },
+  "estimatedCost": 0.001268,
+  "model": "gpt-6-luna",
+  "responseId": "resp_05c9687d34a521d6016abeef7015e487d2afa28df4f51fc3c1",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

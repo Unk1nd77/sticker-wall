@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe holding rifle",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Flag-covered screaming face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 3,
+      "subject": "Crowned Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Green frog face",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 5,
+      "subject": "Singing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe holding heart sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "Pepe writing on paper",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Facepalm Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Pepe in blue outfit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Long-legged green frog",
+      "category": "pepe",
+      "confidence": 0.79
+    },
+    {
+      "code": 11,
+      "subject": "Pepe beside foot",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Pixelated costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "Two colored cartoon faces",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 14,
+      "subject": "Pepe wearing sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Frog in yellow costume",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "Cat-costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Wizard Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Teal frog in hat",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "Flag-waving Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Side-eye Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Wrinkled Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Blurry green frog face",
+      "category": "pepe",
+      "confidence": 0.79
+    },
+    {
+      "code": 23,
+      "subject": "Pixelated green frog",
+      "category": "pepe",
+      "confidence": 0.81
+    },
+    {
+      "code": 24,
+      "subject": "Wide-eyed Pepe",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 25,
+      "subject": "Muscular Pepe characters",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Pepe at computer",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Uniformed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Crying Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Grinning Pepe holding object",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Flag-waving Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Sleepy Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Back of green frog",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 34,
+      "subject": "Pepe against wooden wall",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Christmas Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Bunny-costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6597,
+    "input_tokens_details": {
+      "cache_write_tokens": 6594,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1077,
+    "output_tokens_details": {
+      "reasoning_tokens": 270
+    },
+    "total_tokens": 7674
+  },
+  "estimatedCost": 0.0011982,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f4fd47720cc62ae016abef8cd9e9487d280e1a341ccae2faa",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

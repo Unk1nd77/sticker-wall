@@ -1,0 +1,334 @@
+{
+  "sheet_id": "sheet_0596",
+  "family": "troll",
+  "expected_category": "troll",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2404,
+    "output_tokens_details": {
+      "reasoning_tokens": 1364
+    },
+    "total_tokens": 4479
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01H0JYRH280005YB2FA2FYD6JB",
+      "name": "depri",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H0JYRH280005YB2FA2FYD6JB/4x.webp",
+      "representative": "cache/representatives/7tv_01H0JYRH280005YB2FA2FYD6JB.png",
+      "description": "Person curled up on a bathroom seat",
+      "visual_family": "Unclear reaction photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "No clear meme context"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KC0EH4F6BJ9RNA0JJFKW0FXC",
+      "name": "merp",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KC0EH4F6BJ9RNA0JJFKW0FXC/4x.webp",
+      "representative": "cache/representatives/7tv_01KC0EH4F6BJ9RNA0JJFKW0FXC.png",
+      "description": "White dog staring toward the camera",
+      "visual_family": "Dog reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "Dog meme-style reaction"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FR0HY4Z80001563XCKBAXGMT",
+      "name": "smolderp",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FR0HY4Z80001563XCKBAXGMT/4x.webp",
+      "representative": "cache/representatives/7tv_01FR0HY4Z80001563XCKBAXGMT.png",
+      "description": "Yellow blob with uneven googly eyes",
+      "visual_family": "Simple cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "Not a trollface"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FMKAQF78000D6HG894PC6XTX",
+      "name": "Trollgers",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FMKAQF78000D6HG894PC6XTX/4x.webp",
+      "representative": "cache/representatives/7tv_01FMKAQF78000D6HG894PC6XTX.png",
+      "description": "Green Pepe in a blue outfit",
+      "visual_family": "Pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HZ2TDF7G000DQ9PZMQ37PESD",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HZ2TDF7G000DQ9PZMQ37PESD/4x.webp",
+      "representative": "cache/representatives/7tv_01HZ2TDF7G000DQ9PZMQ37PESD.png",
+      "description": "Angry cartoon gamer wearing a rage headband",
+      "visual_family": "Gaming rage emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "Not a trollface"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FNAG6A0G0001BCZZ99DVF68Q",
+      "name": "RAGE",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FNAG6A0G0001BCZZ99DVF68Q/4x.webp",
+      "representative": "cache/representatives/7tv_01FNAG6A0G0001BCZZ99DVF68Q.png",
+      "description": "Gamer rage scene with a bold caption",
+      "visual_family": "Gaming reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "Text-captioned reaction image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JSN96PDMKM679R47JVERBV6G",
+      "name": "Derp3",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JSN96PDMKM679R47JVERBV6G/4x.webp",
+      "representative": "cache/representatives/7tv_01JSN96PDMKM679R47JVERBV6G.png",
+      "description": "Young man smiling in a close-up portrait",
+      "visual_family": "Photo reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.57,
+      "flags": [
+        "Meme context is subtle"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01J1NJP970000A9JQ25Y1DPGZX",
+      "name": "megastream",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J1NJP970000A9JQ25Y1DPGZX/4x.webp",
+      "representative": "cache/representatives/7tv_01J1NJP970000A9JQ25Y1DPGZX.png",
+      "description": "Dim room with an empty chair",
+      "visual_family": "Unrelated room photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "No clear meme or emote role"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J5AH0A400002EA4N4W7AF20G",
+      "name": "HYPE",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J5AH0A400002EA4N4W7AF20G/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J5AH0A400002EA4N4W7AF20G.png",
+      "description": "Chibi character cheering with raised hands",
+      "visual_family": "Anime-style emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "Not troll or rage-comic art"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GE9HSKEG0002HMKV76RD7Z89",
+      "name": "TrollChad",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GE9HSKEG0002HMKV76RD7Z89/4x.webp",
+      "representative": "cache/representatives/7tv_01GE9HSKEG0002HMKV76RD7Z89.png",
+      "description": "Green Frankenstein-style face with a bolt",
+      "visual_family": "Wojak variant",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KPBBY19RMNGAZEEZQKTMDV3S",
+      "name": "trillFacepalm",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KPBBY19RMNGAZEEZQKTMDV3S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KPBBY19RMNGAZEEZQKTMDV3S.png",
+      "description": "Bearded man looking down with a smile",
+      "visual_family": "Photo reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "Real-person reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01J4N12TFG0001BR859E6GAM3T",
+      "name": "mckyUrwirt",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J4N12TFG0001BR859E6GAM3T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J4N12TFG0001BR859E6GAM3T.png",
+      "description": "Red-bearded man with a flame effect",
+      "visual_family": "Photo reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "Real-person image"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01KBEMT79NCJ40SZ9XWNNGY478",
+      "name": "Derek",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KBEMT79NCJ40SZ9XWNNGY478/4x.webp",
+      "representative": "cache/representatives/7tv_01KBEMT79NCJ40SZ9XWNNGY478.png",
+      "description": "Man raising hands above the caption Absolute Derek",
+      "visual_family": "Captioned internet meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": []
+    },
+    {
+      "code": "14",
+      "id": "7tv:01JXAKQ345KPMNTN9KQYYETPZR",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JXAKQ345KPMNTN9KQYYETPZR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JXAKQ345KPMNTN9KQYYETPZR.png",
+      "description": "Headphone-wearing person on a webcam",
+      "visual_family": "Streamer reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "Meme context is subtle"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01G6DJSWGR0007CQBJPSBDE90R",
+      "name": "bbTROLL",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G6DJSWGR0007CQBJPSBDE90R/4x.webp",
+      "representative": "cache/representatives/7tv_01G6DJSWGR0007CQBJPSBDE90R.png",
+      "description": "Yellow cartoon creature with tusks and an angry face",
+      "visual_family": "Cartoon character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "Not a trollface"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GW9V3E5R000FVNNHM4H1HJFM",
+      "name": "naruing",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GW9V3E5R000FVNNHM4H1HJFM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GW9V3E5R000FVNNHM4H1HJFM.png",
+      "description": "Smiling woman in a close-up video still",
+      "visual_family": "Photo reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "Real-person image"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "sheet_id": "sheet_0506",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2745,
+    "output_tokens_details": {
+      "reasoning_tokens": 1705
+    },
+    "total_tokens": 4820
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01M1BWW4VZ0EWYK8B3Q71SGTNV",
+      "name": "taptap",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M1BWW4VZ0EWYK8B3Q71SGTNV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M1BWW4VZ0EWYK8B3Q71SGTNV.png",
+      "description": "Red-haired anime character peeking over an edge",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JECEDEZV5M8S6571NKFQHKPT",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JECEDEZV5M8S6571NKFQHKPT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JECEDEZV5M8S6571NKFQHKPT.png",
+      "description": "People gathered in a purple-lit venue",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.8,
+      "flags": [
+        "generic_photo"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01KZZ0MVKQT2VT77R5F1VYTNNT",
+      "name": "HonestWork",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KZZ0MVKQT2VT77R5F1VYTNNT/4x.webp",
+      "representative": "cache/representatives/7tv_01KZZ0MVKQT2VT77R5F1VYTNNT.png",
+      "description": "Man in a cap against a colorful background",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.57,
+      "flags": [
+        "human_photo",
+        "unclear_meme_context"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JDQ3BW5H9Y17WWSJHAJQA076",
+      "name": "cool",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JDQ3BW5H9Y17WWSJHAJQA076/4x.webp",
+      "representative": "cache/representatives/7tv_01JDQ3BW5H9Y17WWSJHAJQA076.png",
+      "description": "Small dog making a humorous hand-sign pose",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "dog_meme"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GGZ9YPZG000CR8NYYRZP16B7",
+      "name": "AYOOO",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GGZ9YPZG000CR8NYYRZP16B7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GGZ9YPZG000CR8NYYRZP16B7.png",
+      "description": "Startled-looking brown dog in a room",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.64,
+      "flags": [
+        "ordinary_dog_photo",
+        "reaction-like_expression"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GQ59DMJ00007HP3X85ZD6CGK",
+      "name": "kinakoPinch",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GQ59DMJ00007HP3X85ZD6CGK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQ59DMJ00007HP3X85ZD6CGK.png",
+      "description": "Anime girl smiling with eyes closed",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "anime_reaction"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FK1N4YPR000B1FXDJGM9D2WV",
+      "name": "smolEera",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FK1N4YPR000B1FXDJGM9D2WV/4x.webp",
+      "representative": "cache/representatives/7tv_01FK1N4YPR000B1FXDJGM9D2WV.png",
+      "description": "Blue-clad Pepe wearing a yellow hard hat",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GP9C9MZR000C2KXCP51Z6CJ4",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GP9C9MZR000C2KXCP51Z6CJ4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GP9C9MZR000C2KXCP51Z6CJ4.png",
+      "description": "Blue-haired anime girl making paw-like gestures",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01H2RSK6SG000ANV5C1RN03WWC",
+      "name": "ShirakoDope",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H2RSK6SG000ANV5C1RN03WWC/4x.webp",
+      "representative": "cache/representatives/7tv_01H2RSK6SG000ANV5C1RN03WWC.png",
+      "description": "Helmeted character giving a thumbs-up",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.74,
+      "flags": [
+        "character_emote"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H1W0N0WR00080K50KTZJ75S9",
+      "name": "shibaSmug",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H1W0N0WR00080K50KTZJ75S9/4x.webp",
+      "representative": "cache/representatives/7tv_01H1W0N0WR00080K50KTZJ75S9.png",
+      "description": "Cute square-faced cartoon animal expression",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.54,
+      "flags": [
+        "animal_type_unclear"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KK5QC8GEV8BMBA2FB6C7A7A5",
+      "name": "sorry",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KK5QC8GEV8BMBA2FB6C7A7A5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KK5QC8GEV8BMBA2FB6C7A7A5.png",
+      "description": "Two men facing each other in a room",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.57,
+      "flags": [
+        "video_still",
+        "unclear_meme_context"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01H9XX6P5R00070TQ23BQSZ9MR",
+      "name": "ShiraArmpitL",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H9XX6P5R00070TQ23BQSZ9MR/4x.webp",
+      "representative": "cache/representatives/7tv_01H9XX6P5R00070TQ23BQSZ9MR.png",
+      "description": "Cropped close-up from an anime scene",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "anime_crop",
+        "no_clear_emote"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01M0AKRQV2199F2EQC12DN6DQ6",
+      "name": "HAYMAKER",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01M0AKRQV2199F2EQC12DN6DQ6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M0AKRQV2199F2EQC12DN6DQ6.png",
+      "description": "Heavily blurred person running across the frame",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "blurry_meme_image"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01H3T6V300000FHCQMFS5YXQP0",
+      "name": "swoleass",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01H3T6V300000FHCQMFS5YXQP0/4x.webp",
+      "representative": "cache/representatives/7tv_01H3T6V300000FHCQMFS5YXQP0.png",
+      "description": "Rear view of a muscular game character",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.75,
+      "flags": [
+        "game_character",
+        "meme_text"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FRNPN8V000009EP6HSVWVZN7",
+      "name": "GoodGirl",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FRNPN8V000009EP6HSVWVZN7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FRNPN8V000009EP6HSVWVZN7.png",
+      "description": "Smiling anime girl in a green top",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "anime"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01KW2PE4KZA05D9YVF3F4PYS8T",
+      "name": "chuds",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01KW2PE4KZA05D9YVF3F4PYS8T/4x.webp",
+      "representative": "cache/representatives/7tv_01KW2PE4KZA05D9YVF3F4PYS8T.png",
+      "description": "Three chubby white dogs grouped together",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.87,
+      "flags": [
+        "dog_meme"
+      ]
+    }
+  ]
+}

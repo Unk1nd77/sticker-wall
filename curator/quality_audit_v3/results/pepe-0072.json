@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe making shushing gesture",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe wearing headphones, cheering",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Cute frog flipping middle fingers",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "Back of Pepe head",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "Smiling Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Blushing Pepe sipping drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Green costumed frog figure",
+      "category": "uncertain",
+      "confidence": 0.63
+    },
+    {
+      "code": 8,
+      "subject": "Distorted Pepe face",
+      "category": "pepe",
+      "confidence": 0.89
+    },
+    {
+      "code": 9,
+      "subject": "Sleepy frog face",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 10,
+      "subject": "Red-eyed Pepe resting",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pepe in propeller cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Pepe holding mommy sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Pepe leaning on arm",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Tiny Pepe with arms raised",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Muscular Pepe figure",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Pepe drooling",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Pepe wearing fur hat beside bottle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Laughing Pepe with tears",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Back of Pepe head with tear",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pepe in uniform holding sausage",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Pepe in anime ninja costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe holding Brazilian flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Pepe bent over washing machine",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "Frog with floppy ears",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 27,
+      "subject": "Simple green cartoon face",
+      "category": "uncertain",
+      "confidence": 0.67
+    },
+    {
+      "code": 28,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Tilted Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe under No Elp text",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Pepe in reindeer costume eating cookies",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Cute green character with bow",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 33,
+      "subject": "Two Pepes shaking hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Disassembled Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Pepe wearing Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pepe holding a mug",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6001,
+    "input_tokens_details": {
+      "cache_write_tokens": 5998,
+      "cached_tokens": 0
+    },
+    "output_tokens": 842,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6843
+  },
+  "estimatedCost": 0.0010211,
+  "model": "gpt-6-luna",
+  "responseId": "resp_02229c3495957579016abef87aa47487d2b00a3bcb78d166b3",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

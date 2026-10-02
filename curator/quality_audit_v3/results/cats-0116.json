@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Wide-eyed cat shushing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Kitten wearing reindeer antlers",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Tiny cat before dark monster",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "Blurred kitten close-up",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 6,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Extreme close-up animal muzzle",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 8,
+      "subject": "Two cats sitting together",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "Pixelated animal face",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 10,
+      "subject": "Gray cartoon cat emote",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Cat holding beer toast",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Cat facing hand",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Sleepy close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Cat wearing paper hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Kitten saying good morning",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Small kitten with dark eyes",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Blurry upright gray cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 18,
+      "subject": "Cat eating from bowl",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Cat beside speaker",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Big-eyed kitten close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Anime characters hugging",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Small otter on floor",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "High-contrast cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Cat in business suit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Animal mouth close-up",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 27,
+      "subject": "Blurry white rabbit",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 28,
+      "subject": "Grumpy kitten close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Cat wearing headphones",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Bug-eyed black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Two cats sitting outdoors",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 32,
+      "subject": "Wide-eyed cat close-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Cats on rooftop",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "Repeated kitten face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Kitten eating from spoon",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pink alien-like cat face",
+      "category": "cats",
+      "confidence": 0.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 6023,
+    "input_tokens_details": {
+      "cache_write_tokens": 6020,
+      "cached_tokens": 0
+    },
+    "output_tokens": 791,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6814
+  },
+  "estimatedCost": 0.0009978,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0bfacede2a3b2095016abef3ad2c6c87d28d8170e1ab7cf0d6",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

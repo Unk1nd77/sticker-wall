@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blurred color silhouette",
+      "category": "uncertain",
+      "confidence": 0.22
+    },
+    {
+      "code": 2,
+      "subject": "man pulling ears",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 3,
+      "subject": "man beside anime character",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 4,
+      "subject": "blue pixelated creature",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 5,
+      "subject": "purple-haired anime girl",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 6,
+      "subject": "golden smiling male face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 7,
+      "subject": "raccoon close-up",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "cartoon monkey with banana",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 9,
+      "subject": "black-and-white male face",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 10,
+      "subject": "man laughing indoors",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 11,
+      "subject": "rainbow text graphic",
+      "category": "not_meme",
+      "confidence": 0.8
+    },
+    {
+      "code": 12,
+      "subject": "cartoon penguin face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "cartoon squid exercising",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 14,
+      "subject": "man wearing pink headphones",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "anime characters kissing",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 16,
+      "subject": "purple monster face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 17,
+      "subject": "person with wide open mouth",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 18,
+      "subject": "man laughing close-up",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 19,
+      "subject": "cyan game character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "face on letter-shaped body",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 21,
+      "subject": "man aiming handgun",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 22,
+      "subject": "smiling computer graphic",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "cartoon person in cap",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "black-and-white male portrait",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 25,
+      "subject": "excited anime face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 26,
+      "subject": "man making confused expression",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "man screaming with headset",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 28,
+      "subject": "cartoon fish smirking",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "cartoon character reaction",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 30,
+      "subject": "red letter and sus sign",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 31,
+      "subject": "round character at microphone",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 32,
+      "subject": "helmeted face in monitor",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 33,
+      "subject": "two anime girls pointing",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "cartoon monkey eating cereal",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 35,
+      "subject": "older man laughing",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 36,
+      "subject": "black-and-white man in profile",
+      "category": "classic",
+      "confidence": 0.72
+    }
+  ],
+  "usage": {
+    "input_tokens": 6140,
+    "input_tokens_details": {
+      "cache_write_tokens": 6137,
+      "cached_tokens": 0
+    },
+    "output_tokens": 786,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6926
+  },
+  "estimatedCost": 0.001007,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01b08f5453479157016abef12569d887d2b7d52b1820fb6afe",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

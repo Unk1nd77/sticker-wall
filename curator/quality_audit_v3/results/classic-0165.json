@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Anime girl surprised",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "Man leaning forward",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 3,
+      "subject": "Flaming text",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 4,
+      "subject": "Bearded man in cap",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 5,
+      "subject": "Man making grimace",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon bunny and tube",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 7,
+      "subject": "Purple-tinted man",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 8,
+      "subject": "Angry round face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "Smiling man in jersey",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 10,
+      "subject": "Man smoking cigarette",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 11,
+      "subject": "Worried cartoon face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 12,
+      "subject": "Shocked anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "Hand holding glass",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 14,
+      "subject": "Man crouching on floor",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 15,
+      "subject": "Cartoon character watching TV",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Seal with open mouth",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Woman with headphones",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 18,
+      "subject": "Comic character behind glasses",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 19,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 20,
+      "subject": "Man in blue bunny suit",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 21,
+      "subject": "Anime face loading",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "Cartoon sea creature",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 23,
+      "subject": "Woman making pout",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 24,
+      "subject": "Stitched cartoon face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 25,
+      "subject": "Plush animal in room",
+      "category": "not_meme",
+      "confidence": 0.65
+    },
+    {
+      "code": 26,
+      "subject": "Pink cartoon character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 27,
+      "subject": "Man lifting his shirt",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "Red-haired shaded face",
+      "category": "wojak",
+      "confidence": 0.85
+    },
+    {
+      "code": 29,
+      "subject": "Man raising a glass",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "Clinking beer mugs",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 31,
+      "subject": "Anime woman pointing",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 32,
+      "subject": "Blue cartoon character",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 33,
+      "subject": "Smiling man close-up",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 34,
+      "subject": "Man with eyes closed",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 35,
+      "subject": "Swimming sea turtle",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 36,
+      "subject": "Cartoon animal in glasses",
+      "category": "classic",
+      "confidence": 0.88
+    }
+  ],
+  "usage": {
+    "input_tokens": 5752,
+    "input_tokens_details": {
+      "cache_write_tokens": 5749,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1253,
+    "output_tokens_details": {
+      "reasoning_tokens": 477
+    },
+    "total_tokens": 7005
+  },
+  "estimatedCost": 0.0012017,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09f0f88d8d3f31af016abef0fecd9887d289bb554f7b28bd74",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

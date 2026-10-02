@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Simple green frog figure",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 2,
+      "subject": "Green face with dreadlocks",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "Green face with orange collar",
+      "category": "pepe",
+      "confidence": 0.79
+    },
+    {
+      "code": 4,
+      "subject": "Wide-eyed frog with tongue",
+      "category": "pepe",
+      "confidence": 0.85
+    },
+    {
+      "code": 5,
+      "subject": "Green face with huge open mouth",
+      "category": "pepe",
+      "confidence": 0.92
+    },
+    {
+      "code": 6,
+      "subject": "Frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Green frog beside open mouth",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 8,
+      "subject": "Two pixelated frog figures",
+      "category": "pepe",
+      "confidence": 0.89
+    },
+    {
+      "code": 9,
+      "subject": "Frog face in blue shirt",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Pixelated hooded character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 11,
+      "subject": "Frog face with downturned mouth",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "Bearded frog with bulging eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Smirking frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Laughing frog figure",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Simple frog face in blue shirt",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 16,
+      "subject": "Distorted green face with mouth",
+      "category": "pepe",
+      "confidence": 0.69
+    },
+    {
+      "code": 17,
+      "subject": "Frog wearing a brown hat",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "Red horned reaction face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 19,
+      "subject": "Blushing frog with drool",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Green face laughing widely",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 21,
+      "subject": "Frog face on refrigerator",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Frog with arrows through face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Frog with open mouth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Simple frog face with bandana",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 25,
+      "subject": "Elderly frog with pink glasses",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Frog holding its head",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "Smiling frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Frog with curly gray hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Bearded frog holding an axe",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "Green figure in Santa outfit",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 31,
+      "subject": "Frog with open mouth and drool",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Pale alien-like face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 33,
+      "subject": "Frog with enormous open mouth",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "Sleepy green face",
+      "category": "pepe",
+      "confidence": 0.76
+    },
+    {
+      "code": 35,
+      "subject": "Bright green frog character",
+      "category": "pepe",
+      "confidence": 0.75
+    },
+    {
+      "code": 36,
+      "subject": "Green frog with gaping mouth",
+      "category": "classic",
+      "confidence": 0.82
+    }
+  ],
+  "usage": {
+    "input_tokens": 6254,
+    "input_tokens_details": {
+      "cache_write_tokens": 6251,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1276,
+    "output_tokens_details": {
+      "reasoning_tokens": 423
+    },
+    "total_tokens": 7530
+  },
+  "estimatedCost": 0.0012634,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0ebefee853c2e72d016abef8fb78ec87d2916bc09793b4ed8f",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

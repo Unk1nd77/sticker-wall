@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0752",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2437,
+    "output_tokens_details": {
+      "reasoning_tokens": 1445
+    },
+    "total_tokens": 4512
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HAYK98PG000BY5AAK49PNHSJ",
+      "name": "GIGACOT",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HAYK98PG000BY5AAK49PNHSJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HAYK98PG000BY5AAK49PNHSJ.png",
+      "description": "Grayscale close-up photo of a cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FYQDB12R00089CAVWZTYAHMY",
+      "name": "GIGAMODS",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FYQDB12R00089CAVWZTYAHMY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FYQDB12R00089CAVWZTYAHMY.png",
+      "description": "Abstract white shape on gray square",
+      "visual_family": "abstract graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.85,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01H7GWHNJR000E7Z0XSDJVT5MT",
+      "name": "catshfumega",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H7GWHNJR000E7Z0XSDJVT5MT/4x.webp",
+      "representative": "cache/representatives/7tv_01H7GWHNJR000E7Z0XSDJVT5MT.png",
+      "description": "Hand-drawn face with huge open mouth",
+      "visual_family": "other meme/emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": []
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HQS7HERR00042QWTP7VNRMRY",
+      "name": "doomerhandz",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HQS7HERR00042QWTP7VNRMRY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HQS7HERR00042QWTP7VNRMRY.png",
+      "description": "Man taking a car selfie",
+      "visual_family": "ordinary photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.79,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01K6FDGW89XPQ4XNQ6M1ASDJZG",
+      "name": "WOOBERS",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K6FDGW89XPQ4XNQ6M1ASDJZG/4x.webp",
+      "representative": "cache/representatives/7tv_01K6FDGW89XPQ4XNQ6M1ASDJZG.png",
+      "description": "Anime-style woman character illustration",
+      "visual_family": "anime illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.8,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01K2D2H4546NQTYN0G3YJF2ASQ",
+      "name": "wojanek",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K2D2H4546NQTYN0G3YJF2ASQ/4x.webp",
+      "representative": "cache/representatives/7tv_01K2D2H4546NQTYN0G3YJF2ASQ.png",
+      "description": "Packaged drink bottle with cartoon graphics",
+      "visual_family": "product packaging",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "product image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GWTEBD6G0001DHETD545Q4HZ",
+      "name": "gargola",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GWTEBD6G0001DHETD545Q4HZ/4x.webp",
+      "representative": "cache/representatives/7tv_01GWTEBD6G0001DHETD545Q4HZ.png",
+      "description": "Bearded man gesturing in a photo",
+      "visual_family": "person photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.47,
+      "flags": [
+        "possible reaction image"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GZNZPBP0000AC3J08JCWTZT2",
+      "name": "DommyMommy",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GZNZPBP0000AC3J08JCWTZT2/4x.webp",
+      "representative": "cache/representatives/7tv_01GZNZPBP0000AC3J08JCWTZT2.png",
+      "description": "Black-and-white muscular woman drawing",
+      "visual_family": "other meme/emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": []
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JT340Y3BQXG5JAQ58T9N5755",
+      "name": "BOOMERMitai",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JT340Y3BQXG5JAQ58T9N5755/4x.webp",
+      "representative": "cache/representatives/7tv_01JT340Y3BQXG5JAQ58T9N5755.png",
+      "description": "Blue-haired character in sunglasses",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "recognizable Pepe-like face"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01F5PCNFN800034VRANA2T2MHN",
+      "name": "Coomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01F5PCNFN800034VRANA2T2MHN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F5PCNFN800034VRANA2T2MHN.png",
+      "description": "Blurry seated man at a computer",
+      "visual_family": "person photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.45,
+      "flags": [
+        "possible streamer reaction image"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01HD6Y8MQR0001XXDZ5G61GT7T",
+      "name": "BoomBriggy",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HD6Y8MQR0001XXDZ5G61GT7T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HD6Y8MQR0001XXDZ5G61GT7T.png",
+      "description": "Blurry person in a bedroom",
+      "visual_family": "person photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.72,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FB81MCY00004RQA2VEY7JRTV",
+      "name": "chokitaWojak",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FB81MCY00004RQA2VEY7JRTV/4x.webp",
+      "representative": "cache/representatives/7tv_01FB81MCY00004RQA2VEY7JRTV.png",
+      "description": "Illustrated woman with large afro",
+      "visual_family": "character illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.75,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01M2P2HCB5Q8A4TNR427YPWKBY",
+      "name": "gigaChad",
+      "family": "wojak",
+      "collectionId": "wojak-5",
+      "collectionName": "Wojak & Chad · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M2P2HCB5Q8A4TNR427YPWKBY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M2P2HCB5Q8A4TNR427YPWKBY.png",
+      "description": "Grayscale smiling man with sunglasses",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "Chad-style drawing"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01G189B3B00004YCGC3E6FB3VN",
+      "name": "averageWEEB",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G189B3B00004YCGC3E6FB3VN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G189B3B00004YCGC3E6FB3VN.png",
+      "description": "Close-up sketch of a blonde comic face",
+      "visual_family": "classic meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": []
+    },
+    {
+      "code": "15",
+      "id": "7tv:01G5WP7PH0000C9678DTQNX795",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G5WP7PH0000C9678DTQNX795/4x.webp",
+      "representative": "cache/representatives/7tv_01G5WP7PH0000C9678DTQNX795.png",
+      "description": "Cutout of a blond man in denim vest",
+      "visual_family": "classic meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "recognizable meme subject"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01J86BBXX80009MAMR2DZMG4NH",
+      "name": "kirichad",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J86BBXX80009MAMR2DZMG4NH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J86BBXX80009MAMR2DZMG4NH.png",
+      "description": "Woman wearing a horned face filter",
+      "visual_family": "person photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.7,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    }
+  ]
+}

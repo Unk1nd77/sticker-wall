@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Chat screenshot with text and emojis, not a standalone meme sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Unedited photo of a person holding a toy."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam holding a bottle."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Discord chat screenshot, not a meme image."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat interface screenshot."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unedited crying-man photo without a clear meme context."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Cute cartoon witch sticker with a sleepy expression."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Exaggerated anime scream reaction."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Unusual close-up face; unclear whether it is a humorous meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Whimsical cartoon character sticker with humorous props."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Stylized cartoon face with a smug, humorous expression."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam holding beer."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Humorous composite edit featuring a chained character."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam drinking from a glass."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary person's playful pose, without a clear meme edit."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Dark webcam shot of a smiling person."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Blushing anime character offering a drink reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam portrait, not a reference meme match."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4315,
+    "input_tokens_details": {
+      "cache_write_tokens": 4312,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1008,
+    "output_tokens_details": {
+      "reasoning_tokens": 342
+    },
+    "total_tokens": 5323
+  },
+  "cost": 0.0010433
+}

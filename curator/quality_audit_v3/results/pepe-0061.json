@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe eating pizza",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Frog with fox plush",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 3,
+      "subject": "Green frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Frog wearing cat hat",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Frog farmer with pitchfork",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Pepe hand on mouth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Excited Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pepe holding love sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Pepe holding fact sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Standing Pepe character",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Frog with dark mustache",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon frog shouting",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 13,
+      "subject": "Pepe in cowboy hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Pepe behind text",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Pepe dressed as Santa",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Blocky helmeted Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Pepe with Australia flag",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Blurry frog face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "Two smiling Pepe faces",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Soldier Pepe grinning",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Frog playing saxophone",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "Angry Pepe gesturing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Pepe wearing crown",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pirate Pepe with flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Crying frog yelling",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Pepe holding coffee",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Blushing Pepe with soda",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe in keffiyeh",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Frog riding a horse",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "Panicked Pepe biting nails",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Chubby Pepe in blue",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Pepe with blacked-out eyes",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Dark-skinned Pepe face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "Small smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Round Pepe sitting",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pepe as lettuce wrap",
+      "category": "pepe",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6095,
+    "input_tokens_details": {
+      "cache_write_tokens": 6092,
+      "cached_tokens": 0
+    },
+    "output_tokens": 832,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6927
+  },
+  "estimatedCost": 0.0010255,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0c9bae3d57328ac4016abef85e528887d29f900135f2f33151",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

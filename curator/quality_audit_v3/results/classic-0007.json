@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Smiling blue blob",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 2,
+      "subject": "Gray mouse with cheese",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "Black striped helmet",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 4,
+      "subject": "Laughing man close-up",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "Screaming cartoon animal",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon elephant face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 7,
+      "subject": "Man in orange shirt",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 8,
+      "subject": "Cute panda character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "Grimacing man close-up",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 10,
+      "subject": "Young child portrait",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 11,
+      "subject": "Bearded man with headphones",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon man with glasses",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 13,
+      "subject": "Smiling anime hero",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 14,
+      "subject": "Yellow cartoon bird",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 15,
+      "subject": "Shocked yellow emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Smiling anime character",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 17,
+      "subject": "Small white dog",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "Laughing bearded man",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 19,
+      "subject": "Smiling mustached man",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 20,
+      "subject": "Anime girl in shark suit",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 21,
+      "subject": "Blurred open-mouthed creature",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 22,
+      "subject": "Man peering through frame",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 23,
+      "subject": "Anime girl with caption",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Open-mouthed lizard",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 25,
+      "subject": "Anime character in costume",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 26,
+      "subject": "Teary SpongeBob in Santa hat",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Pale anime girl close-up",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 28,
+      "subject": "Cartoon character in uniform",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 29,
+      "subject": "Anime girl with pigtails",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 30,
+      "subject": "Red cartoon devil face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 31,
+      "subject": "Blushing anime woman",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 32,
+      "subject": "Man posing with laptop",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 33,
+      "subject": "Distorted laughing man",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 35,
+      "subject": "Screaming cartoon fox",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "Speech bubble with text",
+      "category": "classic",
+      "confidence": 0.76
+    }
+  ],
+  "usage": {
+    "input_tokens": 6454,
+    "input_tokens_details": {
+      "cache_write_tokens": 6451,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1181,
+    "output_tokens_details": {
+      "reasoning_tokens": 386
+    },
+    "total_tokens": 7635
+  },
+  "estimatedCost": 0.0012359,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00bd93ac14b2205e016abeef1453cc87d2b4f55e73c9fbdea4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

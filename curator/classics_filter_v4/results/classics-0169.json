@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable Peter Griffin cartoon reaction."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary video-game character portrait, not a meme."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Uncaptioned real-person clip without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Playful standalone “nya~” reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive cute anime reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary photo of a man screaming, without a clear meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable humorous two-men-kissing meme image."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous anime-and-real-face composite."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Unclear clip of a person, without a self-contained meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.63,
+      "reason": "Stylized elderly figure with walker; meme context is unclear."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive cartoon game-character reaction."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer portrait with decorative wings, not a meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable humorous “NO COOM” meme graphic."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Dramatic TV still without a self-contained meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Fragmentary text graphic without a clear meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "TV scene still without a clear meme composition."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Strong laughing-man reaction image."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive chibi anime reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Humorous Superman-style flying image."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous Batman-mask composite reaction."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unedited ordinary real-person video frame."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4042,
+    "input_tokens_details": {
+      "cache_write_tokens": 4039,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1246,
+    "output_tokens_details": {
+      "reasoning_tokens": 568
+    },
+    "total_tokens": 5288
+  },
+  "cost": 0.001128175
+}

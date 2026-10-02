@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "stylized suspicious face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 2,
+      "subject": "blushing anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "stern anime character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "wide-eyed cartoon character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 5,
+      "subject": "white owo text",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 6,
+      "subject": "blurry smiling man",
+      "category": "uncertain",
+      "confidence": 0.62
+    },
+    {
+      "code": 7,
+      "subject": "chibi character holding wine",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 8,
+      "subject": "helmeted soldier",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 9,
+      "subject": "pixelated face with glasses",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 10,
+      "subject": "anime couple close-up",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "black cartoon penguin",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "wide open mouth",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 13,
+      "subject": "pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 14,
+      "subject": "man looking upward",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 15,
+      "subject": "Santa-hat yellow smiley",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "man with pixel sunglasses",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 17,
+      "subject": "costumed smiling character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 18,
+      "subject": "textured human face",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 19,
+      "subject": "person in pineapple costume",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 20,
+      "subject": "muscular chibi character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 21,
+      "subject": "top-hatted cartoon figure",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 22,
+      "subject": "blurred running figure",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 23,
+      "subject": "red Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "surprised woman face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 25,
+      "subject": "determined child",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.65
+    },
+    {
+      "code": 27,
+      "subject": "pirate face cutout",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 28,
+      "subject": "laughing man face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 29,
+      "subject": "cartoon man with blue legs",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 30,
+      "subject": "shocked older man",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "Among Us crewmates",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 32,
+      "subject": "two-tone cartoon bear",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "man wearing headset",
+      "category": "uncertain",
+      "confidence": 0.66
+    },
+    {
+      "code": 34,
+      "subject": "crying SpongeBob face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "man in red shirt",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 36,
+      "subject": "top-hatted animatronic bear",
+      "category": "classic",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6040,
+    "input_tokens_details": {
+      "cache_write_tokens": 6037,
+      "cached_tokens": 0
+    },
+    "output_tokens": 787,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6827
+  },
+  "estimatedCost": 0.0009975,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fc533c988460eac016abeef0d206487d290e6fad5fc55a4d3",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

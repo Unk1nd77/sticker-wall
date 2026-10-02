@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary cutout portrait; no recognizable meme template or humorous edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Costumed real-person portrait without a clear meme joke."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary laughing-person photo, not a verified meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Plain text phrase without a recognizable meme or visual joke."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local-streamer-style webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable humorous Pedro Pascal milk-reaction image."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Distorted local-person portrait, not a recognizable broad meme."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer-style reaction portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous distortion of the verified laughing-man meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam frame showing a person in a room."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Humorous flexing-arm composite edit."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary livestream screenshot of people."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous face edit of the verified laughing-man meme."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of a couple kissing."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive chibi anime character sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local-streamer webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Livestream scene without a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Crying edit of the recognizable laughing-man meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary TV-drama still without a clear meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary laughing-person portrait, not a recognizable template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary real-person portrait without a clear meme joke."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4686,
+    "input_tokens_details": {
+      "cache_write_tokens": 4683,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1061,
+    "output_tokens_details": {
+      "reasoning_tokens": 372
+    },
+    "total_tokens": 5747
+  },
+  "cost": 0.0011161749999999998
+}

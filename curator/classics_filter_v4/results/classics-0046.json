@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "A number graphic, not a recognizable meme."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam selfie, not a reference match."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive cartoon character reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary photo of a person, without a clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Comedic anime reaction with question marks."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary portrait, not a recognizable meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous reaction image with a punchline caption."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Edited-looking face, but no clear meme or joke."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unremarkable low-resolution photo of a person."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous anime sticker with self-deprecating text."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Clear humorous clown edit of the verified laughing meme."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Uncaptioned gameplay image without a self-contained meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam image, not a meme template."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Comedic composite of a photo face and cartoon hair."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary close-up photo without a clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Santa-costume edit of the verified laughing meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary photo of a person, without a clear meme edit."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Exaggerated facial distortion creates a clear humorous edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame, not a meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches the verified laughing-man reference."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Uncaptioned cutout of people without a clear joke."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary celebrity portrait, not a meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4543,
+    "input_tokens_details": {
+      "cache_write_tokens": 4540,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1021,
+    "output_tokens_details": {
+      "reasoning_tokens": 321
+    },
+    "total_tokens": 5564
+  },
+  "cost": 0.0010783
+}

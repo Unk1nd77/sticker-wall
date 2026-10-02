@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "glowing-eyed green Pepe",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "green hardhat character",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 3,
+      "subject": "flattened orange cartoon animal",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 4,
+      "subject": "waving blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "wide-mouthed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe in front of anime figure",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "blurry green cartoon face",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 8,
+      "subject": "sleepy blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "blurry blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 10,
+      "subject": "Pepe with curly hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "green Pepe-like figure",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 12,
+      "subject": "cropped green Pepe face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "brown cartoon dog",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 14,
+      "subject": "waving Pepe with dark hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "two festive frog characters",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "crying blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "orange-beaked cartoon bird",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 18,
+      "subject": "chart-faced reaction character",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "cat-like Pepe face",
+      "category": "cats",
+      "confidence": 0.71
+    },
+    {
+      "code": 20,
+      "subject": "downcast blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "gray-haired Pepe face",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "blurry blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "spiky green Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "excited Pepe with stats",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "flag-waving Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "blurry green open-mouthed face",
+      "category": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "code": 28,
+      "subject": "pixelated character in purple hat",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 29,
+      "subject": "Pepe in formal attire",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "crying, grinning Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "downcast blue-shirt Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Pepe with curly hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "anime-styled Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "row of beanie-wearing Pepes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "green cartoon frog",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "waving Pepe with anime figure",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6240,
+    "input_tokens_details": {
+      "cache_write_tokens": 6237,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1161,
+    "output_tokens_details": {
+      "reasoning_tokens": 322
+    },
+    "total_tokens": 7401
+  },
+  "estimatedCost": 0.0012045,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04fdbf99e61ce2eb016abef7ea0a3087d2a4dcea01c5acd38c",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

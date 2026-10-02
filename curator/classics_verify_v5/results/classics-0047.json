@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REVIEW",
+      "confidence": 0.89,
+      "reason": "Unknown face; exaggerated expression, but no clearly identifiable reference."
+    },
+    {
+      "code": 2,
+      "verdict": "REVIEW",
+      "confidence": 0.82,
+      "reason": "Portrait with headphones; streamer context and meme status unclear."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam streamer in visible streaming setup."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Streamer-room image; humorous expression, but meme context uncertain."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.94,
+      "reason": "Branded prank-video frame; context does not establish meme template."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.86,
+      "reason": "Isolated real-person portrait; expression may be reaction art."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary headset streamer with people gathered around."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.88,
+      "reason": "Unfamiliar person in humorous-looking photo; template uncertain."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam streamer wearing headset."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer setup with arbitrary overlaid slogan."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.86,
+      "reason": "Food-video portrait; possible humorous reaction, template unclear."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame and gaming chair."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.82,
+      "reason": "Isolated streamer cutout; humorous pose, meme recognition uncertain."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Microphone and visible recording setup; ordinary streamer frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.79,
+      "reason": "Low-resolution humorous clip; meme or ordinary streamer unclear."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.88,
+      "reason": "Expressive close-up portrait; identity and meme context unclear."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Video thumbnail with streamer and arbitrary promotional text."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.85,
+      "reason": "Headphone portrait with reaction expression; meme status uncertain."
+    },
+    {
+      "code": 19,
+      "verdict": "REVIEW",
+      "confidence": 0.86,
+      "reason": "Unknown face close-up; possible reaction image, context unclear."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Person holding controllers; humorous pose, but template uncertain."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.91,
+      "reason": "Isolated real-person portrait; no clear meme-template match."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer at microphone with streaming-room overlays."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.87,
+      "reason": "Stylized portrait; recognizable meme template uncertain."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.84,
+      "reason": "TV/movie-style frame; humorous reaction, but context ambiguous."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5733,
+    "input_tokens_details": {
+      "cache_write_tokens": 5730,
+      "cached_tokens": 0
+    },
+    "output_tokens": 728,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6461
+  },
+  "cost": 0.00108055
+}

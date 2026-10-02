@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man in tuxedo smiling",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 2,
+      "subject": "anime girl shouting",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "pink-haired cartoon girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 4,
+      "subject": "green sprout creature",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 5,
+      "subject": "cartoon girl with animal ears",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "man holding a drink",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 7,
+      "subject": "man with headphones and slime",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 8,
+      "subject": "cartoon pill bug",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 9,
+      "subject": "woman wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.69
+    },
+    {
+      "code": 10,
+      "subject": "blurry cartoon monkey",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 11,
+      "subject": "crowd of cats drooling",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "man holding two controllers",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 13,
+      "subject": "small otter in hallway",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 14,
+      "subject": "man flexing with headphones",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 15,
+      "subject": "streamer wearing backward cap",
+      "category": "uncertain",
+      "confidence": 0.66
+    },
+    {
+      "code": 16,
+      "subject": "muscular purple cartoon creature",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 17,
+      "subject": "pixelated Minecraft face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 18,
+      "subject": "orange rage text",
+      "category": "wojak",
+      "confidence": 0.78
+    },
+    {
+      "code": 19,
+      "subject": "man making surprised face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "man with stern expression",
+      "category": "uncertain",
+      "confidence": 0.69
+    },
+    {
+      "code": 21,
+      "subject": "cartoon Mario face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 22,
+      "subject": "pixelated fox character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 23,
+      "subject": "woman rolling her eyes",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "bearded man pointing gun",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 25,
+      "subject": "cartoon girl with loading symbol",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "man raising his arm",
+      "category": "uncertain",
+      "confidence": 0.66
+    },
+    {
+      "code": 27,
+      "subject": "anime character drooling",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "man face on cartoon legs",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "man holding glasses",
+      "category": "uncertain",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "anime character smirking",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 31,
+      "subject": "Cooler Typ text",
+      "category": "uncertain",
+      "confidence": 0.59
+    },
+    {
+      "code": 32,
+      "subject": "woman with mouse ears",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 33,
+      "subject": "anime girl unimpressed",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "pixelated Minecraft character",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 35,
+      "subject": "man wearing foil hat",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 36,
+      "subject": "man holding his forehead",
+      "category": "uncertain",
+      "confidence": 0.69
+    }
+  ],
+  "usage": {
+    "input_tokens": 6342,
+    "input_tokens_details": {
+      "cache_write_tokens": 6339,
+      "cached_tokens": 0
+    },
+    "output_tokens": 791,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7133
+  },
+  "estimatedCost": 0.0010297000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_07b56a043e241340016abef01e81f887d2867ab391bcd720bc",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

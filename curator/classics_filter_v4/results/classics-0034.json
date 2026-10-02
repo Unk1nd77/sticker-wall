@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary broadcast-style reaction, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer portrait without a clear meme edit or joke."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer costume shot; channel-specific rather than a broad meme."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary person portrait, despite the cartoon-filled background."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited dramatic portrait, not a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Real-person reaction cutout without a recognizable meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer holding a cup; channel-specific reaction."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Streamer-face caterpillar composite, not a recognizable broad meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer close-up; expression alone does not make it a meme."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Blurry ordinary webcam frame."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat screenshot rather than a meme sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer dancing in a webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Unidentified dramatic scene without a clear meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive anime-style reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Cartoon character with greeting text, suitable as a reaction sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Clear humorous dog-and-person interaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Laughing-man reaction imagery echoes the verified meme reference."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Exaggerated cartoon anger reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Loading-spinner overlay creates a clear humorous reaction edit."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unedited TV still of an unfamiliar person."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Exaggerated cartoon shouting reaction sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4441,
+    "input_tokens_details": {
+      "cache_write_tokens": 4438,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1223,
+    "output_tokens_details": {
+      "reasoning_tokens": 535
+    },
+    "total_tokens": 5664
+  },
+  "cost": 0.00116655
+}

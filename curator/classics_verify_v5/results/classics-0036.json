@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam with headset, microphone, and visible room."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Headset-wearing webcam frame; no recognizable meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Cropped portrait; no clear ordinary streaming setup or reference match."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamed room scene of someone eating."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary headset webcam portrait, without a recognizable meme template."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Blurry face; streaming context and meme recognition are unclear."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.63,
+      "reason": "Expressive headset portrait; possible reaction image, but identity is unclear."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Gaming collage with a person; meme context is uncertain."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam with headset, microphone, and room."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.59,
+      "reason": "Humorous expression in a streamer-like setting; template status is uncertain."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.77,
+      "reason": "Isolated real-person portrait; no clear meme or rejection context."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Real-person photo; humorous or meme context is unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.76,
+      "reason": "Headset face cutout; possible reaction sticker, recognition uncertain."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.74,
+      "reason": "Real-person photo with comic expression; meme context is uncertain."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam frame with gaming chair and headset."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Stylized cropped portrait; no verified reference match."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Exaggerated reaction-art expression presented as a sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.64,
+      "reason": "Face-filter edit; broader meme recognition is uncertain."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary headset webcam frame in a streaming setup."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Headset portrait with reaction effects; meme context is uncertain."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam with microphone and headset."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Headset-wearing webcam portrait; no recognizable reference match."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer webcam adjusting headphones beside a microphone."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.66,
+      "reason": "Streamer-like image with graphic overlay; humorous meme status is uncertain."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5835,
+    "input_tokens_details": {
+      "cache_write_tokens": 5832,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1370,
+    "output_tokens_details": {
+      "reasoning_tokens": 621
+    },
+    "total_tokens": 7205
+  },
+  "cost": 0.0014143
+}

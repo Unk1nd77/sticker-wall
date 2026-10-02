@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Doge coin",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "smiling white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "dog with lipstick",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "white puppy",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 5,
+      "subject": "wide-eyed dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "smiling brown dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "tilted dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "dog pulling Doge coin",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "pixel dog face",
+      "category": "doge",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "dog train composite",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "fluffy white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "pink-haired dog",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 13,
+      "subject": "dog getting nose poked",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "long-nosed white dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "stretched human smile",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 16,
+      "subject": "Doge in red shirt",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "dog on mat",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "pixelated dog nose",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 19,
+      "subject": "brown dog close-up",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 20,
+      "subject": "wizard Doge cooking",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "excited dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "man with dog background",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 23,
+      "subject": "man with dog ears",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 24,
+      "subject": "person with dog mask",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 25,
+      "subject": "rainbow stretched dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "confused French bulldog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Doge in suit",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "pixel dog screaming",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 29,
+      "subject": "Doge pointing hands",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Doge with human hair",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Doge lineup portrait",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "muscular Doge",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "dog wearing Santa hat",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Doge with sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "cartoon Shiba blob",
+      "category": "doge",
+      "confidence": 0.86
+    },
+    {
+      "code": 36,
+      "subject": "dog reading a book",
+      "category": "doge",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6312,
+    "input_tokens_details": {
+      "cache_write_tokens": 6309,
+      "cached_tokens": 0
+    },
+    "output_tokens": 802,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7114
+  },
+  "estimatedCost": 0.0010322,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0219a5476b9ad575016abef268c26487d2b16e2b2057b3401f",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

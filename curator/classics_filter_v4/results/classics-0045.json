@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime character sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary portrait of an unknown man."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Humorous standalone text sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Absurd caption paired with pixel-art humor."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Portrait turned into a clear “sus” reaction edit."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Comically distorted face makes a humorous reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Local webcam reaction, not a broad meme template."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary event photo without a meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unedited photo of a person making an expression."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Recognizable humorous laughing reaction image."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Standalone absurd text joke."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Stylized portrait without a clear meme joke."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.48,
+      "reason": "Blurry edited reaction image is difficult to identify."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary selfie-style expression."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Portrait of an unknown person without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable “You Died” game-over meme text."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer webcam with a channel-specific overlay."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Comedic cutout of a child in an exaggerated pose."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.68,
+      "reason": "Edited portrait lacks a recognizable meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Unrelated platform logo."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Recognizable laughing-man reaction image."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Standalone self-deprecating text joke."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Funny request presented as a chat-style sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4373,
+    "input_tokens_details": {
+      "cache_write_tokens": 4370,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1277,
+    "output_tokens_details": {
+      "reasoning_tokens": 614
+    },
+    "total_tokens": 5650
+  },
+  "cost": 0.00118505
+}

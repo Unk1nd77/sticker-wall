@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "laughing emoji with tears",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "muscular blue cartoon animal",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 3,
+      "subject": "surprised woman face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 4,
+      "subject": "partial gray cartoon creature",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 5,
+      "subject": "energy drink can",
+      "category": "not_meme",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "cartoon skeleton figure",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 7,
+      "subject": "man making crying face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 8,
+      "subject": "man wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 9,
+      "subject": "anime girl smiling",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 10,
+      "subject": "laughing man in symbol",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "man making goofy face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 12,
+      "subject": "large dog face",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "cartoon superhero kissing man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "laughing face cartoon figure",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 15,
+      "subject": "laughing and okay emojis",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "two men facing each other",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 17,
+      "subject": "elongated cartoon body with face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 18,
+      "subject": "laughing video game soldier",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 19,
+      "subject": "anime characters with caption",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "cat inside red game character",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "pixel character and small animal",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 22,
+      "subject": "dark side-profile figure",
+      "category": "uncertain",
+      "confidence": 0.4
+    },
+    {
+      "code": 23,
+      "subject": "mustached man laughing",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 24,
+      "subject": "frowning cartoon-style face",
+      "category": "wojak",
+      "confidence": 0.77
+    },
+    {
+      "code": 25,
+      "subject": "mosaic of laughing face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "wide-eyed anime face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "faces on running cartoon figure",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 28,
+      "subject": "bearded man wearing headphones",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 29,
+      "subject": "person in cartoon rabbit suit",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "man standing in crowd",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 31,
+      "subject": "man looking upward smiling",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 32,
+      "subject": "close-up human nose",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 33,
+      "subject": "blue cartoon creature close-up",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 34,
+      "subject": "muscular cartoon chicken",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 35,
+      "subject": "blurry man's face",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 36,
+      "subject": "laughing man in bird costume",
+      "category": "classic",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6111,
+    "input_tokens_details": {
+      "cache_write_tokens": 6108,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1342,
+    "output_tokens_details": {
+      "reasoning_tokens": 542
+    },
+    "total_tokens": 7453
+  },
+  "estimatedCost": 0.0012821,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e2544179d2eca4f016abef0d8b42487d294a2efb8af498f00",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

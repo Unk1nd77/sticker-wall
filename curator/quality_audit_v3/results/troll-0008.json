@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "sunglasses troll face",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "upside down screaming face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 3,
+      "subject": "wide eyed troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "troll face in costume",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "red horned screaming face",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 6,
+      "subject": "yellow forehead cards",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 7,
+      "subject": "pixel art troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "grinning distorted human face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 9,
+      "subject": "cartoon person with troll grin",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 10,
+      "subject": "smiling face-shaped jug",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 11,
+      "subject": "wide eyed troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "anime character with troll face",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "wide grinning cartoon face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 14,
+      "subject": "grinning cat figure",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 15,
+      "subject": "blank meme face",
+      "category": "wojak",
+      "confidence": 0.84
+    },
+    {
+      "code": 16,
+      "subject": "angled troll face drawing",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "rainy blank meme face",
+      "category": "wojak",
+      "confidence": 0.92
+    },
+    {
+      "code": 18,
+      "subject": "troll figure beside person",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "pixelated face pattern",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 20,
+      "subject": "neutral meme face",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "green grinning cartoon creature",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 22,
+      "subject": "blurry distorted face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 23,
+      "subject": "blank meme face",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "smiling face-shaped jug",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 25,
+      "subject": "grinning fantasy character",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 26,
+      "subject": "pixelated yellow cartoon face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 27,
+      "subject": "red screaming rage face",
+      "category": "troll",
+      "confidence": 0.87
+    },
+    {
+      "code": 28,
+      "subject": "crowned troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "black cartoon figure",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 30,
+      "subject": "half shadowed meme face",
+      "category": "wojak",
+      "confidence": 0.88
+    },
+    {
+      "code": 31,
+      "subject": "smiling rage face",
+      "category": "wojak",
+      "confidence": 0.9
+    },
+    {
+      "code": 32,
+      "subject": "troll face behind object",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "grinning cartoon face",
+      "category": "troll",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "grinning cartoon bomb",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 35,
+      "subject": "distorted grinning human face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "blurry smiling face",
+      "category": "classic",
+      "confidence": 0.76
+    }
+  ],
+  "usage": {
+    "input_tokens": 6528,
+    "input_tokens_details": {
+      "cache_write_tokens": 6525,
+      "cached_tokens": 0
+    },
+    "output_tokens": 808,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7336
+  },
+  "estimatedCost": 0.0010568,
+  "model": "gpt-6-luna",
+  "responseId": "resp_02d2407ce27e0d55016abef9b2672c87d296efe4bb6d4042a0",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "man wearing gaming headset",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 2,
+      "subject": "pixelated angry face",
+      "category": "wojak",
+      "confidence": 0.77
+    },
+    {
+      "code": 3,
+      "subject": "smiling woman in sunglasses",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 4,
+      "subject": "wide-mouthed surprised face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 5,
+      "subject": "man posing in streamer room",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 6,
+      "subject": "green cartoon blob",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 7,
+      "subject": "smiling man in cap",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 8,
+      "subject": "man leaning back in chair",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 9,
+      "subject": "woman with surprised expression",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 10,
+      "subject": "man drinking from cup",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 11,
+      "subject": "laughing man at computer",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 12,
+      "subject": "roughly drawn cartoon face",
+      "category": "classic",
+      "confidence": 0.52
+    },
+    {
+      "code": 13,
+      "subject": "man gesturing with hands",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 14,
+      "subject": "open-mouthed gorilla face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "laughing man's face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 16,
+      "subject": "pink cartoon character in hat",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 17,
+      "subject": "woman in costume",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 18,
+      "subject": "two men facing each other",
+      "category": "classic",
+      "confidence": 0.6
+    },
+    {
+      "code": 19,
+      "subject": "illustrated laughing man",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 20,
+      "subject": "bearded man wearing headphones",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 21,
+      "subject": "cartoon raccoon holding knife",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "laughing mustached man",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 23,
+      "subject": "smiling cartoon vehicle",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 24,
+      "subject": "mouth filled with candy",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 25,
+      "subject": "shocked man holding forehead",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 26,
+      "subject": "bearded man looking upward",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 27,
+      "subject": "handwritten package gag",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "surprised man with raised hands",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "anime girl smiling",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 30,
+      "subject": "blurred abstract dark image",
+      "category": "uncertain",
+      "confidence": 0.29
+    },
+    {
+      "code": 31,
+      "subject": "cartoon dog face",
+      "category": "doge",
+      "confidence": 0.82
+    },
+    {
+      "code": 32,
+      "subject": "pink cartoon figure with mustache",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 33,
+      "subject": "anime girl sticking out tongue",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 34,
+      "subject": "brown cartoon creature yelling",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 35,
+      "subject": "smiling man holding pink heart",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 36,
+      "subject": "cartoon crewmates facing each other",
+      "category": "classic",
+      "confidence": 0.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 6566,
+    "input_tokens_details": {
+      "cache_write_tokens": 6563,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1222,
+    "output_tokens_details": {
+      "reasoning_tokens": 415
+    },
+    "total_tokens": 7788
+  },
+  "estimatedCost": 0.0012675999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00374079f87c688c016abeefd4306c87d2b65fd50fa5fe5efe",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

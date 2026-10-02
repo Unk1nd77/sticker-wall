@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Television split-screen; meme context is unclear."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary webcam portrait without recognizable meme-template context."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat screenshot."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.7,
+      "reason": "Dimly lit person with microphone; source and meme context unclear."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Expressive portrait, but no clear template or stream setting."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam frame with visible streaming setup."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Headset, microphone, and webcam framing show a stream."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.82,
+      "reason": "Unknown close-up portrait without clear meme or stream context."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame holding a branded mug."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Headset and webcam framing show an ordinary streamer."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.81,
+      "reason": "Exaggerated, humorous reaction image with a drink."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Unknown-person portrait; no clear meme or stream setting."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Visible gaming chair and room in an ordinary streamer frame."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.76,
+      "reason": "Stylized screen scene; possible movie meme, uncertain."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Standalone text image without recognizable meme-template context."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Isolated, exaggerated streamer reaction edited as reaction art."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam frame showing a computer and room."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat screenshot."
+    },
+    {
+      "code": 19,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Unknown-person portrait without clear meme or stream context."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "Exaggerated laughing portrait; recognizable template is uncertain."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.8,
+      "reason": "Stylized portrait gesture; meme context is unclear."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.81,
+      "reason": "Unknown-person portrait with no clear stream setting."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Headset and streaming-room background in a webcam frame."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Visible microphone and streaming setup."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5317,
+    "input_tokens_details": {
+      "cache_write_tokens": 5314,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "reasoning_tokens": 505
+    },
+    "total_tokens": 6524
+  },
+  "cost": 0.00126805
+}

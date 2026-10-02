@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Branded caricature, not a broadly recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer cutout pose, not a recognizable meme composition."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unrecognized person’s reaction cutout, without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive humorous cartoon reaction."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Distorted local streamer portrait, not a recognizable meme character."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Ordinary photo of people toasting, without a clear joke."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Channel branding text, not a meme image."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary photo of someone laughing behind their hand."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Cartoon character with an exaggerated angry expression."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Clear humorous eye and tongue distortion creates a reaction image."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unrecognized person’s portrait, without a clear meme context."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary person portrait with halo and drink."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer portrait in costume, not a recognizable meme."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam portrait, not a recognizable meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable humorous middle-finger photo meme."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Blurry local streamer frame, not a meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer reaction frame, not a broadly recognized meme."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable El Risitas meme figure."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary person at a computer, without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4286,
+    "input_tokens_details": {
+      "cache_write_tokens": 4283,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1117,
+    "output_tokens_details": {
+      "reasoning_tokens": 425
+    },
+    "total_tokens": 5403
+  },
+  "cost": 0.001094175
+}

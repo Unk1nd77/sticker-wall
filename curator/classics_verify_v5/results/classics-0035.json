@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary streamer webcam frame with gaming chair."
+    },
+    {
+      "code": 2,
+      "verdict": "REVIEW",
+      "confidence": 0.67,
+      "reason": "Recognizable celebrity portrait, but no clear meme-template composition."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Movie scene; humorous meme context is unclear."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer with headset and microphone."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer webcam frame with gaming chair."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "TV scene featuring cash; meme context is uncertain."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Blurry real-person clip; meme recognition is uncertain."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam with visible room setup."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam reaction with visible room background."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam reaction in a home setting."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam with headset and microphone."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Dark ordinary webcam shot in a visible room."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam with headset and microphone."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer frame with promotional overlay and room setup."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Recognizable costumed streamer reaction image."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary webcam frame with visible room setup."
+    },
+    {
+      "code": 17,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Stylized video-game character; meme context is unclear."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorous flexing cutout works as reaction art."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Recognizable exaggerated facial-expression meme."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.66,
+      "reason": "Isolated real-person reaction; meme identity is uncertain."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Cutout headset portrait; template or identity is unclear."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer webcam with gaming chair."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary webcam frame with earbuds and room background."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam showing a facepalm."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5504,
+    "input_tokens_details": {
+      "cache_write_tokens": 5501,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1203,
+    "output_tokens_details": {
+      "reasoning_tokens": 506
+    },
+    "total_tokens": 6707
+  },
+  "cost": 0.0012894249999999999
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary outdoor photo of a man holding a microphone."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam reaction, not a broad meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of a surprised person."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Recognizable Stonks meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam portrait."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Recognizable laughing-man meme face variant."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous, exaggerated face edit with a pointing gesture."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam smile."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary cutout portrait without a clear meme edit."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Cute, expressive cartoon character sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Unedited dramatic film screenshot."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous distorted face composite with a game potion."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Channel-specific streamer reaction photo."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary smiling portrait without a clear meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Drawn character sticker with a recognizable reaction style."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Exaggerated humorous distortion of a face."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary black-and-white portrait without clear meme context."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable Drake laughing reaction image."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.75,
+      "reason": "Anime character dance sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam close-up."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer-specific collage rather than a broad meme template."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Could be a recognizable reaction scene, but context is unclear."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4559,
+    "input_tokens_details": {
+      "cache_write_tokens": 4556,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1162,
+    "output_tokens_details": {
+      "reasoning_tokens": 503
+    },
+    "total_tokens": 5721
+  },
+  "cost": 0.0011508
+}

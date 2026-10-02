@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Raised hand drawing",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 2,
+      "subject": "Pixelated suited character",
+      "category": "troll",
+      "confidence": 0.91
+    },
+    {
+      "code": 3,
+      "subject": "Wrinkled creature face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 4,
+      "subject": "Man with surprised expression",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 5,
+      "subject": "Anime clown girl",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "Purple alien character",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 7,
+      "subject": "Angry cartoon animal",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 8,
+      "subject": "Pixelated open mouth",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 9,
+      "subject": "Dancing nude cartoon figure",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "Close-up man face",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 11,
+      "subject": "Smiling desk characters",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 12,
+      "subject": "Laughing streamer face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "Headphone wearer smoking",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "Smirking face with flames",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 15,
+      "subject": "Cartoon boy character",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 16,
+      "subject": "Man making skeptical face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 17,
+      "subject": "Blushing emoji face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "Color-distorted person portrait",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 19,
+      "subject": "Confused anime girl",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "Distorted face portrait",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 21,
+      "subject": "Wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 22,
+      "subject": "Surprised man wearing headphones",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 23,
+      "subject": "Screaming anime character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "Man with dazed expression",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 25,
+      "subject": "Anime face with whisker marks",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 26,
+      "subject": "Pink-haired anime character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 27,
+      "subject": "Woman making exaggerated face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 28,
+      "subject": "Anime face with open mouth",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "Cute cartoon sun face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "Anime character looking down",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 31,
+      "subject": "Horned cartoon animal",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 32,
+      "subject": "Blushing cartoon face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 33,
+      "subject": "Surprised man with headphones",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "Man leaning toward camera",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 35,
+      "subject": "Bearded man thinking",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "Stern man portrait",
+      "category": "uncertain",
+      "confidence": 0.56
+    }
+  ],
+  "usage": {
+    "input_tokens": 6268,
+    "input_tokens_details": {
+      "cache_write_tokens": 6265,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1216,
+    "output_tokens_details": {
+      "reasoning_tokens": 427
+    },
+    "total_tokens": 7484
+  },
+  "estimatedCost": 0.0012348,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09233bea8a760622016abef19360b087d28d484653150e4ad1",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

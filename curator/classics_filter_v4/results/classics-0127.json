@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame, not a recognized meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer reaction photo without a recognizable meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer portrait, not a reference meme."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Distorted ordinary portrait, without a recognizable meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Generic x-ray illustration without a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer reaction frame, not a recognized meme."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary selfie, not a recognizable meme."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Expressive drawn reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait with an expression."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable humorous meme image with caption."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer portrait flexing, without a clear meme edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Blurry local webcam reaction."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer setup and portrait."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Cartoon rage reaction sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Humorous composite juxtaposing a streamer with a scene."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary video frame without a clear meme joke."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary person's expressive portrait, not a meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Esports screenshot without a self-contained meme."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Decorative text graphic, not a recognizable meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary close-up portrait without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4371,
+    "input_tokens_details": {
+      "cache_write_tokens": 4368,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1035,
+    "output_tokens_details": {
+      "reasoning_tokens": 362
+    },
+    "total_tokens": 5406
+  },
+  "cost": 0.0010638
+}

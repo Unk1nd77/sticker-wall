@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Unfamiliar person posing; no clear meme template or ordinary webcam setting."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary headset-wearing streamer frame."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "Humorous grimace, but meme context is unclear."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.84,
+      "reason": "Unfamiliar portrait; no clear meme template or rejection context."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Streamer-style headset and microphone portrait, without recognizable template."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Clearly edited, humorous keyboard-reaction image."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam frame with visible gaming setup."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat interface screenshot."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat interface screenshot."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary headset-wearing streamer in a room."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Streamer-style headset and microphone portrait; no clear template."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary webcam frame showing a person in a room."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Unfamiliar real-person portrait without clear meme context."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Visible streamer setup and ordinary person."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.73,
+      "reason": "Blurry headset portrait; meme recognition is uncertain."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Standalone text slogan, not a recognizable meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary streamer webcam frame with headset and room."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Chat interface screenshot."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Stylized cutout with an exaggerated, humorous kiss gesture."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer webcam frame with microphone and room."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary headset-wearing webcam frame in a room."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer room and gaming setup are clearly visible."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer frame with headset and microphone."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "Close-up headset portrait; meme context is uncertain."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5359,
+    "input_tokens_details": {
+      "cache_write_tokens": 5356,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1216,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 6575
+  },
+  "cost": 0.0012778
+}

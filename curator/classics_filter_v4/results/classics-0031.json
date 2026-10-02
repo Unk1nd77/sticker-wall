@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary photo of a person, not a reference meme match."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable Mr. Bean laughing reaction."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "News-style photo without a clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Unedited film still, not a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Stylized, expressive illustrated reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer photo holding a drink."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Blurry video frame without a clear meme context."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Distorted webcam portrait, not a recognizable meme."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Self-contained humorous laughing reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary laughing-person photo, not a reference match."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Unrecognized person cutout without a clear meme joke."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous El Risitas meme composite."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam reaction, not a recognizable meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary selfie despite an expressive face."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous face-and-letter composite."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary reaction photo, not a recognized template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Video still without a clearly established meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.74,
+      "reason": "Absurd staged bodybuilder composition reads as a visual joke."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary streamer interaction photo without a clear meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4015,
+    "input_tokens_details": {
+      "cache_write_tokens": 4012,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1190,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 5205
+  },
+  "cost": 0.0010968
+}

@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0475",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01KX66FZ1XD45FMRRJBYBSF96T",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KX66FZ1XD45FMRRJBYBSF96T/4x.webp",
+      "representative": "cache/representatives/7tv_01KX66FZ1XD45FMRRJBYBSF96T.png",
+      "description": "Grinning person clasping hands toward camera",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "human reaction image"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01KSA8B4MMFTNF45DD91747NGY",
+      "name": "psina",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01KSA8B4MMFTNF45DD91747NGY/4x.webp",
+      "representative": "cache/representatives/7tv_01KSA8B4MMFTNF45DD91747NGY.png",
+      "description": "Close-up of a wide-eyed puppy",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.69,
+      "flags": [
+        "dog reaction image"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01M17EPFCR0VCAS454R1AEQ4WY",
+      "name": "nibble",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01M17EPFCR0VCAS454R1AEQ4WY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M17EPFCR0VCAS454R1AEQ4WY.png",
+      "description": "Small dog facing a wall",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.63,
+      "flags": [
+        "ordinary dog photo",
+        "meme role unclear"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01J9C11WYR0001NDPTMGEE6554",
+      "name": "doggie",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J9C11WYR0001NDPTMGEE6554/4x.webp",
+      "representative": "cache/representatives/7tv_01J9C11WYR0001NDPTMGEE6554.png",
+      "description": "Puppy beside an oversized thumbs-up",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.93,
+      "flags": [
+        "edited dog emote"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GVY4C4G0000586ZFGS6ZCYZK",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GVY4C4G0000586ZFGS6ZCYZK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GVY4C4G0000586ZFGS6ZCYZK.png",
+      "description": "Purple hands gripping colorful objects",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.58,
+      "flags": [
+        "subject unclear"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HCGREJ50000B3RMBS6Z4BCPJ",
+      "name": "SoCute",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HCGREJ50000B3RMBS6Z4BCPJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HCGREJ50000B3RMBS6Z4BCPJ.png",
+      "description": "Smirking white cartoon dog",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "cartoon dog emote"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01J3HEQ3YR0002BJQ9FCYCFP32",
+      "name": "jeezlouise",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J3HEQ3YR0002BJQ9FCYCFP32/4x.webp",
+      "representative": "cache/representatives/7tv_01J3HEQ3YR0002BJQ9FCYCFP32.png",
+      "description": "Yellow emoji face with droopy eyes",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "emoji"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FM7D42JG000B3TR3VAP7TGCB",
+      "name": "cheersBaragozz",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FM7D42JG000B3TR3VAP7TGCB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FM7D42JG000B3TR3VAP7TGCB.png",
+      "description": "Two people holding microphones onstage",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.69,
+      "flags": [
+        "performance photo",
+        "meme role unclear"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JCQ32ZNDBMSS73M4Q5J42DX1",
+      "name": "Shiza",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JCQ32ZNDBMSS73M4Q5J42DX1/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JCQ32ZNDBMSS73M4Q5J42DX1.png",
+      "description": "Yellow emoji with red nose and gloves",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.93,
+      "flags": [
+        "emoji"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01JEPVB62YHB8EQ8K1EF8FS3HH",
+      "name": "SHIKANOKONOKONOKOKOSHITANTAN",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JEPVB62YHB8EQ8K1EF8FS3HH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JEPVB62YHB8EQ8K1EF8FS3HH.png",
+      "description": "Anime singer against purple lights",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "anime illustration",
+        "meme role unclear"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JYDXEYJNT4Y7QV2HAPBDCT3H",
+      "name": "shirako",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JYDXEYJNT4Y7QV2HAPBDCT3H/4x.webp",
+      "representative": "cache/representatives/7tv_01JYDXEYJNT4Y7QV2HAPBDCT3H.png",
+      "description": "Blurry person wearing a headset",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.62,
+      "flags": [
+        "low resolution",
+        "possible reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GSNZDCGR0001EHWC1HCZQEEE",
+      "name": "PeachcatSex",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GSNZDCGR0001EHWC1HCZQEEE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GSNZDCGR0001EHWC1HCZQEEE.png",
+      "description": "Two cuddling cartoon cats with hearts",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "cat emote"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FKG77DD0000E100ZQ63RHR0T",
+      "name": "vSus",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FKG77DD0000E100ZQ63RHR0T/4x.webp",
+      "representative": "cache/representatives/7tv_01FKG77DD0000E100ZQ63RHR0T.png",
+      "description": "Labrador wearing headphones",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.81,
+      "flags": [
+        "edited dog emote"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GR7TNNX000039P4E784NC7RM",
+      "name": "Doggodance",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GR7TNNX000039P4E784NC7RM/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GR7TNNX000039P4E784NC7RM.png",
+      "description": "Standing white cat with elongated neck",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "edited cat emote"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FYTTZY7R0005240E1YM3NHX9",
+      "name": "dogg",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FYTTZY7R0005240E1YM3NHX9/4x.webp",
+      "representative": "cache/representatives/7tv_01FYTTZY7R0005240E1YM3NHX9.png",
+      "description": "Green doodled dog in blue shirt",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "cartoon dog emote"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01JAPN2Z3K0NZY4PNN0JMD8WDQ",
+      "name": "PhillyCheemsteak",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JAPN2Z3K0NZY4PNN0JMD8WDQ/4x.webp",
+      "representative": "cache/representatives/7tv_01JAPN2Z3K0NZY4PNN0JMD8WDQ.png",
+      "description": "Grinning crowned cat beneath a sandwich",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "edited cat meme"
+      ]
+    }
+  ]
+}

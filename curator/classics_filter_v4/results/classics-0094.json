@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Self-contained humorous text sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous birthday edit of the Chad meme."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary celebrity portrait without a clear meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Channel-specific streamer character portrait."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer screenshot without a clear meme composition."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary photo of people, not a clear meme."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Unedited film still without a clear meme context."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary gaming event screenshot."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Recognizable Patrick Bateman reaction meme character."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime crying reaction."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive cartoon character reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer-specific photo without a clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary photo of a person making a face."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Humorous Ash-hat face composite."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary selfie without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame, despite the exaggerated expression."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.58,
+      "reason": "Dramatic film reaction, but meme-template status is unclear."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Self-contained humorous text sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4127,
+    "input_tokens_details": {
+      "cache_write_tokens": 4124,
+      "cached_tokens": 0
+    },
+    "output_tokens": 998,
+    "output_tokens_details": {
+      "reasoning_tokens": 347
+    },
+    "total_tokens": 5125
+  },
+  "cost": 0.0010148
+}

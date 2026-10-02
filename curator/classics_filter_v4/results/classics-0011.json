@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Gaming scene with Poggers text; not a self-contained meme."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Expressive, humorous illustrated character sticker."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.75,
+      "reason": "Edited laughing-man meme face with an added mustache."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary dark webcam portrait."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction, not a recognizable meme template."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive drawn character reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Standalone word without a clear visual joke."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive anime character reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait cutout."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive chibi character sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Anime reaction image with a distinct expression."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary person portrait without a clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorously distorted, low-resolution character image."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable expressive anime reaction character."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Self-contained humorous speech-bubble sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Exaggerated, humorous facial distortion."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary smiling webcam portrait."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary person drinking in a webcam-style shot."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited film still without a self-contained meme."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous disguise edit of the verified laughing-man meme."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comedic face-and-fish composite."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4357,
+    "input_tokens_details": {
+      "cache_write_tokens": 4354,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1374,
+    "output_tokens_details": {
+      "reasoning_tokens": 717
+    },
+    "total_tokens": 5731
+  },
+  "cost": 0.0012315499999999999
+}

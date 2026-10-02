@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Armored creature with chart",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 2,
+      "subject": "Grinning angry emoji",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Brown blob with human face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 4,
+      "subject": "Odd underwater fish",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 5,
+      "subject": "Orange cartoon reaction face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 6,
+      "subject": "Grayscale anime man",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 7,
+      "subject": "Man hiding under blanket",
+      "category": "classic",
+      "confidence": 0.59
+    },
+    {
+      "code": 8,
+      "subject": "Donald Duck gesturing",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 9,
+      "subject": "Distorted open-mouth face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "Smiling headset-wearing man",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 11,
+      "subject": "Bugs Bunny hybrid face",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 12,
+      "subject": "Man laughing with eyes closed",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 13,
+      "subject": "Bald man at formal event",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 14,
+      "subject": "Laughing pirate character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 15,
+      "subject": "Man gesturing in office",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 16,
+      "subject": "Smiling man wearing headphones",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 17,
+      "subject": "Bearded man in cap",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 18,
+      "subject": "Distorted monster face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 19,
+      "subject": "Two monkeys in costume",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "Text over fiery background",
+      "category": "not_meme",
+      "confidence": 0.64
+    },
+    {
+      "code": 21,
+      "subject": "Green turtle character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 22,
+      "subject": "Shocked cartoon Mario",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Golden retriever puppy",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Red-haired cartoon girl",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 25,
+      "subject": "Raccoon face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 26,
+      "subject": "Cat in military cap",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Crying anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Costumed cartoon cow",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 29,
+      "subject": "Person kissing candy bar",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 30,
+      "subject": "Purple-haired anime girl",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 31,
+      "subject": "White-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 32,
+      "subject": "Smiling cartoon wolf",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 33,
+      "subject": "Among Us characters",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 34,
+      "subject": "Simple stick figure face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "Yellow exaggerated face",
+      "category": "troll",
+      "confidence": 0.72
+    },
+    {
+      "code": 36,
+      "subject": "Man making odd expression",
+      "category": "classic",
+      "confidence": 0.8
+    }
+  ],
+  "usage": {
+    "input_tokens": 6468,
+    "input_tokens_details": {
+      "cache_write_tokens": 6465,
+      "cached_tokens": 0
+    },
+    "output_tokens": 784,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7252
+  },
+  "estimatedCost": 0.0010388,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0009ef83ab2d5128016abef0891acc87d297e0f0ebc50f273a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

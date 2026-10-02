@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "half black white grinning face",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "half black white grinning face",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 3,
+      "subject": "wide eyed blank face",
+      "category": "troll",
+      "confidence": 0.87
+    },
+    {
+      "code": 4,
+      "subject": "grainy half face",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "trollface stick figure",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "dark wide eyed half face",
+      "category": "troll",
+      "confidence": 0.93
+    },
+    {
+      "code": 7,
+      "subject": "cartoon man laughing",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 8,
+      "subject": "droopy eyed reaction face",
+      "category": "troll",
+      "confidence": 0.85
+    },
+    {
+      "code": 9,
+      "subject": "running trollface figure",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "green half grinning face",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "trollface at computer",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "half black white grinning face",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "grinning trollface",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "smirking round face",
+      "category": "troll",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "pixelated blank face",
+      "category": "troll",
+      "confidence": 0.79
+    },
+    {
+      "code": 16,
+      "subject": "suited muscular man",
+      "category": "wojak",
+      "confidence": 0.69
+    },
+    {
+      "code": 17,
+      "subject": "wide mouthed trollface",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "droopy eyed reaction face",
+      "category": "troll",
+      "confidence": 0.85
+    },
+    {
+      "code": 19,
+      "subject": "gray half grinning face",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 20,
+      "subject": "trollface making hand gesture",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "dark monstrous grinning face",
+      "category": "troll",
+      "confidence": 0.89
+    },
+    {
+      "code": 22,
+      "subject": "blue trollface",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "half face wearing Santa hat",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "trollface with pixel object",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 25,
+      "subject": "agitated cartoon man",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 26,
+      "subject": "grinning sunflower character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 27,
+      "subject": "smiling trollface",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "trollface wearing Santa hat",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "closed mouth trollface",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "grinning trollface",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "half black white grinning face",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "half black white grinning face",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "dark textured grinning face",
+      "category": "troll",
+      "confidence": 0.92
+    },
+    {
+      "code": 34,
+      "subject": "blurry face behind skateboard",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 35,
+      "subject": "split black white grinning face",
+      "category": "troll",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "cropped trollface",
+      "category": "troll",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6399,
+    "input_tokens_details": {
+      "cache_write_tokens": 6396,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1041,
+    "output_tokens_details": {
+      "reasoning_tokens": 205
+    },
+    "total_tokens": 7440
+  },
+  "estimatedCost": 0.0011604,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fb721119527830a016abef99a45d487d2b5e4feac54a6bf75",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

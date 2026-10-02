@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary esports streamer frame with headset and broadcast overlay."
+    },
+    {
+      "code": 2,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Isolated real-person portrait; no clear meme or streaming context."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam reaction with headset and streaming presentation."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Headset-wearing streamer close-up, not a verified reference match."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam setup with prominent microphone and headphones."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Isolated portrait with microphone; meme context is unclear."
+    },
+    {
+      "code": 7,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Playful isolated face, but no clear template recognition."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Generic falling-chart graphic suitable as reaction art."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam streamer with microphone and headset."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.83,
+      "reason": "Streamer image with humorous text; meme significance is uncertain."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer in a visible room setup."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.84,
+      "reason": "Real-person television-style clip; meme context is unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame with gaming room and headset."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Person seated in gaming chair, shown in ordinary webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.78,
+      "reason": "Real-person interview portrait; template recognition is uncertain."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Visible streaming microphone, headset, and streamer setup."
+    },
+    {
+      "code": 17,
+      "verdict": "REVIEW",
+      "confidence": 0.75,
+      "reason": "Stylized streamer close-up, but meme recognition is uncertain."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Headset-wearing person in gaming chair, ordinary webcam framing."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam streamer with headset and applied red filter."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Isolated real-person face; no established meme template apparent."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam scene with visible microphone and streamer."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Comical costume and exaggerated expression make recognizable reaction art."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Headset-wearing person in ordinary webcam frame, despite face paint."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam setup with microphone and gaming room."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5792,
+    "input_tokens_details": {
+      "cache_write_tokens": 5789,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1239,
+    "output_tokens_details": {
+      "reasoning_tokens": 502
+    },
+    "total_tokens": 7031
+  },
+  "cost": 0.0013434249999999999
+}

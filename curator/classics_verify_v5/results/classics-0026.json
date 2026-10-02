@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary headset webcam frame, not a verified meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Empty streaming room and chair with live overlay."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary streamer webcam with headset, not a verified template."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary headset webcam image with a gesture overlay."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam frame in a bedroom."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary headset webcam portrait in a home setting."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Visible gaming setup and ordinary streamer reaction."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.65,
+      "reason": "Isolated headset portrait; meme context is unclear."
+    },
+    {
+      "code": 9,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Cropped headset face may be reaction art; context unclear."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Empty gaming chair and room, not a meme template."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.61,
+      "reason": "Unknown headset portrait without clearly identifiable meme context."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.68,
+      "reason": "Elderly portrait could be meme art; significance is unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary headset webcam frame, not a verified reference match."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer seated in gaming chair; ordinary webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Visible streaming setup and branded background sign."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary headset webcam frame in a bedroom."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer shown with microphone in a home setting."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam with headset and room lighting."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Visible microphone and streaming setup; ordinary streamer frame."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam in a room with gaming chair."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.63,
+      "reason": "Headset selfie with passport; humorous context is uncertain."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary headset webcam image of a person drinking."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary person in gaming chair, not a recognizable template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary headset webcam frame in a home setting."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5750,
+    "input_tokens_details": {
+      "cache_write_tokens": 5747,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1110,
+    "output_tokens_details": {
+      "reasoning_tokens": 391
+    },
+    "total_tokens": 6860
+  },
+  "cost": 0.001273675
+}

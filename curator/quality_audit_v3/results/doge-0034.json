@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Dog wearing sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Black dog with tongue",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Man with dog filter",
+      "category": "doge",
+      "confidence": 0.82
+    },
+    {
+      "code": 4,
+      "subject": "Dog in red costume",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Small dog close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon animal in costume",
+      "category": "classic",
+      "confidence": 0.57
+    },
+    {
+      "code": 7,
+      "subject": "Blurry animal face",
+      "category": "uncertain",
+      "confidence": 0.34
+    },
+    {
+      "code": 8,
+      "subject": "Three humorous dogs",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Man-headed dog",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 10,
+      "subject": "Buff and ordinary dogs",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Red cartoon dog",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "Seal and Shiba Inu",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "Shiba Inu portrait",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Pixelated Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Standing Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Sad dog and heart",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Dog with object",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "Dog with drawn eyebrows",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Small dog indoors",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 21,
+      "subject": "Squirrel standing upright",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 22,
+      "subject": "White puppy close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Dog nose close-up",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "Shiba Inu peeking",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Dog with round belly",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Black puppy sticking tongue",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Dog nose close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Green alien dog",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 29,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Small white dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Dog in dark costume",
+      "category": "doge",
+      "confidence": 0.85
+    },
+    {
+      "code": 32,
+      "subject": "Doberman close-up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Smiling golden dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Chihuahua in sombrero",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Cartoon dog in sombrero",
+      "category": "doge",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6297,
+    "input_tokens_details": {
+      "cache_write_tokens": 6294,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1061,
+    "output_tokens_details": {
+      "reasoning_tokens": 251
+    },
+    "total_tokens": 7358
+  },
+  "estimatedCost": 0.0011602000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_03a0bc61adc1307d016abef247410c87d281d0ecdf691275a8",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

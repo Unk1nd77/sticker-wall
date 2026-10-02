@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary photo of a man holding a drink."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Unrecognized laughing portrait, not a verified meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam shot with a rude gesture."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Comically distorted face presented as a reaction."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable humorous image-and-caption meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam portrait."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Standalone humorous meme caption."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unedited ordinary photo."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.68,
+      "reason": "Text-based humorous sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Comedic anime scene works as a reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Expressive anime character reaction."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Streamer portrait with channel branding."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Unedited real-person cutout portrait."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie portrait."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary headshot."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.77,
+      "reason": "Comically enlarged, distorted face used as a reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Humorous composite of a man, sombrero, and beer."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Decorative word without a clear meme joke."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer face-filter frame, not a broad meme template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Blurry local webcam footage."
+    }
+  ],
+  "usage": {
+    "input_tokens": 3984,
+    "input_tokens_details": {
+      "cache_write_tokens": 3981,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1242,
+    "output_tokens_details": {
+      "reasoning_tokens": 602
+    },
+    "total_tokens": 5226
+  },
+  "cost": 0.001118925
+}

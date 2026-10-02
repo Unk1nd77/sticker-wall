@@ -1,0 +1,338 @@
+{
+  "sheet_id": "sheet_0294",
+  "family": "classic",
+  "expected_category": "classic",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3130,
+    "output_tokens_details": {
+      "reasoning_tokens": 2136
+    },
+    "total_tokens": 5204
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01GJE6D8SR0005BZ26HBXYV7GK",
+      "name": "vaposus",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GJE6D8SR0005BZ26HBXYV7GK/4x.webp",
+      "representative": "cache/representatives/7tv_01GJE6D8SR0005BZ26HBXYV7GK.png",
+      "description": "Blue-tinted portrait of an ordinary dog",
+      "visual_family": "dog",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "ordinary animal photo"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HPYTGYW00006AHQ29FBQJCV3",
+      "name": "nya",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HPYTGYW00006AHQ29FBQJCV3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HPYTGYW00006AHQ29FBQJCV3.png",
+      "description": "Purple-haired anime catgirl illustration",
+      "visual_family": "anime illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme or emote context"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K5WGW5D6VB27T5EN247SVF56",
+      "name": "sus",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K5WGW5D6VB27T5EN247SVF56/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K5WGW5D6VB27T5EN247SVF56.png",
+      "description": "Distorted close-up of a man outdoors",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": [
+        "reaction-image style"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FV4D31WG0006J115VRY683NG",
+      "name": "HUHHH",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FV4D31WG0006J115VRY683NG/4x.webp",
+      "representative": "cache/representatives/7tv_01FV4D31WG0006J115VRY683NG.png",
+      "description": "Odd green frog-like character with bulging eyes",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "frog-character edit"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HCAD33W00005F5EP1HWBG154",
+      "name": "Sadge",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HCAD33W00005F5EP1HWBG154/4x.webp",
+      "representative": "cache/representatives/7tv_01HCAD33W00005F5EP1HWBG154.png",
+      "description": "Orange Pepe-like character with expressive face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HP9PBHD80007B7HAS562TE5C",
+      "name": "BlancoIsSus",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HP9PBHD80007B7HAS562TE5C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HP9PBHD80007B7HAS562TE5C.png",
+      "description": "Bespectacled man making a serious expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "flags": [
+        "recognizable reaction image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JXY8BY83R3CA06WS4DHYYX0C",
+      "name": "om",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JXY8BY83R3CA06WS4DHYYX0C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JXY8BY83R3CA06WS4DHYYX0C.png",
+      "description": "Flattened sandwich on a black background",
+      "visual_family": "food image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GV5V16EG000BPQW0TVXQ4F6X",
+      "name": "NYANCAT",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01GV5V16EG000BPQW0TVXQ4F6X/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GV5V16EG000BPQW0TVXQ4F6X.png",
+      "description": "Pixel-art cat flying with a rainbow trail",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": [
+        "Nyan Cat"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01HMRJ9Y3R000AWQ6ZFNFKDDVD",
+      "name": "nyam",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HMRJ9Y3R000AWQ6ZFNFKDDVD/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HMRJ9Y3R000AWQ6ZFNFKDDVD.png",
+      "description": "Casual photo of a young person holding an item",
+      "visual_family": "photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01G0YHRMN000087PS8XBN2XFVM",
+      "name": "Brugus",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G0YHRMN000087PS8XBN2XFVM/4x.webp",
+      "representative": "cache/representatives/7tv_01G0YHRMN000087PS8XBN2XFVM.png",
+      "description": "Brown blob-like figure with a human face",
+      "visual_family": "unclear meme character",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.46,
+      "flags": [
+        "character identity unclear"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FJV5PH0R000FZHS49NWQT837",
+      "name": "Pog",
+      "family": "classic",
+      "collectionId": "classic-5",
+      "collectionName": "Internet Classics · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FJV5PH0R000FZHS49NWQT837/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FJV5PH0R000FZHS49NWQT837.png",
+      "description": "Crude red oval face drawing",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.59,
+      "flags": [
+        "stylized reaction face"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FYGACNJG000B3B1F2P48CCPZ",
+      "name": "Kappium",
+      "family": "classic",
+      "collectionId": "classic-3",
+      "collectionName": "Internet Classics · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FYGACNJG000B3B1F2P48CCPZ/4x.webp",
+      "representative": "cache/representatives/7tv_01FYGACNJG000B3B1F2P48CCPZ.png",
+      "description": "Masked face with a COPIUM label",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "classic",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "copium meme"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01H9K2FF9R0002HW4KQ824X3K3",
+      "name": "JotchuaMiku",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H9K2FF9R0002HW4KQ824X3K3/4x.webp",
+      "representative": "cache/representatives/7tv_01H9K2FF9R0002HW4KQ824X3K3.png",
+      "description": "Dog edited in a turquoise anime outfit",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "costume edit"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HNZWJWM8000FD2353Q4VKN12",
+      "name": "GlebDance",
+      "family": "classic",
+      "collectionId": "classic-6",
+      "collectionName": "Internet Classics · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HNZWJWM8000FD2353Q4VKN12/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HNZWJWM8000FD2353Q4VKN12.png",
+      "description": "Person gesturing in a room, video-frame style",
+      "visual_family": "unclear photo meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "meme context unclear"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GMPC19E800082555SRDBHAFQ",
+      "name": "pog",
+      "family": "classic",
+      "collectionId": "classic-1",
+      "collectionName": "Internet Classics · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GMPC19E800082555SRDBHAFQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GMPC19E800082555SRDBHAFQ.png",
+      "description": "Wide-eyed close-up of a cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "cat reaction image"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01G4931Q380005698J0TBSNQDT",
+      "name": "APOGGUS",
+      "family": "classic",
+      "collectionId": "classic-2",
+      "collectionName": "Internet Classics · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G4931Q380005698J0TBSNQDT/4x.webp",
+      "representative": "cache/representatives/7tv_01G4931Q380005698J0TBSNQDT.png",
+      "description": "Orange crewmate with a Pepe-like face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "composite character edit"
+      ]
+    }
+  ]
+}

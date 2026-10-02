@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary film still without a clear meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme, humorously exaggerated."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary photo of a person with a skateboard."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "Cutout portrait without a recognizable meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary close-up of a real person."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer reaction frame, not a broadly recognized meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Heavily distorted close-up; meme context is unclear."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable Spider-Man question reaction meme."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Humorous photo edit with prominent POG caption."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Recognizable skeptical Hermione reaction image."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam portrait of a person."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme distortion."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary real-person yelling close-up, without clear meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Cutout portrait without a clear recognizable meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Film still without a self-contained meme edit."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive, recognizable anime character reaction."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous vampire edit of the laughing-man meme."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Anime character reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Unclear real-person action frame without a distinct meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable laughing-man meme image."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Laughing-man meme with humorous cartoon tears."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4414,
+    "input_tokens_details": {
+      "cache_write_tokens": 4411,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1121,
+    "output_tokens_details": {
+      "reasoning_tokens": 452
+    },
+    "total_tokens": 5535
+  },
+  "cost": 0.001112175
+}

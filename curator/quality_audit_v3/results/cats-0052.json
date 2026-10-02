@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Caracal eating meat",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "Screaming white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Kitten in straw hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pixel-art black cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Cat beside speaker",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Kittens in hats",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Reindeer plush face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 9,
+      "subject": "Kitten in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Outstretched kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Kitten in blue shirt",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Sleeping kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Cat with coffee",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Muscular cartoon man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 15,
+      "subject": "Small gray kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Caracal close-up",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 17,
+      "subject": "Cat eating from bowl",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Wide-eyed dog close-up",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "Muscular cat body",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "White cat looking up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Cat being petted",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Kitten giving thumbs-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Surprised orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cat swatting another cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Orange kitten close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Cat in costume",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 27,
+      "subject": "Cat on table edge",
+      "category": "cats",
+      "confidence": 0.79
+    },
+    {
+      "code": 28,
+      "subject": "Cat approaching toy",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 29,
+      "subject": "Wide-eyed black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Cat on spaceship",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Small tabby kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Cat dressed as reindeer",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Crying kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Cat in lineup",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Cat in cowboy hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Close-up kitten",
+      "category": "cats",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6524,
+    "input_tokens_details": {
+      "cache_write_tokens": 6521,
+      "cached_tokens": 0
+    },
+    "output_tokens": 770,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7294
+  },
+  "estimatedCost": 0.0010374000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_076af7f9d10f4500016abef2fb806c87d2b140c39eab1753bc",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

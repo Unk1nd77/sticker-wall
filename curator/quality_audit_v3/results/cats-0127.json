@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "white cartoon cat drooling",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "dog at microphones",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 3,
+      "subject": "close-up gray tabby cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "dark fantasy cartoon character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 6,
+      "subject": "orange cat portrait",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "black and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "blue cartoon cat reaction",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 9,
+      "subject": "cartoon cat with arms raised",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 10,
+      "subject": "wide-eyed cats drooling",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "red-haired cat-eared character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "orange cat on seascape",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "white cat with text",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 2730,
+    "input_tokens_details": {
+      "cache_write_tokens": 2727,
+      "cached_tokens": 0
+    },
+    "output_tokens": 297,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3027
+  },
+  "estimatedCost": 0.0004215,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0360db0cd721ca86016abef7ac754087d28721eb847cb4d87b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

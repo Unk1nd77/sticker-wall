@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe holding bubble tea",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Flattened antlered Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Laughing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe holding beer",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Helmeted Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Santa hat Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Goofy Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Brain exposed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Crying Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Blurry Pepe face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "Toothy Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Flattened Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Pepe with rifle",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Flag-holding Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Squinting Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Astronaut Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Pouting Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Baby Pepe with bottle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Masked Pepe in black",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Sweating Santa Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Turtle-bodied Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Pepe pointing question",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Sweating Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Santa Pepe portrait",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Pepe with glowing orb",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Furry face with glasses",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 27,
+      "subject": "Golden Pepe face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 28,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Armored Pepe character",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe holding reset sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Dabbing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Pepe holding a hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Pepe in duck costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Pepe with toy syringe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Droopy-eyed green frog",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 36,
+      "subject": "Punk Pepe character",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 5811,
+    "input_tokens_details": {
+      "cache_write_tokens": 5808,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1047,
+    "output_tokens_details": {
+      "reasoning_tokens": 237
+    },
+    "total_tokens": 6858
+  },
+  "estimatedCost": 0.0011045999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_06a1a58e10ef184c016abef89223d087d287812f57ad269ee4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

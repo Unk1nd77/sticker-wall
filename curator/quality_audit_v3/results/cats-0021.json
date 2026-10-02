@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry animal ears",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 2,
+      "subject": "Wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Pale round blob",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 4,
+      "subject": "Black and white cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Simple long-bodied cat drawing",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Blue-tinted fluffy cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Small wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Kitten dressed as doctor",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Angry cartoon white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Chat screenshot with cat emotes",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 12,
+      "subject": "Tabby cat sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Cat in purple-lit room",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "Cat with text caption",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Silly close-up cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Purple cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Split cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Animated saber-toothed cat",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 20,
+      "subject": "Cats in colorful scene",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 21,
+      "subject": "Cat with car wheels",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Squinting fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Cartoon raccoon faces",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 25,
+      "subject": "Black cat sticking tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Pink cartoon rabbit with heart",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Cartoon characters side by side",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 28,
+      "subject": "Golden cartoon cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "Cartoon bat character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon cat raising hand",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Pixelated grinning animal face",
+      "category": "uncertain",
+      "confidence": 0.34
+    },
+    {
+      "code": 32,
+      "subject": "Decorated cookie with face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 33,
+      "subject": "Purple masked cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Cat by a rocky area",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 35,
+      "subject": "Blue cartoon creature face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 36,
+      "subject": "Blue cat wearing unicorn horn",
+      "category": "cats",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6281,
+    "input_tokens_details": {
+      "cache_write_tokens": 6278,
+      "cached_tokens": 0
+    },
+    "output_tokens": 796,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7077
+  },
+  "estimatedCost": 0.0010260999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0729c0734613eac3016abef2aba10487d280f1abd9b031791f",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

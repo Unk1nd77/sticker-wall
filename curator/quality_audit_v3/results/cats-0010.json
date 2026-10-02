@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry tearful animal face",
+      "category": "cats",
+      "confidence": 0.57
+    },
+    {
+      "code": 2,
+      "subject": "Cat in vampire costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Psychedelic distorted face",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 4,
+      "subject": "Squinting brown cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Small black-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Orange cat under blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Wide-eyed cat with text",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Two cats playing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Round-faced tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Close-up gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Purple angel cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Edited cat face with red nose",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "Sleeping white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Close-up wide-eyed cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cartoon tan cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Black cat sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "White cat lying down",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Black-and-white cat profile",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Cat drinking from straw",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Squinting tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Cat leaning over food",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cat wearing witch hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "White cat in dark shirt",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Extremely pixelated face",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 27,
+      "subject": "Blushing orange-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Gray cat facing a hand",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Blurry pale cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 30,
+      "subject": "Tabby cat wearing headphones",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Wide-eyed cat in sombrero",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Hairless cat sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Cat with Mario costume edits",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Horizontally distorted cat",
+      "category": "cats",
+      "confidence": 0.82
+    }
+  ],
+  "usage": {
+    "input_tokens": 5982,
+    "input_tokens_details": {
+      "cache_write_tokens": 5979,
+      "cached_tokens": 0
+    },
+    "output_tokens": 940,
+    "output_tokens_details": {
+      "reasoning_tokens": 143
+    },
+    "total_tokens": 6922
+  },
+  "estimatedCost": 0.0010682,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b66c2200303b61c016abef288dc5887d298567c5b69446c8a",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

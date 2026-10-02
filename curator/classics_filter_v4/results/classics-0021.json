@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Recognizable awkward-smile reaction portrait."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Blurry ordinary webcam portrait."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.59,
+      "reason": "Unclear drawn character with a meme-like expression."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable shocked reaction image."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Isolated exaggerated surprised reaction face."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous composite using the laughing-man meme."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Humorous face composite on a recognizable cartoon bunny."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Comically distorted screaming-face edit."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Anime composite featuring the laughing-man meme."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Recognizable laughing-man meme character, altered expression."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary TikTok selfie, not a meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary photo of two people."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous composite using the laughing-man meme."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Stylized laughing character reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.81,
+      "reason": "Anime reaction portrait with a playful expression."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4515,
+    "input_tokens_details": {
+      "cache_write_tokens": 4512,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1125,
+    "output_tokens_details": {
+      "reasoning_tokens": 490
+    },
+    "total_tokens": 5640
+  },
+  "cost": 0.0011267999999999999
+}

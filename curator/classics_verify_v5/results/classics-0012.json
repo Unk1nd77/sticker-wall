@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Recognizable-looking portrait, but no clear meme template or reference match."
+    },
+    {
+      "code": 2,
+      "verdict": "REVIEW",
+      "confidence": 0.91,
+      "reason": "Outdoor close-up of an unidentified person; no clear ordinary streaming setup."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.92,
+      "reason": "Unidentified close-up; context does not establish a meme or stream."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame with microphone and visible streaming setup."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.88,
+      "reason": "Two real-person portraits; humorous meme context is unclear."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.88,
+      "reason": "Close-up portrait with no clear meme template or streaming context."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer frame with headset and visible room setup."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame with headset and streaming overlays."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Exaggerated laughing streamer reaction presented as humorous reaction art."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.89,
+      "reason": "Real-person portrait with an expressive face, but meme context is unclear."
+    },
+    {
+      "code": 11,
+      "verdict": "REVIEW",
+      "confidence": 0.76,
+      "reason": "Headset-wearing man resembles reaction material; identity and context are unclear."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer at microphone with headset and visible room setup."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.81,
+      "reason": "Celebratory streamer pose may be a reaction image; template is uncertain."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.89,
+      "reason": "Isolated real-person portrait; no clear meme template or ordinary stream setting."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer facepalm frame in a visible gaming setup."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam streamer with headset and visible bedroom setup."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Arbitrary chat or interface screenshot, not meme reaction art."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.89,
+      "reason": "Old webcam clip with a humorous gesture, but meme recognition is uncertain."
+    },
+    {
+      "code": 19,
+      "verdict": "REVIEW",
+      "confidence": 0.92,
+      "reason": "Real-person event photo; no clear meme template or reference match."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Standalone branded logo graphic, not a recognizable meme template."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Standalone number graphic with no recognizable meme context."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.91,
+      "reason": "Real-person close-up with an expression, but meme context is unclear."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.9,
+      "reason": "Unidentified smiling portrait; no clear meme template or ordinary stream setting."
+    },
+    {
+      "code": 24,
+      "verdict": "REVIEW",
+      "confidence": 0.91,
+      "reason": "Side-profile portrait of an unidentified person; meme context is unclear."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5661,
+    "input_tokens_details": {
+      "cache_write_tokens": 5658,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1337,
+    "output_tokens_details": {
+      "reasoning_tokens": 563
+    },
+    "total_tokens": 6998
+  },
+  "cost": 0.00137605
+}

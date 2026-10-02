@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary webcam close-up with headset; no recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Unknown-person portrait; no clear streaming setup or meme template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer frame with gaming chair and visible streaming setup."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer portrait with headset and microphone; no template composition."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Streamer-style portrait; no clear recognizable meme template."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.74,
+      "reason": "Ambiguous close-up portrait without clear streaming context or template."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Low-quality webcam frame with headset and gaming chair."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer room, gaming chair, and branded sign are visible."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Visible webcam setup with microphone and ordinary streamer."
+    },
+    {
+      "code": 10,
+      "verdict": "REVIEW",
+      "confidence": 0.66,
+      "reason": "Unknown-person portrait; humorous styling alone is inconclusive."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Webcam frame shows microphone, room, and ordinary person."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam frame with headset and no meme composition."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.77,
+      "reason": "Unknown-person close-up; meme significance is unclear."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.71,
+      "reason": "Cinematic driving clip; meme-template context is uncertain."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary streamer reaction frame, not a recognizable reference composition."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary streamer reaction frame, not a recognizable reference composition."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Webcam-style streamer frame without recognizable meme-template composition."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary streamer reaction frame, not a recognizable reference composition."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Streamer frame with gameplay background; no recognizable meme template."
+    },
+    {
+      "code": 20,
+      "verdict": "REVIEW",
+      "confidence": 0.69,
+      "reason": "Close-up with headphones; streamer or meme identity is uncertain."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Visible webcam room and headset; ordinary streamer frame."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam frame in bedroom, without recognizable meme composition."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Blurry streamer frame with gaming chair; no clear meme template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer frame with headset, overlay, and ordinary room setup."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5618,
+    "input_tokens_details": {
+      "cache_write_tokens": 5615,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1100,
+    "output_tokens_details": {
+      "reasoning_tokens": 357
+    },
+    "total_tokens": 6718
+  },
+  "cost": 0.001252175
+}

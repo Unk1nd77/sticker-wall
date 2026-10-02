@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer portrait with a channel-specific filter."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Expressive real-person cutout, without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary suited-man image, not a recognizable meme composition."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Local-person photo with a simple heart-eye effect."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unclear mouth graphic and text, without a recognizable meme."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Filtered local streamer webcam frame."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Plain text, without a clear joke or recognizable meme."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous face composite on recognizable Bowser character."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Unrecognizable headless-body composite, not a clear meme."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable El Risitas laughing meme face."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified El Risitas laughing reference."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary non-laughing portrait, not the reference meme."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer reaction webcam frame."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Local-person photo with decorative rays, not a broad meme."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable humorous illustrated headphone-kissing meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Blurry local webcam shot, without a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive anime scream reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous costume image with playful cat-themed text."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary local streamer webcam frame."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Distorted ordinary-person selfie, not a recognizable meme."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable cartoon character with an expressive reaction."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4128,
+    "input_tokens_details": {
+      "cache_write_tokens": 4125,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1203,
+    "output_tokens_details": {
+      "reasoning_tokens": 511
+    },
+    "total_tokens": 5331
+  },
+  "cost": 0.001117425
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "sunglasses-wearing cartoon turtle",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 2,
+      "subject": "distorted close-up face",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 3,
+      "subject": "blue cartoon creature with darts",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 4,
+      "subject": "screaming cartoon hedgehog",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "pixelated pink figure",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 6,
+      "subject": "man making an angry face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "man in a streamer room",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 8,
+      "subject": "man with an exaggerated grin",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "blue X-ray skull illustration",
+      "category": "not_meme",
+      "confidence": 0.9
+    },
+    {
+      "code": 10,
+      "subject": "angry red cartoon face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "cartoon face with cap and mustache",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 12,
+      "subject": "two clinking wine glasses",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 13,
+      "subject": "person looking downward",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 14,
+      "subject": "wide-eyed cartoon donkey",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 15,
+      "subject": "surprised game character",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 16,
+      "subject": "streamer raising hands",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 17,
+      "subject": "laughing person in a hoodie",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "simple smiling face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 19,
+      "subject": "seated blue cartoon character",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 20,
+      "subject": "anime girl with open mouth",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "uncanny round baby face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 22,
+      "subject": "person holding a blue cup",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 23,
+      "subject": "cheerful anime girl",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "bearded man making a surprised face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 25,
+      "subject": "grinning man with caption",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 26,
+      "subject": "woman flexing her arms",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "person covering their face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "woman at a desk microphone",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 29,
+      "subject": "angry cartoon girl in a beanie",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 30,
+      "subject": "man in headphones reaction composite",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 31,
+      "subject": "woman in red raising her arms",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 32,
+      "subject": "red hype gun with Shiba coin",
+      "category": "doge",
+      "confidence": 0.8
+    },
+    {
+      "code": 33,
+      "subject": "wide-eyed anime character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "distorted close-up smiling face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 35,
+      "subject": "muscular blue cartoon cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "man making a strained grin",
+      "category": "classic",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6339,
+    "input_tokens_details": {
+      "cache_write_tokens": 6336,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1234,
+    "output_tokens_details": {
+      "reasoning_tokens": 409
+    },
+    "total_tokens": 7573
+  },
+  "estimatedCost": 0.0012509,
+  "model": "gpt-6-luna",
+  "responseId": "resp_094d293e25a1a3e6016abef0fb0cd087d286a012b515d719d8",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

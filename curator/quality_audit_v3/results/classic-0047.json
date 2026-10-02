@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pixelated brown face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 2,
+      "subject": "smiling close-up face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 3,
+      "subject": "streamer wearing cat headphones",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 4,
+      "subject": "chibi anime character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 5,
+      "subject": "man drinking at computer",
+      "category": "not_meme",
+      "confidence": 0.63
+    },
+    {
+      "code": 6,
+      "subject": "angry anime woman",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "wide-eyed horned creature",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 8,
+      "subject": "man shielding his head",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 9,
+      "subject": "anime girl holding a drink",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "smiling man wearing headphones",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 11,
+      "subject": "cartoon bug pointing",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 12,
+      "subject": "red-haired fox-eared character",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 13,
+      "subject": "large pink number overlay",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 14,
+      "subject": "cartoon figure in top hat",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 15,
+      "subject": "man with thumbs-up emojis",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 16,
+      "subject": "horror doll face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 17,
+      "subject": "chibi character with goggles",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 18,
+      "subject": "man wearing red sunglasses",
+      "category": "not_meme",
+      "confidence": 0.66
+    },
+    {
+      "code": 19,
+      "subject": "wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "cartoon dog in pink costume",
+      "category": "doge",
+      "confidence": 0.84
+    },
+    {
+      "code": 21,
+      "subject": "young man in a cap",
+      "category": "not_meme",
+      "confidence": 0.64
+    },
+    {
+      "code": 22,
+      "subject": "man praying with hands together",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 23,
+      "subject": "blue-faced cartoon man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 24,
+      "subject": "shouting anime man",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 25,
+      "subject": "man in suit and headphones",
+      "category": "not_meme",
+      "confidence": 0.68
+    },
+    {
+      "code": 26,
+      "subject": "man making a startled face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 27,
+      "subject": "dazed cartoon person",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 28,
+      "subject": "cartoon pony holding muffin",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 29,
+      "subject": "blue cartoon creature",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 30,
+      "subject": "man in black hat and sunglasses",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 31,
+      "subject": "man at a streaming setup",
+      "category": "not_meme",
+      "confidence": 0.58
+    },
+    {
+      "code": 32,
+      "subject": "blurry cartoon face",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 33,
+      "subject": "green thumbs-down text sticker",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 34,
+      "subject": "blurred close-up face",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 35,
+      "subject": "angry cartoon bird",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "woman scrunching her face",
+      "category": "classic",
+      "confidence": 0.72
+    }
+  ],
+  "usage": {
+    "input_tokens": 6253,
+    "input_tokens_details": {
+      "cache_write_tokens": 6250,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1299,
+    "output_tokens_details": {
+      "reasoning_tokens": 488
+    },
+    "total_tokens": 7552
+  },
+  "estimatedCost": 0.0012748000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e1d256624388d53016abeef991d4887d281c89d1e03707118",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

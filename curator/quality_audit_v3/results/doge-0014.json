@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "anime pug face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "close-up dog muzzle",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "close-up small dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Doge in a box",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "upward-looking Shiba Inu",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "close-up Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Shiba Inu with dish",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "waving Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "laughing Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "wide-eyed Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "yellow cartoon character",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 12,
+      "subject": "cartoon Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "cartoon Shiba Inu with check",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "small black and tan dog",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 15,
+      "subject": "headphone-wearing cartoon dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "dog being held",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 17,
+      "subject": "pink dog face with text",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 18,
+      "subject": "angry cartoon Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "sideways dog face",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "Shiba Inu with toy sword",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "close-up slender dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "crying cartoon cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 23,
+      "subject": "cat in festive costume",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "cartoon reindeer dog",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 25,
+      "subject": "small white puppy",
+      "category": "doge",
+      "confidence": 0.82
+    },
+    {
+      "code": 26,
+      "subject": "crowned dog in sunglasses",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 27,
+      "subject": "cybernetic fox character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "cartoon Chihuahua with pacifier",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "dog wearing woven hat",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Shiba Inu beside letter",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "dog lying on back",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 32,
+      "subject": "puppy with hand emojis",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "cat dressed as reindeer",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 35,
+      "subject": "close-up brown dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 36,
+      "subject": "close-up dark dog",
+      "category": "doge",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6356,
+    "input_tokens_details": {
+      "cache_write_tokens": 6353,
+      "cached_tokens": 0
+    },
+    "output_tokens": 828,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7184
+  },
+  "estimatedCost": 0.0010496,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0fdc4682ba8ecec4016abef20fe5b087d280a669e889d016f4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

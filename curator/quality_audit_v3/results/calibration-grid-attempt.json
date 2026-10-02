@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Green cartoon frog face",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 2,
+      "subject": "Close-up raccoon face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 3,
+      "subject": "Black cat peeking",
+      "category": "cats",
+      "confidence": 0.86
+    },
+    {
+      "code": 4,
+      "subject": "Small dog standing",
+      "category": "doge",
+      "confidence": 0.92
+    },
+    {
+      "code": 5,
+      "subject": "Blue empty room and chair",
+      "category": "not_meme",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "Dog in anime costume",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Pepe frog reaction",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "Cartoon cat lying down",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 9,
+      "subject": "Doge standing upright",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Red trollface drawing",
+      "category": "troll",
+      "confidence": 0.95
+    },
+    {
+      "code": 11,
+      "subject": "Cartoon face with sunglasses",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon reindeer face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 13,
+      "subject": "Cannabis plant photo",
+      "category": "not_meme",
+      "confidence": 0.86
+    },
+    {
+      "code": 14,
+      "subject": "Green cartoon blob with tongue",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 15,
+      "subject": "Bent-over cartoon figure",
+      "category": "classic",
+      "confidence": 0.64
+    }
+  ],
+  "usage": {
+    "input_tokens": 1242,
+    "input_tokens_details": {
+      "cache_write_tokens": 1239,
+      "cached_tokens": 0
+    },
+    "output_tokens": 346,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1588
+  },
+  "estimatedCost": 0.0002972,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0938f1c0c189ab5e016abeee2996e087d29b75bec24782b68f"
+}

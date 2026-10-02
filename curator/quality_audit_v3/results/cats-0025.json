@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry close-up cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "Cat beside candle",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Cat wearing hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Masked raccoon face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 6,
+      "subject": "Open-mouthed tabby cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "Winking anime catgirl",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 8,
+      "subject": "Blushing cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Three dancing cats",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Cat in blanket",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Cat viewed from below",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "Black cat with cigarette",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Pixel-art cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Sitting tabby kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Cat wearing bunny hood",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "Goofy cartoon animal face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 17,
+      "subject": "Blurry cat near candle",
+      "category": "cats",
+      "confidence": 0.7
+    },
+    {
+      "code": 18,
+      "subject": "Big-eyed cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Small dog with bow",
+      "category": "doge",
+      "confidence": 0.86
+    },
+    {
+      "code": 20,
+      "subject": "Squashed cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Person making a face",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 22,
+      "subject": "Dog beside cigarette",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 23,
+      "subject": "Blushing cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Cat pointing forward",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Standing cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Blurry gray cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Cartoon cat crouching",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Cartoon otter",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "Red cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Black cat on toilet",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "Dark shape in cat cave",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 32,
+      "subject": "Worried cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Cat tucked into bed",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Blurry startled cat",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 35,
+      "subject": "Cat wearing headphones",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Black cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6323,
+    "input_tokens_details": {
+      "cache_write_tokens": 6320,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1083,
+    "output_tokens_details": {
+      "reasoning_tokens": 304
+    },
+    "total_tokens": 7406
+  },
+  "estimatedCost": 0.0011738000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0471d0935784f5e4016abef2b3660c87d2b21eadda779b75b4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary singer portrait; no clear self-contained meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unidentified real-person portrait without a clear meme context."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Comedic movie reaction image with an exaggerated tissue-wiping expression."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.75,
+      "reason": "Edited-looking portrait, but no recognizable meme template or joke."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary real-person photo, not a recognizable meme reaction."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Person celebrating; no clear, recognizable meme context."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "TV screenshot without a self-contained meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Exaggerated smiling portrait may be a meme edit, but unclear."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary celebrity portrait without a clear meme joke."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Santa-hat humorous edit of the verified laughing-man meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable confused, side-eye reaction meme face."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary person photo with no clear meme edit."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous expression variant of the verified laughing-man meme."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam expression, not a recognizable meme template."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Cartoon character overlay creates a humorous reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime shock reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Blurry real-person close-up without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive chibi anime reaction sticker."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Rotated floppy-disk graphic without a recognizable meme joke."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable Gabe Newell exaggerated double-chin meme."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive drawn anime reaction sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4372,
+    "input_tokens_details": {
+      "cache_write_tokens": 4369,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1154,
+    "output_tokens_details": {
+      "reasoning_tokens": 451
+    },
+    "total_tokens": 5526
+  },
+  "cost": 0.001123425
+}

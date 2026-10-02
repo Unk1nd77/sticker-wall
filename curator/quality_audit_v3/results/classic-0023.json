@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up tire tread",
+      "category": "not_meme",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Man flexing in chair",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 3,
+      "subject": "Purple fantasy creature face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 4,
+      "subject": "Stylized lettering logo",
+      "category": "not_meme",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "White cartoon face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 6,
+      "subject": "Cute white cartoon character",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "Woman making pout face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 8,
+      "subject": "Cartoon deer creature",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "Man celebrating with text",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 10,
+      "subject": "Man in cowboy hat",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 11,
+      "subject": "Wide-eyed anime character",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon slime splash",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 13,
+      "subject": "Angry cartoon girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 14,
+      "subject": "Woman raising her arms",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "Blue-haired cartoon face",
+      "category": "wojak",
+      "confidence": 0.69
+    },
+    {
+      "code": 16,
+      "subject": "Close-up smiling man",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 17,
+      "subject": "Orange with human face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 18,
+      "subject": "Man in tuxedo smiling",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 19,
+      "subject": "Green-haired anime character",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 20,
+      "subject": "Bearded man wearing headset",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 21,
+      "subject": "Angry red cartoon face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "Smiling monkey with halo",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Man dancing in cap",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 24,
+      "subject": "Wide-eyed cartoon dog",
+      "category": "doge",
+      "confidence": 0.9
+    },
+    {
+      "code": 25,
+      "subject": "Excited dark cartoon creature",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 26,
+      "subject": "Grinning cartoon warrior",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "Small animal giving thumbs up",
+      "category": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "code": 28,
+      "subject": "Wide-eyed cartoon person",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "Pink-haired anime character",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.7
+    },
+    {
+      "code": 31,
+      "subject": "Man in visor and headphones",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 32,
+      "subject": "Excited anime girl holding fish",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "Blurry close-up face",
+      "category": "uncertain",
+      "confidence": 0.56
+    },
+    {
+      "code": 34,
+      "subject": "Pixel-art anime character",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "Man with bow overlay",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "Pixel-art cat-eared character",
+      "category": "cats",
+      "confidence": 0.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 5951,
+    "input_tokens_details": {
+      "cache_write_tokens": 5948,
+      "cached_tokens": 0
+    },
+    "output_tokens": 791,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6742
+  },
+  "estimatedCost": 0.0009906000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0865fc4862b58186016abeef47368887d2a7166a28e40022cf",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

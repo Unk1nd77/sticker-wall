@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0380",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3162,
+    "output_tokens_details": {
+      "reasoning_tokens": 2146
+    },
+    "total_tokens": 5237
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JXXW3K1NHF6T1XM2Z6BRCPYW",
+      "name": "smolest",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JXXW3K1NHF6T1XM2Z6BRCPYW/4x.webp",
+      "representative": "cache/representatives/7tv_01JXXW3K1NHF6T1XM2Z6BRCPYW.png",
+      "description": "Chat-style text snippet on black background",
+      "visual_family": "text screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "no_clear_meme_or_emote_role"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GZGYT9D000039ETZY81AH6H0",
+      "name": "koroneSmol",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GZGYT9D000039ETZY81AH6H0/4x.webp",
+      "representative": "cache/representatives/7tv_01GZGYT9D000039ETZY81AH6H0.png",
+      "description": "Cute cartoon dog wearing a colorful cardigan",
+      "visual_family": "cartoon dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01JXN1B7DQKEYXPXAF8XC2XSZH",
+      "name": "LupaCheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JXN1B7DQKEYXPXAF8XC2XSZH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JXN1B7DQKEYXPXAF8XC2XSZH.png",
+      "description": "Pink-haired anime character portrait",
+      "visual_family": "anime art",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "unrelated_image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KSXGNZ1HSSEB4R25DT619BGA",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KSXGNZ1HSSEB4R25DT619BGA/4x.webp",
+      "representative": "cache/representatives/7tv_01KSXGNZ1HSSEB4R25DT619BGA.png",
+      "description": "Person presents a mug with humorous text",
+      "visual_family": "photo reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "not_doge"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01GHVT2DT8000CG12H46CBNJDF",
+      "name": "dogDanceMH",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GHVT2DT8000CG12H46CBNJDF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GHVT2DT8000CG12H46CBNJDF.png",
+      "description": "Cartoon husky in a blue-and-gold outfit",
+      "visual_family": "cartoon dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J1ZEKX100003YPW34K537K0J",
+      "name": "Shikalena",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J1ZEKX100003YPW34K537K0J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J1ZEKX100003YPW34K537K0J.png",
+      "description": "Anime characters in a stage scene",
+      "visual_family": "anime art",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": [
+        "unrelated_image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01J9J27T800008R24SYMWRRWGE",
+      "name": "ICastLobter",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J9J27T800008R24SYMWRRWGE/4x.webp",
+      "representative": "cache/representatives/7tv_01J9J27T800008R24SYMWRRWGE.png",
+      "description": "Pink wizard-like character beside icy creature",
+      "visual_family": "possible Pepe-style character composite",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "possible_recolored_pepe"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GZ4TMT38000DNF6051SBXG15",
+      "name": "PuppyWait",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GZ4TMT38000DNF6051SBXG15/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GZ4TMT38000DNF6051SBXG15.png",
+      "description": "Dog standing upright in a dancing pose",
+      "visual_family": "dancing dog photo meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.89,
+      "flags": []
+    },
+    {
+      "code": "09",
+      "id": "7tv:01FYWW46H0000BRXHPYA9QV99V",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FYWW46H0000BRXHPYA9QV99V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FYWW46H0000BRXHPYA9QV99V.png",
+      "description": "Person holds a red object in front of face",
+      "visual_family": "possible reaction photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.52,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HZ336BGG0000A4HHXG6MCT1Y",
+      "name": "forsenDog",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HZ336BGG0000A4HHXG6MCT1Y/4x.webp",
+      "representative": "cache/representatives/7tv_01HZ336BGG0000A4HHXG6MCT1Y.png",
+      "description": "Small dog photographed outdoors",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GV7SY4GG0004R8PX49VQ1D01",
+      "name": "Perrito",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GV7SY4GG0004R8PX49VQ1D01/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GV7SY4GG0004R8PX49VQ1D01.png",
+      "description": "Tiny pixelated white figure in a dancing pose",
+      "visual_family": "cat emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.71,
+      "flags": [
+        "not_doge"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FJC9GQMR000BDMGTVBZVX3B8",
+      "name": "insayn1Buff",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FJC9GQMR000BDMGTVBZVX3B8/4x.webp",
+      "representative": "cache/representatives/7tv_01FJC9GQMR000BDMGTVBZVX3B8.png",
+      "description": "Muscular masked cartoon character with pink eyes",
+      "visual_family": "stylized humanoid illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no_recognizable_meme_family"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FC9A4FQ0000CBK6XFEQMYSXH",
+      "name": "shibaBox",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FC9A4FQ0000CBK6XFEQMYSXH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FC9A4FQ0000CBK6XFEQMYSXH.png",
+      "description": "Dancing white cat wearing red boxing gloves",
+      "visual_family": "cat emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "not_doge"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01KC079C7MHNR4PE6DGB71K5H3",
+      "name": "doggo",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KC079C7MHNR4PE6DGB71K5H3/4x.webp",
+      "representative": "cache/representatives/7tv_01KC079C7MHNR4PE6DGB71K5H3.png",
+      "description": "Shiba Inu holding a colorful ball",
+      "visual_family": "Shiba Inu photo",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "ordinary_photo_but_recognizable_shiba"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FCYG3FYG000769X63ZH5WMRY",
+      "name": "cheemsL",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FCYG3FYG000769X63ZH5WMRY/4x.webp",
+      "representative": "cache/representatives/7tv_01FCYG3FYG000769X63ZH5WMRY.png",
+      "description": "Shiba head above a pink heart shape",
+      "visual_family": "Doge/Shiba meme edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GN4ZFCM00005CC73ZT9DX4D0",
+      "name": "doggoEYEROLL",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GN4ZFCM00005CC73ZT9DX4D0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GN4ZFCM00005CC73ZT9DX4D0.png",
+      "description": "Husky photographed reclining indoors",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    }
+  ]
+}

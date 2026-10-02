@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0039",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3614,
+    "output_tokens_details": {
+      "reasoning_tokens": 2643
+    },
+    "total_tokens": 5688
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JNHXP25BFYAZ6J6DGB2WP8V5",
+      "name": "FloppaPE",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JNHXP25BFYAZ6J6DGB2WP8V5/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JNHXP25BFYAZ6J6DGB2WP8V5.png",
+      "description": "Close-up photo of a large feline",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "animal photo"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01G26PK0T00003SZSY7SHK2Y6C",
+      "name": "boingus",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G26PK0T00003SZSY7SHK2Y6C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G26PK0T00003SZSY7SHK2Y6C.png",
+      "description": "Blue cartoon otter-like game character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.83,
+      "flags": [
+        "game character"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01H4N7TH60000DCS41MMNNZXCJ",
+      "name": "minicatPls",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H4N7TH60000DCS41MMNNZXCJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H4N7TH60000DCS41MMNNZXCJ.png",
+      "description": "Tiny blurry pink pixel figure",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.38,
+      "flags": [
+        "very low resolution"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KDEWBRWVSE1P9J5ZV1DZ9MQC",
+      "name": "floppynewyeargang",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01KDEWBRWVSE1P9J5ZV1DZ9MQC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KDEWBRWVSE1P9J5ZV1DZ9MQC.png",
+      "description": "Row of green frog-like smiling characters",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "Pepe-like characters"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HEBM8XA0000FTMQFA2NY4T34",
+      "name": "Kissagomie",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HEBM8XA0000FTMQFA2NY4T34/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HEBM8XA0000FTMQFA2NY4T34.png",
+      "description": "Two men seated together at a computer",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "reaction-style photo"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HT78VQKG00065KKH0C3WB666",
+      "name": "bogurShake",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HT78VQKG00065KKH0C3WB666/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HT78VQKG00065KKH0C3WB666.png",
+      "description": "Pink cartoon animal viewed from behind",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.61,
+      "flags": [
+        "stylized animal"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01KAWBC64988AVYPXB1W4D01KR",
+      "name": "KissAHomie",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KAWBC64988AVYPXB1W4D01KR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KAWBC64988AVYPXB1W4D01KR.png",
+      "description": "Video game scene with two characters",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.68,
+      "flags": [
+        "game screenshot"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HZEKXTGR0006K2DABY5ARYW3",
+      "name": "Euh",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HZEKXTGR0006K2DABY5ARYW3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HZEKXTGR0006K2DABY5ARYW3.png",
+      "description": "Blurry dog with tongue out",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "low-resolution dog photo"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01G2AF91RR000CJ36PDF3BXA68",
+      "name": "catAttack",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G2AF91RR000CJ36PDF3BXA68/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G2AF91RR000CJ36PDF3BXA68.png",
+      "description": "Cat resting near curtains",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "cat photo"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01GJCGVJX80005FPX7XCXJZ23E",
+      "name": "dingusFatge",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GJCGVJX80005FPX7XCXJZ23E/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJCGVJX80005FPX7XCXJZ23E.png",
+      "description": "Pixel-art red masked game character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "game character"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FWSRST5R0008F59F7E75MEWF",
+      "name": "Kissaweeb",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FWSRST5R0008F59F7E75MEWF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FWSRST5R0008F59F7E75MEWF.png",
+      "description": "Anime characters sharing an intimate moment",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "anime reaction image"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FEPJMDKG0005F8W3D6FPGE8D",
+      "name": "kissaJennie",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FEPJMDKG0005F8W3D6FPGE8D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FEPJMDKG0005F8W3D6FPGE8D.png",
+      "description": "Two people leaning in for a kiss",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.58,
+      "flags": [
+        "photo reaction"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01JYDF9Q5ZR5N6S782PQKVP32X",
+      "name": "Kiss",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JYDF9Q5ZR5N6S782PQKVP32X/4x.webp",
+      "representative": "cache/representatives/7tv_01JYDF9Q5ZR5N6S782PQKVP32X.png",
+      "description": "Cartoon characters hugging and kissing",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "cartoon emote"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HVETCXRG0007838DQ0AM90G0",
+      "name": "PogCat",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HVETCXRG0007838DQ0AM90G0/4x.webp",
+      "representative": "cache/representatives/7tv_01HVETCXRG0007838DQ0AM90G0.png",
+      "description": "Woman making a subdued facial expression",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "reaction photo"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GJCHKQC00005FPX7XCXJZ25E",
+      "name": "dingusDeadge",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GJCHKQC00005FPX7XCXJZ25E/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJCHKQC00005FPX7XCXJZ25E.png",
+      "description": "Red hooded masked game character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "game character"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01H2NVJNBG00029MVH4W4WZ94T",
+      "name": "paxiWellPride",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01H2NVJNBG00029MVH4W4WZ94T/4x.webp",
+      "representative": "cache/representatives/7tv_01H2NVJNBG00029MVH4W4WZ94T.png",
+      "description": "Small figure emerging from a colorful container",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.63,
+      "flags": [
+        "edited cutout"
+      ]
+    }
+  ]
+}

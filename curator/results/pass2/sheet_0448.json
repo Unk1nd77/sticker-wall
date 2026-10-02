@@ -1,0 +1,355 @@
+{
+  "sheet_id": "sheet_0448",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3470,
+    "output_tokens_details": {
+      "reasoning_tokens": 2458
+    },
+    "total_tokens": 5545
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01GRE7Z3JR0007KMBVVTX54XJE",
+      "name": "simeJAM",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GRE7Z3JR0007KMBVVTX54XJE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GRE7Z3JR0007KMBVVTX54XJE.png",
+      "description": "Heavily zoomed, distorted human face",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "human_face",
+        "distorted"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01H2X2EV7G00071E486XXZSDD9",
+      "name": "dogGaming",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H2X2EV7G00071E486XXZSDD9/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H2X2EV7G00071E486XXZSDD9.png",
+      "description": "Dog sitting at a computer",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.83,
+      "flags": [
+        "dog",
+        "computer_scene"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GR850BY0000EP1S8Q17GKZDF",
+      "name": "GOOCHIGOOCHIGOO",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GR850BY0000EP1S8Q17GKZDF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GR850BY0000EP1S8Q17GKZDF.png",
+      "description": "Man making a puckered expression in selfie",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "human_face",
+        "reaction_expression"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01J1KP6090000EGZATNKCVCCBF",
+      "name": "ipkCheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J1KP6090000EGZATNKCVCCBF/4x.webp",
+      "representative": "cache/representatives/7tv_01J1KP6090000EGZATNKCVCCBF.png",
+      "description": "Purple-tinted person drinking from bottle",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "human_face",
+        "photo_cutout"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01KJB3KSDAPA4PADQ9ZHWPT0F0",
+      "name": "smolekShrug",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KJB3KSDAPA4PADQ9ZHWPT0F0/4x.webp",
+      "representative": "cache/representatives/7tv_01KJB3KSDAPA4PADQ9ZHWPT0F0.png",
+      "description": "Cartoon cat bundled in yellow scarf",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "cat",
+        "cartoon"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01JA18X8TR0000DSQZEJZAM9BB",
+      "name": "cheemo",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JA18X8TR0000DSQZEJZAM9BB/4x.webp",
+      "representative": "cache/representatives/7tv_01JA18X8TR0000DSQZEJZAM9BB.png",
+      "description": "Shiba-like dog in dark clothing collage",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "flags": [
+        "dog",
+        "meme_edit"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HZ0GFDBR000396FKBWMCF3DF",
+      "name": "Shikanoknokonkoknokoshitantan",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HZ0GFDBR000396FKBWMCF3DF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HZ0GFDBR000396FKBWMCF3DF.png",
+      "description": "Anime girl singing on purple-lit stage",
+      "visual_family": "other",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "anime_screenshot",
+        "no_clear_emote"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01GQE33ZHG0002CP7JFJW79TJC",
+      "name": "doggoJAM",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GQE33ZHG0002CP7JFJW79TJC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQE33ZHG0002CP7JFJW79TJC.png",
+      "description": "Illustrated dogs in costume-like outfits",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "flags": [
+        "dogs",
+        "cartoon"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01G1JKVGN00000Q39XATK1P88M",
+      "name": "SOLE",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G1JKVGN00000Q39XATK1P88M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G1JKVGN00000Q39XATK1P88M.png",
+      "description": "Kitten meme with Russian caption",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "cat",
+        "caption"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01K757NZ0J1QKJSKFY8G78DEV8",
+      "name": "monetGape",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K757NZ0J1QKJSKFY8G78DEV8/4x.webp",
+      "representative": "cache/representatives/7tv_01K757NZ0J1QKJSKFY8G78DEV8.png",
+      "description": "Head-obscured person bending forward",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.44,
+      "flags": [
+        "human_figure",
+        "obscured_head"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01JXS3HQJVGHSCPJY7E0NJMMZT",
+      "name": "imDrunk",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JXS3HQJVGHSCPJY7E0NJMMZT/4x.webp",
+      "representative": "cache/representatives/7tv_01JXS3HQJVGHSCPJY7E0NJMMZT.png",
+      "description": "SpongeBob and Patrick amid blue debris",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": [
+        "cartoon_meme"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01G9PKFZ6G000AWRFBH4T15YRC",
+      "name": "shitass",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G9PKFZ6G000AWRFBH4T15YRC/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G9PKFZ6G000AWRFBH4T15YRC.png",
+      "description": "Blocky Minecraft-style smiling character",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "minecraft_style",
+        "watermark"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01K5G7EDHHHJPY7F9TKVN51J3W",
+      "name": "DoggoFlowers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K5G7EDHHHJPY7F9TKVN51J3W/4x.webp",
+      "representative": "cache/representatives/7tv_01K5G7EDHHHJPY7F9TKVN51J3W.png",
+      "description": "Smiling cartoon dog holding flowers",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.75,
+      "flags": [
+        "dog_like_character",
+        "cartoon"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01KK0505YHYGP7VHRVC7N7G52Y",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KK0505YHYGP7VHRVC7N7G52Y/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KK0505YHYGP7VHRVC7N7G52Y.png",
+      "description": "Man with wide-eyed expression in dim light",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.71,
+      "flags": [
+        "human_face",
+        "reaction_image"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01FSAD5TT00006WSV3K6GFYZJM",
+      "name": "peepoBlanket",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FSAD5TT00006WSV3K6GFYZJM/4x.webp",
+      "representative": "cache/representatives/7tv_01FSAD5TT00006WSV3K6GFYZJM.png",
+      "description": "Shiba puppy wrapped in pink hood",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "shiba",
+        "costume"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FPNMGEB80007BSRDBAS9AR93",
+      "name": "DogLookingSussyAndScared",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FPNMGEB80007BSRDBAS9AR93/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FPNMGEB80007BSRDBAS9AR93.png",
+      "description": "Blurry small white dog facing camera",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.53,
+      "flags": [
+        "ordinary_dog_photo",
+        "low_resolution"
+      ]
+    }
+  ]
+}

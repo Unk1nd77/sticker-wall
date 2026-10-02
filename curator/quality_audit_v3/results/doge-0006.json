@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "white dog with question mark",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "dog wearing watermelon hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "blurry dog close-up",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 4,
+      "subject": "smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "dog in Santa hat and glasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "squished dog face",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Shiba holding pointer",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "puppy with drawn eyebrows",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "wide-eyed puppy",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "small brown dog",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "puppy with fiery background",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "cartoon pug",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "dog with oversized nose",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "dog with pacifier",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "blurry long-snouted animal",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 16,
+      "subject": "dog nose with Santa hat",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "blurry dog under dark hood",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 18,
+      "subject": "dog in black suit",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "reclining white puppy",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "laughing Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "puppy drinking soda",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "dog wearing orange glasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Shiba wearing tie and sunglasses",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "dog with lollipop and toy hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "close-up dog face",
+      "category": "doge",
+      "confidence": 0.78
+    },
+    {
+      "code": 26,
+      "subject": "brown dog in a hat",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "pink cartoon dog face",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 28,
+      "subject": "puppy covering its mouth",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "smirking Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "fluffy animal in sunglasses",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 31,
+      "subject": "alert corgi",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "close-up brown dog",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "dog in black suit",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "close-up brown dog face",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "dog wrapped in blanket",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "dog wearing hood",
+      "category": "doge",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6211,
+    "input_tokens_details": {
+      "cache_write_tokens": 6208,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1121,
+    "output_tokens_details": {
+      "reasoning_tokens": 290
+    },
+    "total_tokens": 7332
+  },
+  "estimatedCost": 0.0011815999999999999,
+  "model": "gpt-6-luna",
+  "responseId": "resp_05a1001d9b9328e4016abef1f7f5d487d2b4df60617f72ca77",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

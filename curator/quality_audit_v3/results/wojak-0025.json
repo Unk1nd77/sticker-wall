@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Portrait of older man",
+      "category": "not_meme",
+      "confidence": 0.87
+    },
+    {
+      "code": 2,
+      "subject": "Sunglasses-wearing rage face",
+      "category": "wojak",
+      "confidence": 0.93
+    },
+    {
+      "code": 3,
+      "subject": "Blue muscular meme man",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 4,
+      "subject": "Pink muscular meme man",
+      "category": "wojak",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "Smiling muscular man",
+      "category": "wojak",
+      "confidence": 0.78
+    },
+    {
+      "code": 6,
+      "subject": "Long-haired cartoon man",
+      "category": "wojak",
+      "confidence": 0.81
+    },
+    {
+      "code": 7,
+      "subject": "Bearded men and pixel art",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 8,
+      "subject": "Glasses-wearing man at computer",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "Smirking cartoon man",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 10,
+      "subject": "Man reclining outdoors",
+      "category": "not_meme",
+      "confidence": 0.77
+    },
+    {
+      "code": 11,
+      "subject": "Blond video game character",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 12,
+      "subject": "Smirking cartoon animal",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 13,
+      "subject": "Chad-headed swan",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Shocked rage face",
+      "category": "wojak",
+      "confidence": 0.95
+    },
+    {
+      "code": 15,
+      "subject": "Santa-hat Chad face",
+      "category": "wojak",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 3059,
+    "input_tokens_details": {
+      "cache_write_tokens": 3056,
+      "cached_tokens": 0
+    },
+    "output_tokens": 355,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3414
+  },
+  "estimatedCost": 0.00048340000000000004,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a745d7023dd4c1e016abef999cf8487d2a9b0f1c310effa81",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

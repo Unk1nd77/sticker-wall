@@ -1,0 +1,114 @@
+{
+  "sheet_id": "sheet_0739",
+  "family": "troll",
+  "expected_category": "troll",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2042,
+    "input_tokens_details": {
+      "cache_write_tokens": 2039,
+      "cached_tokens": 0
+    },
+    "output_tokens": 746,
+    "output_tokens_details": {
+      "reasoning_tokens": 439
+    },
+    "total_tokens": 2788
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JPJ5VK7S4B2S5PYFG8KQT456",
+      "name": "derp",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JPJ5VK7S4B2S5PYFG8KQT456/4x.webp",
+      "representative": "cache/representatives/7tv_01JPJ5VK7S4B2S5PYFG8KQT456.png",
+      "description": "Close-up screaming face reaction image",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GJQHQ318000BH32BX60MV991",
+      "name": "mammonRage2",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GJQHQ318000BH32BX60MV991/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJQHQ318000BH32BX60MV991.png",
+      "description": "Blurry white cat pawing or swiping",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "blurry"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GW067B580006RQHX8GNF9RWY",
+      "name": "Derpina",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GW067B580006RQHX8GNF9RWY/4x.webp",
+      "representative": "cache/representatives/7tv_01GW067B580006RQHX8GNF9RWY.png",
+      "description": "Blonde rage-comic style face",
+      "visual_family": "troll",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "troll",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": []
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JG5HFEXVVV07JW20N6CKQXQH",
+      "name": "ragebait",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JG5HFEXVVV07JW20N6CKQXQH/4x.webp",
+      "representative": "cache/representatives/7tv_01JG5HFEXVVV07JW20N6CKQXQH.png",
+      "description": "Two roaring animals facing off",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HKWYF2BG0001T7TBK04881YF",
+      "name": "derp",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HKWYF2BG0001T7TBK04881YF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HKWYF2BG0001T7TBK04881YF.png",
+      "description": "Frightened 3D cartoon boy reaction",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": []
+    }
+  ]
+}

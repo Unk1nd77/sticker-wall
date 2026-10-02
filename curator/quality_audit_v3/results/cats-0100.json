@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "gray pixel cartoon cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "small tabby kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "cartoon face with cherries",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 4,
+      "subject": "white cat portrait",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "cat with caption",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "close-up squinting cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "pink pixel cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "grumpy Siamese cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "seated tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "small dog wearing glasses",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 11,
+      "subject": "pixel cartoon cat face",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "crowned cat with scepter",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "blue creature with makeup",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 14,
+      "subject": "cat beside thumbs-up",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "kittens in a shop",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "distorted white cartoon cat",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 17,
+      "subject": "wide-eyed cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "orange cat standing upright",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "extreme close-up of cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 20,
+      "subject": "cat wearing bow tie",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "cat perched on chair",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "distorted close-up cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "pixel cat riding a horse",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "blurry pixel cartoon cat",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 25,
+      "subject": "sleepy tabby cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "grinning cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "black-and-white cartoon cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "geometric black cartoon cat",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 29,
+      "subject": "curled black cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "cat in formal suit",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "pixel cartoon cat holding phone",
+      "category": "cats",
+      "confidence": 0.86
+    },
+    {
+      "code": 32,
+      "subject": "seated caracal cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 33,
+      "subject": "pixel cat with blond hair",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 34,
+      "subject": "cute cartoon axolotl",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 35,
+      "subject": "cat lounging on its back",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 36,
+      "subject": "close-up fluffy cat",
+      "category": "cats",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6138,
+    "input_tokens_details": {
+      "cache_write_tokens": 6135,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1068,
+    "output_tokens_details": {
+      "reasoning_tokens": 271
+    },
+    "total_tokens": 7206
+  },
+  "estimatedCost": 0.0011478000000000003,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00372bb0942bfee4016abef385594c87d2bc42fb276eea08c9",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable anime character reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous pig-nose edit of verified laughing meme."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer reaction portrait."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Generic flexing photo without a clear meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Uncontextualized live-action scene, not a self-contained meme."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous composition using the verified laughing meme."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Comically staged double-kiss photo."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous anime-character composite reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam shot."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Decorative text graphic without a clear meme."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Clear visual gag of a man drinking through his nose."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited smiling-person cutout."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable Beavis and Butt-Head cartoon characters."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary laughing-person photo."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Laughing face alone does not establish a meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unedited video-game character screenshot."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable Wojak-style face with a humorous cap edit."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer face cutout, not a recognizable meme template."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary streamer portrait with costume makeup."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4630,
+    "input_tokens_details": {
+      "cache_write_tokens": 4627,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1294,
+    "output_tokens_details": {
+      "reasoning_tokens": 629
+    },
+    "total_tokens": 5924
+  },
+  "cost": 0.0012256749999999999
+}

@@ -1,0 +1,341 @@
+{
+  "sheet_id": "sheet_0430",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3058,
+    "output_tokens_details": {
+      "reasoning_tokens": 2029
+    },
+    "total_tokens": 5133
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JCCC6MM1B9P31JAGH93Y78ED",
+      "name": "BunChu",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JCCC6MM1B9P31JAGH93Y78ED/4x.webp",
+      "representative": "cache/representatives/7tv_01JCCC6MM1B9P31JAGH93Y78ED.png",
+      "description": "Pink cartoon bunny smiling as a sticker",
+      "visual_family": "rabbit emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "generic_emote"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HN6A8SHR0008Y0WDTPT0FX3S",
+      "name": "BoiNotSoShyBecauseHeLovesToDanceAtClubBun",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HN6A8SHR0008Y0WDTPT0FX3S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HN6A8SHR0008Y0WDTPT0FX3S.png",
+      "description": "Dancing pink bunny on a disco background",
+      "visual_family": "rabbit emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "generic_emote"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01G31GB3NR000DV7XNSS6CBQK4",
+      "name": "dogDog",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01G31GB3NR000DV7XNSS6CBQK4/4x.webp",
+      "representative": "cache/representatives/7tv_01G31GB3NR000DV7XNSS6CBQK4.png",
+      "description": "Small dog looking upward in a close-up photo",
+      "visual_family": "dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.57,
+      "flags": [
+        "ordinary_dog_photo"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01GJ5DVTFG00096M2GDRZCZPB1",
+      "name": "gahyunBeer",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GJ5DVTFG00096M2GDRZCZPB1/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GJ5DVTFG00096M2GDRZCZPB1.png",
+      "description": "Woman posing with a glass of beer",
+      "visual_family": "person photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.85,
+      "flags": [
+        "no_clear_meme_role"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HR2JMZTR000DJYPJ6NC0C766",
+      "name": "ALO",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HR2JMZTR000DJYPJ6NC0C766/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HR2JMZTR000DJYPJ6NC0C766.png",
+      "description": "Dog holding a phone in a humorous pose",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "dog_meme"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HD2CTXSG00028N8TAZCT0AQH",
+      "name": "DogO",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HD2CTXSG00028N8TAZCT0AQH/4x.webp",
+      "representative": "cache/representatives/7tv_01HD2CTXSG00028N8TAZCT0AQH.png",
+      "description": "Close-up photograph of a puppy",
+      "visual_family": "dog",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "ordinary_dog_photo"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01HGDV1Z38000E9CJ7DZM1CSJ4",
+      "name": "StarkDogeza",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HGDV1Z38000E9CJ7DZM1CSJ4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HGDV1Z38000E9CJ7DZM1CSJ4.png",
+      "description": "Two anime characters in a scene",
+      "visual_family": "anime",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.77,
+      "flags": [
+        "no_clear_meme_role"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JPG47WGF0DTSC0V33JDBD88H",
+      "name": "shibespray",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JPG47WGF0DTSC0V33JDBD88H/4x.webp",
+      "representative": "cache/representatives/7tv_01JPG47WGF0DTSC0V33JDBD88H.png",
+      "description": "Cropped cartoon characters in an unclear scene",
+      "visual_family": "cartoon",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "possible_cartoon_meme"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GM63P0M0000B1KT0NFX3S2RH",
+      "name": "Dorime",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GM63P0M0000B1KT0NFX3S2RH/4x.webp",
+      "representative": "cache/representatives/7tv_01GM63P0M0000B1KT0NFX3S2RH.png",
+      "description": "Yellow bird praying in a Santa hat",
+      "visual_family": "bird emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "generic_emote"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01M17S225X3Z4QM8VDMHKV5PH8",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M17S225X3Z4QM8VDMHKV5PH8/4x.webp",
+      "representative": "cache/representatives/7tv_01M17S225X3Z4QM8VDMHKV5PH8.png",
+      "description": "Chibi anime girl raising a mug of beer",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "reaction_emote"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KFCRNQVNQJ9B4T7J6GN26TZT",
+      "name": "DOREO",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KFCRNQVNQJ9B4T7J6GN26TZT/4x.webp",
+      "representative": "cache/representatives/7tv_01KFCRNQVNQJ9B4T7J6GN26TZT.png",
+      "description": "Pink-haired chibi peeking from a sandwich",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "reaction_emote"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01KB6C3YFQ7ZGZBZYWDKP25EX7",
+      "name": "shiba",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KB6C3YFQ7ZGZBZYWDKP25EX7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KB6C3YFQ7ZGZBZYWDKP25EX7.png",
+      "description": "Blurry red-and-white figure against a dark background",
+      "visual_family": "unclear",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.35,
+      "flags": [
+        "low_resolution",
+        "unclear_subject"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FSVX04M00000QSWVVZJA08XT",
+      "name": "breadTalk",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FSVX04M00000QSWVVZJA08XT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FSVX04M00000QSWVVZJA08XT.png",
+      "description": "Dog barking or snarling in a close-up photo",
+      "visual_family": "dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "UNCERTAIN",
+      "confidence": 0.55,
+      "flags": [
+        "ordinary_dog_photo"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01KNDPNY9H605266D95BZ9RW9A",
+      "name": "AliceCheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KNDPNY9H605266D95BZ9RW9A/4x.webp",
+      "representative": "cache/representatives/7tv_01KNDPNY9H605266D95BZ9RW9A.png",
+      "description": "Pop-art woman holding a foamy beer mug",
+      "visual_family": "pop-art illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "no_clear_meme_role"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01H2666H80000651A0D191BFQC",
+      "name": "SwoleSpeedGuyDrip",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H2666H80000651A0D191BFQC/4x.webp",
+      "representative": "cache/representatives/7tv_01H2666H80000651A0D191BFQC.png",
+      "description": "Orange dog wearing a patterned jacket",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "dog_meme_edit"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01J96DJVKR0005G1FWF2H9ZQ0V",
+      "name": "cheeks",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01J96DJVKR0005G1FWF2H9ZQ0V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J96DJVKR0005G1FWF2H9ZQ0V.png",
+      "description": "White-haired anime girl with a surprised expression",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "reaction_emote"
+      ]
+    }
+  ]
+}

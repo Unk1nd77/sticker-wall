@@ -1,0 +1,330 @@
+{
+  "sheet_id": "sheet_0036",
+  "family": "cats",
+  "expected_category": "cats",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2074,
+    "input_tokens_details": {
+      "cache_write_tokens": 2071,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3537,
+    "output_tokens_details": {
+      "reasoning_tokens": 2577
+    },
+    "total_tokens": 5611
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FP8AEN38000FZADBM40VT3JQ",
+      "name": "Kumpablofcx",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FP8AEN38000FZADBM40VT3JQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FP8AEN38000FZADBM40VT3JQ.png",
+      "description": "Duplicated low-resolution pink muscular figure",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "unusual photo edit"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FT3VR5VG00001582V1DYADE7",
+      "name": "FloppaSit",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FT3VR5VG00001582V1DYADE7/4x.webp",
+      "representative": "cache/representatives/7tv_01FT3VR5VG00001582V1DYADE7.png",
+      "description": "Round brown dog-like creature with folded paws",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": []
+    },
+    {
+      "code": "03",
+      "id": "7tv:01K0VP847EKDCQRY9DJY3AVK39",
+      "name": "Meow",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K0VP847EKDCQRY9DJY3AVK39/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K0VP847EKDCQRY9DJY3AVK39.png",
+      "description": "Anime action scene with two characters",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.78,
+      "flags": [
+        "no clear meme or emote role"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HF2M5C30000FJQ1V068X0S4D",
+      "name": "winguspls",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01HF2M5C30000FJQ1V068X0S4D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HF2M5C30000FJQ1V068X0S4D.png",
+      "description": "Red silhouette of a gesturing person",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.65,
+      "flags": [
+        "stylized figure"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01K93MXX6M8G6RV07YHD2C7DHW",
+      "name": "OJO",
+      "family": "cats",
+      "collectionId": "cats-6",
+      "collectionName": "Cats of the Internet · Vol. 6",
+      "url": "https://cdn.7tv.app/emote/01K93MXX6M8G6RV07YHD2C7DHW/4x.webp",
+      "representative": "cache/representatives/7tv_01K93MXX6M8G6RV07YHD2C7DHW.png",
+      "description": "Wide-eyed seated gray cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GNZGWV8G000C03HYM5RSE2Y0",
+      "name": "KittyNIBBLES",
+      "family": "cats",
+      "collectionId": "cats-3",
+      "collectionName": "Cats of the Internet · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GNZGWV8G000C03HYM5RSE2Y0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GNZGWV8G000C03HYM5RSE2Y0.png",
+      "description": "Two cartoon cats cuddling beside a heart",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GSWB13EG000FNKGF7EZAP1W2",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GSWB13EG000FNKGF7EZAP1W2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GSWB13EG000FNKGF7EZAP1W2.png",
+      "description": "Black cat-like figure with a visible face",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": []
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FT4BB6KG00001582V1DYAGJ3",
+      "name": "cat",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FT4BB6KG00001582V1DYAGJ3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FT4BB6KG00001582V1DYAGJ3.png",
+      "description": "Blurry silhouette of an animal outdoors",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.41,
+      "flags": [
+        "animal identity unclear"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01G5DE5YYG0009C64PMWP6WV49",
+      "name": "gothKiss7",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G5DE5YYG0009C64PMWP6WV49/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G5DE5YYG0009C64PMWP6WV49.png",
+      "description": "Portrait of a person with colorful hair",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "ordinary portrait"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01HP9VRGJ800019S1VK97Z30Y2",
+      "name": "wopCat",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HP9VRGJ800019S1VK97Z30Y2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HP9VRGJ800019S1VK97Z30Y2.png",
+      "description": "White hamster sitting upright",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.71,
+      "flags": [
+        "animal sticker"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01J8JN30T0000C93G7AYMMNMPZ",
+      "name": "widetime",
+      "family": "cats",
+      "collectionId": "cats-1",
+      "collectionName": "Cats of the Internet · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J8JN30T0000C93G7AYMMNMPZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J8JN30T0000C93G7AYMMNMPZ.png",
+      "description": "Flat black cat silhouette with glowing red eyes",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HXM6504800035YND6GNXRK17",
+      "name": "KissADion",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01HXM6504800035YND6GNXRK17/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HXM6504800035YND6GNXRK17.png",
+      "description": "Man outdoors with a slight sideways smile",
+      "visual_family": "uncertain",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.52,
+      "flags": [
+        "possible reaction photo"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FTAGGK00000FJCYNGV6XN41C",
+      "name": "gokittygo",
+      "family": "cats",
+      "collectionId": "cats-2",
+      "collectionName": "Cats of the Internet · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FTAGGK00000FJCYNGV6XN41C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FTAGGK00000FJCYNGV6XN41C.png",
+      "description": "Cropped stock animation image with watermark",
+      "visual_family": "not_meme",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "visible stock watermark"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HBP6EYER000DHXYR814CWADF",
+      "name": "oiHalloween",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HBP6EYER000DHXYR814CWADF/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HBP6EYER000DHXYR814CWADF.png",
+      "description": "Pixel-art pumpkin-headed character",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "pixel-art character"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01JY8N9V6SQ7NKHEBA06VMTXRB",
+      "name": "JuiiaoiiaFast",
+      "family": "cats",
+      "collectionId": "cats-5",
+      "collectionName": "Cats of the Internet · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01JY8N9V6SQ7NKHEBA06VMTXRB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JY8N9V6SQ7NKHEBA06VMTXRB.png",
+      "description": "Chibi character in a catlike animal outfit",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "cats",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "animal ears and tail"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01GFYNNX3000080AGE6JXCJV4D",
+      "name": "kissahomie",
+      "family": "cats",
+      "collectionId": "cats-4",
+      "collectionName": "Cats of the Internet · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GFYNNX3000080AGE6JXCJV4D/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GFYNNX3000080AGE6JXCJV4D.png",
+      "description": "Cartoon scene of two characters in water",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "animated reaction scene"
+      ]
+    }
+  ]
+}

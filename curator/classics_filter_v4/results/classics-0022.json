@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Expressive monochrome anime reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary cutout portrait without a clear meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable suspicious-peeking meme composition."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Expressive crying anime reaction."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Cute expressive anime character sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Distinctive exaggerated anime-character grin."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous reaction image labeled “POGGERS.”"
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary celebrity portrait without a meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive excited anime reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous cat-ear headset edit of a recognizable portrait."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Unedited photo of a person drinking Pepsi."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.72,
+      "reason": "Recognizable humorous hand-over-mouth reaction image."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.76,
+      "reason": "Portrait pose lacks a clear meme context or edit."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Recognizable humorous anime-style reaction drawing."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Isolated ordinary face cutout without a clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Obvious humorous facial distortion."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary smiling portrait without a meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame in a room."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Comical photo of a man kissing a mascot."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Exaggerated muscular meme-character depiction."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4531,
+    "input_tokens_details": {
+      "cache_write_tokens": 4528,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1129,
+    "output_tokens_details": {
+      "reasoning_tokens": 476
+    },
+    "total_tokens": 5660
+  },
+  "cost": 0.0011308
+}

@@ -131,8 +131,47 @@ main{width:calc(100% - 24px)}
 .report-dialog .rules-content label{display:block;margin:4px 0 6px;color:#d8e1ef}
 .report-dialog select{width:100%;padding:12px;border:1px solid #40506a;border-radius:8px;background:#182337;color:#edf3fb}
 .report-dialog .primary{margin-top:2px;padding:11px 18px}
-@media(min-width:1000px) and (min-height:720px){body[data-view="wall"]{height:100dvh;overflow:hidden}}
+@media(min-width:1000px) and (min-height:720px){body[data-view="wall"]{height:auto;overflow-y:auto}}
 @media(max-width:1350px){.topbar{grid-template-columns:auto minmax(300px,1fr) minmax(140px,190px) auto}}
 @media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto}.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(310px,36%)}}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto}.play-layout,.bottom-layout{grid-template-columns:1fr}.wall-viewport{height:64vh;min-height:430px}.sidebar{height:auto;min-height:0;overflow:visible}.featured-case{flex:auto}.favorites-panel{height:310px}.bottom-layout>.profile-strip,.activity-panel{min-height:100px;max-height:none}.bottom-layout>.profile-strip{grid-template-columns:245px 1fr auto}}
 @media(max-width:650px){main{width:calc(100% - 20px)}.wall-viewport{height:60vh;min-height:430px}.sidebar{display:flex}.favorites-panel{height:340px}.bottom-layout>.profile-strip{grid-template-columns:1fr auto}.profile-strip dl{grid-column:1/-1;grid-row:2}}
+
+/* Restore the reference's case / finds / activity / profile composition. */
+main{width:min(1680px,calc(100% - 40px))}
+.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(390px,430px);gap:16px}
+.wall-viewport{height:clamp(510px,calc(100dvh - 385px),690px);min-height:0}
+.sidebar{height:clamp(510px,calc(100dvh - 385px),690px);min-height:0;overflow:visible;gap:14px}
+.featured-case{flex:0 0 390px;min-height:0;overflow:visible}
+.featured-case .panel-heading{margin-bottom:11px}
+.featured-case .case-feature{min-height:166px}
+.featured-case .case-render{height:162px}
+.featured-case .subheading{margin:14px 0 10px}
+.featured-case .odds-art{height:92px}
+.featured-case .odds-art img{height:76px}
+.featured-case .odds article strong{margin-top:6px}
+.featured-case .odds:has(article:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.favorites-panel{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.favorite-grid{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+.favorite-card{padding:6px}
+.favorite-art{height:clamp(100px,11vh,142px)}
+.favorite-card h3{font-size:12px;margin:7px 3px 4px}
+.favorite-card p{font-size:10px;margin-bottom:5px}
+.favorite-card .favorite-meta{font-size:9px}
+.bottom-layout{margin-top:16px}
+.bottom-layout>.profile-strip,.activity-panel{min-height:116px;max-height:none}
+.bottom-layout>.profile-strip{grid-template-columns:245px minmax(0,1fr) auto;padding:14px 17px}
+.activity-panel{padding:15px!important}
+.activity-panel .panel-heading h2{font-size:14px}
+.event-log{margin:0;gap:6px}
+.event-log li{font-size:11px;white-space:normal;line-height:1.35}
+@media(max-height:850px) and (min-width:901px){.featured-case{flex-basis:340px}.featured-case .case-feature{min-height:130px}.featured-case .case-render{height:128px}.featured-case .odds-art{height:72px}.featured-case .odds-art img{height:58px}.featured-case .subheading{margin:7px 0}}
+@media(max-height:800px) and (min-width:901px){.hero{min-height:82px}.hero h1{font-size:28px;margin-bottom:5px}.wall-viewport,.sidebar{height:clamp(390px,calc(100dvh - 278px),510px)}.featured-case{flex-basis:300px}.featured-case .case-feature{min-height:111px}.featured-case .case-render{height:111px}.featured-case .odds-art{height:60px}.featured-case .odds-art img{height:47px}.featured-case .panel-heading{margin-bottom:4px}.featured-case .subheading{margin:5px 0}.favorite-card{padding:3px}.favorite-art{height:34px}.favorite-card h3{font-size:9px;margin:2px 1px 0}.favorite-card p,.favorite-card .favorite-meta{display:none}.bottom-layout{margin-top:12px}.bottom-layout>.profile-strip,.activity-panel{min-height:98px}}
+@media(max-width:1080px){.play-layout,.bottom-layout{grid-template-columns:minmax(0,1fr) minmax(310px,36%)}}
+@media(max-width:900px){main{width:calc(100% - 24px)}.play-layout,.bottom-layout{grid-template-columns:1fr}.sidebar{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.featured-case{flex:auto}.favorites-panel{height:390px;min-height:0}.wall-viewport{height:64vh;min-height:430px}.bottom-layout>.profile-strip{grid-template-columns:245px minmax(0,1fr) auto}}
+@media(max-width:650px){main{width:calc(100% - 20px)}.sidebar{display:flex}.favorites-panel{height:340px}.bottom-layout>.profile-strip{grid-template-columns:1fr auto}.profile-strip dl{grid-column:1/-1;grid-row:2}.wall-viewport{height:60vh;min-height:430px}}
+
+/* Three visible quick-pick cards; the remaining stickers continue to the right. */
+.favorite-grid{grid-template-columns:none;grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);overflow-x:auto;overflow-y:hidden;align-content:stretch;scroll-snap-type:x proximity}
+.favorite-card{scroll-snap-align:start}
+.favorite-grid:has(.empty-favorites){grid-auto-flow:row;grid-template-columns:1fr;overflow:hidden}

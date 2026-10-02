@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pixelated frog character",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "beret-wearing frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "smirking frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "frog with wide eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "disguised frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "bow-wearing turtle frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 7,
+      "subject": "frog in a hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "frog with hands near mouth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "angry fanged frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "laughing frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "dizzy frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "frog with calm expression",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "frog in fast-food uniform",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "frog with hand on chest",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "smiling green blob with party hat",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 16,
+      "subject": "frog in a cowboy hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "frog with TikTok text",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "blushing seated frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "row of little frogs",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 20,
+      "subject": "blushing seated frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "frog in an elephant costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "frog in a green costume",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "frog eating sushi",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "frog holding a camera",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "orange cartoon dog",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 26,
+      "subject": "crying frog on a swing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "two frogs kissing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "stretched frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "frog with red text over face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "green blob with a frown",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 31,
+      "subject": "frog in oversized shorts",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "frog with a toothpick",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "back of a gray animal head outdoors",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 34,
+      "subject": "frog wearing pink lingerie",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "frog holding a magnifying glass",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "pixelated frog in a sombrero",
+      "category": "pepe",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6340,
+    "input_tokens_details": {
+      "cache_write_tokens": 6337,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1030,
+    "output_tokens_details": {
+      "reasoning_tokens": 194
+    },
+    "total_tokens": 7370
+  },
+  "estimatedCost": 0.001149,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f598403d2a4561e016abef8d7789487d2b46701d432113197",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

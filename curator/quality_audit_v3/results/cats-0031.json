@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "orange cat paws raised",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "dark animal lying back",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 3,
+      "subject": "dog in green frog costume",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "pink cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "close-up animal body",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 7,
+      "subject": "cat with paws raised",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "cartoon cat with glasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "squinting tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "cat with prayer hands",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "close-up white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "kitten under purple light",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "cat wearing knit hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "pink cartoon cat face",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "cat being petted",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "blurry small animal face",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 17,
+      "subject": "close-up white cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "kitten near basketball hoop",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "cat-faced hamburger",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "dark cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "yawning orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "cartoon cats at laptop",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "cat behind bars",
+      "category": "cats",
+      "confidence": 0.82
+    },
+    {
+      "code": 24,
+      "subject": "black and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "kitten beside small bag",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "wide-eyed close-up cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "kitten with text overlay",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "green cartoon cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "tabby cat sitting",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "surprised cat close-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "orange cat with text",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "cat holding kitten",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 34,
+      "subject": "standing orange kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "cartoon seal waving",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 36,
+      "subject": "wild cat holding popsicle",
+      "category": "classic",
+      "confidence": 0.72
+    }
+  ],
+  "usage": {
+    "input_tokens": 6356,
+    "input_tokens_details": {
+      "cache_write_tokens": 6353,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1041,
+    "output_tokens_details": {
+      "reasoning_tokens": 254
+    },
+    "total_tokens": 7397
+  },
+  "estimatedCost": 0.0011561,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04e96f1b20fd9b67016abef2c5b56087d28aee8dc37e805521",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

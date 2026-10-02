@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam with headset and visible streaming room."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Headset-wearing person seated in an ordinary webcam setup."
+    },
+    {
+      "code": 3,
+      "verdict": "REVIEW",
+      "confidence": 0.64,
+      "reason": "Blurry real-person image; no clear meme template or streaming setup."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Headset-wearing person making a gesture in a webcam-style frame."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Bright humorous rainbow text graphic suitable as reaction art."
+    },
+    {
+      "code": 6,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Close-up real-person reaction; meme context is unclear."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Edited streamer reaction image with prominent playful anime overlays."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary headset-wearing webcam image in a visible room."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer webcam reaction with visible microphone and streaming setup."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary gaming webcam frame with headset and gaming chair."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Clear streamer setup with microphone and gaming chair."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Real-person rude gesture; unclear meme context and no obvious webcam setup."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.73,
+      "reason": "Unfamiliar close-up portrait with exaggerated expression; meme identity unclear."
+    },
+    {
+      "code": 14,
+      "verdict": "REVIEW",
+      "confidence": 0.72,
+      "reason": "Unfamiliar wide-eyed portrait without clear meme or streaming context."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Praying-hands reaction pose echoes a verified reference composition."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.64,
+      "reason": "Cutout headset portrait; possible reaction sticker, but identity is unclear."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary headset-wearing webcam portrait."
+    },
+    {
+      "code": 18,
+      "verdict": "REVIEW",
+      "confidence": 0.66,
+      "reason": "Headset portrait on plain background; recognizable meme context is uncertain."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Arbitrary chat screenshot with text and emoji."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame with headset and room background."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer in gaming chair, shown in an ordinary room setup."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Webcam streamer holding an item in a visible room."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam frame with visible desk and room."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Discord chat screenshot, not a meme template."
+    }
+  ],
+  "usage": {
+    "input_tokens": 5649,
+    "input_tokens_details": {
+      "cache_write_tokens": 5646,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1219,
+    "output_tokens_details": {
+      "reasoning_tokens": 475
+    },
+    "total_tokens": 6868
+  },
+  "cost": 0.00131555
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary product image without a meme joke."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary cutout portrait of a person."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Colored portrait without a clear meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer webcam with channel-style overlays."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Portrait, not a recognizable reaction meme."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Uncaptioned graphic without a meme joke."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable laughing-man reaction image."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Gameplay interface screenshot."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "El Risitas laughing reaction variant."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary celebrity reaction photo without clear meme context."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime scene used as a reaction sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous anime character edit with deal-with-it glasses."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary costumed-person photo without a meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary photo of people posing."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Costume edit lacks a recognizable meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary laughing-person photo."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Verified laughing-man reference variant."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Costumed portrait without a recognizable meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer interaction screenshot."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4316,
+    "input_tokens_details": {
+      "cache_write_tokens": 4313,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1199,
+    "output_tokens_details": {
+      "reasoning_tokens": 552
+    },
+    "total_tokens": 5515
+  },
+  "cost": 0.001138925
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Black and white smirking face",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Big grinning meme face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Smiling troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Wide grinning troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Troll face stick figure",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Troll Complete meme face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Angry red cartoon face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 8,
+      "subject": "Crying smiling cartoon blob",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 9,
+      "subject": "Tiny white smiling face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 10,
+      "subject": "Dark pixelated meme face",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 11,
+      "subject": "Troll face figure beside chair",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Exaggerated rage reaction face",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 13,
+      "subject": "Spotted yellow grinning face",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Grinning troll statue",
+      "category": "troll",
+      "confidence": 0.91
+    },
+    {
+      "code": 15,
+      "subject": "Smiling troll face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Troll face on gray sphere",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Troll face with small body",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Troll face with horned helmet",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Blue grinning cartoon character",
+      "category": "troll",
+      "confidence": 0.94
+    },
+    {
+      "code": 20,
+      "subject": "Grinning face with dark hair",
+      "category": "troll",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Sleeping hooded grinning face",
+      "category": "troll",
+      "confidence": 0.93
+    },
+    {
+      "code": 22,
+      "subject": "Mustached man holding wine",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 23,
+      "subject": "Blurred black and white face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 24,
+      "subject": "Turquoise grinning face with hair",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Dark pixelated meme face",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 26,
+      "subject": "Smiling troll face in blue shirt",
+      "category": "troll",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "Frowning meme face with thumbs down",
+      "category": "troll",
+      "confidence": 0.92
+    },
+    {
+      "code": 28,
+      "subject": "Smiling cartoon alien face",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 29,
+      "subject": "Blushing grinning face with tongue",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "Cartoon stump with a face",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 31,
+      "subject": "Grinning animated sloth face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "Big grinning meme face",
+      "category": "troll",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Dark textured creature face",
+      "category": "uncertain",
+      "confidence": 0.56
+    },
+    {
+      "code": 34,
+      "subject": "Anime character with troll grin",
+      "category": "troll",
+      "confidence": 0.97
+    },
+    {
+      "code": 35,
+      "subject": "Crying cartoon cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 36,
+      "subject": "Grinning face with black hair",
+      "category": "troll",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6484,
+    "input_tokens_details": {
+      "cache_write_tokens": 6481,
+      "cached_tokens": 0
+    },
+    "output_tokens": 853,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7337
+  },
+  "estimatedCost": 0.0010749000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0219c6ac44837f3d016abef9bf9ab487d28a9c459db59720f2",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

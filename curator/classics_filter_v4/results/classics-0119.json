@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Two-person scene may be a meme composition, but the reference match is unclear."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous composite of a face on a cartoon bunny."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited crowd scene with a man."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Close-up of an ordinary person without a clear meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Isolated nose crop without a clear meme context."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Blurry ordinary webcam reaction."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous cartoon costume edit of the verified laughing-man meme."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable “Can Confirm” meme format."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a broad meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Recognizable humorous movie reaction image."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Unedited television scene without a clear meme."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable cat impostor meme."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary cinematic photo without a clear meme edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Pixelated portrait of an ordinary person."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited television scene without a self-contained meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Local sports or streamer portrait."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Unclear whether the unusual close-up is a humorous meme image."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable Stonks meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary person laughing; no clear meme context."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4344,
+    "input_tokens_details": {
+      "cache_write_tokens": 4341,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1087,
+    "output_tokens_details": {
+      "reasoning_tokens": 412
+    },
+    "total_tokens": 5431
+  },
+  "cost": 0.001086425
+}

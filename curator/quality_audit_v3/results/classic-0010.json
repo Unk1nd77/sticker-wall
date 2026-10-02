@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "yellow smiling face with beer",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 2,
+      "subject": "gold first-place text over face",
+      "category": "classic",
+      "confidence": 0.57
+    },
+    {
+      "code": 3,
+      "subject": "close-up face glancing sideways",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 4,
+      "subject": "man with sideways smirk",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 5,
+      "subject": "green cartoon Pokémon creature",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 6,
+      "subject": "cartoon cow face and hoof",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "blushing anime kiss",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "crying man close-up",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 9,
+      "subject": "man smoking at microphone",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 10,
+      "subject": "three chibi anime characters",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "surprised man with headphones",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 12,
+      "subject": "smiling person with glasses",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 13,
+      "subject": "blushing cartoon man",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 14,
+      "subject": "smiling cat holding beer",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "cartoon face with glasses",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 16,
+      "subject": "white-haired anime catgirl",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "man with smug expression",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "red crewmate character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "duck wearing blue flippers",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 20,
+      "subject": "masked figure in red robe",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 21,
+      "subject": "angry emoji with raised fists",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "pink cartoon creature in blanket",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 23,
+      "subject": "smiling person wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "cartoon blob with open mouth",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 25,
+      "subject": "man wearing headphones indoors",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 26,
+      "subject": "anime-haired face composite",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 28,
+      "subject": "man in orange shirt",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 29,
+      "subject": "close-up raccoon face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 30,
+      "subject": "anime character hugging knees",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "wide-mouthed green frog",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 32,
+      "subject": "anime character with animal ears",
+      "category": "cats",
+      "confidence": 0.7
+    },
+    {
+      "code": 33,
+      "subject": "two yellow cartoon faces",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "man's face inside coffee cup",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 35,
+      "subject": "robed figure raising arms",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 36,
+      "subject": "wide-open cartoon mouth face",
+      "category": "classic",
+      "confidence": 0.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 6354,
+    "input_tokens_details": {
+      "cache_write_tokens": 6351,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1164,
+    "output_tokens_details": {
+      "reasoning_tokens": 357
+    },
+    "total_tokens": 7518
+  },
+  "estimatedCost": 0.0012174,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0260b07005278679016abeef1c7f6887d2b6e5b46a23b8818f",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

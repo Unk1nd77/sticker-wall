@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Cat holding rose",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Tabby cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Wide-eyed cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Close-up smiling cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Orange cat by glass",
+      "category": "cats",
+      "confidence": 0.9
+    },
+    {
+      "code": 7,
+      "subject": "Grumpy fluffy cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Cat with open mouth",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Black-and-white cat outdoors",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 10,
+      "subject": "Woman with cat paw",
+      "category": "cats",
+      "confidence": 0.85
+    },
+    {
+      "code": 11,
+      "subject": "Squinting cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Pixel-art cat character",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Cat sniffing flower",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Curled-up tabby cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 16,
+      "subject": "Cat with fake mustache",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cat looking downward",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "Cat with humanlike face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Cat in tuxedo holding drink",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Small tabby kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Two fluffy kittens",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Pixelated animal close-up",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 24,
+      "subject": "Gray-and-white kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Tabby cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Small dog in headphones",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "Cat wearing glasses",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Blue cartoon cat character",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "Cat in suit holding can",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Kitten in cheese costume",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Cat with tiny body",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Wide-eyed black cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Close-up cat licking",
+      "category": "cats",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6341,
+    "input_tokens_details": {
+      "cache_write_tokens": 6338,
+      "cached_tokens": 0
+    },
+    "output_tokens": 927,
+    "output_tokens_details": {
+      "reasoning_tokens": 142
+    },
+    "total_tokens": 7268
+  },
+  "estimatedCost": 0.0010976,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0535d91f7800044e016abef338901487d294618b935aa1769b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

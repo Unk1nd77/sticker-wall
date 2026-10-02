@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Beret-wearing Pepe smoking",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Pepe raising hand",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Pepe holding firing gun",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Pepe with headphones",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Wrinkled Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe wearing foil hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Thoughtful Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Two cartoon Pepe frogs",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "Bow-wearing cartoon frog",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 10,
+      "subject": "Pepe in pink hood",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pepe clasping hands",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Santa Pepe smiling",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Pepe riding duck",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 14,
+      "subject": "Simple smiling green character",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 15,
+      "subject": "Photorealistic frog face",
+      "category": "pepe",
+      "confidence": 0.72
+    },
+    {
+      "code": 16,
+      "subject": "Two frogs on beach",
+      "category": "pepe",
+      "confidence": 0.92
+    },
+    {
+      "code": 17,
+      "subject": "Pepe holding heart",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Red devil frog face",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 19,
+      "subject": "Santa hat Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Santa Pepe giving thumbs-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pixelated smiling frog",
+      "category": "pepe",
+      "confidence": 0.72
+    },
+    {
+      "code": 22,
+      "subject": "Muscular Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Green hand holding knife",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 24,
+      "subject": "Pepe with glasses and mustache",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Close-up Pepe with glasses",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "Blurry pixelated frog character",
+      "category": "pepe",
+      "confidence": 0.58
+    },
+    {
+      "code": 27,
+      "subject": "Clown Pepe face",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 28,
+      "subject": "Smiling cartoon crocodile",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 29,
+      "subject": "Clown Pepe with rainbow wig",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe giving middle finger",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 31,
+      "subject": "Muscular long-faced frog",
+      "category": "pepe",
+      "confidence": 0.77
+    },
+    {
+      "code": 32,
+      "subject": "Close-up frog eyes",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 33,
+      "subject": "Pepe covering face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Wizard Pepe with wand",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "White-faced character giving thumbs-up",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "Orange Pepe under umbrella",
+      "category": "pepe",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6352,
+    "input_tokens_details": {
+      "cache_write_tokens": 6349,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1015,
+    "output_tokens_details": {
+      "reasoning_tokens": 188
+    },
+    "total_tokens": 7367
+  },
+  "estimatedCost": 0.0011427,
+  "model": "gpt-6-luna",
+  "responseId": "resp_08fafa08e036b9d9016abef7fb920087d282b24cfc1f8d2b95",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

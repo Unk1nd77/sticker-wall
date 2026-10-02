@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary portrait with text overlay; no recognizable meme composition."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Unrelated black-and-white video still."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary webcam portrait holding a glass."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer portrait with laser-eye effect, not a recognized meme template."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of a person holding beer."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Standalone text graphic, not a recognizable meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary portrait with an unusual expression."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam scene."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam frame."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary portrait with a neutral expression."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam image making a shushing gesture."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unrecognized photo reaction, without a clear meme edit."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Strongly distorted humorous photo portrait."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction image."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4372,
+    "input_tokens_details": {
+      "cache_write_tokens": 4369,
+      "cached_tokens": 0
+    },
+    "output_tokens": 974,
+    "output_tokens_details": {
+      "reasoning_tokens": 340
+    },
+    "total_tokens": 5346
+  },
+  "cost": 0.001033425
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry standing gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Kitten raising its paws",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Black and white lounging cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Close-up white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Cartoon pointy-eared animal",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 6,
+      "subject": "Kitten wearing a cowboy hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Blurry close-up animal face",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 8,
+      "subject": "Grumpy gray cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Small cat floating midair",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "Two anime characters",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 11,
+      "subject": "Close-up fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Blurry white cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 13,
+      "subject": "Blurry white cat turning",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "Upside-down cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Wide-eyed cat with finger",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Black shadow with red eyes",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 17,
+      "subject": "Pink cartoon cat face",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "Wolf at a piano",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 19,
+      "subject": "Large crowd of cats",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Kitten raising both paws",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "White kitten sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Smiling orange cat close-up",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Cat in blue outfit",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Wide-eyed cat with antlers",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Black cat loafing",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Cat viewed from behind",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 27,
+      "subject": "Angry gray cat close-up",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Small cartoon striped cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 29,
+      "subject": "Kitten hugging a plush toy",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Green kawaii blob with rainbow",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 31,
+      "subject": "Frowning fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Close-up orange cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Orange cat looking down",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Green blob wearing pink bow",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 35,
+      "subject": "Kitten wearing heart sunglasses",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Fluffy gray kitten",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6342,
+    "input_tokens_details": {
+      "cache_write_tokens": 6339,
+      "cached_tokens": 0
+    },
+    "output_tokens": 974,
+    "output_tokens_details": {
+      "reasoning_tokens": 167
+    },
+    "total_tokens": 7316
+  },
+  "estimatedCost": 0.0011212000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09d3ca51ced7079c016abef3626fb087d2a3212249cda0df31",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

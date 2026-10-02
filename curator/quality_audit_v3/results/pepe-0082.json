@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Santa hat Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Smiling Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Dressed Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe looking at reflection",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Batman Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Cartoon man with mustache",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 7,
+      "subject": "Pepe at laptop",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Three cartoon men by fire",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 9,
+      "subject": "Adult and child Pepe frogs",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Pepe in blue cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Dizzy Pepe with propeller hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Surprised Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Headphones Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Pepe smoking cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Frog watching sunset",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 16,
+      "subject": "Monster Pepe with teeth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Sitting Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Green blob characters",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 19,
+      "subject": "Viking Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Blushing Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pepe watching laptop",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 22,
+      "subject": "Smiling Pepe with teeth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Sweaty Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe wearing party hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Happy Pepe clasping hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Pepe in brown hood",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Cowboy Pepe frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe encased in ice",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Pepe covering face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Pepe holding cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Screaming Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Pepe eating ice cream",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Simple smiling frog",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 34,
+      "subject": "Pixelated green character",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 35,
+      "subject": "Sleepy Pepe with glasses",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Gaming Pepe with headset",
+      "category": "pepe",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6366,
+    "input_tokens_details": {
+      "cache_write_tokens": 6363,
+      "cached_tokens": 0
+    },
+    "output_tokens": 821,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7187
+  },
+  "estimatedCost": 0.0010470999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e559461416112ae016abef89b607087d283ad45376a980f08",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

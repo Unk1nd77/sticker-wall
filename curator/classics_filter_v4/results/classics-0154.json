@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary portrait, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer group webcam shot."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam photo."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous human-face edit on a rabbit body."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Humorous pixelated face composite with costume."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Unedited film or television still."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous human-face edit on a rabbit holding beer."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer image over unrelated trading interface."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Unedited animated scene, no self-contained meme."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Self-contained humorous text meme."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.75,
+      "reason": "Composited reaction faces on a cartoon body."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited movie screenshot."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Recognizable exaggerated reaction-face sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary person holding an object."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Unedited scene without a self-contained meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary webcam photo."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Clear humorous facial distortion edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited television screenshot."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary portrait with flowers."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.83,
+      "reason": "Self-contained humorous text sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4286,
+    "input_tokens_details": {
+      "cache_write_tokens": 4283,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1020,
+    "output_tokens_details": {
+      "reasoning_tokens": 388
+    },
+    "total_tokens": 5306
+  },
+  "cost": 0.001045675
+}

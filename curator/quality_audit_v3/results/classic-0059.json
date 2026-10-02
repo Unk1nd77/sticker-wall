@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Green-haired anime girl",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Bearded wizard in hat",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 3,
+      "subject": "Anime girl raising arms",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 4,
+      "subject": "Exaggerated muscular man",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 5,
+      "subject": "Pixelated frog face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 6,
+      "subject": "Wide-eyed cartoon fish",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Man kissing green dinosaur",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 8,
+      "subject": "Cropped game chat text",
+      "category": "not_meme",
+      "confidence": 0.69
+    },
+    {
+      "code": 9,
+      "subject": "Man in colorful costume",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "Face with glasses and text",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 11,
+      "subject": "Pixelated human face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 12,
+      "subject": "Close-up green frog face",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 13,
+      "subject": "Bearded man in wheelchair",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 14,
+      "subject": "Man wearing sunglasses",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 15,
+      "subject": "Bald man with mustache",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 16,
+      "subject": "Anime girl in red cap",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "Tilted close-up of man",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 18,
+      "subject": "Red text graphic",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 19,
+      "subject": "Green puppet creature",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "Pixel-art text and character",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 21,
+      "subject": "Distorted open-mouth face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 22,
+      "subject": "Horned many-eyed animal",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 23,
+      "subject": "Purple pixel game character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Clown in blue wig",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 25,
+      "subject": "Orange crewmate ghost",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Distorted open-mouth face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 27,
+      "subject": "Yellow unimpressed emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Laughing face collage",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Woman with SUS text",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "Cute white cartoon bear",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "Warped young man's face",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 32,
+      "subject": "Man waving indoors",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 33,
+      "subject": "Red horned crewmate",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Man pointing at game poster",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 35,
+      "subject": "Woman with surprised expression",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 36,
+      "subject": "Brown wide-eyed frog face",
+      "category": "pepe",
+      "confidence": 0.82
+    }
+  ],
+  "usage": {
+    "input_tokens": 6027,
+    "input_tokens_details": {
+      "cache_write_tokens": 6024,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1257,
+    "output_tokens_details": {
+      "reasoning_tokens": 461
+    },
+    "total_tokens": 7284
+  },
+  "estimatedCost": 0.0012312,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f8a284ff82d8eb8016abeefc36b1887d28cb8116aa6602d58",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

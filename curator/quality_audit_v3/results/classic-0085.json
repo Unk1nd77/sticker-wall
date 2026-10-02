@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "purple blob surprised face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 2,
+      "subject": "red crewmate character",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 3,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 4,
+      "subject": "laughing mustached man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 5,
+      "subject": "shadowy silhouetted figure",
+      "category": "uncertain",
+      "confidence": 0.46
+    },
+    {
+      "code": 6,
+      "subject": "long-necked green lizard",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 7,
+      "subject": "pixelated jumping game character",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 8,
+      "subject": "green mushroom-like trees with text",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 9,
+      "subject": "open-mouthed sea creature",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 10,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 11,
+      "subject": "wide-eyed anime face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "small fluffy kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "woman with novelty face filter",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "headphone-wearing streamer with caption",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 15,
+      "subject": "clinking beer mugs",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 16,
+      "subject": "headphone-wearing man staring",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 17,
+      "subject": "shark sitting by a window",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "anime girl with fangs",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 19,
+      "subject": "anime character showing paw gloves",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "face on a rotating meat skewer",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 21,
+      "subject": "two anime characters kissing",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 22,
+      "subject": "smiling anime face",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "small pink-haired cartoon character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 24,
+      "subject": "green one-eyed figure playing instrument",
+      "category": "uncertain",
+      "confidence": 0.57
+    },
+    {
+      "code": 25,
+      "subject": "cartoon man eating a snack",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 26,
+      "subject": "wide-eyed yellow cartoon face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "laughing bearded man",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "basketball player raising hand",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 29,
+      "subject": "two anime characters facing each other",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 30,
+      "subject": "anime face beside small rabbit",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 31,
+      "subject": "composite human-faced game character",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 32,
+      "subject": "man seated in unusual chair",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 33,
+      "subject": "fang-toothed anime reaction face",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 34,
+      "subject": "pixelated cartoon character",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 35,
+      "subject": "woman looking down with open mouth",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "pink round cartoon character surprised",
+      "category": "classic",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6468,
+    "input_tokens_details": {
+      "cache_write_tokens": 6465,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1211,
+    "output_tokens_details": {
+      "reasoning_tokens": 391
+    },
+    "total_tokens": 7679
+  },
+  "estimatedCost": 0.0012523000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_00b4ccc64417a719016abef00f03ec87d29fe0308ced274e15",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

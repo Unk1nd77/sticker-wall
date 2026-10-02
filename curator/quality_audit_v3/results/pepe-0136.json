@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Green frog with droopy eyes",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Wide-eyed green frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Green frog with pink bow",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Red horned frog character",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "Red horned frog face",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 6,
+      "subject": "Green frog in explorer hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Green frog in dark hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pixelated frog with headphones",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "Green frog with antlers",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Green blob with cute face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 11,
+      "subject": "Green frog with wide eyes",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 12,
+      "subject": "Green frog in striped cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Green frog with bulging eyes",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 14,
+      "subject": "Frog in sombrero",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Bandaged frog grinning",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Green frog with orange hair",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Blurry pink face",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 18,
+      "subject": "Dancing frog with net",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "Frog in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Frog riding white bird",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 21,
+      "subject": "Frog holding knife",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Frog with food and drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Frog wearing block helmet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Crying green frog",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Frog in dark armor",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Red frog in police hat",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 27,
+      "subject": "Seated green frog character",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "Dog with frog rider",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 29,
+      "subject": "Wide-eyed green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Blushing frog with open mouth",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Frog in blue outfit",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Screaming green frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Green frog with long muzzle",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 34,
+      "subject": "Frog in Santa outfit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Green face with split outline",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 36,
+      "subject": "Frog holding glowing object",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6328,
+    "input_tokens_details": {
+      "cache_write_tokens": 6325,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1080,
+    "output_tokens_details": {
+      "reasoning_tokens": 239
+    },
+    "total_tokens": 7408
+  },
+  "estimatedCost": 0.0011728,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0687c7952a2993c1016abef933d3d487d2b40958fdda3f2c0d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "blurred open-mouthed face",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 2,
+      "subject": "close-up monkey face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 3,
+      "subject": "smirking human face",
+      "category": "wojak",
+      "confidence": 0.56
+    },
+    {
+      "code": 4,
+      "subject": "grinning anime man",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 5,
+      "subject": "man laughing outdoors",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 6,
+      "subject": "crying cat cartoon",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "cartoon penguin greeting",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 8,
+      "subject": "Among Us crewmate",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 9,
+      "subject": "puppy with Spanish text",
+      "category": "doge",
+      "confidence": 0.91
+    },
+    {
+      "code": 10,
+      "subject": "crying round cartoon character",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 11,
+      "subject": "three people with caption",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "two people arguing",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 13,
+      "subject": "Among Us crewmates",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "white creature with open mouth",
+      "category": "uncertain",
+      "confidence": 0.53
+    },
+    {
+      "code": 15,
+      "subject": "laughing anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "green cartoon frog",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 17,
+      "subject": "man eating watermelon",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 18,
+      "subject": "man raising glass",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 19,
+      "subject": "flattened cartoon face",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 20,
+      "subject": "spiral optical illusion",
+      "category": "not_meme",
+      "confidence": 0.67
+    },
+    {
+      "code": 21,
+      "subject": "man beside money stacks",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 22,
+      "subject": "man with green forehead icon",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 23,
+      "subject": "crying SpongeBob face",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 24,
+      "subject": "smiling muscular man in hat",
+      "category": "wojak",
+      "confidence": 0.84
+    },
+    {
+      "code": 25,
+      "subject": "green cartoon alien flexing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 26,
+      "subject": "man wearing headphones",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 27,
+      "subject": "anime catgirl showing foot",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 28,
+      "subject": "person eating from spoon",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 29,
+      "subject": "brown horse near railing",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 30,
+      "subject": "man yelling into headset",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 31,
+      "subject": "smiling elderly man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 32,
+      "subject": "man wearing Santa hat",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 33,
+      "subject": "cartoon woolly mammoth",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 34,
+      "subject": "angry red circular icon",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 35,
+      "subject": "masked character with sign",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 36,
+      "subject": "hands forming heart shape",
+      "category": "classic",
+      "confidence": 0.74
+    }
+  ],
+  "usage": {
+    "input_tokens": 6051,
+    "input_tokens_details": {
+      "cache_write_tokens": 6048,
+      "cached_tokens": 0
+    },
+    "output_tokens": 792,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6843
+  },
+  "estimatedCost": 0.0010011,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a06bb06a2b78739016abeef64571c87d29a1972f7d4e7e93d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

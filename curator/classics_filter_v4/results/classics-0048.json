@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorous tiny-body composite of a recognizable character."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Face-stretching caterpillar edit creates a clear visual joke."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame, not a reference meme."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable exaggerated cartoon reaction character."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer in a room; no self-contained meme edit."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of a person gesturing."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie without a clear meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Captioned reaction image with a humorous composite."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Blurry office webcam shot, not a meme template."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer-specific portrait, not a broad meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unclear channel-specific portrait edit, not a recognizable meme."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary photo of two people."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Recognizable old-man-at-computer meme scene."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Distorted webcam shot without a recognizable meme edit."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Unclear scene with no self-contained meme joke."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Comedic human-face cockroach composite."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Humorous pink-haired character composite."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Suggestive scene without a clear meme-template joke."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Exaggerated distorted grin creates a clear humorous reaction."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4213,
+    "input_tokens_details": {
+      "cache_write_tokens": 4210,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1146,
+    "output_tokens_details": {
+      "reasoning_tokens": 466
+    },
+    "total_tokens": 5359
+  },
+  "cost": 0.00109955
+}

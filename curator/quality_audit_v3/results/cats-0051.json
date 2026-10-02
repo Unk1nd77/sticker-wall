@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry cat on furniture",
+      "category": "cats",
+      "confidence": 0.9
+    },
+    {
+      "code": 2,
+      "subject": "Pixelated cat with raised hands",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 3,
+      "subject": "Blushing anime girl",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "Cat with blonde anime hair",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 5,
+      "subject": "Cat at slot machine",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Cat with lightning effect",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Tabby cat lying down",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "Cat holding cigarette",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "White kitten being touched",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 10,
+      "subject": "Upside-down cat face",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Cat in rabbit costume",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 12,
+      "subject": "Cat wearing cowboy hat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 13,
+      "subject": "Sleeping kitten",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 14,
+      "subject": "Angry cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Cartoon cat at table",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Blurry cat paw",
+      "category": "cats",
+      "confidence": 0.68
+    },
+    {
+      "code": 17,
+      "subject": "Cat with curly wig",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 18,
+      "subject": "Blurry cat face",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 19,
+      "subject": "Blurry cat looking up",
+      "category": "cats",
+      "confidence": 0.77
+    },
+    {
+      "code": 20,
+      "subject": "Dog sitting in car",
+      "category": "doge",
+      "confidence": 0.66
+    },
+    {
+      "code": 21,
+      "subject": "Extreme close-up animal muzzle",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 22,
+      "subject": "Cat in wizard hat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Wide-eyed black cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "Cat with outstretched hands",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "Cat walking indoors",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 26,
+      "subject": "Smirking tabby cat",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "Green-tinted kitten",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "Round cartoon cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Cat peeking through circle",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 31,
+      "subject": "Hello Kitty character",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Cat wearing sunglasses",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 33,
+      "subject": "Cat looking out window",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "Tabby cat peeking up",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 35,
+      "subject": "Cat with rainbow question",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "Small kitten in shadows",
+      "category": "cats",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6112,
+    "input_tokens_details": {
+      "cache_write_tokens": 6109,
+      "cached_tokens": 0
+    },
+    "output_tokens": 782,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6894
+  },
+  "estimatedCost": 0.0010022,
+  "model": "gpt-6-luna",
+  "responseId": "resp_04c195bdde849e76016abef2f95a7487d2929f287affd478f1",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

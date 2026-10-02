@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary person cutout without a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unusual webcam portrait, but no clear meme edit or template."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary person making a face; no recognizable meme context."
+    },
+    {
+      "code": 4,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Recognizable public figure reaction, but meme-template status is unclear."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam portrait with no clear meme context."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Serious real-person portrait without a recognizable meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorous Santa edit of a recognizable reaction image."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "People interacting without a clearly recognizable meme composition."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Recognizable humorous reaction still with caption."
+    },
+    {
+      "code": 13,
+      "verdict": "REVIEW",
+      "confidence": 0.55,
+      "reason": "Highly stylized face may be a niche meme character."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary esports-player reaction photo."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Webcam portrait without a recognizable meme template."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary person shrugging in a low-resolution room shot."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.79,
+      "reason": "Drawn character with a clear smug reaction expression."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam portrait, not a recognizable meme."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.74,
+      "reason": "Caption presents a self-contained humorous statement."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "REVIEW",
+      "confidence": 0.6,
+      "reason": "Potentially familiar emotional reaction image, but uncertain."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Clear variant of the verified laughing-man meme reference."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4501,
+    "input_tokens_details": {
+      "cache_write_tokens": 4498,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1200,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 5701
+  },
+  "cost": 0.00116255
+}

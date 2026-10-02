@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "open-mouthed small dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "brown dog in field",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "puppy in suit",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "fluffy dog being petted",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "cartoon dog with open mouth",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 6,
+      "subject": "dark-faced round animal",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 7,
+      "subject": "close-up golden dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "blurry pale animal face",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 9,
+      "subject": "dog with sushi",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "dog wearing watermelon hat",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "dog with glowing eyes",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "close-up dog muzzle",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 14,
+      "subject": "Shiba Inu with hammer",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "distorted round animal",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 16,
+      "subject": "Shiba Inu with mask",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "pixelated white cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 18,
+      "subject": "cartoon sitting animal",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 19,
+      "subject": "smiling Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "small fluffy dog with pacifier",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "close-up Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Shiba Inu with laser eyes",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Shiba Inu with text",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 24,
+      "subject": "dog in red robot costume",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Shiba Inu with caption",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "cartoon white dog face",
+      "category": "doge",
+      "confidence": 0.84
+    },
+    {
+      "code": 27,
+      "subject": "small dog in fast-food costume",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "dog under game controller",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "cartoon dog with tongue out",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "Shiba Inu in hood",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "happy brown dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "flattened black dog face",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "pixelated standing Shiba Inu",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "cartoon dog face",
+      "category": "doge",
+      "confidence": 0.89
+    },
+    {
+      "code": 35,
+      "subject": "dog with blushing eyes",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "person in monkey mask",
+      "category": "classic",
+      "confidence": 0.74
+    }
+  ],
+  "usage": {
+    "input_tokens": 6539,
+    "input_tokens_details": {
+      "cache_write_tokens": 6536,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1208,
+    "output_tokens_details": {
+      "reasoning_tokens": 375
+    },
+    "total_tokens": 7747
+  },
+  "estimatedCost": 0.0012579000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_063d2d94e4430735016abef257a6c087d28228f79951c6c7ab",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

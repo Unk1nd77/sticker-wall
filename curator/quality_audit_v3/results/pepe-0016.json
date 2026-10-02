@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "sleepy green frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "gray wide-eyed frog face",
+      "category": "pepe",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "frog in sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "frog peeking from blanket",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "turquoise grinning cartoon creature",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 6,
+      "subject": "frog in suit with cigar",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "rainbow-colored frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "frog wearing dark hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "frog in sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "smiling green frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "grinning wrinkled frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "frog beside a container",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "frog in red military cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "buck-toothed cartoon rodent",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "two frogs shaking hands",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "frog aiming a rifle",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "frog wearing sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "frog making an okay gesture",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "row of frog faces",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "frog under pink slime",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "frog seated with laptop",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "frog holding a drink",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "frog sitting with hands clasped",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "frog with a sly expression",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "frog wearing Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "green cartoon creature with flower",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 27,
+      "subject": "frog holding a sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 28,
+      "subject": "frog using a keyboard",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "pixelated frog face",
+      "category": "pepe",
+      "confidence": 0.83
+    },
+    {
+      "code": 30,
+      "subject": "distorted frog face",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 31,
+      "subject": "frog with a weary expression",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "frog licking a lollipop",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "simple green cartoon character",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 34,
+      "subject": "flattened frog face",
+      "category": "pepe",
+      "confidence": 0.88
+    },
+    {
+      "code": 35,
+      "subject": "wide-mouthed frog face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "frog holding a piece of food",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6269,
+    "input_tokens_details": {
+      "cache_write_tokens": 6266,
+      "cached_tokens": 0
+    },
+    "output_tokens": 992,
+    "output_tokens_details": {
+      "reasoning_tokens": 163
+    },
+    "total_tokens": 7261
+  },
+  "estimatedCost": 0.0011229,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0147190bebe63758016abef7d28d8887d2940a9a651298cde4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

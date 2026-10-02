@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Man raising a glass",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 2,
+      "subject": "Boy wearing headphones",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 3,
+      "subject": "Distorted smiling man",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 4,
+      "subject": "Man making shocked face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 5,
+      "subject": "Two expressive emoji faces",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Shocked elderly woman",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 7,
+      "subject": "Man in stone well badge",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 8,
+      "subject": "Green cartoon creature",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 9,
+      "subject": "Man making a face",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 10,
+      "subject": "Red-tinted anime girl",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 11,
+      "subject": "Gray skeletal humanoid",
+      "category": "wojak",
+      "confidence": 0.61
+    },
+    {
+      "code": 12,
+      "subject": "Close-up small animal face",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 13,
+      "subject": "Anime characters kissing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "Low-resolution man",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 15,
+      "subject": "Laughing man wearing headphones",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 16,
+      "subject": "Empty streamer room",
+      "category": "not_meme",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Cartoon man on bench",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 18,
+      "subject": "Man shouting with headphones",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 19,
+      "subject": "Cartoon squirrel in a ring",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 20,
+      "subject": "Close-up surprised man",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 21,
+      "subject": "Boy with rude hand gesture",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 22,
+      "subject": "Angry pointing emoji",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Bald man raising a mug",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 24,
+      "subject": "Green cartoon frog with hotdog",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 25,
+      "subject": "Hands making rude gestures",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 26,
+      "subject": "Man with pillow over face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 27,
+      "subject": "Smiling gamer at computer",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 28,
+      "subject": "Distorted man sticking tongue out",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "Two muscular men embracing",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 30,
+      "subject": "Man wearing headphones",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 31,
+      "subject": "Man gripping his shirt",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 32,
+      "subject": "Two expressive anime characters",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 33,
+      "subject": "Woman making a skeptical face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 34,
+      "subject": "Bearded man wearing headphones",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 35,
+      "subject": "Distorted woman making a face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 36,
+      "subject": "Man with headphones shouting",
+      "category": "classic",
+      "confidence": 0.79
+    }
+  ],
+  "usage": {
+    "input_tokens": 5667,
+    "input_tokens_details": {
+      "cache_write_tokens": 5664,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1038,
+    "output_tokens_details": {
+      "reasoning_tokens": 246
+    },
+    "total_tokens": 6705
+  },
+  "estimatedCost": 0.0010857,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0111676214d80082016abef060f8a087d2b295621748ceb9c3",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

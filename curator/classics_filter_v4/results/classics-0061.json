@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Recognizable Adventure Time character in an expressive reaction pose."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Exaggerated anime reaction sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous, exaggerated anime laughing edit."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Expressive cartoon reaction character."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive drawn character sticker."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary webcam image of a laughing person."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Distorted local webcam shot, not a recognizable meme template."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary photo without a clear meme joke."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable humorous laughing reaction image."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.85,
+      "reason": "Clear humorous distortion of a human face."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime-style reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary grayscale portrait without a meme edit."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Distorted local webcam shot."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary photo without a clear meme joke."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary celebrity-style photo, not a meme composition."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam portrait."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous Kappa-themed face-in-cup composite."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Isolated ordinary portrait without a self-contained joke."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Stylized version of the verified laughing-man meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Unclear ordinary photo, with no obvious meme edit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4228,
+    "input_tokens_details": {
+      "cache_write_tokens": 4225,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1174,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 5402
+  },
+  "cost": 0.001115425
+}

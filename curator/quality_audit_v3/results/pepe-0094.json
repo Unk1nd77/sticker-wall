@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "green creature with two faces",
+      "category": "uncertain",
+      "confidence": 0.39
+    },
+    {
+      "code": 2,
+      "subject": "wide-eyed frog face",
+      "category": "pepe",
+      "confidence": 0.86
+    },
+    {
+      "code": 3,
+      "subject": "Pepe with text",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 4,
+      "subject": "witch-hat Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pepe in black cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe beside pink animal",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 7,
+      "subject": "long green cartoon creature",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 8,
+      "subject": "blue creature with open mouth",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 9,
+      "subject": "Pepe with raised hand",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "crying Pepe at night",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "sad wide-eyed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "shocked Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "cartoon frog with open mouth",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 14,
+      "subject": "Pepe in pink outfit",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Pepe in cat costume",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 16,
+      "subject": "spotted frog with open mouth",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 17,
+      "subject": "Pepe in pale cap",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 18,
+      "subject": "Pepe with large text",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "two blushing Pepe faces",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 20,
+      "subject": "Pepe in tall purple hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "grinning Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "blue cartoon face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 23,
+      "subject": "green face with buck teeth",
+      "category": "classic",
+      "confidence": 0.58
+    },
+    {
+      "code": 24,
+      "subject": "frog with hat and pumpkin",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 25,
+      "subject": "wide-mouthed Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "close-up green frog face",
+      "category": "pepe",
+      "confidence": 0.76
+    },
+    {
+      "code": 27,
+      "subject": "Pepe in sunglasses and shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "two cartoon figures on couch",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 29,
+      "subject": "Pepe characters in costumes",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "green reptile in white coat",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 31,
+      "subject": "wide-eyed Pepe in blue shirt",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "horned fantasy Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 33,
+      "subject": "cartoon frog in work clothes",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 34,
+      "subject": "green creature holding a heart",
+      "category": "uncertain",
+      "confidence": 0.43
+    },
+    {
+      "code": 35,
+      "subject": "angry cartoon person",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 36,
+      "subject": "Pepe in a tuxedo",
+      "category": "pepe",
+      "confidence": 0.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6368,
+    "input_tokens_details": {
+      "cache_write_tokens": 6365,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1268,
+    "output_tokens_details": {
+      "reasoning_tokens": 435
+    },
+    "total_tokens": 7636
+  },
+  "estimatedCost": 0.0012708,
+  "model": "gpt-6-luna",
+  "responseId": "resp_09126c62285a64a3016abef8b7c3ac87d286862fb8d2963ffd",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

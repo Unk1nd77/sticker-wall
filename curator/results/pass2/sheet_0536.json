@@ -1,0 +1,336 @@
+{
+  "sheet_id": "sheet_0536",
+  "family": "pepe",
+  "expected_category": "pepe",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2279,
+    "output_tokens_details": {
+      "reasoning_tokens": 1295
+    },
+    "total_tokens": 4354
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01F6REQS20000B4N55W5NT858G",
+      "name": "PEPW",
+      "family": "pepe",
+      "collectionId": "pepe-2",
+      "collectionName": "Pepe & Peepo · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01F6REQS20000B4N55W5NT858G/4x_static.webp",
+      "representative": "cache/representatives/7tv_01F6REQS20000B4N55W5NT858G.png",
+      "description": "Green grinning frog face",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "pepe",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01GRGNR8X00009FP5N7E0RXPJQ",
+      "name": "lebronStare",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GRGNR8X00009FP5N7E0RXPJQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GRGNR8X00009FP5N7E0RXPJQ.png",
+      "description": "Crouched basketball player reaction photo",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "real-person image"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01FZGJGR0G0009C4FBPM94JT8B",
+      "name": "EeveeJam",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FZGJGR0G0009C4FBPM94JT8B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FZGJGR0G0009C4FBPM94JT8B.png",
+      "description": "Sitting Eevee character illustration",
+      "visual_family": "unrelated cartoon character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.87,
+      "flags": [
+        "Pokémon character"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KAYHW0Y2A2VNQ959SXDY1J6M",
+      "name": "Faa",
+      "family": "pepe",
+      "collectionId": "pepe-2",
+      "collectionName": "Pepe & Peepo · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KAYHW0Y2A2VNQ959SXDY1J6M/4x.webp",
+      "representative": "cache/representatives/7tv_01KAYHW0Y2A2VNQ959SXDY1J6M.png",
+      "description": "Distorted smiling face with jewelry",
+      "visual_family": "other meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "heavily distorted face"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01FEP5B2900009X8Z0K4YERED3",
+      "name": "peepoLurk",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FEP5B2900009X8Z0K4YERED3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FEP5B2900009X8Z0K4YERED3.png",
+      "description": "Four-pane window image",
+      "visual_family": "unrelated object image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.94,
+      "flags": []
+    },
+    {
+      "code": "06",
+      "id": "7tv:01FH0SZ6AR000DR9KT6H0R2KWR",
+      "name": "monkaStare",
+      "family": "pepe",
+      "collectionId": "pepe-5",
+      "collectionName": "Pepe & Peepo · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FH0SZ6AR000DR9KT6H0R2KWR/4x.webp",
+      "representative": "cache/representatives/7tv_01FH0SZ6AR000DR9KT6H0R2KWR.png",
+      "description": "Wide-eyed cartoon bird face",
+      "visual_family": "unrelated cartoon character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme context"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JQSGJ2YPHRAPAJ66SBV4Z604",
+      "name": "repo",
+      "family": "pepe",
+      "collectionId": "pepe-4",
+      "collectionName": "Pepe & Peepo · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JQSGJ2YPHRAPAJ66SBV4Z604/4x.webp",
+      "representative": "cache/representatives/7tv_01JQSGJ2YPHRAPAJ66SBV4Z604.png",
+      "description": "Green blob with googly eyes",
+      "visual_family": "other meme emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "generic character"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FY558HC800077WTWSFD40ARP",
+      "name": "peepoValo",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FY558HC800077WTWSFD40ARP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FY558HC800077WTWSFD40ARP.png",
+      "description": "Red LIVE label graphic",
+      "visual_family": "unrelated graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "text graphic"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GAERN9VG0000CRDV4990A8GE",
+      "name": "NOTED",
+      "family": "pepe",
+      "collectionId": "pepe-4",
+      "collectionName": "Pepe & Peepo · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01GAERN9VG0000CRDV4990A8GE/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GAERN9VG0000CRDV4990A8GE.png",
+      "description": "Man seated with hands clasped",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "real-person image"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01KKCYQX37NFFECH0J53A6DZ6T",
+      "name": "FEELSTHEAURA",
+      "family": "pepe",
+      "collectionId": "pepe-4",
+      "collectionName": "Pepe & Peepo · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KKCYQX37NFFECH0J53A6DZ6T/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KKCYQX37NFFECH0J53A6DZ6T.png",
+      "description": "Streamers captioned feels the aura",
+      "visual_family": "classic internet meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "captioned reaction image"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01FSFZFNQ800038GDBZ91HSBFR",
+      "name": "Spoopy",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FSFZFNQ800038GDBZ91HSBFR/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FSFZFNQ800038GDBZ91HSBFR.png",
+      "description": "White outlined frog raising hands",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "pepe",
+      "decision": "KEEP",
+      "confidence": 0.91,
+      "flags": [
+        "monochrome stylization"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FJDEKD90000BDMGTVBZVX8AX",
+      "name": "synthPepe",
+      "family": "pepe",
+      "collectionId": "pepe-4",
+      "collectionName": "Pepe & Peepo · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FJDEKD90000BDMGTVBZVX8AX/4x.webp",
+      "representative": "cache/representatives/7tv_01FJDEKD90000BDMGTVBZVX8AX.png",
+      "description": "Purple character wearing colorful sunglasses",
+      "visual_family": "other meme emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "generic character"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01FECWWTPR0008T9GE8AFHGP8P",
+      "name": "GizmoWhaaat",
+      "family": "pepe",
+      "collectionId": "pepe-4",
+      "collectionName": "Pepe & Peepo · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FECWWTPR0008T9GE8AFHGP8P/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FECWWTPR0008T9GE8AFHGP8P.png",
+      "description": "Large-eared creature reaction image",
+      "visual_family": "classic character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "Gizmo-like character"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FNZ60M28000FZADBM40VRVN4",
+      "name": "MONKAOMEGACRAZY",
+      "family": "pepe",
+      "collectionId": "pepe-5",
+      "collectionName": "Pepe & Peepo · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FNZ60M28000FZADBM40VRVN4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FNZ60M28000FZADBM40VRVN4.png",
+      "description": "Two people laughing on video call",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "real-person image"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01HFAEETTG000FJQ1V068X2465",
+      "name": "FeelsDarktide",
+      "family": "pepe",
+      "collectionId": "pepe-3",
+      "collectionName": "Pepe & Peepo · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HFAEETTG000FJQ1V068X2465/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HFAEETTG000FJQ1V068X2465.png",
+      "description": "Green-tinted helmeted face edit",
+      "visual_family": "other meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "photo edit"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FG9SEE4G00064MEQW00DMK3N",
+      "name": "FeelsWoahMan",
+      "family": "pepe",
+      "collectionId": "pepe-5",
+      "collectionName": "Pepe & Peepo · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01FG9SEE4G00064MEQW00DMK3N/4x.webp",
+      "representative": "cache/representatives/7tv_01FG9SEE4G00064MEQW00DMK3N.png",
+      "description": "Surprised Crash Bandicoot close-up",
+      "visual_family": "classic character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "video game character"
+      ]
+    }
+  ]
+}

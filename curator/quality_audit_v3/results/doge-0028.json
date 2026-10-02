@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Close-up dog face",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 2,
+      "subject": "Shiba Inu reaction face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Pixelated furry animal",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 4,
+      "subject": "Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Puppy close-up",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Surprised dog in bread",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Dog with caption",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Smiling pig face",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 9,
+      "subject": "Happy small dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "Blurry Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Yellow cartoon creature",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 12,
+      "subject": "Puppy face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Angry Shiba face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Dog close-up",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 15,
+      "subject": "Dog above water",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Sad dog face",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "Shiba Inu face",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Blurry yellow face",
+      "category": "uncertain",
+      "confidence": 0.22
+    },
+    {
+      "code": 19,
+      "subject": "Fluffy dog close-up",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Dog shaped like seven",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 21,
+      "subject": "Dog in dark costume",
+      "category": "doge",
+      "confidence": 0.93
+    },
+    {
+      "code": 22,
+      "subject": "Dachshund playing keyboard",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Cat beside balloon",
+      "category": "cats",
+      "confidence": 0.77
+    },
+    {
+      "code": 24,
+      "subject": "Yawning black dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Dog eating watermelon",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Shiba wearing boots",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Smiling furry animal",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "Shiba holding paw up",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Cartoon dog reaction",
+      "category": "doge",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "Dog in anime costume",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Person with dog image",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 32,
+      "subject": "Dog close-up outdoors",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Dog on flying carpet",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Extreme close-up dog",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Shiba Inu reaction",
+      "category": "doge",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Person eating at table",
+      "category": "classic",
+      "confidence": 0.72
+    }
+  ],
+  "usage": {
+    "input_tokens": 6481,
+    "input_tokens_details": {
+      "cache_write_tokens": 6478,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1164,
+    "output_tokens_details": {
+      "reasoning_tokens": 358
+    },
+    "total_tokens": 7645
+  },
+  "estimatedCost": 0.0012300999999999998,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e669e437bad20bb016abef235975087d28e62ddc437507bf9",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

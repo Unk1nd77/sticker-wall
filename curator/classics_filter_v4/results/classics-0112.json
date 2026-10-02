@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified El Risitas laughing-face meme."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Recognizable El Risitas reaction image."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary portrait, not a recognizable meme template."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Humorously distorted face makes this a meme edit."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Shark image with humorous greeting text."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Unedited video-game scene without a self-contained meme."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Blurry ordinary person, with no clear meme edit."
+    },
+    {
+      "code": 9,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Unclear stylized figure; meme context is ambiguous."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Cutout of people, without a clearly recognizable meme composition."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Humorous sticker text reads “I'm stupid.”"
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary portrait of a bearded man."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.74,
+      "reason": "Recognizable Patrick Bateman meme character reaction."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Patrick Bateman reaction image, commonly used as a meme."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Recognizable Patrick Bateman reaction image."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Humorous composite of a face on a potato-like figure."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Exaggerated laughing anime reaction sticker."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified El Risitas laughing-face meme."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Stylized anime reaction sticker."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Ordinary person making a gesture; no clear meme template."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Unedited film scene without a self-contained meme."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4199,
+    "input_tokens_details": {
+      "cache_write_tokens": 4196,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1153,
+    "output_tokens_details": {
+      "reasoning_tokens": 476
+    },
+    "total_tokens": 5352
+  },
+  "cost": 0.0011013
+}

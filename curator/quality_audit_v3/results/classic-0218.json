@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "cartoon character in helmet",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 2,
+      "subject": "side-eye smiling face",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 3,
+      "subject": "animated orange character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 4,
+      "subject": "stern mustached man",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 5,
+      "subject": "blue-haired anime girl",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 6,
+      "subject": "man in sci-fi vehicle",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 7,
+      "subject": "black and white man's face",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 8,
+      "subject": "colorful mushroom-headed character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 9,
+      "subject": "relaxed cartoon starfish",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "cat in blue costume",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "yellow face inside car",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 12,
+      "subject": "blue chart app icon",
+      "category": "not_meme",
+      "confidence": 0.87
+    },
+    {
+      "code": 13,
+      "subject": "distorted smiling man's face",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 14,
+      "subject": "man in yellow hoodie",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 15,
+      "subject": "skull with still water text",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 16,
+      "subject": "smiling man in sunglasses",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 17,
+      "subject": "sleepy anime girl smoking",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "yawning fox",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "excited purple-haired face",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 20,
+      "subject": "suited bearded man",
+      "category": "wojak",
+      "confidence": 0.77
+    },
+    {
+      "code": 21,
+      "subject": "pixelated black face",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 22,
+      "subject": "smiling cartoon frog",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "muscular masked character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 24,
+      "subject": "cartoon man with glasses",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 25,
+      "subject": "video game man's face",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 26,
+      "subject": "two men in a scene",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 27,
+      "subject": "green cartoon dog",
+      "category": "doge",
+      "confidence": 0.76
+    },
+    {
+      "code": 28,
+      "subject": "pink text with tilde",
+      "category": "classic",
+      "confidence": 0.71
+    },
+    {
+      "code": 29,
+      "subject": "baby cartoon girl with pacifier",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 30,
+      "subject": "man screaming outdoors",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 31,
+      "subject": "distorted grinning face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 32,
+      "subject": "two men kissing",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 33,
+      "subject": "white-haired anime man",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 34,
+      "subject": "cartoon face split apart",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 35,
+      "subject": "wide-eyed cartoon face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 36,
+      "subject": "green monster face",
+      "category": "classic",
+      "confidence": 0.8
+    }
+  ],
+  "usage": {
+    "input_tokens": 6011,
+    "input_tokens_details": {
+      "cache_write_tokens": 6008,
+      "cached_tokens": 0
+    },
+    "output_tokens": 789,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6800
+  },
+  "estimatedCost": 0.0009956000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0daa191be20c29ec016abef1a70aa087d2ad079c7adc538d62",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

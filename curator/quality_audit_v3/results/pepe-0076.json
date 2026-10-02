@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe sitting by fire",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Frosty-faced Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Crying Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pumpkin-costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Vampire Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Pepe holding tissue",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Panda-costumed Pepe",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 8,
+      "subject": "Pepe riding horse",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Green blob with blush",
+      "category": "uncertain",
+      "confidence": 0.58
+    },
+    {
+      "code": 10,
+      "subject": "Running Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Pixelated Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Red horned frog face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 13,
+      "subject": "Pixelated Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Mustached Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe peeking over ledge",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Green frog with magnifier",
+      "category": "pepe",
+      "confidence": 0.78
+    },
+    {
+      "code": 18,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Racing driver Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Vampire Pepe in tuxedo",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Armed shouting Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Rainbow-colored Pepe face",
+      "category": "pepe",
+      "confidence": 0.9
+    },
+    {
+      "code": 23,
+      "subject": "Red horned frog face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 24,
+      "subject": "Bow-wearing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Cat, fire, and frog figures",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 26,
+      "subject": "Pepe holding road sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Pepe emerging from object",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 28,
+      "subject": "Pepe glancing sideways",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Grinning Pepe pointing",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Pepe holding subscribe sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Pepe with fists raised",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Pepe beneath green slime",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Blushing laughing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Pepe holding giant shrimp",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pepe hugging teddy bear",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6382,
+    "input_tokens_details": {
+      "cache_write_tokens": 6379,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1022,
+    "output_tokens_details": {
+      "reasoning_tokens": 193
+    },
+    "total_tokens": 7404
+  },
+  "estimatedCost": 0.0011492,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0f6d93dec35e932c016abef889fb3c87d29949a607f171a45b",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Blurry action image without a recognizable meme template or clear joke."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Generic chart graphic without a clear meme or joke."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer portrait with a mustache overlay, not a recognizable meme."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Playful boob-themed text graphic makes a self-contained visual joke."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Boob-themed wordplay forms a compact humorous sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam thumbs-up."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary candid photo without a clear meme edit."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer conversation frame, not a meme."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Distorted webcam face without a recognizable meme template."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable cartoon character in a humorous reaction pose."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Unedited animation frame without a self-contained meme."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam frame with generic caption."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Humorous face composite on an Among Us character."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Ordinary photo of a man gesturing, without clear meme context."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Expressive real-person close-up without recognizable meme context."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam screenshot."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary smiling-person photo without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REVIEW",
+      "confidence": 0.54,
+      "reason": "Surprised cutout may be a reaction meme, but identity is unclear."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam pose, not a recognizable meme."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Unedited game character screenshot without a self-contained joke."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Absurd drawn composite creates a clear humorous visual joke."
+    }
+  ],
+  "usage": {
+    "input_tokens": 3927,
+    "input_tokens_details": {
+      "cache_write_tokens": 3924,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1210,
+    "output_tokens_details": {
+      "reasoning_tokens": 507
+    },
+    "total_tokens": 5137
+  },
+  "cost": 0.0010957999999999999
+}

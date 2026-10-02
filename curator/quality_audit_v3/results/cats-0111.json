@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Cream cartoon dog",
+      "category": "doge",
+      "confidence": 0.95
+    },
+    {
+      "code": 2,
+      "subject": "Wide-eyed gray cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Blurred cat behind bars",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 5,
+      "subject": "Close-up brown cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 6,
+      "subject": "Cat under knitted blanket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Smiling tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Angry-looking kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Open-mouthed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Glitchy cat at keyboard",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pouting white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "White cat sticking tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "Kitten eating treat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Orange cat in container",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pixel-art cat holding gem",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "Costumed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Cat wearing military helmet",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Cat with drawn eyebrows",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Indistinct brown close-up",
+      "category": "uncertain",
+      "confidence": 0.28
+    },
+    {
+      "code": 20,
+      "subject": "Orange cat under dispenser",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 22,
+      "subject": "Pointy-eared cat in scarf",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Close-up orange cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "Cat with drawn glasses",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Winking cat beside text",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Big-eyed close-up cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Extreme close-up cat",
+      "category": "cats",
+      "confidence": 0.85
+    },
+    {
+      "code": 28,
+      "subject": "Cat with glowing red nose",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "Illustrated cat in goggles",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 30,
+      "subject": "Small startled kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "White cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Kitten wearing Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Pixelated white cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 34,
+      "subject": "Yawning kitten with headphones",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Dog drinking from cup",
+      "category": "doge",
+      "confidence": 0.96
+    },
+    {
+      "code": 36,
+      "subject": "Screaming man and kitten",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6568,
+    "input_tokens_details": {
+      "cache_write_tokens": 6565,
+      "cached_tokens": 0
+    },
+    "output_tokens": 983,
+    "output_tokens_details": {
+      "reasoning_tokens": 189
+    },
+    "total_tokens": 7551
+  },
+  "estimatedCost": 0.0011483,
+  "model": "gpt-6-luna",
+  "responseId": "resp_035cd040aa578840016abef3a0056887d2a52f782aa7dfe6d8",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

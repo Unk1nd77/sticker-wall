@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pink cartoon creature",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 2,
+      "subject": "blurred smiling man",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 3,
+      "subject": "wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "golden tinted face",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 5,
+      "subject": "winking bearded man",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 6,
+      "subject": "green cartoon creature",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 7,
+      "subject": "grimacing man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 8,
+      "subject": "anime villain",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "smiling gray-haired man",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 10,
+      "subject": "helmeted man smirking",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 11,
+      "subject": "drooling anime girl",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "person covering eyes",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 13,
+      "subject": "man wearing headset",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 14,
+      "subject": "man with sunglasses headset",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 15,
+      "subject": "man holding jar",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 16,
+      "subject": "close-up man smirking",
+      "category": "classic",
+      "confidence": 0.66
+    },
+    {
+      "code": 17,
+      "subject": "man holding his head",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 18,
+      "subject": "sleepy orange emoji",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 19,
+      "subject": "anime girl with glasses",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "bearded man smirking",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 21,
+      "subject": "smiling woman in cartoon frame",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 22,
+      "subject": "distorted smiling face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "smiling woman with headset",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 24,
+      "subject": "pixel art blue-haired character",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 25,
+      "subject": "person bent over desk",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 26,
+      "subject": "blue cartoon face with beard",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 27,
+      "subject": "bearded man in gaming chair",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 28,
+      "subject": "man wearing Santa hat",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 29,
+      "subject": "cartoon rabbit face",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 30,
+      "subject": "wide-eyed cartoon dog",
+      "category": "doge",
+      "confidence": 0.77
+    },
+    {
+      "code": 31,
+      "subject": "person raising hands",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 32,
+      "subject": "man with headset puckering",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 33,
+      "subject": "man in cap and sunglasses",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 34,
+      "subject": "man with glasses headset",
+      "category": "classic",
+      "confidence": 0.67
+    },
+    {
+      "code": 35,
+      "subject": "man pointing upward",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 36,
+      "subject": "blurred man with headset",
+      "category": "classic",
+      "confidence": 0.64
+    }
+  ],
+  "usage": {
+    "input_tokens": 6139,
+    "input_tokens_details": {
+      "cache_write_tokens": 6136,
+      "cached_tokens": 0
+    },
+    "output_tokens": 782,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6921
+  },
+  "estimatedCost": 0.0010049,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0d925ef454737357016abef0f9270c87d2bf933f7fd4b530a2",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

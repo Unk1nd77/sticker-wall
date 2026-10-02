@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Futurama character Fry",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "Duck wearing a cap",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 3,
+      "subject": "Saluting yellow emoji face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Distorted SpongeBob face",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Person at computer",
+      "category": "uncertain",
+      "confidence": 0.61
+    },
+    {
+      "code": 6,
+      "subject": "Sleepy bread slice emoji",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Pixel turtle with rainbow trail",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "Streamer message with profile image",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 9,
+      "subject": "Injured gray human face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 10,
+      "subject": "Hands holding Kirby plush",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Game placement text",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 12,
+      "subject": "Distorted human face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 13,
+      "subject": "Person reacting on a field",
+      "category": "uncertain",
+      "confidence": 0.63
+    },
+    {
+      "code": 14,
+      "subject": "Blushing anime girl",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "Laughing man",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 16,
+      "subject": "Laughing man close-up",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Human face with anime headband",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 18,
+      "subject": "Wide-eyed SpongeBob face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Pixelated dancing man",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "Anime woman reading",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "Man making a skeptical expression",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 22,
+      "subject": "Pink-haired anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Tearful yellow emoji face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Stick figure and can",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 25,
+      "subject": "Anime couple facing each other",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 26,
+      "subject": "Chibi anime girl",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 27,
+      "subject": "Man riding cartoon horse",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 28,
+      "subject": "Laughing man in sailor outfit",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "Fry with hands on head",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Dog making rude gesture",
+      "category": "doge",
+      "confidence": 0.88
+    },
+    {
+      "code": 31,
+      "subject": "Person pointing at camera",
+      "category": "uncertain",
+      "confidence": 0.65
+    },
+    {
+      "code": 32,
+      "subject": "Mouth-shaped letter O graphic",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 33,
+      "subject": "Laughing yellow emoji face",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Smiling anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 35,
+      "subject": "White-haired anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 36,
+      "subject": "Blushing chibi anime face",
+      "category": "classic",
+      "confidence": 0.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 5779,
+    "input_tokens_details": {
+      "cache_write_tokens": 5776,
+      "cached_tokens": 0
+    },
+    "output_tokens": 798,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6577
+  },
+  "estimatedCost": 0.0009769,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0494ddc362dc604f016abef033b6bc87d2abe5075d74bf1f14",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

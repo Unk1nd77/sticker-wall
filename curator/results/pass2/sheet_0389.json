@@ -1,0 +1,336 @@
+{
+  "sheet_id": "sheet_0389",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3238,
+    "output_tokens_details": {
+      "reasoning_tokens": 2262
+    },
+    "total_tokens": 5313
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01G365844R0004JR3T5PESQN44",
+      "name": "puppyNod",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G365844R0004JR3T5PESQN44/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G365844R0004JR3T5PESQN44.png",
+      "description": "Fluffy white dog head cutout",
+      "visual_family": "dog emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "photo_based"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FZ3NGM0000063WXMWQDKVDM8",
+      "name": "dog",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FZ3NGM0000063WXMWQDKVDM8/4x.webp",
+      "representative": "cache/representatives/7tv_01FZ3NGM0000063WXMWQDKVDM8.png",
+      "description": "Low-poly dog wearing a green cap",
+      "visual_family": "stylized dog",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.65,
+      "flags": [
+        "stylized"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01G9K5M980000DBARPRSZ3TYR7",
+      "name": "Dogod",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G9K5M980000DBARPRSZ3TYR7/4x.webp",
+      "representative": "cache/representatives/7tv_01G9K5M980000DBARPRSZ3TYR7.png",
+      "description": "Doge-headed figure in a tracksuit",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FRQ7F0DR000885PX7SJJAGM3",
+      "name": "LadyandTrampKISS",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FRQ7F0DR000885PX7SJJAGM3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FRQ7F0DR000885PX7SJJAGM3.png",
+      "description": "Animated dogs sharing spaghetti",
+      "visual_family": "classic cartoon meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "recognizable_film_scene"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01FBH0N3300006C5E1Y5NRF8Q2",
+      "name": "DogLookingSussyAndBritish",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FBH0N3300006C5E1Y5NRF8Q2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FBH0N3300006C5E1Y5NRF8Q2.png",
+      "description": "Dog peeking around a doorway",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": [
+        "photo_based"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01HY19PT3G0008S1C6EMG4FSDW",
+      "name": "Dodge",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HY19PT3G0008S1C6EMG4FSDW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HY19PT3G0008S1C6EMG4FSDW.png",
+      "description": "Bald man in dark suit and sunglasses",
+      "visual_family": "unclear human reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.57,
+      "flags": [
+        "meme_context_unclear"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JCJCHGKN7ARR9M31S6PVJHH6",
+      "name": "Cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JCJCHGKN7ARR9M31S6PVJHH6/4x.webp",
+      "representative": "cache/representatives/7tv_01JCJCHGKN7ARR9M31S6PVJHH6.png",
+      "description": "Cute bow-wearing cartoon animal with balloons",
+      "visual_family": "cute cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": [
+        "non_doge_emote"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01H2WZ0A40000D2FRECY6DTQMS",
+      "name": "Pogey",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H2WZ0A40000D2FRECY6DTQMS/4x.webp",
+      "representative": "cache/representatives/7tv_01H2WZ0A40000D2FRECY6DTQMS.png",
+      "description": "Distorted face with a wide-open mouth",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "human_face"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01JD8YFDAZGVMSDG18JHR3ZH4Y",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JD8YFDAZGVMSDG18JHR3ZH4Y/4x.webp",
+      "representative": "cache/representatives/7tv_01JD8YFDAZGVMSDG18JHR3ZH4Y.png",
+      "description": "Man raising a glass toward the camera",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "photo_based"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H8BQ8HSR0009CBM9NXZQY4J2",
+      "name": "CheemsBlyat",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01H8BQ8HSR0009CBM9NXZQY4J2/4x.webp",
+      "representative": "cache/representatives/7tv_01H8BQ8HSR0009CBM9NXZQY4J2.png",
+      "description": "Doge-headed figure in a tracksuit",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "duplicate_of_03"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01H54J4R380006SK98CY1WWYQM",
+      "name": "CheemDontCare",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H54J4R380006SK98CY1WWYQM/4x.webp",
+      "representative": "cache/representatives/7tv_01H54J4R380006SK98CY1WWYQM.png",
+      "description": "Small dog lying sideways",
+      "visual_family": "ordinary dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GWMM1NT0000DG22ZTQEYK8TW",
+      "name": "Dodge",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GWMM1NT0000DG22ZTQEYK8TW/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GWMM1NT0000DG22ZTQEYK8TW.png",
+      "description": "Green Pepe figure with exaggerated eyes",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": []
+    },
+    {
+      "code": "13",
+      "id": "7tv:01J1W44ZHG0007V3XDXSYQGEY3",
+      "name": "TaaShiza",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01J1W44ZHG0007V3XDXSYQGEY3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01J1W44ZHG0007V3XDXSYQGEY3.png",
+      "description": "Stylized distressed man smoking",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "wojak",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "wojak_style"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01FMCG8ZX80001FS6N1BY0THV4",
+      "name": "uwupies",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FMCG8ZX80001FS6N1BY0THV4/4x.webp",
+      "representative": "cache/representatives/7tv_01FMCG8ZX80001FS6N1BY0THV4.png",
+      "description": "Smiling dog wearing a collar",
+      "visual_family": "dog emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.74,
+      "flags": [
+        "photo_based"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01GBCT0BTG000CA5TH8TQTTMAJ",
+      "name": "dogzoom",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GBCT0BTG000CA5TH8TQTTMAJ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GBCT0BTG000CA5TH8TQTTMAJ.png",
+      "description": "Close-up dog with a blank expression",
+      "visual_family": "dog reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "photo_based"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01FX9CV08G000E970J8M04QX73",
+      "name": "dogeWUT",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01FX9CV08G000E970J8M04QX73/4x.webp",
+      "representative": "cache/representatives/7tv_01FX9CV08G000E970J8M04QX73.png",
+      "description": "Dog face edited with human eyes",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.89,
+      "flags": [
+        "edited_face"
+      ]
+    }
+  ]
+}

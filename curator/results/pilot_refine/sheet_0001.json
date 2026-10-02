@@ -1,0 +1,164 @@
+{
+  "sheet_id": "sheet_0001",
+  "family": "pepe",
+  "expected_category": "pepe",
+  "model": "gpt-6-sol",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01F7H7G45G000D0JMJTPSFTQ4C",
+      "name": "pepeStepBro",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01F7H7G45G000D0JMJTPSFTQ4C/4x.webp",
+      "representative": "cache/representatives/7tv_01F7H7G45G000D0JMJTPSFTQ4C.png",
+      "description": "Green Pepe-like frog bent over by washing machine",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "pepe",
+      "decision": "KEEP",
+      "confidence": 0.77,
+      "flags": []
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HPSDAPAR0009V37317AFM230",
+      "name": "SpeedLaugh",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HPSDAPAR0009V37317AFM230/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HPSDAPAR0009V37317AFM230.png",
+      "description": "Headphone-wearing man with pained expression",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01GBW92YQ0000BVX64F65YTENP",
+      "name": "notNOTED",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GBW92YQ0000BVX64F65YTENP/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GBW92YQ0000BVX64F65YTENP.png",
+      "description": "Smiling chibi girl reading with pencil",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01FJP2ETT8000BDMGTVBZVY0M3",
+      "name": "NOTED",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FJP2ETT8000BDMGTVBZVY0M3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FJP2ETT8000BDMGTVBZVY0M3.png",
+      "description": "Wide-eyed chibi girl reading with pencil",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01H481W50G0005ERYRZDP1SG3M",
+      "name": "NOTED",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H481W50G0005ERYRZDP1SG3M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H481W50G0005ERYRZDP1SG3M.png",
+      "description": "Surprised chibi girl holding pencil and book",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "anime emote"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01GZ2CTDQ000093EMR4AKWQ462",
+      "name": "lebronArrive",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GZ2CTDQ000093EMR4AKWQ462/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GZ2CTDQ000093EMR4AKWQ462.png",
+      "description": "Suited man adjusting jacket in reaction image",
+      "visual_family": "classic",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "reaction image"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01GXHA5TV80006ZEMM30QE3BJ2",
+      "name": "NAILSING",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GXHA5TV80006ZEMM30QE3BJ2/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GXHA5TV80006ZEMM30QE3BJ2.png",
+      "description": "Red pixel-art character with oversized mouth",
+      "visual_family": "other_meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "pixel art"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01H876RPX8000918ZGPJMBHB7Z",
+      "name": "MONKA",
+      "family": "pepe",
+      "collectionId": "pepe-1",
+      "collectionName": "Pepe & Peepo · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H876RPX8000918ZGPJMBHB7Z/4x.webp",
+      "representative": "cache/representatives/7tv_01H876RPX8000918ZGPJMBHB7Z.png",
+      "description": "Wide-eyed black-and-white kitten close-up",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": []
+    }
+  ]
+}

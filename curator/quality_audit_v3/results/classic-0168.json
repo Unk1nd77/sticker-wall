@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "white cartoon animal",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 2,
+      "subject": "Please Ban Me text",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 3,
+      "subject": "anime girl reacting",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "two opposing cartoon faces",
+      "category": "wojak",
+      "confidence": 0.76
+    },
+    {
+      "code": 5,
+      "subject": "bearded man close-up",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 6,
+      "subject": "man singing with mouth open",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 7,
+      "subject": "bald man looking puzzled",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 8,
+      "subject": "shouting Pikachu",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "man holding his head",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 10,
+      "subject": "distorted mustached man",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 11,
+      "subject": "wide-eyed cartoon man",
+      "category": "wojak",
+      "confidence": 0.91
+    },
+    {
+      "code": 12,
+      "subject": "anime girl with dog ears",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 13,
+      "subject": "smiling man in shirt",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 14,
+      "subject": "close-up monkey face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 15,
+      "subject": "sleepy man close-up",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 16,
+      "subject": "sleepy anime boy",
+      "category": "classic",
+      "confidence": 0.94
+    },
+    {
+      "code": 17,
+      "subject": "green creature in straw hat",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 18,
+      "subject": "I hate my life text",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "man grimacing in chair",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 20,
+      "subject": "wide-eyed small animal",
+      "category": "uncertain",
+      "confidence": 0.52
+    },
+    {
+      "code": 21,
+      "subject": "smirking rabbit character",
+      "category": "troll",
+      "confidence": 0.79
+    },
+    {
+      "code": 22,
+      "subject": "smiling man in tuxedo",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "angry bald man",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 24,
+      "subject": "man wearing headphones at microphone",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 25,
+      "subject": "pixelated yellow face",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 26,
+      "subject": "Nyan Cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "cat eating food",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 28,
+      "subject": "stern grayscale man",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 29,
+      "subject": "angry anime face",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 30,
+      "subject": "yellow middle finger icon",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 31,
+      "subject": "pixelated cartoon character",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 32,
+      "subject": "laughing man close-up",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 33,
+      "subject": "man wearing jester cap",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 34,
+      "subject": "man shouting close-up",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 35,
+      "subject": "cartoon fish-like character",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "man walking in dark clothes",
+      "category": "classic",
+      "confidence": 0.65
+    }
+  ],
+  "usage": {
+    "input_tokens": 6097,
+    "input_tokens_details": {
+      "cache_write_tokens": 6094,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1226,
+    "output_tokens_details": {
+      "reasoning_tokens": 435
+    },
+    "total_tokens": 7323
+  },
+  "estimatedCost": 0.0012227,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b87a33628dd6b34016abef108f58887d2a63ea524a5bb5430",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

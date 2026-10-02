@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "person holding scam sign",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 2,
+      "subject": "smiling man close-up",
+      "category": "uncertain",
+      "confidence": 0.54
+    },
+    {
+      "code": 3,
+      "subject": "man wearing headphones",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 4,
+      "subject": "person seated gaming",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 5,
+      "subject": "bearded man looking upward",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 6,
+      "subject": "man with slight smirk",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 7,
+      "subject": "cartoon girl smiling",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 8,
+      "subject": "bearded man holding head",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 9,
+      "subject": "smirking man in sweater",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 10,
+      "subject": "pixel smiley with bomb",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "woman with plush duck",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 12,
+      "subject": "man peeking through doorway",
+      "category": "uncertain",
+      "confidence": 0.44
+    },
+    {
+      "code": 13,
+      "subject": "surprised man pointing",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 14,
+      "subject": "cartoon girl with tail",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 15,
+      "subject": "distorted wide-eyed face",
+      "category": "classic",
+      "confidence": 0.93
+    },
+    {
+      "code": 16,
+      "subject": "celebrating cartoon bunny",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "red-haired cartoon demon",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 18,
+      "subject": "woman seated at computer",
+      "category": "uncertain",
+      "confidence": 0.49
+    },
+    {
+      "code": 19,
+      "subject": "blue-haired anime girl drinking",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 20,
+      "subject": "woman giving side glance",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 21,
+      "subject": "man posing with finger",
+      "category": "classic",
+      "confidence": 0.73
+    },
+    {
+      "code": 22,
+      "subject": "two men reaching across table",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 23,
+      "subject": "grinning man in cap",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 24,
+      "subject": "distorted face with headset",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 25,
+      "subject": "woman looking upward",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 26,
+      "subject": "person covering face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "smirking man with glasses",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 28,
+      "subject": "woman holding phone",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 29,
+      "subject": "woman smiling in glasses",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "man making grimace",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 31,
+      "subject": "person wearing head covering",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 32,
+      "subject": "woman wearing pink headphones",
+      "category": "uncertain",
+      "confidence": 0.54
+    },
+    {
+      "code": 33,
+      "subject": "person crawling on floor",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 34,
+      "subject": "man making surprised expression",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 35,
+      "subject": "man with skeptical expression",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 36,
+      "subject": "laughing emoji with text",
+      "category": "classic",
+      "confidence": 0.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 6110,
+    "input_tokens_details": {
+      "cache_write_tokens": 6107,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1177,
+    "output_tokens_details": {
+      "reasoning_tokens": 383
+    },
+    "total_tokens": 7287
+  },
+  "estimatedCost": 0.0011995,
+  "model": "gpt-6-luna",
+  "responseId": "resp_02e16d03906bd753016abef148ff2487d2a67c6874fb3181b5",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

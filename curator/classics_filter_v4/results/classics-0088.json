@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.79,
+      "reason": "Unidentified real-person reaction photo, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.84,
+      "reason": "TV clip of a person yelling; no clear meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Cartoon scene with an exaggerated, humorous reaction."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.88,
+      "reason": "Ordinary photo of a person on a boat."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.73,
+      "reason": "Man in a TV-style shot; no clear recognizable meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam pose, not a meme template."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary event photo of a smiling person."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "TV personality gesturing; no self-contained recognizable meme."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker with a humorous pose."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.85,
+      "reason": "Unidentified person holding a drink; no clear meme context."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer cutout reaction, not a recognizable broad meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Distorted real-person portrait without a recognizable meme template."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer webcam close-up, not a meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Generic shocked-person photo without a clear meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Channel-specific streamer badge."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.86,
+      "reason": "Ordinary selfie of an unidentified person."
+    },
+    {
+      "code": 18,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Distinctive anime character reaction sticker."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Streamer portrait with no clear meme edit."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam laughing."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Empty room webcam screenshot."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Humorous cartoon scene with an insult caption."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer selfie reaction, not a recognizable meme."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified reaction-meme reference."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4054,
+    "input_tokens_details": {
+      "cache_write_tokens": 4051,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1128,
+    "output_tokens_details": {
+      "reasoning_tokens": 441
+    },
+    "total_tokens": 5182
+  },
+  "cost": 0.0010706749999999999
+}

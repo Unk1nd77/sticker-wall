@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Man clasping hands",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 2,
+      "subject": "Distorted smiling face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 3,
+      "subject": "Man seated in suit",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 4,
+      "subject": "Animated person leaning back",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 5,
+      "subject": "Man wearing headset",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 6,
+      "subject": "Green alien-like blob",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 7,
+      "subject": "Pixel cursor and brick",
+      "category": "classic",
+      "confidence": 0.65
+    },
+    {
+      "code": 8,
+      "subject": "Angry orange cartoon duck",
+      "category": "classic",
+      "confidence": 0.97
+    },
+    {
+      "code": 9,
+      "subject": "Raccoon holding a drink",
+      "category": "classic",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Man with open mouth",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 11,
+      "subject": "Surprised cartoon fish",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Anime girl reaction",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 13,
+      "subject": "Men in green tracksuits",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 14,
+      "subject": "Muscular man using laptop",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 15,
+      "subject": "Row of colored shapes",
+      "category": "not_meme",
+      "confidence": 0.65
+    },
+    {
+      "code": 16,
+      "subject": "Wide-eyed anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Anime girl with dark hair",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 18,
+      "subject": "Gray human skull",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 19,
+      "subject": "SpongeBob with another character",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Pixelated yellow face",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 21,
+      "subject": "Red text on white",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 22,
+      "subject": "Distorted pink creature",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 23,
+      "subject": "Man with caption text",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 24,
+      "subject": "Pointing anime girl",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 25,
+      "subject": "Black text on white",
+      "category": "classic",
+      "confidence": 0.77
+    },
+    {
+      "code": 26,
+      "subject": "Walking anthropomorphic object",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Laughing man clapping",
+      "category": "classic",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Green cartoon frog",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 29,
+      "subject": "Pointing hand and laughing man",
+      "category": "classic",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "Person in wig and sunglasses",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 31,
+      "subject": "Man in gaming chair",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 32,
+      "subject": "Close-up smirking face",
+      "category": "classic",
+      "confidence": 0.74
+    },
+    {
+      "code": 33,
+      "subject": "Cartoon plumber in cap",
+      "category": "classic",
+      "confidence": 0.98
+    },
+    {
+      "code": 34,
+      "subject": "Man laughing on webcam",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 35,
+      "subject": "Bald man with mustache",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 36,
+      "subject": "Raccoon outdoors",
+      "category": "classic",
+      "confidence": 0.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6137,
+    "input_tokens_details": {
+      "cache_write_tokens": 6134,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1163,
+    "output_tokens_details": {
+      "reasoning_tokens": 373
+    },
+    "total_tokens": 7300
+  },
+  "estimatedCost": 0.0011952,
+  "model": "gpt-6-luna",
+  "responseId": "resp_01a303ae24adfbe2016abeef4e351c87d2914ca61f82f837f4",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

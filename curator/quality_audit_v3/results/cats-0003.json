@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Cat on watermelon",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Wide-eyed cartoon cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Black cat walking",
+      "category": "cats",
+      "confidence": 0.76
+    },
+    {
+      "code": 7,
+      "subject": "Wide-eyed held cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Blurred white cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 9,
+      "subject": "Wide-eyed reclining cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Small gray kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Red cat with horns",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 13,
+      "subject": "Blurry dancing animal",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 14,
+      "subject": "Smiling gray cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Wide-eared dark cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Blurry close-up cat",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 17,
+      "subject": "Two kittens together",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Green antennaed creature",
+      "category": "classic",
+      "confidence": 0.68
+    },
+    {
+      "code": 19,
+      "subject": "Pixelated cat face",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 20,
+      "subject": "Wide-eyed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "High-contrast animal face",
+      "category": "uncertain",
+      "confidence": 0.45
+    },
+    {
+      "code": 22,
+      "subject": "Black-and-white cat loaf",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "Sleepy cat with paws raised",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pixelated dog and cat",
+      "category": "cats",
+      "confidence": 0.76
+    },
+    {
+      "code": 25,
+      "subject": "Cat seen from behind",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Upside-down held cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Squinting cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Open-mouthed tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Tilted wide-eyed kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Kitten hugging plush toy",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "White kitten sitting",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Blurred white cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 34,
+      "subject": "Black cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Uncanny cat face",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Gray cat indoors",
+      "category": "cats",
+      "confidence": 0.96
+    }
+  ],
+  "usage": {
+    "input_tokens": 6512,
+    "input_tokens_details": {
+      "cache_write_tokens": 6509,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1015,
+    "output_tokens_details": {
+      "reasoning_tokens": 229
+    },
+    "total_tokens": 7527
+  },
+  "estimatedCost": 0.0011587000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0e03d28c68af198f016abef278307487d28407844d823be33e",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

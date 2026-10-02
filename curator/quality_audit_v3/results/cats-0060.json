@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Wide-eyed black cat sticking tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Fluffy orange and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Tabby cat with tongue out",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Hairless cat holding chopsticks",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 5,
+      "subject": "Hamster dressed as a chef",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "Cat wearing spiky blond wig",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "White cat in a hood",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 9,
+      "subject": "White cat in a wide stance",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Cat dressed as a police officer",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Cat wearing a green helmet",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Cartoon figure among stars",
+      "category": "classic",
+      "confidence": 0.9
+    },
+    {
+      "code": 13,
+      "subject": "Calico cat staring forward",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Cat prohibition sign",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 15,
+      "subject": "Black and white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Close-up cat face",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "Cat in dim red lighting",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "Orange cartoon cat face",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 19,
+      "subject": "Kitten with eye on forehead",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "Pixelated black cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 21,
+      "subject": "Orange cat on blanket",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "Cartoon dog face",
+      "category": "doge",
+      "confidence": 0.97
+    },
+    {
+      "code": 23,
+      "subject": "Cat beside rising chart",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 24,
+      "subject": "Wide-eyed fluffy cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Seated gray tabby cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "Extreme close-up of cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 27,
+      "subject": "Cat with curly wig",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 28,
+      "subject": "Pixel cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 29,
+      "subject": "Kitten dressed in red jacket",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Tabby cat beside microphone",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "Cat with glowing eyes",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 32,
+      "subject": "Colorful pixel cat faces",
+      "category": "cats",
+      "confidence": 0.97
+    },
+    {
+      "code": 33,
+      "subject": "Purple cat wearing a crown",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 34,
+      "subject": "Small kitten on wooden board",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Close-up hairless cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Gray cat sitting upright",
+      "category": "cats",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6397,
+    "input_tokens_details": {
+      "cache_write_tokens": 6394,
+      "cached_tokens": 0
+    },
+    "output_tokens": 970,
+    "output_tokens_details": {
+      "reasoning_tokens": 160
+    },
+    "total_tokens": 7367
+  },
+  "estimatedCost": 0.0011247,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0752ee28b1d8bb18016abef313a8d087d28a4d6ea4bcd77cd8",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

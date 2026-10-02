@@ -1,0 +1,4 @@
+httpx>=0.27,<1
+Pillow>=10.4,<12
+ImageHash>=4.3,<5
+openai>=1.100

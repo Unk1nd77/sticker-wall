@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "edited husky dog",
+      "category": "doge",
+      "confidence": 0.98
+    },
+    {
+      "code": 2,
+      "subject": "man flexing arm",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 3,
+      "subject": "boy in blue shirt",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 4,
+      "subject": "anime face with large ears",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 5,
+      "subject": "wizard blob and anime character",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 6,
+      "subject": "smirking man selfie",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 7,
+      "subject": "pink blob with flower",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 8,
+      "subject": "two women close together",
+      "category": "uncertain",
+      "confidence": 0.51
+    },
+    {
+      "code": 9,
+      "subject": "blue square fanged face",
+      "category": "classic",
+      "confidence": 0.79
+    },
+    {
+      "code": 10,
+      "subject": "two men laughing",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 11,
+      "subject": "distorted upside-down face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 12,
+      "subject": "man raising arm at desk",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 13,
+      "subject": "angry green orc",
+      "category": "classic",
+      "confidence": 0.92
+    },
+    {
+      "code": 14,
+      "subject": "chat message screenshot",
+      "category": "not_meme",
+      "confidence": 0.82
+    },
+    {
+      "code": 15,
+      "subject": "two men puckering lips",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 16,
+      "subject": "grinning manga character",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 17,
+      "subject": "pointing anime girl",
+      "category": "classic",
+      "confidence": 0.88
+    },
+    {
+      "code": 18,
+      "subject": "man leaning toward camera",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 19,
+      "subject": "man clapping at webcam",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 20,
+      "subject": "woman with cat ears behind man",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 21,
+      "subject": "yellow drooling face",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 22,
+      "subject": "dog hugging blue creature",
+      "category": "doge",
+      "confidence": 0.75
+    },
+    {
+      "code": 23,
+      "subject": "man rolling eyes",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 24,
+      "subject": "two men at casino",
+      "category": "uncertain",
+      "confidence": 0.55
+    },
+    {
+      "code": 25,
+      "subject": "older man with sunglasses",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 26,
+      "subject": "serious grayscale man",
+      "category": "wojak",
+      "confidence": 0.69
+    },
+    {
+      "code": 27,
+      "subject": "man with eyes closed",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 28,
+      "subject": "man wearing headset",
+      "category": "uncertain",
+      "confidence": 0.47
+    },
+    {
+      "code": 29,
+      "subject": "distorted smiling face",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 30,
+      "subject": "pixelated man with arms raised",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 31,
+      "subject": "businessman with cheese head",
+      "category": "classic",
+      "confidence": 0.89
+    },
+    {
+      "code": 32,
+      "subject": "pixelated white creature",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 33,
+      "subject": "man making derp face",
+      "category": "troll",
+      "confidence": 0.87
+    },
+    {
+      "code": 34,
+      "subject": "surprised baby face",
+      "category": "classic",
+      "confidence": 0.91
+    },
+    {
+      "code": 35,
+      "subject": "man clutching shirt and yelling",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 36,
+      "subject": "man laughing at computer",
+      "category": "classic",
+      "confidence": 0.78
+    }
+  ],
+  "usage": {
+    "input_tokens": 5681,
+    "input_tokens_details": {
+      "cache_write_tokens": 5678,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1327,
+    "output_tokens_details": {
+      "reasoning_tokens": 530
+    },
+    "total_tokens": 7008
+  },
+  "estimatedCost": 0.0012316,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0a476344ed78549a016abef0aaf15c87d291d89849ba6e776d",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

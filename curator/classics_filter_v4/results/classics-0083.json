@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "KEEP",
+      "confidence": 0.73,
+      "reason": "Anime character reaction sticker."
+    },
+    {
+      "code": 2,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Absurd face-composited sausage gag."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "REVIEW",
+      "confidence": 0.56,
+      "reason": "Unclear whether this unusual photo is a meme template."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "TV still without a self-contained meme edit."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.87,
+      "reason": "Self-deprecating joke text sticker."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Ordinary photo of a man in sunglasses."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Local streamer webcam frame."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam shushing reaction."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited video-game scene."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer portrait."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Visual pun using text and potatoes."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches verified laughing-man meme reference."
+    },
+    {
+      "code": 15,
+      "verdict": "REVIEW",
+      "confidence": 0.61,
+      "reason": "Comical drinking expression; template status unclear."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Humorous distortion of verified laughing-man reference."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary livestream cooking shot."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer webcam pose, not a meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer eating on camera."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer portrait without a clear meme edit."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Unedited photo of people, no clear meme joke."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Low-quality streamer webcam frame."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Humorous reaction-text graphic."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4343,
+    "input_tokens_details": {
+      "cache_write_tokens": 4340,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1063,
+    "output_tokens_details": {
+      "reasoning_tokens": 416
+    },
+    "total_tokens": 5406
+  },
+  "cost": 0.0010743
+}

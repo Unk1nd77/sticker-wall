@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "wide-eyed frog raising arms",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "green blushing cartoon face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 3,
+      "subject": "green frog facing machine",
+      "category": "classic",
+      "confidence": 0.64
+    },
+    {
+      "code": 4,
+      "subject": "astronaut Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "green frog in space scene",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 6,
+      "subject": "astronaut frog",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "wide-eyed frog in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "orange pumpkin Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 10,
+      "subject": "frog holding wooden sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "blue smiling face with frog",
+      "category": "pepe",
+      "confidence": 0.87
+    },
+    {
+      "code": 12,
+      "subject": "frog holding hammer",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "frog in hat and coat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "frog wearing Bavarian hat",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 15,
+      "subject": "frog in red cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "surprised frog on shirt",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 17,
+      "subject": "frog wearing red headband",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 18,
+      "subject": "excited frog with confetti",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "frog with narrowed eyes",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 20,
+      "subject": "frog eating greens",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 21,
+      "subject": "frog holding birthday sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 22,
+      "subject": "crying frog face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 23,
+      "subject": "frog reaching toward gift",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "frog in horned helmet",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 25,
+      "subject": "frog in pointed hat",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 26,
+      "subject": "frog with sunglasses and chest",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "green cartoon frog waving",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 28,
+      "subject": "brown-haired frog character",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 29,
+      "subject": "simple green frog face",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 30,
+      "subject": "two festive frog faces",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 31,
+      "subject": "frog eating at table",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "frog holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "crying frog wearing headphones",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "frog in colorful sunglasses",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 35,
+      "subject": "frog in uniform and helmet",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 36,
+      "subject": "frog face in blue shirt",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6414,
+    "input_tokens_details": {
+      "cache_write_tokens": 6411,
+      "cached_tokens": 0
+    },
+    "output_tokens": 994,
+    "output_tokens_details": {
+      "reasoning_tokens": 176
+    },
+    "total_tokens": 7408
+  },
+  "estimatedCost": 0.0011384000000000001,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b2bd49de645e5f1016abef9126d6487d2918c2a9e69075a72",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

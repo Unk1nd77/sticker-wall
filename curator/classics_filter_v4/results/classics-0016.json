@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer portrait; not a verified meme-template match."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer reaction portrait without a recognizable meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary streamer image, not a broadly recognized meme."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Streamer face cutout; no clear meme composition."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited entertainment still without a self-contained meme."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary webcam portrait with a face filter."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary celebrity portrait, not a meme image."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Humorous composite of a muscular man lifting while reading."
+    },
+    {
+      "code": 9,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Streamer portrait with a simple hair overlay."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Comedic cutout composite with cartoon limbs and exaggerated movement."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary close-up portrait without a clear meme edit."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Comically distorted face with exaggerated lips."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Recognizable expressive anime reaction sticker."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Streamer portrait in costume, not a recognizable meme template."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam close-up."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer portrait with a facial expression, not a meme."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary selfie-like portrait without a humorous edit."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam reaction, not a broadly recognized template."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive cartoon character presented as a reaction sticker."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer reaction image without a clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer making a face; expression alone is not a meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Webcam portrait with an expression, not a recognized meme."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Humorous reaction still paired with emphatic caption."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Generic beer-and-cheers graphic without a recognizable meme."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4630,
+    "input_tokens_details": {
+      "cache_write_tokens": 4627,
+      "cached_tokens": 0
+    },
+    "output_tokens": 948,
+    "output_tokens_details": {
+      "reasoning_tokens": 240
+    },
+    "total_tokens": 5578
+  },
+  "cost": 0.0010526749999999999
+}

@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.87,
+      "reason": "Ordinary photo of a man using a laptop; no clear meme edit."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "A row of colored hat icons, not a recognizable meme sticker."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.97,
+      "reason": "Recognizable exaggerated anime shock reaction."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Generic skull image without a recognizable meme or joke."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Humorous self-deprecating text sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.76,
+      "reason": "Captioned humorous reaction image."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Expressive anime character pointing and laughing."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable humorous text reaction sticker."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas laughing reaction, a verified meme template."
+    },
+    {
+      "code": 11,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas laughing meme used in a humorous composite."
+    },
+    {
+      "code": 12,
+      "verdict": "REVIEW",
+      "confidence": 0.57,
+      "reason": "Stylized mustached character; meme identity is unclear."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam frame with channel branding."
+    },
+    {
+      "code": 14,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.78,
+      "reason": "Ordinary portrait without a clear meme edit or joke."
+    },
+    {
+      "code": 16,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Recognizable Shia LaBeouf motivational meme pose."
+    },
+    {
+      "code": 17,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unedited film still without a self-contained meme."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer clip, not a recognized meme template."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam reaction."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam frame."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "El Risitas laughing reaction, a verified meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Unedited video frame of a person dancing."
+    },
+    {
+      "code": 23,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Recognizable Rick Astley image associated with the Rickroll meme."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam shot."
+    }
+  ],
+  "usage": {
+    "input_tokens": 3970,
+    "input_tokens_details": {
+      "cache_write_tokens": 3967,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1052,
+    "output_tokens_details": {
+      "reasoning_tokens": 373
+    },
+    "total_tokens": 5022
+  },
+  "cost": 0.001022175
+}

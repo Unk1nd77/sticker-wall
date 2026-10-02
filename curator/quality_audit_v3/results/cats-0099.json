@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Smiling calico cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Caracal smelling flower",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 4,
+      "subject": "Dressed-up kitten",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Close-up tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "Hello Kitty eating greens",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Cat holding red object",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 8,
+      "subject": "Red cartoon cat",
+      "category": "cats",
+      "confidence": 0.84
+    },
+    {
+      "code": 9,
+      "subject": "Cat peeking through paper",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Wide-eyed black-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Distorted close-up cat",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 12,
+      "subject": "Pink cartoon cat",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 13,
+      "subject": "Caracal smelling flower",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 14,
+      "subject": "Dog in tracksuit",
+      "category": "doge",
+      "confidence": 0.83
+    },
+    {
+      "code": 15,
+      "subject": "Wide-eyed orange cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 16,
+      "subject": "Black cartoon cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 17,
+      "subject": "Cat licking lips",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Upright tabby kitten",
+      "category": "cats",
+      "confidence": 0.98
+    },
+    {
+      "code": 19,
+      "subject": "Green cartoon cat",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 20,
+      "subject": "Garfield thinking",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Blond cartoon person",
+      "category": "classic",
+      "confidence": 0.86
+    },
+    {
+      "code": 22,
+      "subject": "Anime cat-eared character",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 23,
+      "subject": "Cartoon cat at table",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 24,
+      "subject": "Close-up cream-colored cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Wide-eyed orange-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Cat in party hat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "White kitten on rug",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Blurry close-up cat",
+      "category": "cats",
+      "confidence": 0.78
+    },
+    {
+      "code": 29,
+      "subject": "Cartoon cat holding heart",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 30,
+      "subject": "Two women kissing",
+      "category": "not_meme",
+      "confidence": 0.79
+    },
+    {
+      "code": 31,
+      "subject": "Squat tabby cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "Tabby-and-white cat",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Cartoon cat eating popcorn",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Cat wearing shirt and tie",
+      "category": "cats",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Pink octopus-like creature",
+      "category": "classic",
+      "confidence": 0.75
+    },
+    {
+      "code": 36,
+      "subject": "Green antennaed creature",
+      "category": "classic",
+      "confidence": 0.75
+    }
+  ],
+  "usage": {
+    "input_tokens": 6253,
+    "input_tokens_details": {
+      "cache_write_tokens": 6250,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1011,
+    "output_tokens_details": {
+      "reasoning_tokens": 221
+    },
+    "total_tokens": 7264
+  },
+  "estimatedCost": 0.0011308000000000002,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0b48befd5c5f96a1016abef37cd21087d2a2fd3c306cc4f1a0",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

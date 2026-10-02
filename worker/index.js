@@ -1,24 +1,17 @@
-import {WORLD_SIZE, RARITIES, placementOutcome, weightedPick, corners} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, placementOutcome, weightedPick, corners, canonicalInventory} from '../public/rules.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
-const rejectedIds=new Set(['7tv:01GRXKG2QG0009VK0EKNR8M77V','7tv:01F6MYGA9R000F76KNAAV8Z5SG']);
-export function eligibleCatalog(stickers){
- const seen=new Set(),approved=[];
- for(const s of stickers){
-  const key=s.name.toLocaleLowerCase().replace(/[^a-z0-9а-яё]/gi,'');
-  if(!key||seen.has(key)||rejectedIds.has(s.id)||s.name.length>45||/[0-9]{8,}/.test(s.name))continue;
-  if(s.family==='doge'&&!/doge|cheem|dog|shiba|bonk/i.test(s.name))continue;
-  seen.add(key);approved.push(s);
- }
- return approved;
-}
 async function catalog(env,request){
- if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections])=>{
-  const available=eligibleCatalog(stickers),byCollection=new Map(collections.map(c=>[c.id,[]]));
+ if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
+  // Older catalog snapshots stored a separate damage value. Combat now trades HP.
+  for(const s of stickers)s.damage=s.hp;
+  // Names do not establish image identity or collection relevance. Only recorded
+  // visual decisions and confirmed aliases affect case eligibility.
+  const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
   for(const s of available)byCollection.get(s.collectionId)?.push(s);
   for(const c of collections){const list=byCollection.get(c.id);c.count=list.length;c.preview=Object.keys(RARITIES).map(r=>list.find(s=>s.rarity===r)).filter(Boolean);c.rarityCounts=Object.fromEntries(Object.keys(RARITIES).map(r=>[r,list.filter(s=>s.rarity===r).length]));const weight=Object.entries(c.rarityCounts).reduce((sum,[r,n])=>sum+(n?RARITIES[r].weight:0),0);c.odds=Object.fromEntries(Object.entries(c.rarityCounts).filter(([,n])=>n).map(([r])=>[r,+(RARITIES[r].weight/weight*100).toFixed(4)]));}
-  return {stickers,available,collections,byId:new Map(stickers.map(s=>[s.id,s])),byCollection};
+  return {stickers,available,collections:collections.filter(c=>c.count),byId:new Map(stickers.map(s=>[s.id,s])),wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection};
  }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
@@ -35,9 +28,10 @@ async function account(db,id,cat){
  if(!a){const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-'));for(const s of starter)kit[s.id]=s.rarity==='common'?30:2;
   await db.batch([db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated) VALUES (?,?,?,0,0)').bind(id,10000,JSON.stringify(kit)),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
- }return {...a,inventory:JSON.parse(a.inventory)};
+ }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
 }
-function accountView(a,cat){return {balance:a.balance,inventory:a.inventory,stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
+const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(inventory).filter(([id])=>cat.byId.has(id)));
+function accountView(a,cat){return {balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
 async function mutate(db,owner,body,cat,operation){
  if(!/^[a-zA-Z0-9-]{12,80}$/.test(body.requestId||''))fail('Не удалось подтвердить действие. Повтори попытку.');
  const key=owner+':'+body.requestId;
@@ -47,7 +41,7 @@ async function mutate(db,owner,body,cat,operation){
   const a=await account(db,owner,cat);
   const plan=await operation(a,w?.revision||0);
   if(plan.noCommit)return plan.result;
-  const result={...plan.result,balance:a.balance,inventory:a.inventory};
+  const result={...plan.result,balance:a.balance,inventory:visibleInventory(a.inventory,cat)};
   const guard='EXISTS (SELECT 1 FROM actions WHERE id=? AND applied=0)';
   const batch=[db.prepare('INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,?,?,0 WHERE (SELECT revision FROM world WHERE id=1)=? AND (SELECT revision FROM accounts WHERE id=?)=?').bind(key,owner,JSON.stringify(result),Date.now(),w?.revision||0,owner,a.revision),
    db.prepare(`UPDATE accounts SET balance=?,inventory=?,revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),owner,key),
@@ -84,7 +78,7 @@ async function handle(request,env,session){
    const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
    const p=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer LIMIT 10000').bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
    const rows=p.results.map(mapPlacement),ids=[...new Set(rows.map(p=>p.stickerId))];
-   return json({placements:rows,stickers:ids.map(id=>cat.byId.get(id)).filter(Boolean),serverNow:Date.now(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
+   return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:Date.now(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
   if(request.method!=='POST')return json({error:'Не найдено'},404);
   if(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)fail('Недопустимый источник запроса',403);
@@ -114,11 +108,14 @@ async function handle(request,env,session){
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
     const now=Date.now();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-500,proposal.x+500,proposal.y-500,proposal.y+500).all();
     const outcome=placementOutcome(proposal,nearby.results.map(mapPlacement),sticker,now);
-    if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:a.inventory}};
+    if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
     if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},statements:(g,k)=>[db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
-    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+sticker.shieldHours*3600000,placedAt:now,layer:revision+1};
-    return {result:{kind:'place',placement:p,serverNow:now},statements:(g,k)=>[db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,p.layer,k)]};
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+sticker.shieldHours*3600000,placedAt:now,layer:revision+1};
+    return {result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},statements:(g,k)=>[
+     ...(outcome.kind==='conquer'?[db.prepare(`UPDATE placements SET hp=0 WHERE id=? AND ${g}`).bind(outcome.target.id,k)]:[]),
+     db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,p.layer,k)
+    ]};
    }));
   }
   return json({error:'Не найдено'},404);

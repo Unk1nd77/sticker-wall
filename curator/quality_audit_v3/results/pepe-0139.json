@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "pixelated suited Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "blushing seated Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "pirate Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "soldier Pepe in battlefield",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pepe holding yellow flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 6,
+      "subject": "smiling seated Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "surprised leafy Pepe face",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 8,
+      "subject": "long-faced Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "crying Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "bright green Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 11,
+      "subject": "Pepe in plaid hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 13,
+      "subject": "blushing seated Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "suited Pepe pouring drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe holding 2026 sign",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "sleepy Pepe in pointed hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Pepe with pixel ball",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Pepe in sunglasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Pepe driving toilet",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "sideways blushing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Pepe with roast turkey",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "pixelated Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 23,
+      "subject": "Pepe holding flag",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "pixelated Pepe with blue hat",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 25,
+      "subject": "Pepe holding pink heart",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "smiling Pepe in sombrero",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "red Pepe pirate saluting",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 28,
+      "subject": "Pepe in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 29,
+      "subject": "Pepe wearing glasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "smiling Pepe in dark costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "three Pepe faces",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 32,
+      "subject": "pixelated Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 33,
+      "subject": "Pepe holding sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "row of small Pepe faces",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 35,
+      "subject": "Pepe wearing glasses",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "close-up Pepe face",
+      "category": "pepe",
+      "confidence": 0.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6254,
+    "input_tokens_details": {
+      "cache_write_tokens": 6251,
+      "cached_tokens": 0
+    },
+    "output_tokens": 828,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7082
+  },
+  "estimatedCost": 0.0010394,
+  "model": "gpt-6-luna",
+  "responseId": "resp_0335cff90a694486016abef93f97bc87d2afb2fc26e1e89b76",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

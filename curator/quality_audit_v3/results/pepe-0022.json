@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Pepe imagining a man",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 2,
+      "subject": "Santa hat Pepe yelling",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 3,
+      "subject": "Wide-eyed laughing Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Hooded Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Green cartoon face",
+      "category": "classic",
+      "confidence": 0.63
+    },
+    {
+      "code": 6,
+      "subject": "Armored Pepe knight",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Mustached Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Pepe eating snacks",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 9,
+      "subject": "Antennaed green cartoon face",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 10,
+      "subject": "Drooling Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pepe in cowboy hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Gold square face",
+      "category": "uncertain",
+      "confidence": 0.42
+    },
+    {
+      "code": 13,
+      "subject": "Sad Pepe crouching",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 14,
+      "subject": "Pepe sipping coffee",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 15,
+      "subject": "Pepe in a sand trap",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 16,
+      "subject": "Pepe holding a cookie",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 17,
+      "subject": "Smiling Pepe close-up",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Pepe smoking a cigarette",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Rainbow-faced Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Wide-mouthed Pepe face",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 21,
+      "subject": "Green cartoon creature",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 22,
+      "subject": "Pink heart-eyed reaction face",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 23,
+      "subject": "Pepe holding a drink",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe with curly hair",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 25,
+      "subject": "Two Pepes shaking hands",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Frog with huge open mouth",
+      "category": "classic",
+      "confidence": 0.87
+    },
+    {
+      "code": 27,
+      "subject": "Dressed-up green frog",
+      "category": "classic",
+      "confidence": 0.72
+    },
+    {
+      "code": 28,
+      "subject": "Cropped open Pepe mouth",
+      "category": "pepe",
+      "confidence": 0.94
+    },
+    {
+      "code": 29,
+      "subject": "Pepe by a Christmas tree",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 30,
+      "subject": "Smiling green cartoon frog",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 31,
+      "subject": "Blurry surprised green face",
+      "category": "uncertain",
+      "confidence": 0.48
+    },
+    {
+      "code": 32,
+      "subject": "Brown wide-mouthed cartoon face",
+      "category": "classic",
+      "confidence": 0.81
+    },
+    {
+      "code": 33,
+      "subject": "Green sleepy cartoon character",
+      "category": "classic",
+      "confidence": 0.76
+    },
+    {
+      "code": 34,
+      "subject": "Green anime-style character",
+      "category": "classic",
+      "confidence": 0.69
+    },
+    {
+      "code": 35,
+      "subject": "Wide-eyed Pepe in a suit",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Pepe holding a phone",
+      "category": "pepe",
+      "confidence": 0.99
+    }
+  ],
+  "usage": {
+    "input_tokens": 6197,
+    "input_tokens_details": {
+      "cache_write_tokens": 6194,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1282,
+    "output_tokens_details": {
+      "reasoning_tokens": 455
+    },
+    "total_tokens": 7479
+  },
+  "estimatedCost": 0.0012607,
+  "model": "gpt-6-luna",
+  "responseId": "resp_05fccb4bd5fccc1c016abef7e65c6487d29587f35492b242b3",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

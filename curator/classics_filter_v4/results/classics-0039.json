@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer webcam shot without a meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Absurd muscular-man-and-keyboard composite."
+    },
+    {
+      "code": 4,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Laughing real-person portrait, not a verified meme template."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Recognizable laughing-man meme edited into a crab."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.91,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Ordinary webcam reaction frame."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer portrait with a seasonal hat."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Recognizable anime character reaction."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive chibi anime reaction sticker."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Blurry streamer frame without a clear meme edit."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Laughing-man meme making an obscene gesture."
+    },
+    {
+      "code": 13,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Anime reaction with humorous “absolute cinema” caption."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.84,
+      "reason": "Absurd wine-glass nose gag."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer portrait cutout without a meme edit."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Distorted ordinary webcam selfie."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.94,
+      "reason": "Expressive anime reaction close-up."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Ordinary streamer webcam portrait."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary athlete photograph."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Gameplay stream screenshot."
+    },
+    {
+      "code": 21,
+      "verdict": "KEEP",
+      "confidence": 0.96,
+      "reason": "Clearly humorous distorted-face reaction image."
+    },
+    {
+      "code": 22,
+      "verdict": "KEEP",
+      "confidence": 0.8,
+      "reason": "Recognizable laughing-man meme character in a variant frame."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.94,
+      "reason": "Unedited television screenshot."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4315,
+    "input_tokens_details": {
+      "cache_write_tokens": 4312,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1082,
+    "output_tokens_details": {
+      "reasoning_tokens": 441
+    },
+    "total_tokens": 5397
+  },
+  "cost": 0.0010803
+}

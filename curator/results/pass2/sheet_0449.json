@@ -1,0 +1,341 @@
+{
+  "sheet_id": "sheet_0449",
+  "family": "doge",
+  "expected_category": "doge",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2102,
+    "output_tokens_details": {
+      "reasoning_tokens": 1109
+    },
+    "total_tokens": 4177
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01M3MCGJ62RYKJYYQVR8JRQ3C2",
+      "name": "dogg",
+      "family": "doge",
+      "collectionId": "doge-5",
+      "collectionName": "Doge & Dogs · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01M3MCGJ62RYKJYYQVR8JRQ3C2/4x.webp",
+      "representative": "cache/representatives/7tv_01M3MCGJ62RYKJYYQVR8JRQ3C2.png",
+      "description": "White dog lounging on a bed",
+      "visual_family": "generic dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "ordinary_photo"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01G843DMSR000EFNQ5JDT3AVBD",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01G843DMSR000EFNQ5JDT3AVBD/4x.webp",
+      "representative": "cache/representatives/7tv_01G843DMSR000EFNQ5JDT3AVBD.png",
+      "description": "Raccoon peeking over a drink",
+      "visual_family": "animal meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "not_doge"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01HT95QQHG00042QPZA2WPE0YP",
+      "name": "SWOLE",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HT95QQHG00042QPZA2WPE0YP/4x.webp",
+      "representative": "cache/representatives/7tv_01HT95QQHG00042QPZA2WPE0YP.png",
+      "description": "Woman flexing both arms",
+      "visual_family": "reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.76,
+      "flags": [
+        "human_reaction_image"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01HT3QPNJR000BPCZKEJGKGXJQ",
+      "name": "Onichan",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01HT3QPNJR000BPCZKEJGKGXJQ/4x.webp",
+      "representative": "cache/representatives/7tv_01HT3QPNJR000BPCZKEJGKGXJQ.png",
+      "description": "Stylized video game character portrait",
+      "visual_family": "game character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "unrelated_game_art"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01FPZ047XG0007YCJT9TVEH0B4",
+      "name": "PeePeePooPooCheck",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FPZ047XG0007YCJT9TVEH0B4/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FPZ047XG0007YCJT9TVEH0B4.png",
+      "description": "Low-resolution dancing dog",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.84,
+      "flags": [
+        "meme_treatment"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01JZQW70N17EPT9C25PD63Q27K",
+      "name": "cheer_smoczek",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JZQW70N17EPT9C25PD63Q27K/4x.webp",
+      "representative": "cache/representatives/7tv_01JZQW70N17EPT9C25PD63Q27K.png",
+      "description": "Pepe beneath Polish text",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01FQCQ4CY0000A9GRJX3QSKJTX",
+      "name": "DOBOIHold",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FQCQ4CY0000A9GRJX3QSKJTX/4x.webp",
+      "representative": "cache/representatives/7tv_01FQCQ4CY0000A9GRJX3QSKJTX.png",
+      "description": "Doge at computer with I HOLD text",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_doge"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01FQCPSM6R00030G425GWAVCF6",
+      "name": "BONKtheDOGE",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FQCPSM6R00030G425GWAVCF6/4x.webp",
+      "representative": "cache/representatives/7tv_01FQCPSM6R00030G425GWAVCF6.png",
+      "description": "Doge beside a coin",
+      "visual_family": "doge",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.96,
+      "flags": [
+        "doge_coin_gag"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01J7K6B2N0000D5F2BC1GSHZSJ",
+      "name": "cheersRakija",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01J7K6B2N0000D5F2BC1GSHZSJ/4x.webp",
+      "representative": "cache/representatives/7tv_01J7K6B2N0000D5F2BC1GSHZSJ.png",
+      "description": "Pepe smoking beside speech bubble",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_pepe"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01FVBDEZPG000C30BY4AVGP8DA",
+      "name": "DogO",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01FVBDEZPG000C30BY4AVGP8DA/4x.webp",
+      "representative": "cache/representatives/7tv_01FVBDEZPG000C30BY4AVGP8DA.png",
+      "description": "Close-up photo of a small white dog",
+      "visual_family": "generic dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "ordinary_photo"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01GSBG4CCR0006F9QTMTP9SXKY",
+      "name": "oge",
+      "family": "doge",
+      "collectionId": "doge-2",
+      "collectionName": "Doge & Dogs · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GSBG4CCR0006F9QTMTP9SXKY/4x.webp",
+      "representative": "cache/representatives/7tv_01GSBG4CCR0006F9QTMTP9SXKY.png",
+      "description": "Pixelated Pepe on checkerboard background",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "recognizable_pepe",
+        "low_resolution"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01HP3ABRQR000FHQNRAD6ZJ3DV",
+      "name": "BeerDog",
+      "family": "doge",
+      "collectionId": "doge-1",
+      "collectionName": "Doge & Dogs · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HP3ABRQR000FHQNRAD6ZJ3DV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HP3ABRQR000FHQNRAD6ZJ3DV.png",
+      "description": "Small dog beside a beer bottle",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.76,
+      "flags": [
+        "humorous_composite"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01JY5FCRQ8QA161AGJM9W9X24E",
+      "name": "doggy",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JY5FCRQ8QA161AGJM9W9X24E/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JY5FCRQ8QA161AGJM9W9X24E.png",
+      "description": "Puppy being held outdoors",
+      "visual_family": "generic dog photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.88,
+      "flags": [
+        "ordinary_photo"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01JZ2ZD1FC6SP0BQP9JTZDM18V",
+      "name": "shiza",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JZ2ZD1FC6SP0BQP9JTZDM18V/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JZ2ZD1FC6SP0BQP9JTZDM18V.png",
+      "description": "Dimly lit photo of a seated person",
+      "visual_family": "ordinary photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.81,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01HFPFCPPG0009W20WFPVWSK9S",
+      "name": "BerryStrong",
+      "family": "doge",
+      "collectionId": "doge-3",
+      "collectionName": "Doge & Dogs · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HFPFCPPG0009W20WFPVWSK9S/4x.webp",
+      "representative": "cache/representatives/7tv_01HFPFCPPG0009W20WFPVWSK9S.png",
+      "description": "Muscular masked dog character",
+      "visual_family": "dog-themed meme art",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "doge",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "stylized_dog_character"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01KNEWX3EE79ZBC083YJFXTC13",
+      "name": "cheers",
+      "family": "doge",
+      "collectionId": "doge-4",
+      "collectionName": "Doge & Dogs · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KNEWX3EE79ZBC083YJFXTC13/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KNEWX3EE79ZBC083YJFXTC13.png",
+      "description": "Sunglasses-wearing man drinking from a can",
+      "visual_family": "reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "human_reaction_image"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Blurry brown cartoon face",
+      "category": "uncertain",
+      "confidence": 0.36
+    },
+    {
+      "code": 2,
+      "subject": "Pepe wearing blue cap",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 3,
+      "subject": "Chainsaw-wielding Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 4,
+      "subject": "Pepe and anime fighter",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 5,
+      "subject": "Pixelated Santa Pepe",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 6,
+      "subject": "Pepe holding bait sign",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 7,
+      "subject": "Shocked Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 8,
+      "subject": "Green cartoon frog",
+      "category": "classic",
+      "confidence": 0.62
+    },
+    {
+      "code": 9,
+      "subject": "Pepe in blue pajamas",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 10,
+      "subject": "Pepe facing mirror",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 11,
+      "subject": "Pepe in reindeer costume",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 12,
+      "subject": "Running Pepe",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 13,
+      "subject": "Pepe in blue costume",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 14,
+      "subject": "Yellow frog face",
+      "category": "pepe",
+      "confidence": 0.84
+    },
+    {
+      "code": 15,
+      "subject": "Pepe with red lipstick",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 16,
+      "subject": "Pepe with afro and bowtie",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 17,
+      "subject": "Pepe with gems and coins",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 18,
+      "subject": "Crying Pepe with headphones",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 19,
+      "subject": "Pepe holding food container",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 20,
+      "subject": "Turtle with Pepe face",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 21,
+      "subject": "Pepe wearing red cap",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 22,
+      "subject": "Pepe in dark water",
+      "category": "pepe",
+      "confidence": 0.96
+    },
+    {
+      "code": 23,
+      "subject": "Crying Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 24,
+      "subject": "Pepe drinking from bottle",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 25,
+      "subject": "Pepe looking in mirror",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 26,
+      "subject": "Smirking Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 27,
+      "subject": "Green hand gesture",
+      "category": "pepe",
+      "confidence": 0.67
+    },
+    {
+      "code": 28,
+      "subject": "Pepe under flag",
+      "category": "pepe",
+      "confidence": 0.97
+    },
+    {
+      "code": 29,
+      "subject": "Pepe in holiday sleigh",
+      "category": "pepe",
+      "confidence": 0.95
+    },
+    {
+      "code": 30,
+      "subject": "Pepe with pink hair",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 31,
+      "subject": "Pepe pushing wooden cart",
+      "category": "pepe",
+      "confidence": 0.91
+    },
+    {
+      "code": 32,
+      "subject": "Smiling Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 33,
+      "subject": "Sleepy Pepe in Santa hat",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 34,
+      "subject": "Pepe wearing cat ears",
+      "category": "pepe",
+      "confidence": 0.98
+    },
+    {
+      "code": 35,
+      "subject": "Thoughtful Pepe",
+      "category": "pepe",
+      "confidence": 0.99
+    },
+    {
+      "code": 36,
+      "subject": "Blurry green shape by airplane window",
+      "category": "uncertain",
+      "confidence": 0.47
+    }
+  ],
+  "usage": {
+    "input_tokens": 6056,
+    "input_tokens_details": {
+      "cache_write_tokens": 6053,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1221,
+    "output_tokens_details": {
+      "reasoning_tokens": 389
+    },
+    "total_tokens": 7277
+  },
+  "estimatedCost": 0.0012161,
+  "model": "gpt-6-luna",
+  "responseId": "resp_015c8799da117f71016abef82870a487d2ba810fe92140ba38",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

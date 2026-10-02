@@ -1,0 +1,332 @@
+{
+  "sheet_id": "sheet_0843",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 3197,
+    "output_tokens_details": {
+      "reasoning_tokens": 2172
+    },
+    "total_tokens": 5272
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01FTV023ZG000DXQC5FKR0GV9T",
+      "name": "cryCOPIUM",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FTV023ZG000DXQC5FKR0GV9T/4x.webp",
+      "representative": "cache/representatives/7tv_01FTV023ZG000DXQC5FKR0GV9T.png",
+      "description": "Man cutout beside a cartoon tanker truck",
+      "visual_family": "unclear edited image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.48,
+      "flags": [
+        "No recognizable Wojak features"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01FJQWCM3G0005ZW4QCZF2M5YB",
+      "name": "Yakuza",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FJQWCM3G0005ZW4QCZF2M5YB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FJQWCM3G0005ZW4QCZF2M5YB.png",
+      "description": "Grayscale close-up of an intense male face",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "Photorealistic rather than Wojak-style"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01JKP14RTRF2GXWGXETB5Y0C1J",
+      "name": "thaiCoomer",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01JKP14RTRF2GXWGXETB5Y0C1J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JKP14RTRF2GXWGXETB5Y0C1J.png",
+      "description": "Man holding a drink in a convenience store",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": []
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KSP6DSMF1995TR1KMB68CK5T",
+      "name": "CoolerMoment",
+      "family": "wojak",
+      "collectionId": "wojak-5",
+      "collectionName": "Wojak & Chad · Vol. 5",
+      "url": "https://cdn.7tv.app/emote/01KSP6DSMF1995TR1KMB68CK5T/4x.webp",
+      "representative": "cache/representatives/7tv_01KSP6DSMF1995TR1KMB68CK5T.png",
+      "description": "Yellow round face wearing a cap and smoking",
+      "visual_family": "other meme/emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "Not a Wojak character"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01G5FMEC5G000AM0RPEKKRBM40",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G5FMEC5G000AM0RPEKKRBM40/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G5FMEC5G000AM0RPEKKRBM40.png",
+      "description": "Blurred green-tinted male reaction face",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.59,
+      "flags": [
+        "No clear Wojak design"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01J4BF7A980002RMX4J3WEJC14",
+      "name": "Sly5",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01J4BF7A980002RMX4J3WEJC14/4x.webp",
+      "representative": "cache/representatives/7tv_01J4BF7A980002RMX4J3WEJC14.png",
+      "description": "Sly 5 video game logo",
+      "visual_family": "game logo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.98,
+      "flags": [
+        "Logo rather than meme or emote"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JGMH066EWXWG48VMK3NDA1H3",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01JGMH066EWXWG48VMK3NDA1H3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JGMH066EWXWG48VMK3NDA1H3.png",
+      "description": "Grayscale portrait drawing of a woman",
+      "visual_family": "illustration",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.9,
+      "flags": [
+        "No clear meme or emote context"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01HTXQ3RVR00042QPZA2WPFSY9",
+      "name": "Sly",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01HTXQ3RVR00042QPZA2WPFSY9/4x.webp",
+      "representative": "cache/representatives/7tv_01HTXQ3RVR00042QPZA2WPFSY9.png",
+      "description": "Cartoon dog character wearing a blue cap",
+      "visual_family": "cartoon character",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "Not a recognizable dog meme"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01K8SPJTTBH201S8Q6W3CAFKD6",
+      "name": "CatBlicky",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K8SPJTTBH201S8Q6W3CAFKD6/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K8SPJTTBH201S8Q6W3CAFKD6.png",
+      "description": "White cat posed beside a rifle",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "10",
+      "id": "7tv:01H7VKMYG0000DW1QC2WFPZN2J",
+      "name": "BLOOBERS",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H7VKMYG0000DW1QC2WFPZN2J/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H7VKMYG0000DW1QC2WFPZN2J.png",
+      "description": "Woman making a tight-lipped reaction face",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.79,
+      "flags": []
+    },
+    {
+      "code": "11",
+      "id": "7tv:01K6HW13FMP45Q3230Q8Q2JNXY",
+      "name": "doomDrink",
+      "family": "wojak",
+      "collectionId": "wojak-4",
+      "collectionName": "Wojak & Chad · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01K6HW13FMP45Q3230Q8Q2JNXY/4x.webp",
+      "representative": "cache/representatives/7tv_01K6HW13FMP45Q3230Q8Q2JNXY.png",
+      "description": "Cartoon bear sipping from a juice carton",
+      "visual_family": "other meme/emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": [
+        "Bear character, not Wojak"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01GQ35GGGR000FJZ5PW7NFKFED",
+      "name": "BLOOM",
+      "family": "wojak",
+      "collectionId": "wojak-2",
+      "collectionName": "Wojak & Chad · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GQ35GGGR000FJZ5PW7NFKFED/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQ35GGGR000FJZ5PW7NFKFED.png",
+      "description": "Tiny blurry red shape on a black background",
+      "visual_family": "unclear",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.38,
+      "flags": [
+        "Image content is difficult to identify"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GW0J636R0004NQDPHQ5CDT7S",
+      "name": "BASED",
+      "family": "wojak",
+      "collectionId": "wojak-1",
+      "collectionName": "Wojak & Chad · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GW0J636R0004NQDPHQ5CDT7S/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GW0J636R0004NQDPHQ5CDT7S.png",
+      "description": "Close-up portrait of a man",
+      "visual_family": "ordinary portrait",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.91,
+      "flags": [
+        "No clear meme treatment"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01HEC6V01R000CZHS2ZR11APJG",
+      "name": "toadWide",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HEC6V01R000CZHS2ZR11APJG/4x.webp",
+      "representative": "cache/representatives/7tv_01HEC6V01R000CZHS2ZR11APJG.png",
+      "description": "Pixelated cartoon figure in a white hat",
+      "visual_family": "classic meme/emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "Not Wojak-style"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01H5388V4R0007KJ0NZFZSPB4X",
+      "name": "braincelcs",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H5388V4R0007KJ0NZFZSPB4X/4x.webp",
+      "representative": "cache/representatives/7tv_01H5388V4R0007KJ0NZFZSPB4X.png",
+      "description": "Braincells text with a skull icon",
+      "visual_family": "classic meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": []
+    },
+    {
+      "code": "16",
+      "id": "7tv:01H1H387QR000EVBFMK9S6VT3N",
+      "name": "gigachad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01H1H387QR000EVBFMK9S6VT3N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01H1H387QR000EVBFMK9S6VT3N.png",
+      "description": "Man doing push-ups on a beach",
+      "visual_family": "ordinary photograph",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "No clear meme treatment"
+      ]
+    }
+  ]
+}

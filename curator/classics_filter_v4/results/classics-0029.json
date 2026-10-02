@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary portrait with an oversized-hand edit, not a recognizable meme."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary webcam portrait without a clear meme edit."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Cutout of a person posing, without a recognizable meme composition."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.89,
+      "reason": "Humorous anime-in-a-jar edit."
+    },
+    {
+      "code": 5,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Generic stock photo of a person bowing, without a clear joke."
+    },
+    {
+      "code": 6,
+      "verdict": "KEEP",
+      "confidence": 0.78,
+      "reason": "Recognizable humorous over-the-shoulder glance reaction."
+    },
+    {
+      "code": 7,
+      "verdict": "REJECT",
+      "confidence": 0.8,
+      "reason": "Unidentified laughing-person image, not a recognizable meme template."
+    },
+    {
+      "code": 8,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Ordinary streamer reaction in a costume hat."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Humorous exaggerated-muscle edit of a recognizable figure."
+    },
+    {
+      "code": 10,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Local streamer webcam cutout, not a meme template."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Unrecognized person cutout without a clear meme joke."
+    },
+    {
+      "code": 12,
+      "verdict": "REJECT",
+      "confidence": 0.96,
+      "reason": "Blurry streamer reaction, not a recognizable meme."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Streamer screenshot with chat overlay."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Clear humorous text overlay on a reaction portrait."
+    },
+    {
+      "code": 15,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Unidentified laughing-person portrait without a clear meme context."
+    },
+    {
+      "code": 16,
+      "verdict": "REVIEW",
+      "confidence": 0.62,
+      "reason": "Unclear pixel-art character; meme context is ambiguous."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.9,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Streamer portrait with a facial filter, not a recognizable meme."
+    },
+    {
+      "code": 19,
+      "verdict": "REJECT",
+      "confidence": 0.99,
+      "reason": "Ordinary selfie without a clear meme edit."
+    },
+    {
+      "code": 20,
+      "verdict": "KEEP",
+      "confidence": 1.0,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.97,
+      "reason": "Streamer webcam reaction, not a meme template."
+    },
+    {
+      "code": 22,
+      "verdict": "REVIEW",
+      "confidence": 0.6,
+      "reason": "Potential dance meme, but the template is unclear."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary streamer reaction portrait."
+    },
+    {
+      "code": 24,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Pepe-based Conan Exiles joke."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4073,
+    "input_tokens_details": {
+      "cache_write_tokens": 4070,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1382,
+    "output_tokens_details": {
+      "reasoning_tokens": 677
+    },
+    "total_tokens": 5455
+  },
+  "cost": 0.00120005
+}

@@ -1,0 +1,340 @@
+{
+  "sheet_id": "sheet_0698",
+  "family": "troll",
+  "expected_category": "troll",
+  "model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 2075,
+    "input_tokens_details": {
+      "cache_write_tokens": 2072,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2491,
+    "output_tokens_details": {
+      "reasoning_tokens": 1482
+    },
+    "total_tokens": 4566
+  },
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01HQKCNP7G000BWZJ3XNXPVSCH",
+      "name": "fuuuque",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HQKCNP7G000BWZJ3XNXPVSCH/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HQKCNP7G000BWZJ3XNXPVSCH.png",
+      "description": "Man in suit with emphatic FUUUCK caption",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "reaction_screenshot"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01HKE5DG0G0008RW4BJYMJ2APG",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01HKE5DG0G0008RW4BJYMJ2APG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01HKE5DG0G0008RW4BJYMJ2APG.png",
+      "description": "Streamer shouting with one arm raised",
+      "visual_family": "streamer reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "reaction_screenshot"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01KM93K0K12T2PTZE6GKZBPR3F",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KM93K0K12T2PTZE6GKZBPR3F/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KM93K0K12T2PTZE6GKZBPR3F.png",
+      "description": "Smiling man seated during a livestream",
+      "visual_family": "streamer reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "livestream_capture"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01KSXBEDGQ7PPZ5DMFTD03WTBE",
+      "name": "Aura",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01KSXBEDGQ7PPZ5DMFTD03WTBE/4x.webp",
+      "representative": "cache/representatives/7tv_01KSXBEDGQ7PPZ5DMFTD03WTBE.png",
+      "description": "Tom Cat wearing a suit with AURA text",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "cat_character"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01HDHNQKNR000BCR3BMAP4HANW",
+      "name": "huuuuh",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01HDHNQKNR000BCR3BMAP4HANW/4x.webp",
+      "representative": "cache/representatives/7tv_01HDHNQKNR000BCR3BMAP4HANW.png",
+      "description": "Close-up wide-eyed cat face",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.99,
+      "flags": [
+        "cat_reaction"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01H06RFXAG0006GZBF1HAMAXQY",
+      "name": "UUUUUUUUUUUUUUUUUU",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01H06RFXAG0006GZBF1HAMAXQY/4x.webp",
+      "representative": "cache/representatives/7tv_01H06RFXAG0006GZBF1HAMAXQY.png",
+      "description": "Four egg-shaped stone figures with faces",
+      "visual_family": "unclassified sculpture image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.75,
+      "flags": [
+        "no_clear_meme_treatment"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01JMK8EFWFN19WC8MQHAD8Y8MR",
+      "name": "Rage",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JMK8EFWFN19WC8MQHAD8Y8MR/4x.webp",
+      "representative": "cache/representatives/7tv_01JMK8EFWFN19WC8MQHAD8Y8MR.png",
+      "description": "Close-up of a man making an angry face",
+      "visual_family": "classic reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "reaction_face"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01JWZ1KMN8DNZ4NNRPFGBB06Y0",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01JWZ1KMN8DNZ4NNRPFGBB06Y0/4x.webp",
+      "representative": "cache/representatives/7tv_01JWZ1KMN8DNZ4NNRPFGBB06Y0.png",
+      "description": "Man in animal hoodie posing with raised hands",
+      "visual_family": "viral reaction image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "photo_meme"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01GY45Q9400004DMET1T2C5G8Q",
+      "name": "nothink",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GY45Q9400004DMET1T2C5G8Q/4x.webp",
+      "representative": "cache/representatives/7tv_01GY45Q9400004DMET1T2C5G8Q.png",
+      "description": "Small gray kitten looking forward",
+      "visual_family": "cat image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "cat"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01JC5PJDC633M49JQ1A6HDZ5NB",
+      "name": "wiol4monke",
+      "family": "troll",
+      "collectionId": "troll-3",
+      "collectionName": "Trollface & Rage · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JC5PJDC633M49JQ1A6HDZ5NB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JC5PJDC633M49JQ1A6HDZ5NB.png",
+      "description": "Woman streamer wearing headphones and headset",
+      "visual_family": "streamer reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.64,
+      "flags": [
+        "livestream_capture"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01KYG0XM8TNAGMVM4JVK6MFKGT",
+      "name": "rage",
+      "family": "troll",
+      "collectionId": "troll-4",
+      "collectionName": "Trollface & Rage · Vol. 4",
+      "url": "https://cdn.7tv.app/emote/01KYG0XM8TNAGMVM4JVK6MFKGT/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KYG0XM8TNAGMVM4JVK6MFKGT.png",
+      "description": "Group of people in matching green tracksuits",
+      "visual_family": "classic pop-culture meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "group_photo"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01FZEW5RHR000B4AWRZNMVNSKV",
+      "name": "NoNoWave",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01FZEW5RHR000B4AWRZNMVNSKV/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FZEW5RHR000B4AWRZNMVNSKV.png",
+      "description": "Yellow hand pointing upward",
+      "visual_family": "generic emoji",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.96,
+      "flags": [
+        "generic_emoji"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01GRNAY4JG00003MXN821K3D26",
+      "name": "cannonlessTroll",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01GRNAY4JG00003MXN821K3D26/4x.webp",
+      "representative": "cache/representatives/7tv_01GRNAY4JG00003MXN821K3D26.png",
+      "description": "Trollface drawn on a wooden plank",
+      "visual_family": "trollface",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "troll",
+      "decision": "KEEP",
+      "confidence": 0.99,
+      "flags": [
+        "recognizable_trollface"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01GQJKG950000BPERRTM2DJ855",
+      "name": "POKING",
+      "family": "troll",
+      "collectionId": "troll-1",
+      "collectionName": "Trollface & Rage · Vol. 1",
+      "url": "https://cdn.7tv.app/emote/01GQJKG950000BPERRTM2DJ855/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQJKG950000BPERRTM2DJ855.png",
+      "description": "Two pixelated smiling face emoticons",
+      "visual_family": "classic internet emoticons",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.91,
+      "flags": [
+        "pixel_emoticons"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01K88RMM20B223623RKN4ATAA3",
+      "name": "actually",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01K88RMM20B223623RKN4ATAA3/4x.webp",
+      "representative": "cache/representatives/7tv_01K88RMM20B223623RKN4ATAA3.png",
+      "description": "Cat face beside a yellow pointing hand",
+      "visual_family": "cat meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "cat_is_meaningful_subject"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01G9K7GZM8000BCFVBCGD2D1JP",
+      "name": "megustas",
+      "family": "troll",
+      "collectionId": "troll-2",
+      "collectionName": "Trollface & Rage · Vol. 2",
+      "url": "https://cdn.7tv.app/emote/01G9K7GZM8000BCFVBCGD2D1JP/4x.webp",
+      "representative": "cache/representatives/7tv_01G9K7GZM8000BCFVBCGD2D1JP.png",
+      "description": "Chat bubble reading me gustas",
+      "visual_family": "classic chat reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.86,
+      "flags": [
+        "text_reaction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1282 @@
+{
+  "sheet_id": "sheet_0367",
+  "family": "wojak",
+  "expected_category": "wojak",
+  "model": "gpt-6-luna",
+  "items": [
+    {
+      "code": "01",
+      "id": "7tv:01JS522MXRJZ01JRP5920NA8G8",
+      "name": "agrCoomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JS522MXRJZ01JRP5920NA8G8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JS522MXRJZ01JRP5920NA8G8.png",
+      "description": "Man in cap, cutout reaction portrait",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.73,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "02",
+      "id": "7tv:01JTEYXASS98QFE4MW7TE1ANQY",
+      "name": "rubychan",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JTEYXASS98QFE4MW7TE1ANQY/4x_static.webp",
+      "representative": "cache/representatives/7tv_01JTEYXASS98QFE4MW7TE1ANQY.png",
+      "description": "Person in a purple-framed image",
+      "visual_family": "unclear photo or edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.56,
+      "flags": [
+        "ambiguous subject"
+      ]
+    },
+    {
+      "code": "03",
+      "id": "7tv:01JV3E00MQ3DCMP8R5Q9JT0S6G",
+      "name": "GIGABRUCE",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JV3E00MQ3DCMP8R5Q9JT0S6G/4x.webp",
+      "representative": "cache/representatives/7tv_01JV3E00MQ3DCMP8R5Q9JT0S6G.png",
+      "description": "Muscular man flexing for the camera",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "04",
+      "id": "7tv:01JVTHW218HJ2F5FK5ZTJNS2C9",
+      "name": "soyrage",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JVTHW218HJ2F5FK5ZTJNS2C9/4x.webp",
+      "representative": "cache/representatives/7tv_01JVTHW218HJ2F5FK5ZTJNS2C9.png",
+      "description": "Man making an exaggerated open-mouth expression",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.87,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "05",
+      "id": "7tv:01JXSVZMJ8PZ4CFY75PB6F8N6X",
+      "name": "BENTLAAA",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JXSVZMJ8PZ4CFY75PB6F8N6X/4x.webp",
+      "representative": "cache/representatives/7tv_01JXSVZMJ8PZ4CFY75PB6F8N6X.png",
+      "description": "Green cartoon character in a game scene",
+      "visual_family": "game character",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.65,
+      "flags": [
+        "game imagery"
+      ]
+    },
+    {
+      "code": "06",
+      "id": "7tv:01JYT66EASWS2VN5MK21R1TN3Q",
+      "name": "BrainRot",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01JYT66EASWS2VN5MK21R1TN3Q/4x.webp",
+      "representative": "cache/representatives/7tv_01JYT66EASWS2VN5MK21R1TN3Q.png",
+      "description": "Red-haired cartoon face with horns",
+      "visual_family": "cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "cartoon character"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "7tv:01K1HZ7AGR0WGCQPZ55Z9WR7G9",
+      "name": "agaBoomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K1HZ7AGR0WGCQPZ55Z9WR7G9/4x.webp",
+      "representative": "cache/representatives/7tv_01K1HZ7AGR0WGCQPZ55Z9WR7G9.png",
+      "description": "Cartoon character in a yellow outfit",
+      "visual_family": "cartoon reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "cartoon character"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "7tv:01K2FHJ8EJAAF6APR5RD1DHQN3",
+      "name": "table",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K2FHJ8EJAAF6APR5RD1DHQN3/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K2FHJ8EJAAF6APR5RD1DHQN3.png",
+      "description": "Small screenshot of a game scene",
+      "visual_family": "game screenshot",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.83,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "09",
+      "id": "7tv:01K2J8FEE6Z3Z1G5XHHST36CZA",
+      "name": "pijwojanka",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K2J8FEE6Z3Z1G5XHHST36CZA/4x.webp",
+      "representative": "cache/representatives/7tv_01K2J8FEE6Z3Z1G5XHHST36CZA.png",
+      "description": "Two people in a candid photo",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "10",
+      "id": "7tv:01K3KHM21J4ETKN5KVPY9QN8YA",
+      "name": "selectglitch",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K3KHM21J4ETKN5KVPY9QN8YA/4x.webp",
+      "representative": "cache/representatives/7tv_01K3KHM21J4ETKN5KVPY9QN8YA.png",
+      "description": "Harry Potter common-room text card",
+      "visual_family": "classic internet reference",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "text-based"
+      ]
+    },
+    {
+      "code": "11",
+      "id": "7tv:01K4CH217E1QB9W10J7Q8CKPS0",
+      "name": "doomerstride",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K4CH217E1QB9W10J7Q8CKPS0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K4CH217E1QB9W10J7Q8CKPS0.png",
+      "description": "Anime character on a starry background",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "illustration"
+      ]
+    },
+    {
+      "code": "12",
+      "id": "7tv:01K4CH3H020MTTKD5ZPR9N1PJ7",
+      "name": "doomershoot",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K4CH3H020MTTKD5ZPR9N1PJ7/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K4CH3H020MTTKD5ZPR9N1PJ7.png",
+      "description": "Anime character in a blue starry scene",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "illustration"
+      ]
+    },
+    {
+      "code": "13",
+      "id": "7tv:01K4CHAN4SQZSXYW0SCKHYWZ5Z",
+      "name": "doomerjustice",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K4CHAN4SQZSXYW0SCKHYWZ5Z/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K4CHAN4SQZSXYW0SCKHYWZ5Z.png",
+      "description": "Anime character with a halo and stars",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.8,
+      "flags": [
+        "illustration"
+      ]
+    },
+    {
+      "code": "14",
+      "id": "7tv:01K6B4TART536H5KRA2VRSY9TG",
+      "name": "ReturnToProvider",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K6B4TART536H5KRA2VRSY9TG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K6B4TART536H5KRA2VRSY9TG.png",
+      "description": "Hand beside a purple symbol tile",
+      "visual_family": "unrelated graphic or photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.72,
+      "flags": [
+        "no clear meme role"
+      ]
+    },
+    {
+      "code": "15",
+      "id": "7tv:01K8HQ1FYSSWDZ7SX922DRFXWV",
+      "name": "ZudLive",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K8HQ1FYSSWDZ7SX922DRFXWV/4x.webp",
+      "representative": "cache/representatives/7tv_01K8HQ1FYSSWDZ7SX922DRFXWV.png",
+      "description": "Gaming profile and score overlay",
+      "visual_family": "gaming interface",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.86,
+      "flags": [
+        "interface screenshot"
+      ]
+    },
+    {
+      "code": "16",
+      "id": "7tv:01K9CC90QNMY64AMW4X7W4MB34",
+      "name": "twEak",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K9CC90QNMY64AMW4X7W4MB34/4x_static.webp",
+      "representative": "cache/representatives/7tv_01K9CC90QNMY64AMW4X7W4MB34.png",
+      "description": "Pink cartoon character standing outdoors",
+      "visual_family": "cartoon reaction",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "cartoon character"
+      ]
+    },
+    {
+      "code": "17",
+      "id": "7tv:01K9ZN34CW4S1CK6VVN2V1GTBG",
+      "name": "HypnoSly",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01K9ZN34CW4S1CK6VVN2V1GTBG/4x.webp",
+      "representative": "cache/representatives/7tv_01K9ZN34CW4S1CK6VVN2V1GTBG.png",
+      "description": "Goggled cartoon animal face",
+      "visual_family": "cartoon character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "stylized character"
+      ]
+    },
+    {
+      "code": "18",
+      "id": "7tv:01KGGC70WYNEH3YH8P8CA61QFK",
+      "name": "braindead",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KGGC70WYNEH3YH8P8CA61QFK/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KGGC70WYNEH3YH8P8CA61QFK.png",
+      "description": "SpongeBob standing by a fence",
+      "visual_family": "classic cartoon meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "recognizable cartoon"
+      ]
+    },
+    {
+      "code": "19",
+      "id": "7tv:01KH2CNEXEAWCB7735CAJBVZBB",
+      "name": "dezonwhippet",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KH2CNEXEAWCB7735CAJBVZBB/4x.webp",
+      "representative": "cache/representatives/7tv_01KH2CNEXEAWCB7735CAJBVZBB.png",
+      "description": "Dark photograph of an old device",
+      "visual_family": "unrelated object photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.89,
+      "flags": [
+        "no clear meme role"
+      ]
+    },
+    {
+      "code": "20",
+      "id": "7tv:01KH551T3MX5RMGY9614K3SW4Q",
+      "name": "NiceGoldRing",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KH551T3MX5RMGY9614K3SW4Q/4x.webp",
+      "representative": "cache/representatives/7tv_01KH551T3MX5RMGY9614K3SW4Q.png",
+      "description": "Dark cartoon character holding an object",
+      "visual_family": "game or cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.65,
+      "flags": [
+        "stylized character"
+      ]
+    },
+    {
+      "code": "21",
+      "id": "7tv:01KHT3TSE35SXZFRVM9N9EJ0VD",
+      "name": "SillyGuy",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KHT3TSE35SXZFRVM9N9EJ0VD/4x.webp",
+      "representative": "cache/representatives/7tv_01KHT3TSE35SXZFRVM9N9EJ0VD.png",
+      "description": "Close-up cat sticking out its tongue",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "22",
+      "id": "7tv:01KJCVNTZ8R56GNS1HRYAVQQJ4",
+      "name": "blowme",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KJCVNTZ8R56GNS1HRYAVQQJ4/4x.webp",
+      "representative": "cache/representatives/7tv_01KJCVNTZ8R56GNS1HRYAVQQJ4.png",
+      "description": "Fluffy face with a suggestive caption",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.85,
+      "flags": [
+        "captioned"
+      ]
+    },
+    {
+      "code": "23",
+      "id": "7tv:01KJM2CA7P5ZWBCE8QY7Q1QTTP",
+      "name": "LancerChad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KJM2CA7P5ZWBCE8QY7Q1QTTP/4x.webp",
+      "representative": "cache/representatives/7tv_01KJM2CA7P5ZWBCE8QY7Q1QTTP.png",
+      "description": "Smiling face inside a blue hood",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "flags": [
+        "stylized wojak variant"
+      ]
+    },
+    {
+      "code": "24",
+      "id": "7tv:01KME29504GGHVV55SMWGWCW2Q",
+      "name": "67676767",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KME29504GGHVV55SMWGWCW2Q/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KME29504GGHVV55SMWGWCW2Q.png",
+      "description": "Cat lying on its side",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "photo-based cat"
+      ]
+    },
+    {
+      "code": "25",
+      "id": "7tv:01KMQZZ18E6QBAXYVSFWZDC0CQ",
+      "name": "gloopert",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KMQZZ18E6QBAXYVSFWZDC0CQ/4x.webp",
+      "representative": "cache/representatives/7tv_01KMQZZ18E6QBAXYVSFWZDC0CQ.png",
+      "description": "Small green-tinted cat cutout",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.95,
+      "flags": [
+        "recolored cat"
+      ]
+    },
+    {
+      "code": "26",
+      "id": "7tv:01KMRGA7X6H0NA2DYSQ6ZQBJEX",
+      "name": "aloovera",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KMRGA7X6H0NA2DYSQ6ZQBJEX/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KMRGA7X6H0NA2DYSQ6ZQBJEX.png",
+      "description": "Narrow fragment of a blue figure",
+      "visual_family": "unclear cropped image",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.36,
+      "flags": [
+        "severely cropped"
+      ]
+    },
+    {
+      "code": "27",
+      "id": "7tv:01KN55Y3G84VH5H0W08YY0772Y",
+      "name": "Honey",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KN55Y3G84VH5H0W08YY0772Y/4x.webp",
+      "representative": "cache/representatives/7tv_01KN55Y3G84VH5H0W08YY0772Y.png",
+      "description": "Classic drawn face with round glasses",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "recognizable wojak style"
+      ]
+    },
+    {
+      "code": "28",
+      "id": "7tv:01KN9KNHMMTB7RB0WZY09VSMFN",
+      "name": "67",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KN9KNHMMTB7RB0WZY09VSMFN/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KN9KNHMMTB7RB0WZY09VSMFN.png",
+      "description": "Man gesturing in a room",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "29",
+      "id": "7tv:01KT7ZFM4T00WG5453VY2CXCAA",
+      "name": "Taam",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KT7ZFM4T00WG5453VY2CXCAA/4x.webp",
+      "representative": "cache/representatives/7tv_01KT7ZFM4T00WG5453VY2CXCAA.png",
+      "description": "Green frog-like face smoking a pipe",
+      "visual_family": "pepe",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "pepe",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.94,
+      "flags": [
+        "recognizable Pepe variant"
+      ]
+    },
+    {
+      "code": "30",
+      "id": "7tv:01KT9YWPH10DC8KWNV1TETDGDZ",
+      "name": "Brainmelt",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KT9YWPH10DC8KWNV1TETDGDZ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01KT9YWPH10DC8KWNV1TETDGDZ.png",
+      "description": "Man wearing a bright safety vest",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "31",
+      "id": "7tv:01KWYNZCH5ARKZ262FP4YPQ8KS",
+      "name": "hhuo",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KWYNZCH5ARKZ262FP4YPQ8KS/4x.webp",
+      "representative": "cache/representatives/7tv_01KWYNZCH5ARKZ262FP4YPQ8KS.png",
+      "description": "Blurry small dog face",
+      "visual_family": "dog meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "doge",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "low-resolution dog reaction"
+      ]
+    },
+    {
+      "code": "32",
+      "id": "7tv:01KY2QZSKW8XARE6DVPH9FFHX9",
+      "name": "forsenMogged",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01KY2QZSKW8XARE6DVPH9FFHX9/4x.webp",
+      "representative": "cache/representatives/7tv_01KY2QZSKW8XARE6DVPH9FFHX9.png",
+      "description": "Cropped portrait of a dark-haired man",
+      "visual_family": "photo reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.6,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "33",
+      "id": "7tv:01M3CWTNNVZF5CZKY686YMJA3K",
+      "name": "COOLERBIGGERGAYER",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01M3CWTNNVZF5CZKY686YMJA3K/4x_static.webp",
+      "representative": "cache/representatives/7tv_01M3CWTNNVZF5CZKY686YMJA3K.png",
+      "description": "Pixelated sandwich-like image",
+      "visual_family": "unrelated pixel graphic",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.82,
+      "flags": [
+        "no clear meme role"
+      ]
+    },
+    {
+      "code": "34",
+      "id": "7tv:01F6QP0BVR0009MZ6DG9795C3N",
+      "name": "GigaChad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01F6QP0BVR0009MZ6DG9795C3N/4x.webp",
+      "representative": "cache/representatives/7tv_01F6QP0BVR0009MZ6DG9795C3N.png",
+      "description": "Grayscale bearded Chad face",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "Chad variant"
+      ]
+    },
+    {
+      "code": "35",
+      "id": "7tv:01F8J3MYGG0007DDAS36ESTEK3",
+      "name": "CHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01F8J3MYGG0007DDAS36ESTEK3/4x.webp",
+      "representative": "cache/representatives/7tv_01F8J3MYGG0007DDAS36ESTEK3.png",
+      "description": "Close-up portrait of a man",
+      "visual_family": "photo reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.59,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "36",
+      "id": "7tv:01FMAVYC0R0001FS6N1BY0TCQD",
+      "name": "AREYOUABOOMER",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FMAVYC0R0001FS6N1BY0TCQD/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FMAVYC0R0001FS6N1BY0TCQD.png",
+      "description": "Distorted close-up of a cat",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.88,
+      "flags": [
+        "distorted cat image"
+      ]
+    },
+    {
+      "code": "37",
+      "id": "7tv:01FN99AE9R00071FCSB63SBYAA",
+      "name": "evilW",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FN99AE9R00071FCSB63SBYAA/4x.webp",
+      "representative": "cache/representatives/7tv_01FN99AE9R00071FCSB63SBYAA.png",
+      "description": "Grainy, hollow-eyed skull face",
+      "visual_family": "creepy reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "stylized face"
+      ]
+    },
+    {
+      "code": "38",
+      "id": "7tv:01FNFHRV1G000FZADBM40VPM1J",
+      "name": "CHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FNFHRV1G000FZADBM40VPM1J/4x.webp",
+      "representative": "cache/representatives/7tv_01FNFHRV1G000FZADBM40VPM1J.png",
+      "description": "Dim image of a person reclining",
+      "visual_family": "unclear photo",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "unclear meme role"
+      ]
+    },
+    {
+      "code": "39",
+      "id": "7tv:01FP46RZ6R000FZADBM40VSK2C",
+      "name": "BZBoomer",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FP46RZ6R000FZADBM40VSK2C/4x.webp",
+      "representative": "cache/representatives/7tv_01FP46RZ6R000FZADBM40VSK2C.png",
+      "description": "Pixelated bearded face with white beard",
+      "visual_family": "wojak-style face edit",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.62,
+      "flags": [
+        "possible beard variant"
+      ]
+    },
+    {
+      "code": "40",
+      "id": "7tv:01FP4TEJNG000FZADBM40VSN8G",
+      "name": "GIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FP4TEJNG000FZADBM40VSN8G/4x.webp",
+      "representative": "cache/representatives/7tv_01FP4TEJNG000FZADBM40VSN8G.png",
+      "description": "Chad face wearing a Santa hat",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "Chad variant"
+      ]
+    },
+    {
+      "code": "41",
+      "id": "7tv:01FPYYXGN8000F8HHD9TBN0NSM",
+      "name": "chad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FPYYXGN8000F8HHD9TBN0NSM/4x.webp",
+      "representative": "cache/representatives/7tv_01FPYYXGN8000F8HHD9TBN0NSM.png",
+      "description": "Man wearing a pink bandana and sunglasses",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.72,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "42",
+      "id": "7tv:01FXR9ZVS0000C51Q9M9GQPQ4N",
+      "name": "blooperwoPls",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FXR9ZVS0000C51Q9M9GQPQ4N/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FXR9ZVS0000C51Q9M9GQPQ4N.png",
+      "description": "Pixel-art squid-like game character",
+      "visual_family": "game sprite",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.76,
+      "flags": [
+        "no clear meme treatment"
+      ]
+    },
+    {
+      "code": "43",
+      "id": "7tv:01FY7FPD3G0002SF3Y8QACNMZ8",
+      "name": "xuxesGasm",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FY7FPD3G0002SF3Y8QACNMZ8/4x_static.webp",
+      "representative": "cache/representatives/7tv_01FY7FPD3G0002SF3Y8QACNMZ8.png",
+      "description": "Man touching his head in a reaction pose",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.77,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "44",
+      "id": "7tv:01FYZ0P4JR000BHTYM8E1XMYVA",
+      "name": "BOOTERFLY",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01FYZ0P4JR000BHTYM8E1XMYVA/4x.webp",
+      "representative": "cache/representatives/7tv_01FYZ0P4JR000BHTYM8E1XMYVA.png",
+      "description": "Blurry turquoise figure or face",
+      "visual_family": "unclear image",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "uncertain",
+      "decision": "UNCERTAIN",
+      "confidence": 0.43,
+      "flags": [
+        "ambiguous subject"
+      ]
+    },
+    {
+      "code": "45",
+      "id": "7tv:01G1DC7M400000Q39XATK1NY0F",
+      "name": "IMBUILTDIFFERENT",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G1DC7M400000Q39XATK1NY0F/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G1DC7M400000Q39XATK1NY0F.png",
+      "description": "Streamer at a microphone",
+      "visual_family": "photo-based emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.78,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "46",
+      "id": "7tv:01G1RAKZ1G000D009EX76968KW",
+      "name": "slooFrenn",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G1RAKZ1G000D009EX76968KW/4x.webp",
+      "representative": "cache/representatives/7tv_01G1RAKZ1G000D009EX76968KW.png",
+      "description": "Two round-eyed brown cartoon characters",
+      "visual_family": "cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "illustration"
+      ]
+    },
+    {
+      "code": "47",
+      "id": "7tv:01G21W42ZG000DX65PH389CAJT",
+      "name": "AmongAka",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G21W42ZG000DX65PH389CAJT/4x.webp",
+      "representative": "cache/representatives/7tv_01G21W42ZG000DX65PH389CAJT.png",
+      "description": "Oddly shaped pink cartoon figure",
+      "visual_family": "surreal cartoon emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.57,
+      "flags": [
+        "unusual stylization"
+      ]
+    },
+    {
+      "code": "48",
+      "id": "7tv:01G3RFVFQR000AVHF824CCKY7B",
+      "name": "greekCumming",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G3RFVFQR000AVHF824CCKY7B/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G3RFVFQR000AVHF824CCKY7B.png",
+      "description": "Man looking down in a low-resolution photo",
+      "visual_family": "photo reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.59,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "49",
+      "id": "7tv:01G51FBH9000018JHCS6YM2X9D",
+      "name": "guraDerp",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G51FBH9000018JHCS6YM2X9D/4x.webp",
+      "representative": "cache/representatives/7tv_01G51FBH9000018JHCS6YM2X9D.png",
+      "description": "Blue-eyed anime girl face",
+      "visual_family": "anime emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.82,
+      "flags": [
+        "illustration"
+      ]
+    },
+    {
+      "code": "50",
+      "id": "7tv:01G6D5YX50000BVASXRVE9B3P7",
+      "name": "CoomArrivePoor",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G6D5YX50000BVASXRVE9B3P7/4x.webp",
+      "representative": "cache/representatives/7tv_01G6D5YX50000BVASXRVE9B3P7.png",
+      "description": "Thin white curved mark on black",
+      "visual_family": "unrelated graphic fragment",
+      "is_meme_or_emote": false,
+      "fits_current_collection": false,
+      "suggested_category": "not_meme",
+      "decision": "REJECT",
+      "confidence": 0.73,
+      "flags": [
+        "no clear subject"
+      ]
+    },
+    {
+      "code": "51",
+      "id": "7tv:01G6P33Y4800068XXW2KX62KXG",
+      "name": "chocoCHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G6P33Y4800068XXW2KX62KXG/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G6P33Y4800068XXW2KX62KXG.png",
+      "description": "Smiling bearded man in grayscale",
+      "visual_family": "photo reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.69,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "52",
+      "id": "7tv:01G7JF5FXR0003EG3F712GRCZ0",
+      "name": "gigachad",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01G7JF5FXR0003EG3F712GRCZ0/4x_static.webp",
+      "representative": "cache/representatives/7tv_01G7JF5FXR0003EG3F712GRCZ0.png",
+      "description": "Man posing with arms spread indoors",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.7,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "53",
+      "id": "7tv:01GBK2SX0G00061B89SSV8DZ8M",
+      "name": "BIGECHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GBK2SX0G00061B89SSV8DZ8M/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GBK2SX0G00061B89SSV8DZ8M.png",
+      "description": "Blurry grayscale close-up of a man",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.67,
+      "flags": [
+        "low-resolution photo"
+      ]
+    },
+    {
+      "code": "54",
+      "id": "7tv:01GC52WTZG0002C4QNS1P53RJY",
+      "name": "Gasly",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GC52WTZG0002C4QNS1P53RJY/4x.webp",
+      "representative": "cache/representatives/7tv_01GC52WTZG0002C4QNS1P53RJY.png",
+      "description": "Young man with curly hair portrait",
+      "visual_family": "photo reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.61,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "55",
+      "id": "7tv:01GDJPV5A000098NW98J2J1T7C",
+      "name": "lukeGIGACHAD",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GDJPV5A000098NW98J2J1T7C/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GDJPV5A000098NW98J2J1T7C.png",
+      "description": "Black-and-white portrait of a man with headphones",
+      "visual_family": "photo reaction emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.66,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "56",
+      "id": "7tv:01GED5DRQ800035T18VJ6D37H2",
+      "name": "GigaCat",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GED5DRQ800035T18VJ6D37H2/4x.webp",
+      "representative": "cache/representatives/7tv_01GED5DRQ800035T18VJ6D37H2.png",
+      "description": "Orange cat head cutout",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "57",
+      "id": "7tv:01GFD2PRQ000074SSF073JWMFW",
+      "name": "hiddenweedSoy",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GFD2PRQ000074SSF073JWMFW/4x.webp",
+      "representative": "cache/representatives/7tv_01GFD2PRQ000074SSF073JWMFW.png",
+      "description": "Surprised boy gesturing toward the side",
+      "visual_family": "photo-based reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.81,
+      "flags": [
+        "photo-based"
+      ]
+    },
+    {
+      "code": "58",
+      "id": "7tv:01GFPB5CZG0007W3BQ7PNB88ZQ",
+      "name": "COOMERiguess",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GFPB5CZG0007W3BQ7PNB88ZQ/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GFPB5CZG0007W3BQ7PNB88ZQ.png",
+      "description": "Drawn bearded Wojak face",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "flags": [
+        "recognizable Wojak style"
+      ]
+    },
+    {
+      "code": "59",
+      "id": "7tv:01GGQMA5W00009R5FTRJFHD4YP",
+      "name": "LOOMER",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GGQMA5W00009R5FTRJFHD4YP/4x.webp",
+      "representative": "cache/representatives/7tv_01GGQMA5W00009R5FTRJFHD4YP.png",
+      "description": "Green cartoon creature with long limbs",
+      "visual_family": "cartoon character emote",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "other_meme",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.62,
+      "flags": [
+        "stylized character"
+      ]
+    },
+    {
+      "code": "60",
+      "id": "7tv:01GHM67FFG0001TYQW65KDNFAX",
+      "name": "finnajerkit",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GHM67FFG0001TYQW65KDNFAX/4x.webp",
+      "representative": "cache/representatives/7tv_01GHM67FFG0001TYQW65KDNFAX.png",
+      "description": "Man holding a product with a caption",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.84,
+      "flags": [
+        "captioned photo"
+      ]
+    },
+    {
+      "code": "61",
+      "id": "7tv:01GK2DYVM000092Q2E4TM7SFB5",
+      "name": "ChadCat",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GK2DYVM000092Q2E4TM7SFB5/4x.webp",
+      "representative": "cache/representatives/7tv_01GK2DYVM000092Q2E4TM7SFB5.png",
+      "description": "Orange cat with a vivid textured effect",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.97,
+      "flags": [
+        "edited cat image"
+      ]
+    },
+    {
+      "code": "62",
+      "id": "7tv:01GM3Y67FR0004SG8F0CBY1NTV",
+      "name": "doomer2B",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GM3Y67FR0004SG8F0CBY1NTV/4x.webp",
+      "representative": "cache/representatives/7tv_01GM3Y67FR0004SG8F0CBY1NTV.png",
+      "description": "White-haired cartoon person in a hoodie",
+      "visual_family": "wojak",
+      "is_meme_or_emote": true,
+      "fits_current_collection": true,
+      "suggested_category": "wojak",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "flags": [
+        "Wojak-style character"
+      ]
+    },
+    {
+      "code": "63",
+      "id": "7tv:01GMK3QMR80009EV0YZNJTMW9R",
+      "name": "boobert",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GMK3QMR80009EV0YZNJTMW9R/4x.webp",
+      "representative": "cache/representatives/7tv_01GMK3QMR80009EV0YZNJTMW9R.png",
+      "description": "Small orange kitten cutout",
+      "visual_family": "cats",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "cats",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.98,
+      "flags": []
+    },
+    {
+      "code": "64",
+      "id": "7tv:01GQJ93HP80007HP3X85ZD7YEB",
+      "name": "ChadJam",
+      "family": "wojak",
+      "collectionId": "wojak-3",
+      "collectionName": "Wojak & Chad · Vol. 3",
+      "url": "https://cdn.7tv.app/emote/01GQJ93HP80007HP3X85ZD7YEB/4x_static.webp",
+      "representative": "cache/representatives/7tv_01GQJ93HP80007HP3X85ZD7YEB.png",
+      "description": "Person dancing with arms extended",
+      "visual_family": "classic reaction meme",
+      "is_meme_or_emote": true,
+      "fits_current_collection": false,
+      "suggested_category": "classic",
+      "decision": "WRONG_COLLECTION",
+      "confidence": 0.68,
+      "flags": [
+        "photo-based"
+      ]
+    }
+  ]
+}

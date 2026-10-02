@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "verdict": "REJECT",
+      "confidence": 0.93,
+      "reason": "Ordinary posed photo, not a recognizable meme template."
+    },
+    {
+      "code": 2,
+      "verdict": "REJECT",
+      "confidence": 0.98,
+      "reason": "Streamer webcam smile, not a meme reference."
+    },
+    {
+      "code": 3,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary portrait without a clear meme edit."
+    },
+    {
+      "code": 4,
+      "verdict": "KEEP",
+      "confidence": 0.93,
+      "reason": "Expressive blushing anime reaction sticker."
+    },
+    {
+      "code": 5,
+      "verdict": "KEEP",
+      "confidence": 0.75,
+      "reason": "Humorous pixelated face composite on a cartoon body."
+    },
+    {
+      "code": 6,
+      "verdict": "REJECT",
+      "confidence": 0.95,
+      "reason": "Ordinary close-up photo of a person."
+    },
+    {
+      "code": 7,
+      "verdict": "KEEP",
+      "confidence": 0.88,
+      "reason": "Absurd caption turns the photo into a joke."
+    },
+    {
+      "code": 8,
+      "verdict": "KEEP",
+      "confidence": 0.86,
+      "reason": "Recognizable coffee-sipping reaction scene."
+    },
+    {
+      "code": 9,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction image."
+    },
+    {
+      "code": 10,
+      "verdict": "KEEP",
+      "confidence": 0.99,
+      "reason": "Matches the verified laughing-man meme reference."
+    },
+    {
+      "code": 11,
+      "verdict": "REJECT",
+      "confidence": 0.81,
+      "reason": "Generic TV reaction frame without a clear meme edit."
+    },
+    {
+      "code": 12,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive cartoon reaction sticker."
+    },
+    {
+      "code": 13,
+      "verdict": "REJECT",
+      "confidence": 0.91,
+      "reason": "Ordinary cosplay-style photo, not a meme template."
+    },
+    {
+      "code": 14,
+      "verdict": "KEEP",
+      "confidence": 0.95,
+      "reason": "Expressive anime reaction sticker."
+    },
+    {
+      "code": 15,
+      "verdict": "KEEP",
+      "confidence": 0.92,
+      "reason": "Humorous pixel-art character and game-character composite."
+    },
+    {
+      "code": 16,
+      "verdict": "REJECT",
+      "confidence": 0.82,
+      "reason": "Blurry cutout of a person without a clear meme context."
+    },
+    {
+      "code": 17,
+      "verdict": "KEEP",
+      "confidence": 0.82,
+      "reason": "Recognizable exaggerated reaction-face sticker."
+    },
+    {
+      "code": 18,
+      "verdict": "REJECT",
+      "confidence": 0.83,
+      "reason": "Ordinary photo of a man drinking from a mug."
+    },
+    {
+      "code": 19,
+      "verdict": "KEEP",
+      "confidence": 0.98,
+      "reason": "Obvious humorous distortion of a person's face."
+    },
+    {
+      "code": 20,
+      "verdict": "REJECT",
+      "confidence": 0.77,
+      "reason": "Uncontextualized beach photo, no clear meme edit."
+    },
+    {
+      "code": 21,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Sports close-up without a self-contained meme."
+    },
+    {
+      "code": 22,
+      "verdict": "REJECT",
+      "confidence": 0.89,
+      "reason": "Dark TV-style image without a clear meme joke."
+    },
+    {
+      "code": 23,
+      "verdict": "REJECT",
+      "confidence": 0.9,
+      "reason": "Ordinary webcam portrait with a color filter."
+    },
+    {
+      "code": 24,
+      "verdict": "REJECT",
+      "confidence": 0.92,
+      "reason": "Ordinary photo of a person at a microphone."
+    }
+  ],
+  "usage": {
+    "input_tokens": 4573,
+    "input_tokens_details": {
+      "cache_write_tokens": 4570,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1081,
+    "output_tokens_details": {
+      "reasoning_tokens": 398
+    },
+    "total_tokens": 5654
+  },
+  "cost": 0.00111205
+}

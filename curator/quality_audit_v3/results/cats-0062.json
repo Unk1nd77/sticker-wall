@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "code": 1,
+      "subject": "Gray horned cartoon cat",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 2,
+      "subject": "Anime woman with cat ears",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 3,
+      "subject": "Doodle person beside cat",
+      "category": "classic",
+      "confidence": 0.84
+    },
+    {
+      "code": 4,
+      "subject": "Close-up raccoon face",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 5,
+      "subject": "Pink cartoon rabbit",
+      "category": "classic",
+      "confidence": 0.83
+    },
+    {
+      "code": 6,
+      "subject": "Orange and white cat",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 7,
+      "subject": "Blurry pink cartoon creature",
+      "category": "uncertain",
+      "confidence": 0.38
+    },
+    {
+      "code": 8,
+      "subject": "Pink costumed cartoon cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 9,
+      "subject": "Pink-haired cat character",
+      "category": "cats",
+      "confidence": 0.92
+    },
+    {
+      "code": 10,
+      "subject": "Gray kitten standing",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 11,
+      "subject": "Kitten lifting weights",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 12,
+      "subject": "Black and white cat",
+      "category": "cats",
+      "confidence": 0.91
+    },
+    {
+      "code": 13,
+      "subject": "Close-up cat with red cross",
+      "category": "cats",
+      "confidence": 0.88
+    },
+    {
+      "code": 14,
+      "subject": "Cat being held",
+      "category": "cats",
+      "confidence": 0.89
+    },
+    {
+      "code": 15,
+      "subject": "Cartoon person and gray object",
+      "category": "classic",
+      "confidence": 0.61
+    },
+    {
+      "code": 16,
+      "subject": "Blue fuzzy cartoon creature",
+      "category": "classic",
+      "confidence": 0.78
+    },
+    {
+      "code": 17,
+      "subject": "Orange cat with caption",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 18,
+      "subject": "Winking kitten",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 19,
+      "subject": "Small dark kitten",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 20,
+      "subject": "Pixelated white cartoon face",
+      "category": "uncertain",
+      "confidence": 0.35
+    },
+    {
+      "code": 21,
+      "subject": "Blurry dark animal",
+      "category": "uncertain",
+      "confidence": 0.32
+    },
+    {
+      "code": 22,
+      "subject": "Close-up gray cat",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 23,
+      "subject": "Wide-eyed white cat",
+      "category": "cats",
+      "confidence": 0.96
+    },
+    {
+      "code": 24,
+      "subject": "Streamer holding a cat",
+      "category": "classic",
+      "confidence": 0.8
+    },
+    {
+      "code": 25,
+      "subject": "Two cats together",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 26,
+      "subject": "Sleepy cat held up",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 27,
+      "subject": "Black cat sticking tongue out",
+      "category": "cats",
+      "confidence": 0.95
+    },
+    {
+      "code": 28,
+      "subject": "Cat wearing pink cone",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 29,
+      "subject": "Person holding a cat",
+      "category": "classic",
+      "confidence": 0.82
+    },
+    {
+      "code": 30,
+      "subject": "White cat with dark patches",
+      "category": "cats",
+      "confidence": 0.94
+    },
+    {
+      "code": 31,
+      "subject": "Blurry cat face",
+      "category": "cats",
+      "confidence": 0.74
+    },
+    {
+      "code": 32,
+      "subject": "Cat in Santa hat",
+      "category": "cats",
+      "confidence": 0.83
+    },
+    {
+      "code": 33,
+      "subject": "Cat in striped shirt",
+      "category": "cats",
+      "confidence": 0.93
+    },
+    {
+      "code": 34,
+      "subject": "Caracal close-up",
+      "category": "classic",
+      "confidence": 0.85
+    },
+    {
+      "code": 35,
+      "subject": "Small cat sitting on blanket",
+      "category": "cats",
+      "confidence": 0.87
+    },
+    {
+      "code": 36,
+      "subject": "Blue cartoon cat creature",
+      "category": "classic",
+      "confidence": 0.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6183,
+    "input_tokens_details": {
+      "cache_write_tokens": 6180,
+      "cached_tokens": 0
+    },
+    "output_tokens": 784,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6967
+  },
+  "estimatedCost": 0.0010103,
+  "model": "gpt-6-luna",
+  "responseId": "resp_049783dc29e2be18016abef31c34a487d2b251b52ba6a9422c",
+  "promptHash": "33433759d3268471628fd52487cbf182be3f148a8d1cf80a5f7ca46f416a3a88",
+  "reasoningEffort": "low",
+  "imageMode": "individual"
+}

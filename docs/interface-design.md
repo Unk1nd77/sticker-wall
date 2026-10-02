@@ -26,5 +26,21 @@ are used as semantic tokens in `public/theme.css`, without a runtime dependency.
 
 Remove ambient neon halos and colored decorative shadows. Keep the requested
 full-headline gradient subtle. Button sizes and interaction semantics remain the
-same. Illustrations keep their own colors; the chest artwork itself can still
-contain purple illumination. The rarity-based win feedback remains meaningful.
+same. Illustrations keep their own colors. The rarity-based win feedback remains meaningful.
+
+## Case identity and carousel
+
+Case packaging is original vector artwork, themed by family and volume: each
+case has its own shell color, pattern, volume number and an emblem from its own
+collection. The same packaging appears in the carousel, case list and opening
+dialog. Existing case/preview container dimensions are preserved.
+
+The carousel moves forward every five seconds with a 600 ms horizontal slide.
+Manual arrows wrap through every case in catalog order and reset the timer.
+Autoplay pauses on hover, keyboard focus, open dialogs, hidden tabs, other site
+views and while the carousel is offscreen. A pause/play button lets the user
+disable it explicitly. Reduced-motion preference starts with autoplay paused
+and skips slide movement. No paid opening is triggered by the carousel.
+
+[CSCase](https://cscase.com/) informed the themed-packaging and moving-showcase
+direction; no site assets or transactional mechanics were copied.

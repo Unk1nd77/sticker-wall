@@ -89,6 +89,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Self-contained case picker. Controls stay mounted when the slide changes. */
 .case-carousel-heading { min-height: 22px; }
+.case-carousel-status { display: flex; align-items: center; gap: 8px; }
+.case-carousel-heading .case-carousel-auto { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); color: var(--muted); font-size: 10px; cursor: pointer; }
+.case-carousel-auto:hover { color: var(--text); }
+.case-carousel-progress-track { width: 38px; height: 2px; background: var(--line); overflow: hidden; }
+#featuredCaseProgress { display: block; height: 100%; background: var(--accent-text); transform-origin: left; transform: scaleX(0); }
+#featuredCaseProgress[data-playing="false"] { background: var(--muted); }
+.case-illustration { display: block; width: 100%; height: 100%; }
+.case-stage .case-render { background: none; }
+.case-art .case-illustration { width: 225px; max-width: 90%; height: 135px; }
 #featuredCasePosition { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .case-carousel { position: relative; flex: 1; min-height: 0; display: flex; }
 .case-carousel-window { position: relative; flex: 1; min-width: 0; display: flex; overflow: hidden; }

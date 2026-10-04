@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>СтикерСтена xp</title>
+<link rel="stylesheet" href="/xp.css">
+</head>
+<body>
+
+<div id="boot" class="boot"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><div class="boot-bar"></div></div>
+<div id="login" class="login" hidden>
+  <div class="login-left"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><p>Чтобы начать, щёлкните своё имя</p><h2>с возвращением.</h2></div>
+  <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" alt=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button></div>
+  <footer><a href="/">⏻ Классическая версия сайта</a><span>Стикеры клеятся без регистрации.</span></footer>
+</div>
+
+<main id="desktop" class="desktop">
+  <nav class="icons" aria-label="Рабочий стол">
+    <button data-open="stickers"><i>🗂️</i><span>Мои стикеры</span></button>
+    <button data-open="cases"><i>📦</i><span>Кейсы</span></button>
+    <button data-open="catalog"><i>🌐</i><span>Каталог</span></button>
+    <button data-open="rules"><i>📄</i><span>Правила.txt</span></button>
+    <button data-open="msn"><i>💬</i><span>Разговор</span></button>
+  </nav>
+
+  <section class="win" id="w-wall" data-title="Общая стена.bmp — Paint" data-icon="🖼️">
+    <div class="toolbar">
+      <button class="btn" data-open="stickers">Выбрать стикер</button>
+      <span id="armedBox" class="armed" hidden><img id="armedImage" alt=""><b id="armedName"></b><small id="armedStats"></small><button class="btn" id="rotateDraft" title="Повернуть на 15°">↻</button><button class="btn" id="cancelDraft" title="Отмена (Esc)">✕</button></span>
+      <span class="grow"></span>
+      <button class="btn" id="homeView" title="В центр стены">⌖</button>
+      <button class="btn" id="zoomOut" title="Отдалить">−</button><button class="btn" id="zoomReadout" title="Сбросить масштаб">100%</button><button class="btn" id="zoomIn" title="Приблизить">+</button>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="wallCanvas" tabindex="0" aria-label="Общая стена. Перетаскивай для навигации, колесо для масштаба."></canvas>
+      <div class="caption" id="caption"><span>Одна стена на весь интернет</span><button aria-label="Закрыть">✕</button></div>
+      <div class="tip" id="targetTip" hidden></div>
+      <div class="clippy" id="clippy" hidden><i>📎</i><div id="clippyText"></div></div>
+    </div>
+    <div class="statusbar"><span id="placementStatus" class="grow">Загрузка…</span><span id="coordinates">X: 16 000 · Y: 16 000</span><span id="connectionState">Подключение…</span></div>
+  </section>
+
+  <section class="win" id="w-case" data-title="Мастер открытия кейсов" data-icon="📦">
+    <div class="wizard">
+      <aside id="caseSide"></aside>
+      <div class="wizard-main" id="caseMain"></div>
+    </div>
+    <div class="wizard-foot"><button class="btn" id="casePrev">&lt; Назад</button><button class="btn" id="caseNext">Далее &gt;</button><span class="grow"></span><button class="btn def" id="caseOpen">Открыть</button></div>
+  </section>
+
+  <section class="win" id="w-msn" data-title="Стена — Разговор" data-icon="💬">
+    <header class="msn-to">Кому: все, кто сейчас у стены</header>
+    <ul class="msn-feed" id="feed"></ul>
+    <footer class="msn-foot" id="feedFoot">Это лента событий стены. Писать сюда нельзя.</footer>
+  </section>
+
+  <section class="win" id="w-stickers" data-title="Мои стикеры" data-icon="🗂️" hidden>
+    <div class="toolbar"><input id="inventorySearch" type="search" placeholder="Найти свой стикер"><select id="inventoryCollection"><option value="">Все коллекции</option></select><select id="inventoryRarity"><option value="">Любая редкость</option></select><select id="inventorySort"><option value="new">Сначала новые</option><option value="rarity">Сначала редкие</option><option value="name">По имени</option></select></div>
+    <div class="explorer"><aside class="taskpane" id="inventoryPane"></aside><div class="grid" id="inventoryGrid"></div></div>
+    <div class="statusbar"><span id="inventoryStatus" class="grow"></span><span id="inventoryPages" class="pages"></span></div>
+  </section>
+
+  <section class="win" id="w-catalog" data-title="Каталог стикеров" data-icon="🌐" hidden>
+    <div class="toolbar"><input id="catalogSearch" type="search" placeholder="Найти мем по имени"><select id="catalogCollection"><option value="">Все коллекции</option></select><select id="catalogRarity"><option value="">Любая редкость</option></select></div>
+    <div class="explorer"><aside class="taskpane" id="catalogPane"></aside><div class="grid" id="catalogGrid"></div></div>
+    <div class="statusbar"><span id="catalogStatus" class="grow"></span><span id="catalogPages" class="pages"></span></div>
+  </section>
+
+  <section class="win" id="w-cases" data-title="Мой компьютер — Кейсы" data-icon="📦" hidden>
+    <div class="toolbar"><input id="caseSearch" type="search" placeholder="Pepe, Doge, Wojak…"><select id="caseFamily"><option value="">Все семейства</option></select></div>
+    <div class="grid cases" id="casesGrid"></div>
+    <div class="statusbar"><span id="casesStatus" class="grow"></span></div>
+  </section>
+
+  <section class="win" id="w-rules" data-title="Правила.txt — Блокнот" data-icon="📄" hidden>
+    <pre class="notepad" id="rulesText"></pre>
+  </section>
+
+  <section class="win dialog" id="w-error" data-title="СтикерСтена" data-icon="⚠️" hidden>
+    <div class="dialog-body"><i class="stop">✕</i><div><b id="errorTitle"></b><p id="errorText"></p></div></div>
+    <div class="dialog-foot"><button class="btn def" data-close="error">ОК</button></div>
+  </section>
+
+  <section class="win dialog" id="w-report" data-title="Пожаловаться на стикер" data-icon="🚩" hidden>
+    <form id="reportForm">
+      <div class="dialog-body"><i class="ask">?</i><div><b id="reportName"></b><p>Что не так с этим стикером?</p><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select></div></div>
+      <div class="dialog-foot"><button class="btn def" id="reportSubmit">Отправить отчёт</button><button class="btn" type="button" data-close="report">Не отправлять</button></div>
+    </form>
+  </section>
+</main>
+
+<canvas id="cascade" class="cascade"></canvas>
+<div id="balloon" class="balloon" hidden><button aria-label="Закрыть">✕</button><b id="balloonTitle"></b><span id="balloonText"></span></div>
+
+<div id="startMenu" class="start-menu" hidden>
+  <header><img id="startAvatar" alt=""><b id="startName">Игрок</b></header>
+  <div class="start-items">
+    <button data-open="wall"><i>🖼️</i>Общая стена</button>
+    <button data-open="case"><i>📦</i>Открыть кейс</button>
+    <button data-open="stickers"><i>🗂️</i>Мои стикеры</button>
+    <button data-open="cases"><i>💻</i>Все кейсы</button>
+    <button data-open="catalog"><i>🌐</i>Каталог</button>
+    <button data-open="msn"><i>💬</i>Разговор</button>
+    <button data-open="rules"><i>📄</i>Правила</button>
+  </div>
+  <footer><a href="/">Классическая версия</a><button id="logOff">⏻ Выйти из системы</button></footer>
+</div>
+
+<footer class="taskbar">
+  <button class="start" id="startButton"><i></i>пуск</button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray"><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
+</footer>
+
+<script type="module" src="/xp.js"></script>
+</body>
+</html>

@@ -33,3 +33,6 @@ curator/sheets*/
 
 # Local tool settings
 /.claude/
+
+# Source art for case covers, not needed by the site
+/artwork-sources/

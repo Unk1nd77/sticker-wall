@@ -4,10 +4,11 @@
 export const RATE_BURST=20,RATE_BURST_MS=2000,RATE_MINUTE=120,RATE_MINUTE_MS=60000;
 // One row per account, two fixed windows in it. The single statement counts the request and returns the
 // counters, so simultaneous requests cannot all read the same "still under the limit" value. A request over
-// the limit is counted too: flooding does not get through sooner. A window start in the future (the clock
-// was restarted from another anchor) counts as an expired window.
+// the limit is counted too: flooding does not get through sooner. A window start a whole window or more in the future
+// (the clock was restarted from another anchor) counts as an expired window. A start slightly in the future is a
+// simultaneous request that read the clock later and reached the database sooner: same window, or a flood would keep resetting it.
 // `excluded` carries the new request's time. Plain ? only: numbered parameters are not portable across SQLite drivers.
-const within=start=>`excluded.${start}-${start}>=0 AND excluded.${start}-${start}<?`,BURST=within('burst_start'),MINUTE=within('minute_start');
+const within=start=>`abs(excluded.${start}-${start})<?`,BURST=within('burst_start'),MINUTE=within('minute_start');
 export const RATE_SQL=`INSERT INTO rate_limits (owner,burst_start,burst_count,minute_start,minute_count) VALUES (?,?,1,?,1)
  ON CONFLICT(owner) DO UPDATE SET burst_count=CASE WHEN ${BURST} THEN burst_count+1 ELSE 1 END,burst_start=CASE WHEN ${BURST} THEN burst_start ELSE excluded.burst_start END,
  minute_count=CASE WHEN ${MINUTE} THEN minute_count+1 ELSE 1 END,minute_start=CASE WHEN ${MINUTE} THEN minute_start ELSE excluded.minute_start END

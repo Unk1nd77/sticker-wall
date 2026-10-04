@@ -69,3 +69,11 @@ test('the worker checks the limit before any action and the migration has its sc
  assert.match(worker,/fail\(rateMessage\(wait\),429/);
  assert.match(await readFile('db/schema.ts','utf8'),/export const rateLimits = sqliteTable\('rate_limits'/);
 });
+test('simultaneous requests that reach the database out of clock order stay in one window',async()=>{
+ const db=await database();let passed=0;
+ // Every other request read the clock a few milliseconds before the one that got in ahead of it.
+ for(let i=0;i<60;i++)if(await rateLimit(db,'jumbled',T+(i%2?0:5)+i%3)===0)passed++;
+ assert.equal(passed,RATE_BURST);
+ // A stored start a whole window ahead is still a restarted clock, not a flood.
+ assert.equal(await rateLimit(db,'jumbled',T-RATE_MINUTE_MS),0);
+});

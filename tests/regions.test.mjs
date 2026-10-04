@@ -87,8 +87,10 @@ test('forty players on one spot: the wall is what one-by-one application gives, 
  // Equal commons cancel out: place, destroy, place, destroy ... so the counts differ by at most one.
  assert.ok(places.length-attacks.length===0||places.length-attacks.length===1);assert.ok(attacks.every(d=>d.destroyed));
  assert.equal(new Set(attacks.map(d=>d.targetId)).size,attacks.length);assert.ok(attacks.every(d=>places.some(p=>p.placement.id===d.targetId)));
- const left=db.prepare('SELECT id FROM placements').all().map(r=>r.id);
+ const left=db.prepare('SELECT id FROM placements WHERE hp>0').all().map(r=>r.id);
  assert.deepEqual(left.sort(),places.map(d=>d.placement.id).filter(i=>!attacks.some(d=>d.targetId===i)).sort());
+ // A destroyed sticker stays until it is hidden completely; on one exact spot that takes two stickers above it.
+ assert.ok(db.prepare('SELECT count(*) AS n FROM placements WHERE hp=0').get().n<=2);
  assert.equal(new Set(places.map(d=>d.placement.layer)).size,places.length);
  for(const [i,p] of players.entries()){const kit=JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get(p).inventory);assert.equal(kit[stickerId],answers[i].status===200?2:3);}
  assert.equal(db.prepare('SELECT count(*) AS n FROM actions WHERE applied=0').get().n,0);assert.equal(db.prepare('SELECT count(*) AS n FROM actions').get().n,done.length);
@@ -113,4 +115,19 @@ test('a repeated requestId is applied once and answers the same; nothing is spen
  const drops=await Promise.all(Array.from({length:10},()=>ask(env,'twice','api/open',opening).then(async r=>[r.status,await r.json()])));
  const got=drops.filter(([status])=>status===200);assert.ok(got.length>=1);for(const [,d] of got)assert.equal(d.sticker.id,got[0][1].sticker.id);
  assert.equal(db.prepare('SELECT balance FROM accounts WHERE id=?').get('twice').balance,before-cases[0].cost);
+});
+test('a sticker beaten by its edge stays on the wall until it is covered completely',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({DISABLE_SHIELDS:'true'}),stickerId='legacy-peepo-sad';
+ for(const p of ['edge-a','edge-b','edge-c'])await ask(env,p,'api/state');
+ const first=await (await ask(env,'edge-a','api/place',{requestId:id(),stickerId,x:12000,y:12000})).json();
+ // The same sticker touching it by a strip: both lose all HP, the first one is still drawn.
+ const hit=await (await ask(env,'edge-b','api/place',{requestId:id(),stickerId,x:12060,y:12000})).json();
+ assert.equal(hit.kind,'attack');assert.ok(hit.destroyed);
+ assert.equal(db.prepare('SELECT hp FROM placements WHERE id=?').get(first.placement.id).hp,0);
+ const seen=await (await ask(env,'edge-c','api/wall?x=12000&y=12000&width=800&height=800')).json();
+ assert.ok(seen.placements.some(p=>p.id===first.placement.id&&p.hp===0));
+ // A sticker put next to it over the same strip takes the free place and does not erase it.
+ const side=await (await ask(env,'edge-b','api/place',{requestId:id(),stickerId,x:12060,y:12000})).json();
+ assert.equal(side.kind,'place');assert.deepEqual(side.removed,[]);
+ assert.ok(db.prepare('SELECT 1 FROM placements WHERE id=?').get(first.placement.id));
 });

@@ -60,3 +60,13 @@ test('measured stickers collide by their visible box, unmeasured ones by the ful
  assert.equal(overlaps(a,above),false);
  assert.equal(overlaps({x:0,y:0,size:200,rotation:0},{x:0,y:-100,size:200,rotation:0}),true);
 });
+test('a destroyed sticker is hidden only when nothing of it can be seen',async()=>{
+ const {hiddenUnder}=await import('../public/rules.js');
+ const big={x:1000,y:1000,size:200,rotation:0},nick={x:1090,y:1000,size:40,rotation:0};
+ // A small sticker that beat a big one by its edge hides nothing of it.
+ assert.equal(hiddenUnder(big,[nick]),false);
+ // One sticker of the same size on the same spot leaves the edges in doubt, two do not.
+ assert.equal(hiddenUnder(big,[{...big}]),false);assert.equal(hiddenUnder(big,[{...big},{...big,rotation:0}]),true);
+ // A clearly larger one hides it alone; a rotated one of the same size leaves corners out.
+ assert.equal(hiddenUnder(big,[{...big,size:260}]),true);assert.equal(hiddenUnder(big,[{...big,size:200,rotation:45},{...big,rotation:45}]),false);
+});

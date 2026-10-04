@@ -51,6 +51,19 @@ export function footprintSize(sticker,size){
 export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=(p.w??p.size)/2,h=(p.h??p.size)/2,ox=p.ox||0,oy=p.oy||0;return [[ox-w,oy-h],[ox+w,oy-h],[ox+w,oy+h],[ox-w,oy+h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
 // Separating-axis test on the rotated footprint rectangles.
 export function overlaps(a,b){const aa=corners(a),bb=corners(b);for(const poly of [aa,bb])for(let i=0;i<4;i++){const p=poly[i],q=poly[(i+1)%4],axis=[q[1]-p[1],p[0]-q[0]],project=v=>v[0]*axis[0]+v[1]*axis[1],av=aa.map(project),bv=bb.map(project);if(Math.max(...av)<=Math.min(...bv)||Math.max(...bv)<=Math.min(...av))return false;}return true;}
+// True when nothing of the destroyed sticker `d` can still be seen: every point of a 6×6 grid over its footprint,
+// edges included, lies under stickers from `covers`. The corners of a footprint are often transparent, so one cover
+// hides a point only with the middle 80% of its footprint; near the edges it takes two covers on top of each other.
+// A sticker peeking out from under another is therefore kept rather than erased.
+export function hiddenUnder(d,covers,n=6,core=.8){
+ const inside=(c,x,y,k)=>{const a=-(c.rotation||0)*Math.PI/180,dx=x-c.x,dy=y-c.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a)-(c.ox||0))<=(c.w??c.size)*k/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a)-(c.oy||0))<=(c.h??c.size)*k/2;};
+ const a=(d.rotation||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a),w=d.w??d.size,h=d.h??d.size;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const u=(d.ox||0)+w*(i/(n-1)-.5),v=(d.oy||0)+h*(j/(n-1)-.5),x=d.x+u*cos-v*sin,y=d.y+u*sin+v*cos;
+  if(!covers.some(c=>inside(c,x,y,core))&&covers.filter(c=>inside(c,x,y,1.0001)).length<2)return false;
+ }
+ return true;
+}
 export function placementOutcome(proposal,placed,sticker,now){
  const hits=placed.filter(p=>overlaps(proposal,p));
  const shielded=hits.filter(p=>p.shieldUntil>now).sort((a,b)=>b.layer-a.layer)[0];

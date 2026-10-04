@@ -1,8 +1,10 @@
-import {WORLD_SIZE, RARITIES, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
+const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status,shown:true});};
+// Only messages written here for the player (fail) are shown; anything else, whatever it carries, becomes a plain 503.
+const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?json({error:e.message},e.status):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
 async function catalog(env,request){
  if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
   // Older catalog snapshots stored a separate damage value. Combat now trades HP.
@@ -57,31 +59,46 @@ async function account(db,id,cat){
 }
 const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(inventory).filter(([id])=>cat.byId.has(id)));
 function accountView(a,cat){return {balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
-async function mutate(db,owner,body,cat,operation){
+// The next draw layer, taken from the one world-wide counter inside the committing batch itself.
+const NEXT_LAYER='(SELECT coalesce(max(revision),0)+1 FROM world WHERE id=1)';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// An action commits only if the account, and every wall region in `guarded`, is as it was when read.
+// Nothing here depends on the wall as a whole: with no guarded regions (a case opening) only the account counts.
+async function mutate(db,owner,body,cat,operation,guarded=[]){
  if(!/^[a-zA-Z0-9-]{12,80}$/.test(body.requestId||''))fail('Не удалось подтвердить действие. Повтори попытку.');
- const key=owner+':'+body.requestId;
+ const key=owner+':'+body.requestId,marks=guarded.map(()=>'?').join(',');
+ const stored=()=>db.prepare('SELECT result FROM actions WHERE id=? AND owner=? AND applied=1').bind(key,owner).first();
  for(let attempt=0;attempt<6;attempt++){
-  const saved=await db.prepare('SELECT result FROM actions WHERE id=? AND owner=? AND applied=1').bind(key,owner).first();if(saved)return JSON.parse(saved.result);
-  const w=await db.prepare('SELECT revision FROM world WHERE id=1').first();
+  if(attempt)await sleep(Math.random()*15*attempt);
+  const saved=await stored();if(saved)return JSON.parse(saved.result);
+  // Region versions only grow, so their sum is unchanged exactly when none of them changed. Read before
+  // the operation reads the stickers: whatever lands in between is then caught by the guard.
+  const seen=guarded.length?(await db.prepare(`SELECT coalesce(sum(revision),0) AS total FROM regions WHERE id IN (${marks})`).bind(...guarded).first()).total:0;
   const a=await account(db,owner,cat);
-  const plan=await operation(a,w?.revision||0);
-  if(plan.noCommit)return plan.result;
+  // A twin of this very request may have committed while we were reading: then what we just saw (its sticker's
+  // shield, the copy it spent) is our own doing, and the answer is the stored one, not a refusal.
+  let plan;try{plan=await operation(a);}catch(e){const twin=await stored();if(twin)return JSON.parse(twin.result);throw e;}
+  if(plan.noCommit){const twin=await stored();return twin?JSON.parse(twin.result):plan.result;}
   const result={...plan.result,balance:a.balance,inventory:visibleInventory(a.inventory,cat)};
   const guard='EXISTS (SELECT 1 FROM actions WHERE id=? AND applied=0)';
-  const batch=[db.prepare('INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,?,?,0 WHERE (SELECT revision FROM world WHERE id=1)=? AND (SELECT revision FROM accounts WHERE id=?)=?').bind(key,owner,JSON.stringify(result),clock(),w?.revision||0,owner,a.revision),
+  // The stored answer gets its layer in the same statement that decides the commit, so a replay returns the real one.
+  const answer=plan.layerPath?`json_set(?,'${plan.layerPath}',${NEXT_LAYER})`:'?';
+  const batch=[db.prepare(`INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,${answer},?,0 WHERE (SELECT revision FROM accounts WHERE id=?)=?${guarded.length?` AND (SELECT coalesce(sum(revision),0) FROM regions WHERE id IN (${marks}))=?`:''}`).bind(key,owner,JSON.stringify(result),clock(),owner,a.revision,...(guarded.length?[...guarded,seen]:[])),
    db.prepare(`UPDATE accounts SET balance=?,inventory=?,revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),owner,key),
    ...plan.statements(guard,key),
-   db.prepare(`UPDATE world SET revision=revision+1 WHERE id=1 AND ${guard}`).bind(key),
+   ...(plan.touched||[]).map(id=>db.prepare(`INSERT INTO regions (id,revision) SELECT ?,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(id,key)),
+   // world.revision is no longer a lock, only a counter of wall changes: it numbers the layers.
+   ...(guarded.length?[db.prepare(`INSERT INTO world (id,revision) SELECT 1,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(key)]:[]),
    db.prepare('UPDATE actions SET applied=1 WHERE id=? AND applied=0').bind(key)];
   await db.batch(batch);
-  const committed=await db.prepare('SELECT result FROM actions WHERE id=? AND applied=1').bind(key).first();
+  const committed=await stored();
   if(committed){
    // The action log only exists to make a retried request safe; a day is far more than a retry needs.
    if(Math.random()<.02)await db.prepare('DELETE FROM actions WHERE id IN (SELECT id FROM actions WHERE created_at<? LIMIT 2000)').bind(clock()-ACTION_LOG_HOURS*3600000).run().catch(()=>{});
    return JSON.parse(committed.result);
   }
  }
- fail('Стена только что изменилась. Попробуй ещё раз.',409);
+ fail(guarded.length?'Стена только что изменилась. Попробуй ещё раз.':'Не удалось подтвердить действие. Повтори попытку.',409);
 }
 async function handle(request,env,session){
  const u=new URL(request.url);
@@ -142,27 +159,40 @@ async function handle(request,env,session){
    const shieldsOff=env.DISABLE_SHIELDS==='true'&&env.LOCAL_PREVIEW==='true';
    const proposal={x:Number(body.x),y:Number(body.y),size:sticker.size,...footprintSize(sticker,sticker.size),rotation:Number(body.rotation)||0};
    if(!Number.isFinite(proposal.x)||!Number.isFinite(proposal.y)||!Number.isFinite(proposal.rotation)||Math.abs(proposal.rotation)>360||corners(proposal).some(([x,y])=>x<0||y<0||x>WORLD_SIZE||y>WORLD_SIZE))fail('Наклей стикер внутри границ стены');
-   return json(await mutate(db,owner,body,cat,async(a,revision)=>{
+   // The outcome is decided from the stickers within NEIGHBOUR_REACH, so every region that box touches is guarded.
+   // Each sticker written or removed bumps the region its centre is in. Two stickers that can overlap are within
+   // reach of each other, so each one's centre region is among the other's guarded regions: of two such placements
+   // racing, the second to commit sees a changed region and is decided again from the fresh wall.
+   const guarded=regionsAround(proposal.x,proposal.y),touch=(...list)=>[...new Set(list.map(p=>regionOf(p.x,p.y)))];
+   return json(await mutate(db,owner,body,cat,async a=>{
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
-    const now=clock();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-500,proposal.x+500,proposal.y-500,proposal.y+500).all();
+    const now=clock();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-NEIGHBOUR_REACH,proposal.x+NEIGHBOUR_REACH,proposal.y-NEIGHBOUR_REACH,proposal.y+NEIGHBOUR_REACH).all();
     const outcome=placementOutcome(proposal,nearby.results.map(r=>mapPlacement(r,cat)),sticker,now);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
-    if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
-    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:revision+1};
-    return {result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},statements:(g,k)=>[
+    if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
+    // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
+    // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
+    // order is the commit order: placements in different regions can never need a tie-break, and a sticker is
+    // always above everything it was decided against, because anything newer nearby would have failed its guard.
+    return {result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},layerPath:'$.placement.layer',touched:outcome.kind==='conquer'?touch(p,outcome.target):touch(p),statements:(g,k)=>[
      ...(outcome.kind==='conquer'?[db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k)]:[]),
-     db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,p.layer,k)
+     db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};
-   }));
+   },guarded));
   }
   return json({error:'Не найдено'},404);
- }catch(e){console.error('StickerWall API',e.message);return json({error:e.status?e.message:'Не удалось сохранить действие. Проверь соединение и повтори.'},e.status||503);}
+ }catch(e){return errorResponse(e);}
 }
+// Nothing may leave the worker as a bare exception: the runtime would answer 500 with the error text, and the
+// clients read every answer as JSON. This covers what runs outside handle()'s own try (session, static files, cookie).
 export default {async fetch(request,env){
- setClock(env);
- if(!new URL(request.url).pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
- if(new URL(request.url).pathname==='/api/catalog')return handle(request,env,null);
- const session=await userSession(request,env);const response=await handle(request,env,session);
- if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
+ try{
+  setClock(env);
+  if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
+  if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null);
+  const session=await userSession(request,env);const response=await handle(request,env,session);
+  if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
+ }catch(e){return errorResponse(e);}
 }};

@@ -1,4 +1,17 @@
 export const WORLD_SIZE = 32000;
+// The wall is cut into fixed squares; each has its own version, so players far apart never make each
+// other retry. NEIGHBOUR_REACH is how far around itself a placement looks for stickers it could touch.
+// Smaller squares mean fewer needless retries in a crowded place (measured: 1000 gives about a quarter
+// of the conflicts 2000 does); below twice the reach a placement would guard more than four of them.
+export const REGION_SIZE = 1000, REGION_SPAN = Math.ceil(WORLD_SIZE/REGION_SIZE), NEIGHBOUR_REACH = 500;
+const regionIndex=v=>Math.max(0,Math.min(REGION_SPAN-1,Math.floor(v/REGION_SIZE)));
+export const regionOf=(x,y)=>regionIndex(y)*REGION_SPAN+regionIndex(x);
+// Every region the box x±reach, y±reach touches: one to four of them, since the box is no wider than a region.
+export function regionsAround(x,y,reach=NEIGHBOUR_REACH){
+ const ids=[];
+ for(let ry=regionIndex(y-reach);ry<=regionIndex(y+reach);ry++)for(let rx=regionIndex(x-reach);rx<=regionIndex(x+reach);rx++)ids.push(ry*REGION_SPAN+rx);
+ return ids;
+}
 export const RARITIES = {
  common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,value:10,damage:10,size:92},
  rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,value:200,damage:200,size:124},

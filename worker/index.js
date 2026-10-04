@@ -1,10 +1,11 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
+import {rateLimit,rateMessage} from './rate-limit.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status,shown:true});};
+const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
 // Only messages written here for the player (fail) are shown; anything else, whatever it carries, becomes a plain 503.
-const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?json({error:e.message},e.status):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
+const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?Response.json({error:e.message},{status:e.status,headers:{'Cache-Control':'no-store',...e.headers}}):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
 async function catalog(env,request){
  if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
   // Older catalog snapshots stored a separate damage value. Combat now trades HP.
@@ -22,10 +23,11 @@ async function catalog(env,request){
 }
 // Local experiments can run the wall's clock faster from a fixed anchor (TIME_SCALE, TIME_ANCHOR), so a
 // shield measured in days runs out in minutes. Only in local preview; production always uses real time.
-let clock=()=>Date.now();
+let clock=()=>Date.now(),clockScale=1;
 function setClock(env){
  const scale=Number(env.TIME_SCALE),anchor=Number(env.TIME_ANCHOR);
- clock=env.LOCAL_PREVIEW==='true'&&scale>1&&anchor>0?()=>Math.round(anchor+(Date.now()-anchor)*scale):()=>Date.now();
+ const fast=env.LOCAL_PREVIEW==='true'&&scale>1&&anchor>0;
+ clock=fast?()=>Math.round(anchor+(Date.now()-anchor)*scale):()=>Date.now();clockScale=fast?scale:1;
 }
 async function userSession(request,env){
  if(env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname))return {id:request.headers.get('x-preview-user')||'preview-player'};
@@ -137,6 +139,8 @@ async function handle(request,env,session){
    return json({...accountView(await account(db,owner,cat),cat),owner,serverNow:clock()});
   }
   if(!a)fail('Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.',401);
+  // Before anything is read or spent: an action over the limit changes nothing but its own counter.
+  const wait=await rateLimit(db,owner,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
   if(u.pathname==='/api/report'){
    if(!cat.byId.has(body.stickerId))fail('Стикер не найден');
    if(!['wrong_collection','not_meme','duplicate','blank_image'].includes(body.reason))fail('Выбери причину жалобы');

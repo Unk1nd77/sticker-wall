@@ -10,6 +10,9 @@
 //   options: --hours N --minutes N --bots N --scale N --port N
 //
 // Ctrl+C stops early and still writes the report.
+//
+// The per-account action limit (worker/rate-limit.js) counts real seconds whatever the clock scale. With the default
+// 300 bots one bot acts a few times a minute; with very few bots (--bots 1) it would run into the limit and get 429s.
 
 import {spawn,execFileSync} from 'node:child_process';
 import {mkdir,writeFile,copyFile,readdir,rm,stat} from 'node:fs/promises';

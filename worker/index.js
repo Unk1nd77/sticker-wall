@@ -1,4 +1,4 @@
-import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateMessage} from './rate-limit.js';
 let catalogPromise;
@@ -36,10 +36,16 @@ async function userSession(request,env){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
  return {id:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join(''),cookie:match?null:`sw_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000`};
 }
-const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
+const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
 const STARTER_COPIES=3,ACTION_LOG_HOURS=24;
+const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
+// Accounts older than nicknames get one the first time they are read.
+async function named(db,a){
+ if(a&&!a.nick){await db.prepare("UPDATE accounts SET nick=? WHERE id=? AND nick=''").bind(freshNick(),a.id).run();a.nick=(await db.prepare('SELECT nick FROM accounts WHERE id=?').bind(a.id).first()).nick;}
+ return a;
+}
 async function findAccount(db,id,cat){
- const a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
+ const a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
  return a?{...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)}:null;
 }
 // With TURNSTILE_SECRET set, an account (starter kit and coins) is created only by /api/join after
@@ -52,15 +58,15 @@ async function verifyHuman(env,token,request){
  if(!check.success)fail('Проверка не пройдена. Обнови страницу и попробуй ещё раз.',403);
 }
 async function account(db,id,cat){
- let a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
+ let a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
  // A small taste, commons only: enough to try the wall, not enough to skip the cases.
  if(!a){const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
-  await db.batch([db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated) VALUES (?,?,?,0,0)').bind(id,10000,JSON.stringify(kit)),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')]);
+  await db.batch([db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick) VALUES (?,?,?,0,0,?)').bind(id,10000,JSON.stringify(kit),freshNick()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
  }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
 }
 const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(inventory).filter(([id])=>cat.byId.has(id)));
-function accountView(a,cat){return {balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
+function accountView(a,cat){return {nick:a.nick,balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
 // The next draw layer, taken from the one world-wide counter inside the committing batch itself.
 const NEXT_LAYER='(SELECT coalesce(max(revision),0)+1 FROM world WHERE id=1)';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -120,13 +126,13 @@ async function handle(request,env,session){
   const a=gated?await findAccount(db,owner,cat):await account(db,owner,cat);
   if(u.pathname==='/api/state'&&request.method==='GET'){
    const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
-   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people});
+   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people});
    return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people});
   }
   if(u.pathname==='/api/wall'&&request.method==='GET'){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
    const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
-   const p=await db.prepare('SELECT * FROM (SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer DESC LIMIT 10000) ORDER BY layer').bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
+   const p=await db.prepare('SELECT p.*,a.nick AS owner_nick FROM (SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer DESC LIMIT 10000) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.layer').bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
    const rows=p.results.map(r=>mapPlacement(r,cat)),ids=[...new Set(rows.map(p=>p.stickerId))];
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
@@ -141,6 +147,12 @@ async function handle(request,env,session){
   if(!a)fail('Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
   const wait=await rateLimit(db,owner,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
+  if(u.pathname==='/api/nick'){
+   // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
+   const nick=cleanNick(body?.nick);if(!nick)fail(NICK_RULE);
+   await db.prepare('UPDATE accounts SET nick=? WHERE id=?').bind(nick,owner).run();
+   return json({nick});
+  }
   if(u.pathname==='/api/report'){
    if(!cat.byId.has(body.stickerId))fail('Стикер не найден');
    if(!['wrong_collection','not_meme','duplicate','blank_image'].includes(body.reason))fail('Выбери причину жалобы');
@@ -175,7 +187,7 @@ async function handle(request,env,session){
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
     if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
-    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
     // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
     // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
     // order is the commit order: placements in different regions can never need a tie-break, and a sticker is

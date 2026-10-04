@@ -95,7 +95,7 @@
 <div id="balloon" class="balloon" hidden><button aria-label="Закрыть">✕</button><b id="balloonTitle"></b><span id="balloonText"></span></div>
 
 <div id="startMenu" class="start-menu" hidden>
-  <header><img id="startAvatar" alt=""><b id="startName">Игрок</b></header>
+  <header><img id="startAvatar" alt=""><button class="nick-button" id="nickButton" title="Сменить ник" aria-label="Сменить ник" disabled><b id="startName">Игрок</b><span aria-hidden="true">✎</span></button><form id="nickForm" hidden><input id="nickInput" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Новый ник, Enter — сохранить"></form></header>
   <div class="start-items">
     <button data-open="wall"><i>🖼️</i>Общая стена</button>
     <button data-open="case"><i>📦</i>Открыть кейс</button>

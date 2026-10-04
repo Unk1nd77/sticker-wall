@@ -1,4 +1,4 @@
-import {WORLD_SIZE,RARITIES,placementOutcome,corners,stickerImageRect,footprintSize} from './rules.js';
+import {WORLD_SIZE,RARITIES,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
 import {caseArtwork} from './case-art.js?v=3';
 import {joinAsHuman} from './join.js';
 
@@ -16,7 +16,7 @@ const narrow=matchMedia('(max-width:900px)');
 const remembered=key=>{try{return localStorage.getItem(key);}catch{return null;}};
 const remember=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
 
-let collections=[],inventory={},balance=0,owner='',myPlaced=0,serverOffset=0;
+let collections=[],inventory={},balance=0,owner='',nick='',myPlaced=0,serverOffset=0;
 const stickers=new Map();
 const now=()=>Date.now()+serverOffset;
 const owned=()=>Object.values(inventory).reduce((sum,n)=>sum+n,0);
@@ -37,6 +37,7 @@ function acceptAccount(d){
  if(d.balance!==undefined)balance=d.balance;
  if(d.inventory)inventory=d.inventory;
  if(d.owner)owner=d.owner;
+ if(d.nick!==undefined){nick=d.nick;renderNick();}
  if(d.mine!==undefined)myPlaced=d.mine||0;
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
  learn(d.stickers);
@@ -44,6 +45,20 @@ function acceptAccount(d){
  renderWizard();renderClippy();
  if(!wins.get('stickers').hidden)renderInventory();
 }
+// The nickname sits on the login tile and in the start menu; in the menu a click turns it into an input.
+function renderNick(){$('#loginName').textContent=$('#startName').textContent=nick||'Игрок';$('#nickButton').disabled=!nick;}
+function editNick(on){$('#nickForm').hidden=!on;$('#nickButton').hidden=on;if(on){$('#nickInput').value=nick;$('#nickInput').focus();$('#nickInput').select();}}
+$('#nickButton').onclick=()=>editNick(true);
+$('#nickInput').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();editNick(false);}});
+$('#nickInput').addEventListener('blur',()=>editNick(false));
+$('#nickForm').onsubmit=async e=>{
+ e.preventDefault();
+ const next=cleanNick($('#nickInput').value);
+ if(!next)return fail('Ник не подходит',NICK_RULE);
+ if(next===nick)return editNick(false);
+ try{acceptAccount(await api('nick',{nick:next}));editNick(false);balloon('Ник изменён',`Теперь на стене тебя видят как ${next}.`);}
+ catch(error){fail('Ник не изменён',error.message);}
+};
 
 /* ---------- windows ---------- */
 const wins=new Map(),onOpen={};
@@ -234,7 +249,7 @@ function announce(){
  for(const p of placements)seenPlacements.add(p.id);
  for(const p of first?fresh.slice(-5):fresh.filter(p=>p.owner!==owner).slice(-5)){
   const s=stickers.get(p.stickerId);
-  if(s)say(p.owner===owner?'Ты':`Игрок #${String(p.owner).slice(0,4)}`,`наклеил <b>${esc(s.name)}</b>`,s);
+  if(s)say(p.owner===owner?'Ты':p.ownerNick||'Игрок',`наклеил <b>${esc(s.name)}</b>`,s);
  }
 }
 function zoomTo(z,anchor={x:viewWidth/2,y:viewHeight/2}){
@@ -261,7 +276,7 @@ function showTip(){
  if(!p||!pointer||gesture?.moved){tip.hidden=true;return;}
  const s=stickers.get(p.stickerId),shielded=p.shieldUntil>now();
  tip.style.setProperty('--c',color(s));
- tip.innerHTML=`<b>${esc(s?.name)}</b>${p.owner===owner?'Твой стикер':'Чужой стикер'} · ${RARITY_NAME[s?.rarity||'common']}<br>${shielded?`Защита ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'Защита кончилась — можно бить':'Сила на нуле — место свободно'}<br>Сила ${num(p.hp)} из ${num(p.maxHp)}<div class="hp"><i style="width:${p.maxHp?p.hp/p.maxHp*100:0}%"></i></div>`;
+ tip.innerHTML=`<b>${esc(s?.name)}</b>${p.owner===owner?'Твой стикер':p.ownerNick?`Наклеил ${esc(p.ownerNick)}`:'Чужой стикер'} · ${RARITY_NAME[s?.rarity||'common']}<br>${shielded?`Защита ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'Защита кончилась — можно бить':'Сила на нуле — место свободно'}<br>Сила ${num(p.hp)} из ${num(p.maxHp)}<div class="hp"><i style="width:${p.maxHp?p.hp/p.maxHp*100:0}%"></i></div>`;
  tip.hidden=false;
  tip.style.left=Math.min(pointer.x+16,viewWidth-tip.offsetWidth-6)+'px';
  tip.style.top=Math.min(pointer.y+18,viewHeight-tip.offsetHeight-6)+'px';
@@ -596,8 +611,6 @@ async function boot(){
   acceptAccount(state);
   if(state.guest)joinAsHuman(state.siteKey,token=>api('join',{token})).then(d=>{acceptAccount(d);$('#loginInfo').textContent=loginInfo();balloon('Добро пожаловать',`На счету ◎ ${num(balance)} и стартовый набор стикеров.`);}).catch(e=>fail('Аккаунт не создан',e.message));
   renderRules();
-  const name=`Игрок #${String(owner).slice(0,4)}`;
-  $('#loginName').textContent=$('#startName').textContent=name;
   $('#loginAvatar').src=$('#startAvatar').src=avatar();
   $('#loginInfo').textContent=loginInfo();
   if(returning){$('#boot').hidden=true;enterDesktop();}

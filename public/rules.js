@@ -69,3 +69,9 @@ export function weightedPick(pool,random=Math.random){
  for(const g of groups){roll-=g.weight;if(roll<0)return g.items[Math.min(g.items.length-1,Math.floor(random()*g.items.length))];}
  return groups.at(-1).items.at(-1);
 }
+// Nicknames are shown to other players, so the alphabet is narrow: nothing that could be markup.
+export const NICK_WORDS=['Пепе','Доге','Кек','Лол','Жаба','Шлёпа','Сигма','Вжух','Котэ','Бобр','Чад','Думер','Нуб','Тролль','Хайп','Рофл','Краш','Чилл','Вайб','Борщ'];
+export const NICK_RULE='Ник — от 3 до 20 символов: буквы, цифры, «_» и «-», без пробелов.';
+export function generateNick(random=Math.random){return `${NICK_WORDS[Math.min(NICK_WORDS.length-1,Math.floor(random()*NICK_WORDS.length))]}_${1000+Math.min(8999,Math.floor(random()*9000))}`;}
+// Returns the trimmed nickname, or null when it breaks the rule.
+export function cleanNick(value){const nick=typeof value==='string'?value.normalize('NFC').trim():'';return /^[A-Za-zА-Яа-яЁё0-9_-]{3,20}$/.test(nick)?nick:null;}

@@ -70,3 +70,14 @@
 @media (min-width:901px) and (max-height:790px){
   #view-wall .sidebar .activity-panel{display:none}
 }
+
+/* Header nickname: the name is a button, one click turns it into an input in the same place. */
+.mini-profile{cursor:default}
+.mini-profile-avatar,.nick-button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
+.nick-button strong{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nick-button span{color:var(--muted);font-size:12px}
+.nick-button:hover:not(:disabled) strong{text-decoration:underline}
+.nick-button:disabled{cursor:default}.nick-button:disabled span{display:none}
+.nick-form{display:flex;margin:0}
+.nick-form input{width:150px;height:28px;padding:0 8px;border:1px solid var(--control-line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600}
+.target-info p{overflow-wrap:anywhere}

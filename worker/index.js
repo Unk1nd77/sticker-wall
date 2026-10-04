@@ -1,6 +1,6 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
-import {rateLimit,rateMessage} from './rate-limit.js';
+import {rateLimit,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey} from './funnel.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -37,6 +37,14 @@ async function userSession(request,env){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
  return {id:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join(''),cookie:match?null:`sw_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000`};
 }
+// The network address behind the request, hashed: the key of the per-address limits and of the visitor count.
+// Cloudflare always sets the header; without it everyone shares one key, which only makes the limits stricter.
+async function clientKey(request){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ip:'+ipBlock(request.headers.get('CF-Connecting-IP'))));
+ return Array.from(new Uint8Array(digest).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('');
+}
+// Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
+const visitors=new Set();
 const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
 const STARTER_COPIES=3,ACTION_LOG_HOURS=24;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
@@ -59,10 +67,13 @@ async function verifyHuman(env,token,request){
  if(!check.success)fail('Проверка не пройдена. Обнови страницу и попробуй ещё раз.',403);
 }
 // seen: local preview has no cookies, so there a session counts as visited together with its account.
-async function account(db,id,cat,seen){
+// client: the address key when the request may create an account, which is then limited per address.
+async function account(db,id,cat,seen,client){
  let a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
  // A small taste, commons only: enough to try the wall, not enough to skip the cases.
- if(!a){const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
+ if(!a){
+  if(client){const wait=await rateLimit(db,'ip-new:'+client,clock(),clockScale,IP_ACCOUNT_LIMITS);if(wait)fail('С этого адреса пришло слишком много новых игроков. Попробуй позже.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
+  const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
   const day=funnelDay(clock());
   await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day) VALUES (?,?,?,0,0,?,?)').bind(id,10000,JSON.stringify(kit),freshNick(),day),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
    [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);
@@ -128,10 +139,19 @@ async function handle(request,env,session,ctx){
   const owner=session.id,db=env.DB;
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
   const gated=!!env.TURNSTILE_SECRET;
+  // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
+  const client=session.preview?null:await clientKey(request),stateRead=u.pathname==='/api/state'&&request.method==='GET';
   // A session that arrived without a cookie is a new visitor. Counted on the page's first state read (other calls of the
-  // same page load may race it without a cookie too), off the request path; a failure is dropped.
-  if(session.cookie&&u.pathname==='/api/state'){const visit=funnelBump(db,funnelDay(clock()),'visited').run().catch(()=>{});ctx?.waitUntil(visit);}
-  const a=gated?await findAccount(db,owner,cat):await account(db,owner,cat,session.preview);
+  // same page load may race it without a cookie too), off the request path; a failure is dropped. One address counts
+  // once a day, however many cookie-less requests it sends: a script or a browser that drops cookies cannot inflate it.
+  if(session.cookie&&stateRead){
+   const day=funnelDay(clock()),mark=day+client;
+   if(!visitors.has(mark)){if(visitors.size>=20000)visitors.clear();visitors.add(mark);
+    const visit=firstToday(db,'visit:'+client,day).then(first=>first&&funnelBump(db,day,'visited').run()).catch(()=>{});ctx?.waitUntil(visit);}
+  }
+  // Without the gate an account is created by the page's state read (or by join), never by an action: a request
+  // that just got its cookie has nothing to act with. Local preview keeps creating on first contact.
+  const a=!gated&&(session.preview||stateRead)?await account(db,owner,cat,session.preview,client):await findAccount(db,owner,cat);
   if(u.pathname==='/api/state'&&request.method==='GET'){
    const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
    if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people});
@@ -149,12 +169,13 @@ async function handle(request,env,session,ctx){
   if(Number(request.headers.get('content-length')||0)>16000)fail('Слишком большой запрос',413);
   const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
   if(u.pathname==='/api/join'){
-   if(!a)await verifyHuman(env,body.token,request);
-   return json({...accountView(await account(db,owner,cat,session.preview),cat),owner,serverNow:clock()});
+   if(!a&&gated)await verifyHuman(env,body.token,request);
+   return json({...accountView(await account(db,owner,cat,session.preview,client),cat),owner,serverNow:clock()});
   }
-  if(!a)fail('Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.',401);
+  if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
-  const wait=await rateLimit(db,owner,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
+  // Both counters move on every action: per account, and per address for scripts that keep changing accounts.
+  const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
    // The account version moves like on any other account write: a placement of this player decided meanwhile is

@@ -81,3 +81,9 @@
 .nick-form{display:flex;margin:0}
 .nick-form input{width:150px;height:28px;padding:0 8px;border:1px solid var(--control-line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600}
 .target-info p{overflow-wrap:anywhere}
+/* Narrow header: the avatar goes, the nickname stays, so it can be seen and changed at any width. */
+@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(300px,1fr) minmax(140px,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
+@media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto auto}}
+@media(max-width:900px){.topbar{grid-template-columns:1fr auto auto}.topbar .mini-profile{grid-column:2;grid-row:1}.topbar .balance{grid-column:3}}
+@media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}
+@media(max-width:480px){.topbar .brand-name{display:none}}

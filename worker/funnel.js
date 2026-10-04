@@ -3,7 +3,9 @@
 export const FUNNEL_STEPS={visited:0,verified:1,first_sticker:2,nick_changed:4,returned_next_day:8,
  // Future steps, bits reserved and nothing counts them yet: call funnelMark(db,id,'account_linked',day) in the
  // batch that links a real account, and funnelMark(db,id,'purchased',day) in the batch that records a payment.
- account_linked:16,purchased:32};
+ account_linked:16,purchased:32,
+ // Retention: the first free daily case ever, and the first coins earned for destroying another player's sticker.
+ daily_claimed:64,first_bounty:128};
 export const FUNNEL_DAYS=30;
 export const funnelDay=ms=>new Date(ms).toISOString().slice(0,10);
 // One counter up, when cond holds.

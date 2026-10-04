@@ -3,6 +3,7 @@ import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
+import {BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
@@ -19,7 +20,13 @@ async function catalog(env,request){
   for(const c of collections){const list=byCollection.get(c.id);c.count=list.length;c.preview=Object.keys(RARITIES).map(r=>list.find(s=>s.rarity===r)).filter(Boolean);c.rarityCounts=Object.fromEntries(Object.keys(RARITIES).map(r=>[r,list.filter(s=>s.rarity===r).length]));const weight=Object.entries(c.rarityCounts).reduce((sum,[r,n])=>sum+(n?RARITIES[r].weight:0),0);c.odds=Object.fromEntries(Object.entries(c.rarityCounts).filter(([,n])=>n).map(([r])=>[r,+(RARITIES[r].weight/weight*100).toFixed(4)]));}
   // A cover must advertise a sticker that can actually drop from this case.
   for(const c of collections){const hero=CASE_HEROES[c.id];c.hero=hero&&byCollection.get(c.id).some(s=>s.id===hero.id)?hero:null;}
-  return {stickers,available,collections:collections.filter(c=>c.count),byId:new Map(stickers.map(s=>[s.id,s])),wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection};
+  const byId=new Map(stickers.map(s=>[s.id,s])),live=collections.filter(c=>c.count);
+  // Aliases of one image are one sticker (see canonicalInventory). collectionsOf: for a sticker's own id, the case
+  // of every sticker it stands for, so an obtained sticker counts wherever a case offers it.
+  const canon=id=>{const identity=byId.get(id)?.visualIdentity;return identity&&byId.has(identity)?identity:id;},collectionsOf=new Map();
+  for(const s of available){const id=canon(s.id);if(!collectionsOf.has(id))collectionsOf.set(id,[]);collectionsOf.get(id).push(s.collectionId);}
+  // The free daily case is the cheapest one there is.
+  return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0])};
  }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
@@ -54,8 +61,30 @@ async function named(db,a){
  if(a&&!a.nick){await db.prepare("UPDATE accounts SET nick=? WHERE id=? AND nick=''").bind(freshNick(),a.id).run();a.nick=(await db.prepare('SELECT nick FROM accounts WHERE id=?').bind(a.id).first()).nick;}
  return a;
 }
+// Accounts older than the collection record get it the first time they are read: every sticker their inventory has
+// an entry for (a used-up sticker keeps its entry at zero) and every sticker of theirs on the wall.
+async function seeded(db,a,cat){
+ if(a&&!a.collection_seeded){
+  const wall=await db.prepare('SELECT DISTINCT sticker_id FROM placements WHERE owner=?').bind(a.id).all();
+  const ids=[...new Set([...Object.keys(JSON.parse(a.inventory)),...wall.results.map(r=>r.sticker_id)].filter(id=>cat.byId.has(id)).map(cat.canon))];
+  await db.batch([collect(db,a.id,ids,clock()),db.prepare('UPDATE accounts SET collection_seeded=1 WHERE id=?').bind(a.id)]);a.collection_seeded=1;
+ }
+ return a;
+}
+// How many stickers of each case the account has ever obtained.
+async function collectedCounts(db,id,cat){
+ const rows=await db.prepare('SELECT sticker_id FROM collected WHERE account=?').bind(id).all(),counts={};
+ for(const r of rows.results)for(const c of cat.collectionsOf.get(r.sticker_id)||[])counts[c]=(counts[c]||0)+1;
+ return counts;
+}
+const isCollected=(db,id,sticker)=>db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').bind(id,sticker).first();
+// The free daily case, coins earned for kills today, collection progress. needsSignIn: sign-in is on and this account has no identity.
+async function retentionView(db,a,cat,needsSignIn){
+ const now=clock(),day=funnelDay(now),free=a.daily_day!==day;
+ return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP},collected:await collectedCounts(db,a.id,cat)};
+}
 async function findAccount(db,id,cat){
- const a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
+ const a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
  return a?{...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)}:null;
 }
 // With TURNSTILE_SECRET set, an account (starter kit and coins) is created only by /api/join after
@@ -70,13 +99,13 @@ async function verifyHuman(env,token,request){
 // seen: local preview has no cookies, so there a session counts as visited together with its account.
 // client: the address key when the request may create an account, which is then limited per address.
 async function account(db,id,cat,seen,client){
- let a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
+ let a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
  // A small taste, commons only: enough to try the wall, not enough to skip the cases.
  if(!a){
   if(client){const wait=await rateLimit(db,'ip-new:'+client,clock(),clockScale,IP_ACCOUNT_LIMITS);if(wait)fail('С этого адреса пришло слишком много новых игроков. Попробуй позже.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
   const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
   const day=funnelDay(clock());
-  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day) VALUES (?,?,?,0,0,?,?)').bind(id,START_BALANCE,JSON.stringify(kit),freshNick(),day),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
+  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day,collection_seeded) VALUES (?,?,?,0,0,?,?,1)').bind(id,START_BALANCE,JSON.stringify(kit),freshNick(),day),collect(db,id,[...new Set(Object.keys(kit).map(cat.canon))],clock()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
    [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
  }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
@@ -120,10 +149,11 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
   const result={...plan.result,balance:a.balance,inventory:visibleInventory(a.inventory,cat)};
   const guard='EXISTS (SELECT 1 FROM actions WHERE id=? AND applied=0)';
   // Counters ride in the action's own batch, under the same guard, so a retried request counts nothing twice.
-  const day=funnelDay(clock()),counters=funnelDue(a,day,plan.funnel,'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day,guard,[key]));
+  const day=funnelDay(clock()),counters=funnelDue(a,day,...[].concat(plan.funnel),'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day,guard,[key]));
   // The stored answer gets its layer in the same statement that decides the commit, so a replay returns the real one.
   const answer=plan.layerPath?`json_set(?,'${plan.layerPath}',${NEXT_LAYER})`:'?';
-  const batch=[db.prepare(`INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,${answer},?,0 WHERE (SELECT revision FROM accounts WHERE id=?)=?${guarded.length?` AND (SELECT coalesce(sum(revision),0) FROM regions WHERE id IN (${marks}))=?`:''}`).bind(key,owner,JSON.stringify(result),clock(),owner,a.revision,...(guarded.length?[...guarded,seen]:[])),
+  // plan.require: one more condition decided by the committing statement itself (a limit shared by several accounts).
+  const batch=[db.prepare(`INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,${answer},?,0 WHERE (SELECT revision FROM accounts WHERE id=?)=?${guarded.length?` AND (SELECT coalesce(sum(revision),0) FROM regions WHERE id IN (${marks}))=?`:''}${plan.require?` AND ${plan.require.sql}`:''}`).bind(key,owner,JSON.stringify(result),clock(),owner,a.revision,...(guarded.length?[...guarded,seen]:[]),...(plan.require?.binds||[])),
    db.prepare(`UPDATE accounts SET balance=?,inventory=?,revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),owner,key),
    ...plan.statements(guard,key),
    ...(plan.touched||[]).map(id=>db.prepare(`INSERT INTO regions (id,revision) SELECT ?,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(id,key)),
@@ -172,8 +202,9 @@ async function handle(request,env,session,ctx){
   const a=!gated&&(session.preview||stateRead)?await account(db,owner,cat,session.preview,client):await findAccount(db,owner,cat);
   if(u.pathname==='/api/state'&&request.method==='GET'){
    const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
-   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people,...await signView(db,google,a,self)});
-   return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people,...await signView(db,google,a,self)});
+   const sign=await signView(db,google,a,self);
+   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people,...sign});
+   return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people,...sign,...await retentionView(db,a,cat,!!google&&!sign.linked)});
   }
   if(u.pathname==='/api/wall'&&request.method==='GET'){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
@@ -188,7 +219,8 @@ async function handle(request,env,session,ctx){
   const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
   if(u.pathname==='/api/join'){
    if(!a&&gated)await verifyHuman(env,body.token,request);
-   return json({...accountView(await account(db,owner,cat,session.preview,client),cat),owner,serverNow:clock()});
+   const b=await account(db,owner,cat,session.preview,client);
+   return json({...accountView(b,cat),owner,serverNow:clock(),...await retentionView(db,b,cat,!!google&&!await identityOf(db,b.id))});
   }
   // Both counters move on every action: per account, and per address for scripts that keep changing accounts.
   const limited=async owner=>{const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
@@ -218,8 +250,8 @@ async function handle(request,env,session,ctx){
     if(leaving&&body?.confirm!==true)return json({confirm:true,guest:leaving});
     await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self):db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock())).run();
    }
-   const b=await findAccount(db,found.account,cat);
-   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...await signView(db,google,b,self)});
+   const b=await findAccount(db,found.account,cat),sign=await signView(db,google,b,self);
+   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,!sign.linked)});
   }
   if(google&&u.pathname==='/api/logout'){
    // Back to this browser's own guest account. The saved account is untouched and one sign-in away.
@@ -252,7 +284,28 @@ async function handle(request,env,session,ctx){
     if(a.balance<c.cost)fail('Недостаточно монет для этого кейса');
     const pool=cat.byCollection.get(c.id);const s=weightedPick(pool,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
     a.balance-=c.cost;const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
-    return {result:{kind:'drop',sticker:s,collectionId:c.id},statements:()=>[]};
+    // fresh: the first copy this account has ever had, so the collection count goes up by one.
+    const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
+    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k])]};
+   }));
+  }
+  if(u.pathname==='/api/daily'){
+   // One free opening of the cheapest case per UTC day. With sign-in on, only for an account with an identity: a
+   // guest is a cookie, and clearing it would give another case. Without sign-in, every account, a few per address.
+   const c=cat.daily;
+   if(google&&!await identityOf(db,owner))fail('Бесплатный кейс дня — для сохранённого прогресса. Войди через Google, и он твой каждый день.',403);
+   const capped=!google&&client;
+   // The same commit path as a paid opening. The day is written with the account's version, so of any number of
+   // simultaneous claims one commits and the rest are decided again and see today's case already taken.
+   return json(await mutate(db,owner,body,cat,async a=>{
+    const now=clock(),day=funnelDay(now);
+    if(a.daily_day===day)fail('Бесплатный кейс на сегодня уже открыт. Следующий — завтра.',409);
+    if(capped&&await dailyTaken(db,capped,day)>=DAILY_PER_ADDRESS)fail('С этого адреса сегодня уже открыли все бесплатные кейсы. Приходи завтра.',429);
+    const s=weightedPick(cat.byCollection.get(c.id),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
+    const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
+    const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
+    return {funnel:'daily_claimed',require:capped?dailyRoom(capped,day):null,result:{kind:'drop',sticker:s,collectionId:c.id,fresh,free:true,daily:{collectionId:c.id,available:false,needsSignIn:false,nextAt:nextDayAt(now)}},statements:(g,k)=>[
+     db.prepare(`UPDATE accounts SET daily_day=? WHERE id=? AND ${g}`).bind(day,owner,k),collect(db,owner,[kept],now,g,[k]),...(capped?[dailyCount(db,capped,day,g,[k])]:[])]};
    }));
   }
   if(u.pathname==='/api/place'){
@@ -272,14 +325,20 @@ async function handle(request,env,session,ctx){
     const outcome=placementOutcome(proposal,nearby.results.map(r=>mapPlacement(r,cat)),sticker,now);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
-    if(outcome.kind==='attack')return {funnel:'first_sticker',result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
+    // Coins for taking the last HP of another player's sticker, by its full strength, up to the daily cap. Never for
+    // one's own. Paid inside the action's own batch: a retried request gets the stored answer and is paid once.
+    const day=funnelDay(now),killed=outcome.kind==='conquer'||(outcome.kind==='attack'&&outcome.hp===0),theirs=killed&&outcome.target.owner!==owner,before=bountyToday(a,day);
+    const bounty=theirs?bountyFor(outcome.target.maxHp,before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
+    a.balance+=bounty;
+    const paid=(g,k)=>bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
+    if(outcome.kind==='attack')return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,...reward,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[...paid(g,k),outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
     const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
     // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
     // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
     // order is the commit order: placements in different regions can never need a tie-break, and a sticker is
     // always above everything it was decided against, because anything newer nearby would have failed its guard.
-    return {funnel:'first_sticker',result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},layerPath:'$.placement.layer',touched:outcome.kind==='conquer'?touch(p,outcome.target):touch(p),statements:(g,k)=>[
-     ...(outcome.kind==='conquer'?[db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k)]:[]),
+    return {funnel:steps,result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,...reward,serverNow:now},layerPath:'$.placement.layer',touched:outcome.kind==='conquer'?touch(p,outcome.target):touch(p),statements:(g,k)=>[
+     ...paid(g,k),...(outcome.kind==='conquer'?[db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k)]:[]),
      db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};
    },guarded));

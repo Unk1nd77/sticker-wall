@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/game.css">
   <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/theme.css?v=4">
-  <link rel="stylesheet" href="/wallfirst.css?v=13">
+  <link rel="stylesheet" href="/wallfirst.css?v=14">
   <link rel="stylesheet" href="/rarity.css?v=4">
 </head>
 <body data-view="wall">
@@ -41,5 +41,5 @@
 <dialog class="rules-dialog" id="rulesDialog"><div class="dialog-head"><div><span class="eyebrow">ТЕРРИТОРИЯ МЕМОВ</span><h2>Щит, здоровье и переклейка</h2></div><button class="dialog-close" id="rulesClose" aria-label="Закрыть правила">×</button></div><div class="rules-content"><p>После наклейки включается щит. Пока он действует, нельзя перекрыть даже край стикера. Неудачная попытка не расходует твой экземпляр.</p><div class="table-scroll"><table><thead><tr><th>Редкость</th><th>Щит</th><th>Базовые HP</th><th>Урон</th></tr></thead><tbody id="rulesTable"></tbody></table></div><p>Когда щит закончится, при наложении из HP обоих стикеров вычитается меньший запас. Слабый сгорает, сильный остаётся на стене с разницей HP. При равенстве сгорают оба, и место освобождается.</p><p>Цена коллекции умножает HP стикеров. В базовой коллекции Epic имеет 1 000 HP, а Common — 10 HP: сотня обычных стикеров обнулит эпический, затем ещё один можно наклеить сверху.</p><p>При пересечении нескольких стикеров сначала проверяются все щиты, затем удар принимает верхний стикер с HP. Размер и положение наклеенного стикера фиксируются; поворот выбирается перед наклейкой.</p><p>У всех кейсов своя коллекция. Шансы редкости показаны перед открытием; каждый стикер внутри одной редкости имеет одинаковый шанс.</p></div></dialog>
 <dialog class="rules-dialog report-dialog" id="reportDialog"><form id="reportForm"><div class="dialog-head"><div><span class="eyebrow">ПРОВЕРКА КАТАЛОГА</span><h2>Пожаловаться на стикер</h2></div><button type="button" class="dialog-close" id="reportClose" aria-label="Закрыть">×</button></div><div class="rules-content"><p id="reportName"></p><label for="reportReason">Что не так?</label><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select><p>Жалоба попадёт в очередь ручной проверки. Стикер не исчезнет автоматически.</p><button id="reportSubmit" class="primary" type="submit">Отправить</button></div></form></dialog>
 <dialog class="rules-dialog save-dialog" id="saveDialog"><div class="dialog-head"><div><span class="eyebrow">ТВОЙ ПРОГРЕСС</span><h2>Сохранить прогресс</h2></div><button class="dialog-close" id="saveClose" aria-label="Закрыть">×</button></div><div class="rules-content save-panel" id="savePanel"></div></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="/app.js?v=18"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="/app.js?v=19"></script>
 </body></html>

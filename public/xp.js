@@ -21,6 +21,11 @@ let collections=[],inventory={},balance=0,owner='',nick='',myPlaced=0,serverOffs
 const stickers=new Map();
 const now=()=>Date.now()+serverOffset;
 const owned=()=>Object.values(inventory).reduce((sum,n)=>sum+n,0);
+// Retention: the free daily case (what /api/state says about it) and how many stickers of each case were ever obtained.
+let daily=null,collected={};
+const untilNext=ms=>ms<60000?'меньше минуты':ms<3600000?`${Math.ceil(ms/60000)} мин`:`${Math.floor(ms/3600000)} ч ${Math.floor(ms%3600000/60000)} мин`;
+const progress=c=>`Собрано ${num(Math.min(collected[c.id]||0,c.count))} из ${num(c.count)}`;
+const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 
 async function api(path,body){
  const r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
@@ -42,10 +47,13 @@ function acceptAccount(d){
  for(const pane of savePanes)pane.update(d);
  if(d.mine!==undefined)myPlaced=d.mine||0;
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
+ if(d.daily)daily=d.daily;
+ if(d.collected)collected=d.collected;else if(d.fresh&&d.collectionId)collected[d.collectionId]=(collected[d.collectionId]||0)+1;
  learn(d.stickers);
  $('#balanceValue').textContent=num(balance);
  renderWizard();renderClippy();
  if(!wins.get('stickers').hidden)renderInventory();
+ if(!wins.get('cases').hidden)renderCases();
 }
 // The nickname sits on the login tile and in the start menu; in the menu a click turns it into an input.
 function renderNick(){$('#loginName').textContent=$('#startName').textContent=nick||'Игрок';$('#nickButton').disabled=!nick;}
@@ -133,6 +141,7 @@ document.addEventListener('click',e=>{
  if(arm)armSticker(arm.dataset.arm);
  const pick=e.target.closest('[data-case]');
  if(pick)showCase(pick.dataset.case);
+ if(e.target.closest('[data-daily]')){if(daily?.needsSignIn)openWin('save');else if(daily?.available)showCase(daily.collectionId);}
  const browse=e.target.closest('[data-browse]');
  if(browse)browseCollection(browse.dataset.browse);
  const report=e.target.closest('[data-report]');
@@ -362,6 +371,8 @@ function armSticker(id){
 function disarm(){armed=null;$('#armedBox').hidden=true;canvas.classList.remove('armed');status(IDLE_STATUS);renderClippy();drawSoon();}
 $('#cancelDraft').onclick=disarm;
 $('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;drawSoon();};
+// What destroying another player's sticker earned; empty when it was one's own or nothing fell.
+const rewardText=d=>d.bounty>0?` +${num(d.bounty)} ◎ за уничтоженный чужой стикер.`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
 async function place(w){
  if(busy||!armed)return;
  busy=true;
@@ -375,13 +386,16 @@ async function place(w){
    fail(`${s.name} наткнулся на защиту и вернулся в инвентарь.`,`Защита продержится ещё ${timeLeft(d.target.shieldUntil-now())}. Стикер не потрачен — попробуй другое место.`);
   }else if(d.kind==='attack'){
    fx.push({...w,text:`−${num(d.damage)}`,color:OUTCOME_COLOR.attack,start:performance.now()});
-   balloon(d.destroyed?'Оба стикера сгорели':'Удар прошёл',d.destroyed?'Место теперь свободно.':`Твой стикер сгорел, у цели осталось ${num(d.hp)} силы.`);
+   balloon(d.destroyed?'Оба стикера сгорели':'Удар прошёл',d.destroyed?'Место теперь свободно.'+rewardText(d):`Твой стикер сгорел, у цели осталось ${num(d.hp)} силы.`);
    say('Ты',`ударил стикером <b>${esc(s.name)}</b>: −${num(d.damage)}`,s);
+   if(d.bounty>0)say('Ты',`получил <b>+${num(d.bounty)} ◎</b> за уничтоженный стикер`);
   }else{
    myPlaced++;
    say('Ты',`наклеил <b>${esc(s.name)}</b>`,s);
    fx.push({...w,text:d.kind==='conquer'?`ПОБЕДА · ${num(d.placement.hp)}`:'НАКЛЕЕН',color:OUTCOME_COLOR.place,start:performance.now()});
-   if(myPlaced===1)balloon('Первый стикер на стене','Теперь его видит весь интернет. Пока действует защита, его не перекрыть.');
+   if(d.bounty>0)say('Ты',`получил <b>+${num(d.bounty)} ◎</b> за уничтоженный стикер`);
+   if(d.bounty!==undefined)balloon(d.bounty>0?'Награда за победу':'Победа без награды',rewardText(d).trim());
+   else if(myPlaced===1)balloon('Первый стикер на стене','Теперь его видит весь интернет. Пока действует защита, его не перекрыть.');
   }
   if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=armedStats(s);
   await loadWall();
@@ -414,14 +428,16 @@ const currentCase=()=>collections[caseIndex];
 function renderWizard(){
  const c=currentCase();
  if(!c)return;
- const enough=balance>=c.cost,opening=wizard==='opening';
- $('#caseSide').innerHTML=`Кейс ${c.number} из ${collections.length}<small>${num(c.count)} ${plural(c.count,'стикер','стикера','стикеров')}<br>сила ×${c.tier}</small>`;
+ const free=freeNow(c),enough=free||balance>=c.cost,opening=wizard==='opening';
+ $('#caseSide').innerHTML=`Кейс ${c.number} из ${collections.length}<small>${num(c.count)} ${plural(c.count,'стикер','стикера','стикеров')}<br>сила ×${c.tier}</small><small>${progress(c)}</small>`;
+ // The free daily case: a link to it from any case, the time left once it is taken, or what a guest has to do first.
+ const dailyLine=!daily?'':daily.needsSignIn?'<button class="linkish daily" data-daily>Бесплатный кейс дня — после входа через Google</button>':!daily.available?`<p class="daily">Следующий бесплатный кейс — через ${untilNext(daily.nextAt-now())}</p>`:free?'<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>':'<button class="linkish daily ready" data-daily>Бесплатный кейс дня ждёт — перейти к нему</button>';
  const odds=Object.entries(c.odds);
  $('#caseMain').innerHTML=wizard==='opening'?`<div class="unpack"><h3>Распаковка кейса…</h3><div class="progress"><i></i></div><p>${esc(c.name)}</p></div>`
   :wizard==='result'&&lastDrop?`<div class="drop" style="--c:${color(lastDrop)}"><p>Из кейса «${esc(c.name)}» выпал</p><img src="${esc(lastDrop.url)}" alt=""><div class="rar">${RARITY_NAME[lastDrop.rarity]}</div><h3>${esc(lastDrop.name)}</h3><p>Сила ${num(lastDrop.hp)} · защита ${hours(lastDrop.shieldHours)}</p><div class="row"><button class="btn def" data-arm="${esc(lastDrop.id)}">Наклеить на стену</button><button class="btn" data-open="stickers">В инвентарь</button></div></div>`
-  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div><p>Что может выпасть:</p><div class="progress">${odds.map(([r,p])=>`<i style="--c:${RARITIES[r].color};flex:${Math.max(p,3)}"></i>`).join('')}</div><div class="odds-key">${odds.map(([r,p])=>`<span><b style="--c:${RARITIES[r].color}">${RARITY_NAME[r]}</b> ${String(p).replace('.',',')}%</span>`).join('')}</div><button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>`;
+  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div><p>Что может выпасть:</p><div class="progress">${odds.map(([r,p])=>`<i style="--c:${RARITIES[r].color};flex:${Math.max(p,3)}"></i>`).join('')}</div><div class="odds-key">${odds.map(([r,p])=>`<span><b style="--c:${RARITIES[r].color}">${RARITY_NAME[r]}</b> ${String(p).replace('.',',')}%</span>`).join('')}</div><button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>${dailyLine}`;
  const open=$('#caseOpen');
- open.textContent=opening?'Открываем…':!enough?'Не хватает монет':wizard==='result'?`Ещё за ◎ ${num(c.cost)}`:`Открыть за ◎ ${num(c.cost)}`;
+ open.textContent=opening?'Открываем…':free?'Открыть бесплатно':!enough?'Не хватает монет':wizard==='result'?`Ещё за ◎ ${num(c.cost)}`:`Открыть за ◎ ${num(c.cost)}`;
  open.disabled=opening||!enough;
  $('#casePrev').disabled=$('#caseNext').disabled=opening||collections.length<2;
 }
@@ -430,15 +446,15 @@ function showCase(id){const i=collections.findIndex(c=>c.id===id);if(i<0)return;
 $('#casePrev').onclick=()=>shiftCase(-1);
 $('#caseNext').onclick=()=>shiftCase(1);
 $('#caseOpen').onclick=async()=>{
- const c=currentCase();
- if(wizard==='opening'||balance<c.cost)return;
+ const c=currentCase(),free=freeNow(c);
+ if(wizard==='opening'||(!free&&balance<c.cost))return;
  wizard='opening';renderWizard();
  try{
-  const [d]=await Promise.all([action('open',{collectionId:c.id}),sleep(1600)]);
+  const [d]=await Promise.all([action(free?'daily':'open',{collectionId:c.id}),sleep(1600)]);
   lastDrop=d.sticker;learn([lastDrop]);wizard='result';
   acceptAccount(d);
   say('Ты',`выбил <b>${esc(lastDrop.name)}</b>`,lastDrop);
-  balloon('Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
+  balloon(d.free?'Бесплатный кейс дня':'Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}${d.fresh?', новый в коллекции':''}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
   cascade(lastDrop);
   // A rare or better drop is something to lose: one reminder a day, after the drop's own balloon.
   if(save.clientId&&!save.linked&&worthSaving(lastDrop.rarity)&&hintDue('drop'))setTimeout(()=>balloon('Не потеряй стикер','Сохрани прогресс через Google. Щёлкни здесь.',()=>openWin('save')),7500);
@@ -540,7 +556,7 @@ function browseCollection(id){$('#catalogCollection').value=id;$('#catalogSearch
 function renderCases(){
  const q=$('#caseSearch').value.toLowerCase(),family=$('#caseFamily').value;
  const list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));
- $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
+ $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${freeNow(c)?' · сегодня бесплатно':''}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
  $('#casesStatus').textContent=`${num(list.length)} ${plural(list.length,'кейс','кейса','кейсов')} · на счету ◎ ${num(balance)}`;
 }
 $('#caseSearch').oninput=renderCases;$('#caseFamily').onchange=renderCases;
@@ -639,5 +655,7 @@ async function boot(){
  }
 }
 boot();
+// The countdown to the next free case; when it runs out, ask the server (its clock decides, not this one).
+setInterval(()=>{if(document.hidden||!daily||wizard==='opening')return;if(!daily.available&&!daily.needsSignIn&&daily.nextAt&&now()>=daily.nextAt)api('state').then(acceptAccount).catch(()=>{});else renderWizard();},30000);
 setInterval(()=>{if(!document.hidden&&!wins.get('wall').hidden&&!gesture&&!busy)loadWall();},7000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&owner){loadWall();api('state').then(acceptAccount).catch(()=>{});}});

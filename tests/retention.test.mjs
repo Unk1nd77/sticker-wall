@@ -1,0 +1,209 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import worker from '../worker/index.js';
+import {funnelDay,FUNNEL_STEPS} from '../worker/funnel.js';
+import {BOUNTY_PER_HP,BOUNTY_MIN,BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,bountyFor,bountyToday,nextDayAt} from '../worker/retention.js';
+
+// Retention: the free daily case, coins for destroying another player's sticker, collection progress.
+// The worker's real code and SQL on SQLite with every migration applied, D1's shape (each call yields, a batch is one transaction).
+const asset=async request=>{const body=await readFile('public'+new URL(request.url).pathname).catch(()=>null);return body?new Response(body):new Response('',{status:404});};
+async function wall(extra={}){
+ const {DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');
+ for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
+ const pause=()=>new Promise(r=>setTimeout(r,Math.random()*3));
+ const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){await pause();return db.prepare(sql).get(...args)??null;},async all(){await pause();return {results:db.prepare(sql).all(...args)};},async run(){await pause();return db.prepare(sql).run(...args);}});
+ const DB={prepare:sql=>statement(sql),async batch(list){await pause();db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
+ return {db,ctx:{waitUntil(){}},env:{LOCAL_PREVIEW:'true',DISABLE_SHIELDS:'true',ASSETS:{fetch:asset},DB,...extra}};
+}
+const sqlite=await import('node:sqlite').then(()=>true,()=>false);
+const id=()=>crypto.randomUUID();
+// Local preview: the player is picked by a header.
+const ask=(w,player,route,body)=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
+const get=async(w,player,route,body)=>{const r=await ask(w,player,route,body);return {status:r.status,...await r.json()};};
+// A real browser: a cookie and a network address.
+const visit=(w,cookie,ip,route,body)=>worker.fetch(new Request('https://wall.example/'+route,{method:body?'POST':'GET',headers:{'CF-Connecting-IP':ip,...(cookie?{Cookie:'sw_session='+cookie}:{})},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
+const browser=async(w,ip)=>{const r=await visit(w,null,ip,'api/state');return {ip,cookie:r.headers.get('Set-Cookie').match(/sw_session=([a-f0-9]{64})/)[1],state:await r.json()};};
+const funnel=db=>Object.fromEntries(db.prepare('SELECT step,sum(count) AS n FROM funnel GROUP BY step').all().map(r=>[r.step,r.n]));
+const copies=inventory=>Object.values(inventory).reduce((sum,n)=>sum+n,0),total=counts=>Object.values(counts).reduce((sum,n)=>sum+n,0);
+const row=(db,player)=>db.prepare('SELECT * FROM accounts WHERE id=?').get(player);
+const catalog=JSON.parse(await readFile('public/catalog.json','utf8')),cases=JSON.parse(await readFile('public/collections.json','utf8'));
+const cheapest=[...cases].sort((a,b)=>a.cost-b.cost)[0],KIT='legacy-peepo-sad',kitHp=catalog.find(s=>s.id===KIT).hp;
+const rare=catalog.find(s=>s.rarity==='rare'&&!s.caseExcluded&&!s.visualIdentity);
+const give=(db,player,sticker,n=1)=>{const inventory=JSON.parse(row(db,player).inventory);inventory[sticker]=(inventory[sticker]||0)+n;db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
+// The clock a day (or more) ahead: the worker reads these in local preview.
+const later=(w,days=1)=>{w.env.TIME_SCALE='2';w.env.TIME_ANCHOR=String(Date.now()-days*86400000);};
+
+test('the numbers: a kill pays by the full strength of what was destroyed, at least the minimum, never past the daily cap',()=>{
+ assert.equal(bountyFor(400,0),Math.round(400*BOUNTY_PER_HP));assert.equal(bountyFor(1,0),BOUNTY_MIN);
+ assert.ok(bountyFor(400,0)<bountyFor(2000,0)&&bountyFor(2000,0)<bountyFor(10000,0));
+ assert.equal(bountyFor(60000,0),BOUNTY_DAILY_CAP);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP-3),3);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP),0);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP+50),0);
+ assert.equal(bountyToday({bounty_day:'2026-10-03',bounty_earned:40},'2026-10-04'),0);assert.equal(bountyToday({bounty_day:'2026-10-04',bounty_earned:40},'2026-10-04'),40);
+ assert.equal(nextDayAt(Date.UTC(2026,9,4,23,59,59)),Date.UTC(2026,9,5));assert.equal(nextDayAt(Date.UTC(2026,9,5)),Date.UTC(2026,9,6));
+ // Trading kills between two accounts of one person must lose coins: an HP costs more in the cheapest case than a kill pays for it.
+ const pool=catalog.filter(s=>s.collectionId===cheapest.id&&!s.caseExcluded),weights={common:70,rare:20,epic:8,legendary:1.8,mythic:.2};
+ const present=Object.keys(weights).filter(r=>pool.some(s=>s.rarity===r)),sum=present.reduce((n,r)=>n+weights[r],0);
+ const hpPerCase=present.reduce((n,r)=>{const list=pool.filter(s=>s.rarity===r);return n+weights[r]/sum*list.reduce((m,s)=>m+s.hp,0)/list.length;},0);
+ assert.ok(BOUNTY_PER_HP<cheapest.cost/hpPerCase/2,`an HP costs ${(cheapest.cost/hpPerCase).toFixed(3)} coins, a kill pays ${BOUNTY_PER_HP}`);
+});
+
+test('migration 0009 and the schema mirror carry the retention columns and the collection record',{skip:!sqlite},async()=>{
+ const {db}=await wall(),columns=db.prepare('PRAGMA table_info(accounts)').all().map(c=>c.name);
+ for(const c of ['daily_day','bounty_day','bounty_earned','collection_seeded'])assert.ok(columns.includes(c),c);
+ assert.deepEqual(db.prepare('PRAGMA table_info(collected)').all().map(c=>c.name),['account','sticker_id','first_at']);
+ const schema=await readFile('db/schema.ts','utf8');
+ for(const piece of ["text('daily_day')","text('bounty_day')","integer('bounty_earned')","integer('collection_seeded')","sqliteTable('collected'"])assert.ok(schema.includes(piece),piece);
+ assert.equal(FUNNEL_STEPS.daily_claimed,64);assert.equal(FUNNEL_STEPS.first_bounty,128);
+});
+
+test('the daily case: the cheapest one, free, one sticker, once a UTC day, and again the next day',{skip:!sqlite},async()=>{
+ const w=await wall(),me='daily-one',before=await get(w,me,'api/state');
+ assert.deepEqual(before.daily,{collectionId:cheapest.id,available:true,needsSignIn:false,nextAt:0});
+ const requestId=id(),drop=await get(w,me,'api/daily',{requestId});
+ assert.equal(drop.status,200);assert.equal(drop.kind,'drop');assert.equal(drop.free,true);assert.equal(drop.collectionId,cheapest.id);assert.equal(drop.sticker.collectionId,cheapest.id);
+ assert.equal(drop.balance,before.balance);assert.equal(copies(drop.inventory),copies(before.inventory)+1);
+ assert.deepEqual(drop.daily,{collectionId:cheapest.id,available:false,needsSignIn:false,nextAt:nextDayAt(Date.now())});
+ // The same request again is the same answer, not a second case.
+ const replay=await get(w,me,'api/daily',{requestId});assert.equal(replay.sticker.id,drop.sticker.id);
+ const second=await get(w,me,'api/daily',{requestId:id()});assert.equal(second.status,409);assert.match(second.error,/уже открыт/);
+ const after=await get(w,me,'api/state');
+ assert.equal(copies(after.inventory),copies(before.inventory)+1);assert.equal(after.balance,before.balance);assert.equal(after.daily.available,false);assert.equal(after.daily.nextAt,nextDayAt(Date.now()));
+ assert.equal(row(w.db,me).daily_day,funnelDay(Date.now()));assert.equal(funnel(w.db).daily_claimed,1);
+ // A paid opening is untouched by it.
+ const paid=await get(w,me,'api/open',{requestId:id(),collectionId:cheapest.id});assert.equal(paid.balance,before.balance-cheapest.cost);assert.ok(!('free' in paid));
+ // The next day it is there again; the step is counted once in a lifetime.
+ later(w);const tomorrow=await get(w,me,'api/state');assert.equal(tomorrow.daily.available,true);assert.equal(tomorrow.daily.nextAt,0);
+ const again=await get(w,me,'api/daily',{requestId:id()});assert.equal(again.status,200);assert.equal(copies(again.inventory),copies(before.inventory)+3);
+ assert.equal((await get(w,me,'api/daily',{requestId:id()})).status,409);assert.equal(funnel(w.db).daily_claimed,1);
+ // The same commit path: a request without an id is refused, and so is a GET.
+ later(w,2);assert.equal((await get(w,me,'api/daily',{})).status,400);assert.equal((await ask(w,me,'api/daily')).status,404);
+});
+
+test('twenty simultaneous claims by one player give exactly one sticker',{skip:!sqlite},async()=>{
+ const w=await wall(),me='daily-racer',before=await get(w,me,'api/state');
+ const answers=await Promise.all(Array.from({length:20},()=>get(w,me,'api/daily',{requestId:id()})));
+ assert.equal(answers.filter(a=>a.status===200).length,1,JSON.stringify(answers.map(a=>a.status)));
+ for(const a of answers.filter(a=>a.status!==200)){assert.equal(a.status,409);assert.match(a.error,/уже открыт/);}
+ const after=await get(w,me,'api/state');assert.equal(copies(after.inventory),copies(before.inventory)+1);
+ assert.equal(w.db.prepare("SELECT count(*) AS n FROM actions WHERE owner=? AND applied=1").get(me).n,1);assert.equal(funnel(w.db).daily_claimed,1);
+});
+
+test('with sign-in on, the daily case is for linked accounts only and a guest is told so',{skip:!sqlite},async()=>{
+ const w=await wall({GOOGLE_CLIENT_ID:'test-client.apps.googleusercontent.com'}),guest='daily-guest',saved='daily-saved';
+ const g=await get(w,guest,'api/state');assert.deepEqual(g.daily,{collectionId:cheapest.id,available:false,needsSignIn:true,nextAt:0});
+ const refused=await get(w,guest,'api/daily',{requestId:id()});assert.equal(refused.status,403);assert.match(refused.error,/Google/);
+ assert.equal(copies((await get(w,guest,'api/state')).inventory),copies(g.inventory));assert.equal(row(w.db,guest).daily_day,'');
+ await get(w,saved,'api/state');w.db.prepare("INSERT INTO identities (provider,subject,account,linked_at) VALUES ('google','sub-daily',?,0)").run(saved);
+ const s=await get(w,saved,'api/state');assert.deepEqual(s.daily,{collectionId:cheapest.id,available:true,needsSignIn:false,nextAt:0});
+ assert.equal((await get(w,saved,'api/daily',{requestId:id()})).status,200);assert.equal((await get(w,saved,'api/daily',{requestId:id()})).status,409);
+});
+
+test('without sign-in one address gets a few daily cases a day, however many guests it makes',{skip:!sqlite},async()=>{
+ const w=await wall({LOCAL_PREVIEW:''}),ip='198.51.100.7',guests=[];
+ for(let i=0;i<DAILY_PER_ADDRESS+4;i++)guests.push(await browser(w,ip));
+ // All at once: the committing statement itself decides, so no more than the limit get through.
+ const answers=await Promise.all(guests.map(b=>visit(w,b.cookie,ip,'api/daily',{requestId:id()}).then(async r=>({status:r.status,...await r.json()}))));
+ assert.equal(answers.filter(a=>a.status===200).length,DAILY_PER_ADDRESS,JSON.stringify(answers.map(a=>a.status)));
+ for(const a of answers.filter(a=>a.status!==200)){assert.equal(a.status,429);assert.match(a.error,/адреса/);}
+ assert.equal(w.db.prepare("SELECT count(*) AS n FROM accounts WHERE daily_day<>''").get().n,DAILY_PER_ADDRESS);
+ // Another address is not affected, and a new day starts the count again.
+ const other=await browser(w,'198.51.100.99');assert.equal((await visit(w,other.cookie,other.ip,'api/daily',{requestId:id()})).status,200);
+ w.db.prepare("UPDATE rate_limits SET minute_start=minute_start-86400000 WHERE owner LIKE 'ip-daily:%'").run();
+ const late=guests.find((b,i)=>answers[i].status===429);assert.equal((await visit(w,late.cookie,ip,'api/daily',{requestId:id()})).status,200);
+ assert.equal(w.db.prepare("SELECT minute_count AS n FROM rate_limits WHERE owner LIKE 'ip-daily:%' ORDER BY minute_start DESC").get().n,1);
+});
+
+test('destroying another player\'s sticker pays; one\'s own does not; a replay pays once; the daily cap holds',{skip:!sqlite},async()=>{
+ const w=await wall(),victim='bounty-victim',hunter='bounty-hunter',pay=bountyFor(kitHp,0);
+ await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
+ assert.deepEqual((await get(w,hunter,'api/state')).bounty,{today:0,cap:BOUNTY_DAILY_CAP});give(w.db,hunter,KIT,5);
+ const at=(x,y,stickerId=KIT)=>({requestId:id(),stickerId,x,y});
+ // An equal sticker takes the last HP: both burn, the attacker is paid.
+ assert.equal((await get(w,victim,'api/place',at(5000,5000))).kind,'place');
+ const hit=at(5000,5000),kill=await get(w,hunter,'api/place',hit);
+ assert.equal(kill.kind,'attack');assert.equal(kill.destroyed,true);assert.equal(kill.bounty,pay);assert.equal(kill.bountyToday,pay);assert.equal(kill.bountyCap,BOUNTY_DAILY_CAP);assert.equal(kill.balance,start+pay);
+ // The very same request again: the stored answer, and no second payment.
+ const replay=await get(w,hunter,'api/place',hit);assert.equal(replay.bounty,pay);assert.equal(replay.balance,start+pay);
+ assert.equal(row(w.db,hunter).balance,start+pay);assert.equal(row(w.db,hunter).bounty_earned,pay);assert.equal(row(w.db,hunter).bounty_day,funnelDay(Date.now()));
+ // A hit that leaves HP pays nothing.
+ give(w.db,victim,rare.id);assert.equal((await get(w,victim,'api/place',at(9000,9000,rare.id))).kind,'place');
+ const chip=await get(w,hunter,'api/place',at(9000,9000));assert.equal(chip.kind,'attack');assert.equal(chip.destroyed,false);assert.ok(!('bounty' in chip));assert.equal(chip.balance,start+pay);
+ // Conquering pays too, by the full strength of what fell, not by what was left of it.
+ give(w.db,hunter,rare.id);assert.equal((await get(w,victim,'api/place',at(13000,13000))).kind,'place');
+ const won=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(won.kind,'conquer');assert.equal(won.bounty,pay);assert.equal(won.balance,start+2*pay);
+ // One's own sticker: destroyed just the same, nothing earned.
+ assert.equal((await get(w,hunter,'api/place',at(17000,17000))).kind,'place');
+ const own=await get(w,hunter,'api/place',at(17000,17000));assert.equal(own.destroyed,true);assert.ok(!('bounty' in own));assert.equal(own.balance,start+2*pay);
+ assert.equal(row(w.db,hunter).bounty_earned,2*pay);assert.equal((await get(w,hunter,'api/state')).bounty.today,2*pay);
+ // The cap: the last coins under it are paid, then nothing until the next day.
+ w.db.prepare('UPDATE accounts SET bounty_earned=?,inventory=? WHERE id=?').run(BOUNTY_DAILY_CAP-1,JSON.stringify({[rare.id]:9}),hunter);
+ w.db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify({[rare.id]:9}),victim);
+ const full=bountyFor(rare.hp,0);assert.ok(full>1);
+ const duel=async(x)=>{assert.equal((await get(w,victim,'api/place',at(x,25000,rare.id))).kind,'place');return get(w,hunter,'api/place',at(x,25000,rare.id));};
+ const balance=row(w.db,hunter).balance,last=await duel(3000);assert.equal(last.bounty,1);assert.equal(last.bountyToday,BOUNTY_DAILY_CAP);assert.equal(last.balance,balance+1);
+ const over=await duel(6000);assert.equal(over.destroyed,true);assert.equal(over.bounty,0);assert.equal(over.bountyToday,BOUNTY_DAILY_CAP);assert.equal(over.balance,balance+1);
+ assert.equal(row(w.db,hunter).bounty_earned,BOUNTY_DAILY_CAP);
+ later(w);const fresh=await duel(9000);assert.equal(fresh.bounty,full);assert.equal(fresh.bountyToday,full);assert.equal(row(w.db,hunter).bounty_earned,full);
+ // Each step once per player.
+ assert.equal(funnel(w.db).first_bounty,1);assert.equal(row(w.db,hunter).funnel&FUNNEL_STEPS.first_bounty,FUNNEL_STEPS.first_bounty);assert.equal(row(w.db,victim).funnel&FUNNEL_STEPS.first_bounty,0);
+});
+
+test('eight copies of one killing request pay once',{skip:!sqlite},async()=>{
+ const w=await wall(),victim='twin-victim',hunter='twin-hunter';
+ await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
+ await get(w,victim,'api/place',{requestId:id(),stickerId:KIT,x:7000,y:7000});
+ const requestId=id(),twins=await Promise.all(Array.from({length:8},()=>get(w,hunter,'api/place',{requestId,stickerId:KIT,x:7000,y:7000})));
+ for(const t of twins){assert.equal(t.kind,'attack',JSON.stringify(t));assert.equal(t.bounty,bountyFor(kitHp,0));}
+ assert.equal(row(w.db,hunter).balance,start+bountyFor(kitHp,0));assert.equal(row(w.db,hunter).bounty_earned,bountyFor(kitHp,0));
+});
+
+test('collection progress: counted once per sticker ever obtained, kept after the last copy is used',{skip:!sqlite},async()=>{
+ const w=await wall(),me='collector',first=await get(w,me,'api/state');
+ // The starter kit is recorded with the account.
+ const kit=Object.keys(first.inventory),expected={};for(const s of kit){const c=catalog.find(x=>x.id===s).collectionId;expected[c]=(expected[c]||0)+1;}
+ assert.deepEqual(first.collected,expected);assert.equal(w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n,kit.length);assert.equal(row(w.db,me).collection_seeded,1);
+ // A new sticker moves the count, a duplicate does not: the server says which it was.
+ let counts=first.collected,seen=0;
+ for(let i=0;i<12;i++){
+  const drop=await get(w,me,'api/open',{requestId:id(),collectionId:cheapest.id}),next=(await get(w,me,'api/state')).collected;
+  if(drop.fresh){seen++;assert.ok(next[cheapest.id]>(counts[cheapest.id]||0),'a new sticker counts');}else{assert.deepEqual(next,counts,'a duplicate does not');}
+  counts=next;
+ }
+ assert.ok(seen>0);
+ const total1=total((await get(w,me,'api/state')).collected);assert.equal(w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n>=kit.length+seen,true);
+ // Using every copy keeps the record.
+ for(let i=0;i<3;i++)assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:4000+i*2000,y:4000})).kind,'place');
+ const used=await get(w,me,'api/state');assert.ok(!(used.inventory[KIT]>0));assert.equal(total(used.collected),total1);
+ // The daily case records its sticker as well.
+ const daily=await get(w,me,'api/daily',{requestId:id()}),after=await get(w,me,'api/state');
+ assert.equal(total(after.collected)>total1,daily.fresh);assert.ok(w.db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').get(me,daily.sticker.visualIdentity||daily.sticker.id));
+});
+
+test('a duplicate drop is not counted again',{skip:!sqlite},async()=>{
+ const w=await wall(),me='duplicate-collector';await get(w,me,'api/state');
+ // Every sticker of the cheapest case is already recorded: whatever drops is a duplicate.
+ const pool=catalog.filter(s=>s.collectionId===cheapest.id&&!s.caseExcluded);
+ for(const s of pool)w.db.prepare('INSERT OR IGNORE INTO collected (account,sticker_id,first_at) VALUES (?,?,0)').run(me,s.visualIdentity&&catalog.some(x=>x.id===s.visualIdentity)?s.visualIdentity:s.id);
+ const before=await get(w,me,'api/state'),rows=w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n;
+ assert.equal(before.collected[cheapest.id],pool.length);
+ const drop=await get(w,me,'api/open',{requestId:id(),collectionId:cheapest.id});assert.equal(drop.fresh,false);
+ assert.deepEqual((await get(w,me,'api/state')).collected,before.collected);assert.equal(w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n,rows);
+});
+
+test('an account older than the collection record gets its starting count the first time it is read',{skip:!sqlite},async()=>{
+ const w=await wall(),me='old-timer',[a,b,c]=catalog.filter(s=>s.collectionId===cheapest.id&&!s.caseExcluded&&!s.visualIdentity),other=catalog.find(s=>s.collectionId!==cheapest.id&&!s.caseExcluded&&!s.visualIdentity);
+ // As the migration leaves it: two stickers in hand, one used up (its entry stays at zero), one more only on the wall.
+ w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,500,?,'Старик_1000','2026-01-01')").run(me,JSON.stringify({[a.id]:2,[other.id]:1,[b.id]:0,'gone-from-catalog':4}));
+ w.db.prepare('INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) VALUES (?,?,?,100,100,92,0,10,10,0,1,1)').run('old-p1',c.id,me);
+ w.db.prepare('INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) VALUES (?,?,?,900,900,92,0,10,10,0,1,2)').run('old-p2',c.id,me);
+ assert.equal(row(w.db,me).collection_seeded,0);
+ const state=await get(w,me,'api/state');
+ assert.deepEqual(state.collected,{[cheapest.id]:3,[other.collectionId]:1});assert.equal(row(w.db,me).collection_seeded,1);
+ assert.deepEqual(w.db.prepare('SELECT sticker_id FROM collected WHERE account=? ORDER BY sticker_id').all(me).map(r=>r.sticker_id),[a.id,b.id,c.id,other.id].sort());
+ // Read again, and act: nothing is added twice, and the balance was not touched.
+ assert.deepEqual((await get(w,me,'api/state')).collected,state.collected);assert.equal(state.balance,500);
+ // An action is the first read just as well.
+ const late='old-actor';w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,5000,?,'Старик_1001','2026-01-01')").run(late,JSON.stringify({[a.id]:1}));
+ const drop=await get(w,late,'api/open',{requestId:id(),collectionId:cheapest.id});assert.equal(drop.status,200);
+ assert.equal((await get(w,late,'api/state')).collected[cheapest.id],drop.fresh?2:1);assert.equal(row(w.db,late).collection_seeded,1);
+});

@@ -130,6 +130,8 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .odds-key{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-size:11px}
 .odds-key b{color:var(--c)}
 .linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;font-size:12px}
+/* The free daily case line in the wizard. */
+.wizard-main .daily{display:block;margin:8px 0 0;font-size:12px;color:#555}.wizard-main .daily.ready{color:#1a7a1a;font-weight:700}
 .drop{text-align:center}
 .drop img{width:128px;height:128px;object-fit:contain;margin:6px auto}
 .drop .rar{font:700 12px var(--head);color:var(--c)}
@@ -176,7 +178,7 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .cases .item img,.cases .item .case-image-frame{width:104px;height:104px}
 .item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item em{position:absolute;right:3px;top:3px;font-style:normal;background:#ffffe1;border:1px solid #000;border-radius:3px;padding:0 4px;font-size:10px}
-.item small{color:#666}
+.item small{display:block;color:#666}
 .empty{grid-column:1/-1;padding:30px 10px;text-align:center;color:#555}
 
 /* notepad + dialogs */

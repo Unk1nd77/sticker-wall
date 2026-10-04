@@ -24,7 +24,7 @@ test('the day is the UTC calendar day of the given clock',()=>{
 test('step bits are distinct powers of two and the future steps are reserved',()=>{
  const bits=Object.values(FUNNEL_STEPS).filter(Boolean);
  assert.equal(new Set(bits).size,bits.length);for(const b of bits)assert.equal(b&(b-1),0);
- assert.deepEqual(Object.keys(FUNNEL_STEPS),['visited','verified','first_sticker','nick_changed','returned_next_day','account_linked','purchased']);
+ assert.deepEqual(Object.keys(FUNNEL_STEPS),['visited','verified','first_sticker','nick_changed','returned_next_day','account_linked','purchased','daily_claimed','first_bounty']);
 });
 
 test('a step is counted once per player, however often it is repeated',async()=>{
@@ -85,14 +85,14 @@ test('the worker counts in the action batch and hides the funnel route behind th
  assert.match(worker,/pathname==='\/api\/funnel'&&request\.method==='GET'&&env\.DB&&sameKey\(request\.headers\.get\('x-admin-key'\),env\.ADMIN_KEY\)/);
  assert.match(worker,/await counted\(db,batch,counters,\[db\.prepare\('UPDATE actions SET applied=1/);
  assert.match(worker,/funnelMark\(db,owner,s,day,guard,\[key\]\)/);
- assert.equal(worker.match(/funnel:'first_sticker'/g).length,2);
+ assert.match(worker,/steps=\['first_sticker',bounty>0&&'first_bounty'\]/);assert.equal(worker.match(/funnel:steps/g).length,2);assert.match(worker,/funnel:'daily_claimed'/);
  assert.ok(!/funnel|created_day/.test(worker.match(/function accountView[^\n]*/)[0]));
  assert.match(await readFile('db/schema.ts','utf8'),/sqliteTable\('funnel',\{day:text\('day'\)\.notNull\(\),step:text\('step'\)\.notNull\(\),count:integer\('count'\)/);
 });
 
 test('the script prints days, totals and the share of visitors per step',()=>{
  const out=funnelTable({steps:Object.keys(FUNNEL_STEPS),rows:[{day:'2026-10-02',step:'visited',count:1},{day:'2026-10-01',step:'visited',count:3},{day:'2026-10-01',step:'verified',count:2}]}).split('\n');
- assert.match(out[0],/^day\s+visited\s+verified\s+first_sticker\s+nick_changed\s+returned_next_day$/);
- assert.match(out[2],/^2026-10-01\s+3\s+2\s+0\s+0\s+0$/);assert.match(out[3],/^2026-10-02\s+1\s+0/);
+ assert.match(out[0],/^day\s+visited\s+verified\s+first_sticker\s+nick_changed\s+returned_next_day\s+daily_claimed\s+first_bounty$/);
+ assert.match(out[2],/^2026-10-01\s+3\s+2\s+0\s+0\s+0\s+0\s+0$/);assert.match(out[3],/^2026-10-02\s+1\s+0/);
  assert.match(out.at(-2),/^total\s+4\s+2\s+0/);assert.match(out.at(-1),/^of visited\s+100\.0%\s+50\.0%\s+0\.0%/);
 });

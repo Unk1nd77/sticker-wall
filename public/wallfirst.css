@@ -103,3 +103,19 @@
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto auto}.topbar .mini-profile{grid-column:2;grid-row:1}.topbar .balance{grid-column:3}}
 @media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}
 @media(max-width:480px){.topbar .brand-name{display:none}}
+
+/* guarantee line on case cards, shield extension in the sticker card, the list of the longest-standing stickers */
+.case-guarantee{display:block;flex-basis:100%;margin-top:4px;font-size:11px;line-height:1.35;color:#8f9bb0;cursor:help}
+.target-info{pointer-events:auto}
+.extend-button{display:block;width:100%;margin-top:8px;padding:7px 10px;border:1px solid #c9a227;border-radius:8px;background:#fff8e1;color:#5c4300;font:600 12px/1.2 inherit;cursor:pointer}
+.extend-button:hover{background:#ffefb8}
+.leaders{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:leader}
+.leaders li{counter-increment:leader}
+.leaders button{display:grid;grid-template-columns:22px 44px 1fr auto;align-items:center;gap:10px;width:100%;padding:6px 10px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08;color:inherit;text-align:left;cursor:pointer}
+.leaders button::before{content:counter(leader);color:#8f9bb0;font-size:12px;text-align:right}
+.leaders button:hover{background:#ffffff14}
+.leaders img{width:44px;height:44px;object-fit:contain}
+.leaders span{display:grid;min-width:0}
+.leaders strong,.leaders small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaders small{color:#8f9bb0;font-size:12px}
+.leaders b{font-size:13px;white-space:nowrap}

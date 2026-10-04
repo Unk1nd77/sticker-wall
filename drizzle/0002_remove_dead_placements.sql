@@ -1,3 +1,3 @@
--- Stickers with no HP left used to stay on the wall forever. They are now removed when they die;
--- this clears the ones left from before.
-DELETE FROM placements WHERE hp <= 0;
+-- This migration used to delete every sticker with no HP left. A destroyed sticker now stays on the wall until
+-- other stickers hide it completely (see hiddenUnder in public/rules.js), so nothing is deleted here any more.
+SELECT 1;

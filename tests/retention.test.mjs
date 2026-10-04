@@ -276,3 +276,44 @@ test('the guarantee: the 150th case without a legendary gives one, the 1000th wi
  const pool=['common','rare','epic','legendary','mythic'].map(rarity=>({rarity}));
  assert.equal(weightedPick(pool,()=>.9985).rarity,'mythic');assert.equal(weightedPick(pool,()=>.9985,DAILY_WEIGHTS).rarity,'legendary');
 });
+
+test('extending a shield: only one\'s own, only while it is on, each time twice the price',{skip:!sqlite},async()=>{
+ const {extendPrice,shieldHoursFor}=await import('../public/rules.js');
+ const w=await wall({DISABLE_SHIELDS:''}),me='extend-one',other='extend-two';await get(w,me,'api/state');await get(w,other,'api/state');
+ const placed=(await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:5000,y:5000})).placement,first=extendPrice('common',cheapest.cost,0),second=extendPrice('common',cheapest.cost,1);assert.ok(second>=first*2-1&&second<=first*2+1);
+ assert.equal(first,Math.round(cheapest.cost/.7*.1));assert.equal(extendPrice('common',cheapest.cost,3),Math.round(cheapest.cost/.7*.1*8));
+ assert.equal((await get(w,other,'api/extend',{requestId:id(),placementId:placed.id})).status,403);
+ const before=row(w.db,me).balance,once=await get(w,me,'api/extend',{requestId:id(),placementId:placed.id});
+ assert.equal(once.kind,'extend');assert.equal(once.price,first);assert.equal(once.balance,before-first);assert.equal(once.nextPrice,second);
+ assert.equal(once.shieldUntil,placed.shieldUntil+shieldHoursFor('common',cheapest.cost,cheapest.cost)*3600000);
+ const twice=await get(w,me,'api/extend',{requestId:id(),placementId:placed.id});assert.equal(twice.price,second);assert.equal(row(w.db,me).balance,before-first-second);
+ assert.equal(w.db.prepare('SELECT extensions FROM placements WHERE id=?').get(placed.id).extensions,2);
+ // Not enough coins, and a shield that has run out: nothing is charged.
+ w.db.prepare('UPDATE accounts SET balance=1 WHERE id=?').run(me);assert.match((await get(w,me,'api/extend',{requestId:id(),placementId:placed.id})).error,/не хватает/);
+ w.db.prepare('UPDATE accounts SET balance=9999 WHERE id=?').run(me);w.db.prepare('UPDATE placements SET shield_until=1 WHERE id=?').run(placed.id);
+ assert.equal((await get(w,me,'api/extend',{requestId:id(),placementId:placed.id})).status,409);assert.equal(row(w.db,me).balance,9999);
+});
+
+test('the club: coins bought open it at 100 $, its quarter is closed to everyone else, the starter pack is sold once',{skip:!sqlite},async()=>{
+ const {CLUB_COINS,CLUB_ZONE,STARTER_COINS}=await import('../public/rules.js');
+ const w=await wall({SIM_GRANT:'true'}),me='club-one',guest='club-guest';const start=(await get(w,me,'api/state')).balance;await get(w,guest,'api/state');
+ const spot={x:(CLUB_ZONE.x0+CLUB_ZONE.x1)/2,y:(CLUB_ZONE.y0+CLUB_ZONE.y1)/2};
+ // The starter pack: its coins and a legendary, once.
+ const pack=await get(w,me,'api/sim-grant',{starter:true});assert.equal(pack.balance,start+STARTER_COINS);assert.equal(pack.sticker.rarity,'legendary');assert.equal(pack.inventory[pack.sticker.id],1);assert.equal(pack.club,false);
+ assert.equal((await get(w,me,'api/sim-grant',{starter:true})).status,409);
+ let state=await get(w,me,'api/state');assert.equal(state.starterTaken,true);assert.equal(state.club,false);assert.equal(state.purchased,STARTER_COINS);
+ // Outside the club the quarter is closed and nothing is spent; a strip of a sticker reaching in counts too.
+ const refused=await get(w,me,'api/place',{requestId:id(),stickerId:KIT,...spot});assert.equal(refused.status,403);assert.match(refused.error,/клуба/);
+ assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:CLUB_ZONE.x0-20,y:spot.y})).status,403);
+ assert.equal((await get(w,me,'api/state')).inventory[KIT],3);
+ // The rest of the 100 $ opens it: the member pastes there, the mark shows on the wall and in the list of the longest-standing.
+ const paid=await get(w,me,'api/sim-grant',{coins:CLUB_COINS-STARTER_COINS});assert.equal(paid.club,true);
+ state=await get(w,me,'api/state');assert.equal(state.club,true);
+ assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,...spot})).kind,'place');
+ assert.equal((await get(w,guest,'api/place',{requestId:id(),stickerId:KIT,x:spot.x+300,y:spot.y})).status,403);
+ await get(w,guest,'api/place',{requestId:id(),stickerId:KIT,x:3000,y:3000});
+ const seen=await get(w,guest,`api/wall?x=${spot.x}&y=${spot.y}`);assert.equal(seen.placements[0].ownerClub,true);
+ const top=await get(w,guest,'api/leaders',{});assert.equal(top.leaders.length,2);assert.equal(top.leaders[0].club,true);assert.equal(top.leaders[1].club,false);assert.ok(top.leaders[0].hours>=top.leaders[1].hours);
+ // Without the switch the route does not exist, and it never exists outside local preview.
+ const closed=await wall();await get(closed,me,'api/state');assert.equal((await get(closed,me,'api/sim-grant',{coins:5})).status,404);
+});

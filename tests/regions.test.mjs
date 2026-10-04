@@ -63,8 +63,8 @@ test('placements far apart never make each other retry; a case opening ignores t
  const {db,env}=await wall(),players=Array.from({length:64},(_,i)=>'far-'+i);
  for(const p of players)assert.equal((await ask(env,p,'api/state')).status,200);
  const cases=(await (await ask(env,players[0],'api/catalog')).json()).collections.sort((a,b)=>a.cost-b.cost);
- // Sixty-four placements 4000 apart, and sixty-four other players open a case at the same time.
- const answers=await Promise.all(players.flatMap((p,i)=>[ask(env,p+'-opener','api/open',{requestId:id(),collectionId:cases[0].id}),ask(env,p,'api/place',{requestId:id(),stickerId:'legacy-peepo-sad',x:(i%8)*4000+1000,y:Math.floor(i/8)*4000+1000})]));
+ // Sixty-four placements 4000 apart (clear of the club quarter), and sixty-four other players open a case at the same time.
+ const answers=await Promise.all(players.flatMap((p,i)=>[ask(env,p+'-opener','api/open',{requestId:id(),collectionId:cases[0].id}),ask(env,p,'api/place',{requestId:id(),stickerId:'legacy-peepo-sad',x:(i%8)*4000+2000,y:Math.floor(i/8)*4000+1000})]));
  for(const r of answers)assert.equal(r.status,200,await r.clone().text());
  const placed=(await Promise.all(answers.filter((_,i)=>i%2).map(r=>r.json()))).map(d=>d.placement);
  assert.equal(db.prepare('SELECT count(*) AS n FROM regions WHERE revision=1').get().n,64);assert.equal(db.prepare('SELECT count(*) AS n FROM regions').get().n,64);

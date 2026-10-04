@@ -1,4 +1,4 @@
-import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
@@ -15,7 +15,7 @@ async function catalog(env,request){
   // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case; the numbers
   // stored in the catalog files are older and are overwritten here, for retired stickers too.
   const cheapest=Math.min(...collections.map(c=>c.cost)),costOf=new Map(collections.map(c=>[c.id,c.cost]));
-  for(const s of [...stickers,...retired]){s.hp=s.value=s.damage=RARITIES[s.rarity].hp;s.shieldHours=shieldHoursFor(s.rarity,costOf.get(s.collectionId)||cheapest,cheapest);}
+  for(const s of [...stickers,...retired]){s.hp=s.value=s.damage=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
   // Names do not establish image identity or collection relevance. Only recorded
   // visual decisions and confirmed aliases affect case eligibility.
   const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
@@ -29,7 +29,8 @@ async function catalog(env,request){
   const canon=id=>{const identity=byId.get(id)?.visualIdentity;return identity&&byId.has(identity)?identity:id;},collectionsOf=new Map();
   for(const s of available){const id=canon(s.id);if(!collectionsOf.has(id))collectionsOf.set(id,[]);collectionsOf.get(id).push(s.collectionId);}
   // The free daily case is the cheapest one there is.
-  return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0])};
+  const dailyOf=c=>{const w=Object.entries(c.rarityCounts).reduce((n,[r,k])=>n+(k?DAILY_WEIGHTS[r]:0),0);return Object.fromEntries(Object.entries(c.rarityCounts).filter(([,k])=>k).map(([r])=>[r,+(DAILY_WEIGHTS[r]/w*100).toFixed(4)]));};
+  return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]),dailyOdds:dailyOf(live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]))};
  }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
@@ -56,7 +57,7 @@ async function clientKey(request){
 }
 // Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
 const visitors=new Set();
-const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,rarity:cat.wallById.get(p.sticker_id)?.rarity||'common',owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
+const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,rarity:cat.wallById.get(p.sticker_id)?.rarity||'common',owner:p.owner,ownerNick:p.owner_nick||'',ownerClub:(p.owner_purchased||0)>=CLUB_COINS,extensions:p.extensions||0,x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
 const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=500;
 // Placeholder to tune: the most browsers kept signed in to one saved account; one more signs the oldest out.
 const SESSIONS_PER_ACCOUNT=20;
@@ -85,10 +86,25 @@ async function collectedCounts(db,id,cat){
  return counts;
 }
 const isCollected=(db,id,sticker)=>db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').bind(id,sticker).first();
+// For each case price already counted: how many paid cases are left before a legendary and a mythic are certain.
+const guaranteeView=pity=>{let runs={};try{runs=JSON.parse(pity||'{}');}catch{}return Object.fromEntries(Object.entries(runs).map(([cost,[dry,drier]])=>[cost,{legendary:GUARANTEE.legendary-dry,mythic:GUARANTEE.mythic-drier}]));};
+// Coins bought with money. There are no payments yet: the only caller is the local simulation; a payment handler
+// would call the same thing. starter: the one-time pack, its coins and one legendary from the cheapest case.
+async function purchase(db,owner,cat,coins,starter){
+ for(let attempt=0;attempt<6;attempt++){
+  const a=await db.prepare('SELECT balance,inventory,revision,purchased,starter FROM accounts WHERE id=?').bind(owner).first();if(!a)fail('Аккаунт не найден',404);
+  if(starter&&a.starter)fail('Стартовый набор уже куплен.',409);
+  const inventory=JSON.parse(a.inventory),add=starter?STARTER_COINS:coins;let gift=null;
+  if(starter){gift=weightedPick(cat.byCollection.get(cat.daily.id).filter(s=>s.rarity==='legendary'),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);inventory[gift.id]=(inventory[gift.id]||0)+1;}
+  const done=await db.prepare('UPDATE accounts SET balance=balance+?,purchased=purchased+?,inventory=?,starter=?,revision=revision+1 WHERE id=? AND revision=? RETURNING revision').bind(add,add,JSON.stringify(inventory),starter?1:a.starter,owner,a.revision).first();
+  if(done){if(gift)await collect(db,owner,[cat.canon(gift.id)],clock()).run();return {balance:a.balance+add,purchased:a.purchased+add,club:a.purchased+add>=CLUB_COINS,sticker:gift,inventory:visibleInventory(canonicalInventory(inventory,cat.byId),cat)};}
+ }
+ fail('Не удалось зачислить покупку. Повтори попытку.',409);
+}
 // The free daily case, coins earned for kills today, collection progress. needsSignIn: sign-in is on and this account has no identity.
 async function retentionView(db,a,cat,needsSignIn){
  const now=clock(),day=funnelDay(now),free=a.daily_day!==day;
- return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP},collected:await collectedCounts(db,a.id,cat)};
+ return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP},collected:await collectedCounts(db,a.id,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter};
 }
 async function findAccount(db,id,cat){
  const a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
@@ -187,7 +203,7 @@ async function handle(request,env,session,ctx){
    let list=collection?cat.byCollection.get(collection)||[]:cat.available;
    if(q)list=list.filter(s=>s.name.toLowerCase().includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
-   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE});
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds});
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
@@ -221,7 +237,9 @@ async function handle(request,env,session,ctx){
   if(u.pathname==='/api/wall'&&request.method==='GET'){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
    const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
-   const p=await db.prepare('SELECT p.*,a.nick AS owner_nick FROM (SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer DESC LIMIT 10000) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.layer').bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
+   // The club mark needs a column of a later migration; a database not migrated yet still shows the wall, without it.
+   const read=extra=>db.prepare(`SELECT p.*,a.nick AS owner_nick${extra} FROM (SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer DESC LIMIT 10000) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.layer`).bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
+   const p=await read(',a.purchased AS owner_purchased').catch(()=>read(''));
    const rows=p.results.map(r=>mapPlacement(r,cat)),ids=[...new Set(rows.map(p=>p.stickerId))];
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
@@ -319,7 +337,7 @@ async function handle(request,env,session,ctx){
     a.balance-=c.cost;const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     // fresh: the first copy this account has ever had, so the collection count goes up by one.
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
-    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{legendary:GUARANTEE.legendary-runs[c.cost][0],mythic:GUARANTEE.mythic-runs[c.cost][1]}},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify(runs),owner,k)]};
+    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{cost:c.cost,legendary:GUARANTEE.legendary-runs[c.cost][0],mythic:GUARANTEE.mythic-runs[c.cost][1]}},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify(runs),owner,k)]};
    }));
   }
   if(u.pathname==='/api/daily'){
@@ -344,9 +362,27 @@ async function handle(request,env,session,ctx){
   // Local simulations only (scripts/night-sim.mjs): coins a paying bot "buys". Never reachable in production:
   // it needs the local preview session and its own switch.
   if(u.pathname==='/api/sim-grant'&&session.preview&&env.LOCAL_PREVIEW==='true'&&env.SIM_GRANT==='true'){
-   const coins=Math.max(0,Math.min(1e6,Math.floor(Number(body?.coins)||0)));
-   const row=await db.prepare('UPDATE accounts SET balance=balance+? WHERE id=? RETURNING balance').bind(coins,owner).first();
-   return json({balance:row?.balance??0});
+   return json(await purchase(db,owner,cat,Math.max(0,Math.min(1e6,Math.floor(Number(body?.coins)||0))),body?.starter===true));
+  }
+  // The stickers that have stood the longest. Everyone sees the list; a club member's nick carries the mark.
+  if(u.pathname==='/api/leaders'){
+   const rows=await db.prepare('SELECT p.id,p.sticker_id,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at').all();
+   const now=clock();
+   return json({leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+  }
+  // Extending the shield of one's own sticker while the shield is still on. The price doubles with each extension.
+  if(u.pathname==='/api/extend'){
+   const target=await db.prepare('SELECT * FROM placements WHERE id=?').bind(String(body.placementId||'')).first();
+   if(!target||target.owner!==owner)fail('Продлить можно только щит своего стикера.',403);
+   const sticker=cat.wallById.get(target.sticker_id);if(!sticker)fail('Стикер не найден');
+   return json(await mutate(db,owner,body,cat,async a=>{
+    const now=clock(),p=await db.prepare('SELECT * FROM placements WHERE id=?').bind(target.id).first();
+    if(!p||!(p.hp>0)||!(p.shield_until>now))fail('Щит уже закончился — продлить можно, только пока он действует.',409);
+    const price=extendPrice(sticker.rarity,sticker.caseCost,p.extensions||0);
+    if(a.balance<price)fail(`Продление стоит ${price} монет — не хватает.`);
+    a.balance-=price;const until=p.shield_until+sticker.shieldHours*3600000;
+    return {result:{kind:'extend',placementId:p.id,shieldUntil:until,extensions:(p.extensions||0)+1,price,nextPrice:extendPrice(sticker.rarity,sticker.caseCost,(p.extensions||0)+1),serverNow:now},touched:[regionOf(p.x,p.y)],statements:(g,k)=>[db.prepare(`UPDATE placements SET shield_until=?,extensions=? WHERE id=? AND extensions=? AND ${g}`).bind(until,(p.extensions||0)+1,p.id,p.extensions||0,k)]};
+   },[regionOf(target.x,target.y)]));
   }
   if(u.pathname==='/api/place'){
    const sticker=cat.byId.get(body.stickerId);if(!sticker)fail('Стикер не найден');
@@ -363,6 +399,7 @@ async function handle(request,env,session,ctx){
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
     const now=clock();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-NEIGHBOUR_REACH,proposal.x+NEIGHBOUR_REACH,proposal.y-NEIGHBOUR_REACH,proposal.y+NEIGHBOUR_REACH).all();
     const placed=nearby.results.map(r=>mapPlacement(r,cat)),outcome=placementOutcome(proposal,placed,sticker,now);
+    if(inClubZone(proposal)&&!((a.purchased||0)>=CLUB_COINS))fail('Это квартал клуба: клеить здесь могут только его участники. Смотреть можно всем.',403);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
     // Coins for taking the last HP of another player's sticker, by the HP that blow removed (the same HP it burned in

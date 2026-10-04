@@ -27,6 +27,16 @@ export const shieldHoursFor=(rarity,caseCost,cheapestCost)=>RARITIES[rarity].shi
 const RANK=Object.keys(RARITIES);
 export const STEP_WEAKER=4;
 export const strikeShare=(attacker,target)=>STEP_WEAKER**-Math.max(0,RANK.indexOf(target||'common')-RANK.indexOf(attacker||'common')-1);
+// Extending a shield adds the sticker's own shield length again. The first extension costs a tenth of what a sticker
+// of this rarity costs to get from its case on average; each next one for the same sticker costs twice the last.
+export const extendPrice=(rarity,caseCost,done)=>Math.round(caseCost/(RARITIES[rarity].weight/100)*.1*2**done);
+// Coins bought with money (1 $ = 1000) that open the club, and the quarter of the wall only its members paste in.
+// Everyone can look at it; inside, the usual rules apply. The club gives nothing in a fight.
+export const COINS_PER_DOLLAR=1000,CLUB_COINS=100*COINS_PER_DOLLAR;
+export const CLUB_ZONE={x0:14500,y0:11000,x1:17500,y1:14000};
+export const inClubZone=p=>corners(p).some(([x,y])=>x>CLUB_ZONE.x0&&x<CLUB_ZONE.x1&&y>CLUB_ZONE.y0&&y<CLUB_ZONE.y1);
+// The one-time starter pack: 2 $ of coins (thirteen cheapest cases) and one legendary for certain.
+export const STARTER_COINS=2*COINS_PER_DOLLAR;
 // Shielded stickers one account may have on the wall at once; one placed beyond that gets no shield.
 export const SHIELDED_LIMIT=30;
 // Preserve every owned copy while collapsing confirmed image aliases to one ID.

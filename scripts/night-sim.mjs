@@ -8,7 +8,9 @@
 //   node scripts/night-sim.mjs                 8 hours, 300 bots, clock x90 (about 30 wall-days)
 //   node scripts/night-sim.mjs --hours 4 --scale 180   the same month in half the night
 //   node scripts/night-sim.mjs --minutes 3     quick check
-//   options: --hours N --minutes N --bots N --scale N --port N
+//   options: --hours N --minutes N --bots N --scale N --port N --pace N
+//   --pace 2 with --scale twice as high plays the same month in half the time: bots act twice as often, so each
+//   still gets the same number of turns in a wall-day.
 //
 // Ctrl+C stops early and still writes the report.
 //
@@ -20,11 +22,11 @@ import {mkdir,writeFile,copyFile,readdir,rm,stat} from 'node:fs/promises';
 import {createWriteStream} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {placementOutcome,footprintSize,WORLD_SIZE,RARITIES} from '../public/rules.js';
+import {placementOutcome,footprintSize,extendPrice,inClubZone,CLUB_ZONE,WORLD_SIZE,RARITIES} from '../public/rules.js';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(name,fallback)=>{const i=process.argv.indexOf('--'+name);return i>0?Number(process.argv[i+1]):fallback;};
-const MINUTES=arg('minutes',arg('hours',8)*60),BOTS=arg('bots',300),SCALE=arg('scale',90),PORT=arg('port',4391);
+const MINUTES=arg('minutes',arg('hours',8)*60),BOTS=arg('bots',300),SCALE=arg('scale',90),PORT=arg('port',4391),PACE=arg('pace',1);
 const BASE=`http://127.0.0.1:${PORT}`,STATE=path.join(ROOT,'.wrangler','night-sim');
 const STAMP=new Date().toISOString().slice(0,16).replace(/[:T]/g,'-'),OUT=path.join(ROOT,'sim-report',STAMP);
 const CENTER=WORLD_SIZE/2,SPREAD=1500,REACH=3500;   // bots live in a 7000 x 7000 patch around the centre
@@ -76,11 +78,16 @@ function record(level,bot,result,kind){
 }
 
 /* ---------- bots ---------- */
-// Four kinds of player. Free ones live on the starting coins, the daily case and the coins for destroying; a clan
-// is twenty free players who all hit the rarest foreign sticker they can find; "mid" buys 8 $ of coins a month and a
-// whale 100 $ (1 $ = 1000 coins), handed out a day at a time through the local-only /api/sim-grant.
-const CLASSES={free:{share:190,perDay:0},clan:{share:20,perDay:0},mid:{share:75,perDay:Math.round(8000/30)},whale:{share:15,perDay:Math.round(100000/30)}};
-const CLASS_NAMES={free:'бесплатные',clan:'клан',mid:'8 $ в месяц',whale:'киты'};
+// Five kinds of player. Free ones live on the starting coins, the daily case and the coins for destroying; "pack"
+// is a free player who once bought the 2 $ starter pack; a clan is twenty free players who all hit the rarest foreign
+// sticker they can find; "mid" buys 8 $ of coins a month and a whale 300 $ (1 $ = 1000 coins), handed out a day at a
+// time through the local-only /api/sim-grant. Paying players extend the shields of their best stickers, and those
+// who have reached the club paste some of their stickers in its quarter.
+const CLASSES={free:{share:150,perDay:0},pack:{share:40,perDay:0},clan:{share:20,perDay:0},mid:{share:75,perDay:Math.round(8000/30)},whale:{share:15,perDay:Math.round(300000/30)}};
+const CLASS_NAMES={free:'бесплатные',pack:'2 $ разово',clan:'клан',mid:'8 $ в месяц',whale:'киты'};
+// The rarity from which a class pays to keep a shield on, and the share of its coins one extension may take.
+const KEEPS={pack:{from:'legendary',share:.5},mid:{from:'epic',share:.4},whale:{from:'rare',share:.6}};
+const CLUB_SPOT={x:(CLUB_ZONE.x0+CLUB_ZONE.x1)/2,y:Math.max(CLUB_ZONE.y0,CENTER-REACH)+(CLUB_ZONE.y1-Math.max(CLUB_ZONE.y0,CENTER-REACH))/2};
 const ROSTER=Object.entries(CLASSES).flatMap(([c,v])=>Array(v.share).fill(c));
 let collections=[],counter=0;
 const stickers=new Map();
@@ -89,7 +96,7 @@ const clan={target:null};
 const per=(bucket,cls,key,n=1)=>{const m=metrics[bucket]??={};const row=m[cls]??={};row[key]=(row[key]||0)+n;};
 function newBot(i){
  const cls=ROSTER[Math.floor(i*ROSTER.length/BOTS)]||'free';
- const style=cls==='whale'?'guardian':cls==='clan'?'clan':cls==='mid'?pick(['settler','guardian']):pick(['settler','settler','raider']);
+ const style=cls==='whale'?'guardian':cls==='clan'?'clan':cls==='mid'||cls==='pack'?pick(['settler','guardian']):pick(['settler','settler','raider']);
  const spread=cls==='whale'?500:SPREAD;
  metrics.bots++;per('classes',cls,'bots');
  return {id:`sim-${cls}-${++counter}`,cls,type:style,home:{x:clamp(CENTER+gauss()*spread,CENTER-REACH,CENTER+REACH),y:clamp(CENTER+gauss()*spread,CENTER-REACH,CENTER+REACH)},balance:0,inventory:{},joined:false,busy:false,day:-1};
@@ -103,11 +110,16 @@ const rank=r=>rarities.indexOf(r||'common');
 const drop=(bot,d,paid)=>{accept(bot,d);learn([d.sticker]);const rar=d.sticker.rarity;metrics.drops[rar]=(metrics.drops[rar]||0)+1;per('dropsBy',bot.cls,rar);if(d.guaranteed)per('classes',bot.cls,'guaranteed');per('classes',bot.cls,paid?'paid':'daily');};
 
 async function step(bot,level){
- if(!bot.joined){const r=await call(bot,'state');if(!r.ok)return record(level,bot,r,'state');accept(bot,r.data);bot.joined=true;}
+ if(!bot.joined){
+  const r=await call(bot,'state');if(!r.ok)return record(level,bot,r,'state');accept(bot,r.data);bot.joined=true;
+  if(bot.cls==='pack'){const g=await call(bot,'sim-grant',{starter:true});if(g.ok){accept(bot,g.data);learn([g.data.sticker]);per('classes',bot.cls,'granted',2000);per('classes',bot.cls,'starter');}}
+ }
  per('classes',bot.cls,'turns');
  // look around: the clan at its target, raiders wherever the crowd is, everyone else at home
  const anywhere=()=>({x:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH),y:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH)});
- const focus=bot.type==='clan'?(clan.target||{x:CENTER+gauss()*500,y:CENTER+gauss()*500}):bot.type==='raider'?anywhere():bot.home;
+ // a club member spends a third of the turns in the club's quarter
+ const inQuarter=bot.club&&Math.random()<.33;
+ const focus=inQuarter?{x:CLUB_SPOT.x+gauss()*300,y:CLUB_SPOT.y+gauss()*200}:bot.type==='clan'?(clan.target||{x:CENTER+gauss()*500,y:CENTER+gauss()*500}):bot.type==='raider'?anywhere():bot.home;
  const view=await call(bot,`wall?x=${Math.round(focus.x)}&y=${Math.round(focus.y)}&width=1400&height=1000`);
  if(!view.ok)return record(level,bot,view,'wall');
  learn(view.data.stickers);
@@ -116,17 +128,27 @@ async function step(bot,level){
  if(bot.day!==day){
   bot.day=day;
   const perDay=CLASSES[bot.cls].perDay;
-  if(perDay){const g=await call(bot,'sim-grant',{coins:perDay});if(g.ok){bot.balance=g.data.balance;per('classes',bot.cls,'granted',perDay);}}
+  if(perDay){const g=await call(bot,'sim-grant',{coins:perDay});if(g.ok){bot.balance=g.data.balance;if(g.data.club&&!bot.club){bot.club=true;per('classes',bot.cls,'club');}per('classes',bot.cls,'granted',perDay);}}
   const r=await call(bot,'daily',{});record(level,bot,r,'daily');if(r.ok)drop(bot,r.data,false);
   return;
+ }
+ // a paying player keeps the shield on what is worth it: extend when under a fifth of the shield is left
+ const keep=KEEPS[bot.cls];
+ if(keep){
+  const due=placed.filter(p=>p.owner===bot.id&&p.hp>0&&p.shieldUntil>now&&rank(p.rarity)>=rank(keep.from)).map(p=>({p,s:stickers.get(p.stickerId)})).filter(o=>o.s&&o.p.shieldUntil-now<o.s.shieldHours*3600000*.2).map(o=>({...o,price:extendPrice(o.s.rarity,o.s.caseCost,o.p.extensions||0)})).filter(o=>o.price<=bot.balance*keep.share).sort((a,b)=>rank(b.p.rarity)-rank(a.p.rarity))[0];
+  if(due){const r=await call(bot,'extend',{placementId:due.p.id});record(level,bot,r,'extend');if(r.ok){accept(bot,r.data);per('classes',bot.cls,'extended');per('classes',bot.cls,'extendCoins',r.data.price);per('extendedBy',bot.cls,due.p.rarity);}return;}
  }
  // coins are for cases: free players take the cheapest, the rest whatever they can afford
  const can=collections.filter(c=>c.cost<=bot.balance).sort((a,b)=>a.cost-b.cost);
  if(can.length&&(!owned(bot).length||Math.random()<.5)){
-  const c=bot.cls==='free'||bot.cls==='clan'?can[0]:pick(can);
-  const r=await call(bot,'open',{collectionId:c.id});
-  record(level,bot,r,'open');
-  if(r.ok){drop(bot,r.data,true);metrics.spent[bot.cls]=(metrics.spent[bot.cls]||0)+c.cost;}
+  const c=bot.cls==='free'||bot.cls==='clan'||bot.cls==='pack'?can[0]:pick(can);
+  // a whale opens several in one sitting: it has more coins than turns
+  for(let i=0;i<(bot.cls==='whale'?4:1)&&c.cost<=bot.balance;i++){
+   const r=await call(bot,'open',{collectionId:c.id});
+   record(level,bot,r,'open');
+   if(!r.ok)break;
+   drop(bot,r.data,true);metrics.spent[bot.cls]=(metrics.spent[bot.cls]||0)+c.cost;
+  }
   return;
  }
  if(!owned(bot).length){per('classes',bot.cls,'idle');return;}
@@ -155,7 +177,7 @@ async function step(bot,level){
   if(hit){s=hit.s;q=hit.q;}
   else{s=stickers.get(pick(owned(bot)));q=freeSpot(s,220);}
  }
- if(!q){per('classes',bot.cls,'idle');return;}       // nothing sensible to do this turn
+ if(!q||(inClubZone(q)&&!bot.club)){per('classes',bot.cls,'idle');return;}       // nothing sensible to do this turn, or the club's quarter
  const expected=placementOutcome(q,placed,s,now);
  if(expected.kind==='shield'){metrics.skippedShield=(metrics.skippedShield||0)+1;return;}
  // nobody but the clan burns a sticker for a scratch
@@ -164,7 +186,7 @@ async function step(bot,level){
  record(level,bot,r,r.data.kind||'place');
  if(!r.ok)return;
  accept(bot,r.data);
- if(r.data.placement){per('placedBy',bot.cls,s.rarity);if(!(r.data.placement.shieldUntil>now))per('classes',bot.cls,'bare');}
+ if(r.data.placement){per('placedBy',bot.cls,s.rarity);if(inClubZone(r.data.placement))per('classes',bot.cls,'quarter');if(!(r.data.placement.shieldUntil>now))per('classes',bot.cls,'bare');}
  if(r.data.bounty)per('classes',bot.cls,'bounty',r.data.bounty);
  const t=expected.target;
  if(t&&r.data.damage){per('damageTo',t.rarity||'common',bot.cls,r.data.damage);}
@@ -194,9 +216,11 @@ async function report(final,wall){
  const realMin=(Date.now()-metrics.started)/60000,wallDays=realMin*SCALE/1440,cls=Object.keys(CLASSES),name=c=>CLASS_NAMES[c]||c;
  const levels=Object.entries(metrics.levels).sort((a,b)=>a[0]-b[0]).map(([c,s])=>[c,s.n,pct(s.ms,.5).toFixed(1),pct(s.ms,.95).toFixed(1),pct(s.ms,.99).toFixed(1),s.conflicts,(s.conflicts/Math.max(1,s.n)*100).toFixed(2)+'%',s.failed]);
  const C=metrics.classes||{},num=v=>Math.round(v||0);
- const players=cls.map(c=>{const m=C[c]||{},n=m.bots||1;return [name(c),m.bots||0,((m.paid||0)/n).toFixed(1),((m.daily||0)/n).toFixed(1),num((m.granted||0)/n),num((m.bounty||0)/n),((m.kills||0)/n).toFixed(1),((m.idle||0)/Math.max(1,m.turns||0)*100).toFixed(0)+'%',m.guaranteed||0,m.bare||0];});
- const drops=cls.map(c=>[name(c),...rarities.map(r=>metrics.dropsBy?.[c]?.[r]||0)]);
  const live=(wall||[]).filter(p=>p.hp>0),area=p=>(p.w??p.size)*(p.h??p.size),total=live.reduce((n,p)=>n+area(p),0)||1;
+ const players=cls.map(c=>{const m=C[c]||{},n=m.bots||1;return [name(c),m.bots||0,((m.paid||0)/n).toFixed(1),((m.daily||0)/n).toFixed(1),num((m.granted||0)/n),num((m.bounty||0)/n),((m.kills||0)/n).toFixed(1),((m.idle||0)/Math.max(1,m.turns||0)*100).toFixed(0)+'%',m.guaranteed||0,m.bare||0];});
+ const money=cls.map(c=>{const m=C[c]||{},n=m.bots||1,cases=metrics.spent[c]||0,ext=m.extendCoins||0;return [name(c),num(cases/n),num(ext/n),cases+ext?(ext/(cases+ext)*100).toFixed(0)+'%':'—',m.extended||0,...rarities.map(r=>metrics.extendedBy?.[c]?.[r]||0),m.club||0,m.quarter||0];});
+ const quarter=live.filter(p=>inClubZone(p));
+ const drops=cls.map(c=>[name(c),...rarities.map(r=>metrics.dropsBy?.[c]?.[r]||0)]);
  const holds=cls.map(c=>{const mine=live.filter(p=>classOf(p.owner)===c);return [name(c),mine.length,(mine.reduce((n,p)=>n+area(p),0)/total*100).toFixed(1)+'%',mine.filter(p=>p.shieldUntil>(observer.now||0)).length,...rarities.map(r=>mine.filter(p=>(p.rarity||'common')===r).length)];});
  const life=rarities.map(r=>{const k=metrics.kills.filter(x=>x.rarity===r);return [r,cls.reduce((n,c)=>n+(metrics.placedBy?.[c]?.[r]||0),0),k.length,pct(k.map(x=>x.shieldH),.5).toFixed(1),pct(k.map(x=>x.lifeH),.5).toFixed(1),pct(k.map(x=>x.afterH),.5).toFixed(1),pct(k.map(x=>x.afterH),.9).toFixed(1),...cls.map(c=>metrics.killsOf?.[r]?.[c]||0)];});
  const damage=rarities.map(r=>{const d=metrics.damageTo?.[r]||{},sum=Object.values(d).reduce((a,b)=>a+b,0)||1;return [r,num(sum),...cls.map(c=>((d[c]||0)/sum*100).toFixed(0)+'%')];});
@@ -208,11 +232,16 @@ async function report(final,wall){
 
 Реального времени: ${realMin.toFixed(0)} мин · время стены: ${wallDays.toFixed(1)} суток (ускорение ×${SCALE}) · ботов: ${BOTS} · запросов-действий: ${metrics.requests}
 
-Правила: docs/economy.md. Курс 1 $ = 1000 монет; «8 $ в месяц» получает ${CLASSES.mid.perDay} монет в сутки стены, кит — ${CLASSES.whale.perDay}. Клан — ${CLASSES.clan.share} бесплатных игроков, которые вместе бьют самый редкий чужой стикер.
+Правила: docs/economy.md. Курс 1 $ = 1000 монет; «8 $ в месяц» получает ${CLASSES.mid.perDay} монет в сутки стены, кит — ${CLASSES.whale.perDay} (300 $ в месяц), «2 $ разово» — стартовый набор в первый день. Клан — ${CLASSES.clan.share} бесплатных игроков, которые вместе бьют самый редкий чужой стикер.
 
 ## Игроки
 На одного бота за весь прогон. «Простой» — доля ходов, когда нечем или некуда ходить. «Без щита» — наклеено сверх потолка в 30 щитов.
 ${table(['класс','ботов','платных кейсов','кейсов дня','куплено монет','монет за уничтожение','уничтожил','простой','выпало по гарантии, всего','без щита, всего'],players)}
+## Куда уходят монеты
+На одного бота: монеты на кейсы и на продление щита. Клуб открывается при 100 000 купленных монет.
+${table(['класс','на кейсы','на продление','доля продления','продлений всего',...rarities.map(r=>'продлено: '+r),'вошли в клуб','наклеено в квартале клуба'],money)}
+В квартале клуба в конце: ${quarter.length} живых стикеров, владельцев: ${new Set(quarter.map(p=>p.owner)).size}.
+
 ## Что выпало
 ${table(['класс',...rarities],drops)}
 ## Кто держит стену в конце
@@ -249,9 +278,9 @@ ${Object.keys(metrics.errors).length?table(['ответ','раз'],Object.entrie
 }
 
 /* ---------- run ---------- */
-// One cycle: bots act in simultaneous bursts of 10, then of 50. The gaps keep the
+// One cycle: bots act in simultaneous bursts of 10, then of 25. The gaps keep the
 // overall pace near 15-20 actions a second in every phase, so only simultaneity changes.
-const PHASES=[{level:10,gap:600},{level:50,gap:3000}];
+const PHASES=[{level:10,gap:600/PACE},{level:25,gap:1500/PACE}];
 let stopping=false;
 process.on('SIGINT',()=>{if(stopping)process.exit(1);stopping=true;console.log('\nОстанавливаю и пишу отчёт…');});
 
@@ -263,7 +292,7 @@ collections=(await (await fetch(BASE+'/api/catalog')).json()).collections;
  if(!(ratio>SCALE*.6))throw (stopServer(),Error(`Часы сервера не ускорены (×${ratio.toFixed(1)} вместо ×${SCALE}).`));
  learn(a.data.stickers);const s=stickers.get(Object.keys(a.data.inventory)[0]);const p=await call(observer,'place',{stickerId:s.id,x:400,y:400,rotation:0});
  if(!(p.data.placement?.shieldUntil>p.data.serverNow))throw (stopServer(),Error('Щиты выключены — симуляция шла бы не по настоящим правилам.'));}
-console.log(`Симуляция идёт: ${MINUTES} мин, ${BOTS} ботов, часы ×${SCALE}. Отчёт: ${path.relative(ROOT,OUT)}/report.md`);
+console.log(`Симуляция идёт: ${MINUTES} мин, ${BOTS} ботов, часы ×${SCALE}, темп ×${PACE}. Отчёт: ${path.relative(ROOT,OUT)}/report.md`);
 
 const bots=Array.from({length:BOTS},(_,i)=>newBot(i)),endAt=Date.now()+MINUTES*60000,phaseMs=Math.min(15,MINUTES/8)*60000;
 let lastSample=0,lastSave=Date.now(),wall=[];

@@ -12,7 +12,7 @@
 <div id="boot" class="boot"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><div class="boot-bar"></div></div>
 <div id="login" class="login" hidden>
   <div class="login-left"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><p>Чтобы начать, щёлкните своё имя</p><h2>с возвращением.</h2></div>
-  <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" alt=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button></div>
+  <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" alt=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button><div class="login-save" id="loginSave" hidden><div class="save-panel" id="loginSavePanel"></div></div></div>
   <footer><a href="/">⏻ Классическая версия сайта</a><span>Стикеры клеятся без регистрации.</span></footer>
 </div>
 
@@ -83,6 +83,11 @@
     <div class="dialog-foot"><button class="btn def" data-close="error">ОК</button></div>
   </section>
 
+  <section class="win dialog" id="w-save" data-title="Сохранение прогресса" data-icon="💾" hidden>
+    <div class="dialog-body"><i class="ask">?</i><div class="save-panel" id="savePanel"></div></div>
+    <div class="dialog-foot"><button class="btn" data-close="save">Закрыть</button></div>
+  </section>
+
   <section class="win dialog" id="w-report" data-title="Пожаловаться на стикер" data-icon="🚩" hidden>
     <form id="reportForm">
       <div class="dialog-body"><i class="ask">?</i><div><b id="reportName"></b><p>Что не так с этим стикером?</p><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select></div></div>
@@ -104,6 +109,7 @@
     <button data-open="catalog"><i>🌐</i>Каталог</button>
     <button data-open="msn"><i>💬</i>Разговор</button>
     <button data-open="rules"><i>📄</i>Правила</button>
+    <button data-open="save" id="saveItem" hidden><i>💾</i><span id="saveItemText">Сохранить прогресс</span></button>
   </div>
   <footer><a href="/">Классическая версия</a><button id="logOff">⏻ Выйти из системы</button></footer>
 </div>

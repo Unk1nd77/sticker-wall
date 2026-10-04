@@ -1,6 +1,7 @@
 import {WORLD_SIZE,RARITIES,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
 import {caseArtwork} from './case-art.js?v=3';
 import {joinAsHuman} from './join.js';
+import {savePanel,hintDue,worthSaving} from './save.js';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,6 +39,7 @@ function acceptAccount(d){
  if(d.inventory)inventory=d.inventory;
  if(d.owner)owner=d.owner;
  if(d.nick!==undefined){nick=d.nick;renderNick();}
+ for(const pane of savePanes)pane.update(d);
  if(d.mine!==undefined)myPlaced=d.mine||0;
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
  learn(d.stickers);
@@ -107,6 +109,7 @@ function focusWin(id){
  for(const [key,w] of wins)w.classList.toggle('idle',key!==id);
  renderTasks();
 }
+onOpen.save=()=>savePanes[0].show();
 function openWin(id){
  const el=wins.get(id);
  el.hidden=false;el.classList.remove('min');
@@ -137,6 +140,17 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('#startMenu,#startButton'))$('#startMenu').hidden=true;
 });
 $('#startButton').onclick=()=>{$('#startMenu').hidden=!$('#startMenu').hidden;};
+// Saving progress through Google lives in two places: a line in the start menu that opens a small window, and the
+// login screen under the user tile. Both stay hidden unless the server offers sign-in.
+let save={clientId:'',linked:false,signedIn:false},saveReminder=false;
+const saveChanged=async(d,how)=>{
+ if(d)acceptAccount(d);
+ await api('state').then(acceptAccount).catch(()=>{});
+ $('#loginAvatar').src=$('#startAvatar').src=avatar();$('#loginInfo').textContent=loginInfo();loadWall();
+ balloon(how==='out'?'Выход выполнен':'Прогресс сохранён',how==='out'?'В этом браузере снова его гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Войди через Google на другом устройстве, чтобы продолжить там.');
+};
+const saveState=s=>{save=s;$('#saveItem').hidden=$('#loginSave').hidden=!s.clientId;$('#saveItemText').textContent=s.linked?'Прогресс сохранён':'Сохранить прогресс';};
+const savePanes=[savePanel($('#savePanel'),{api,changed:saveChanged,state:saveState}),savePanel($('#loginSavePanel'),{api,changed:saveChanged})];
 function fail(title,text){$('#errorTitle').textContent=title;$('#errorText').textContent=text;openWin('error');}
 
 /* ---------- balloon, feed, clock ---------- */
@@ -426,6 +440,8 @@ $('#caseOpen').onclick=async()=>{
   say('Ты',`выбил <b>${esc(lastDrop.name)}</b>`,lastDrop);
   balloon('Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
   cascade(lastDrop);
+  // A rare or better drop is something to lose: one reminder a day, after the drop's own balloon.
+  if(save.clientId&&!save.linked&&worthSaving(lastDrop.rarity)&&hintDue('drop'))setTimeout(()=>balloon('Не потеряй стикер','Сохрани прогресс через Google. Щёлкни здесь.',()=>openWin('save')),7500);
  }catch(e){
   wizard='pick';renderWizard();
   fail('Кейс не открылся',e.message);
@@ -589,9 +605,10 @@ function enterDesktop(){
  try{sessionStorage.setItem('xp-in','1');}catch{}
  resize();queueWall();
  if(owned()===0)balloon('Добро пожаловать',`На счету ◎ ${num(balance)}. Открой кейс, чтобы получить первый стикер.`,()=>openWin('case'));
+ else if(saveReminder&&!save.linked&&hintDue('return'))balloon('С возвращением','Сохрани прогресс через Google, чтобы не потерять стикеры. Щёлкни здесь.',()=>openWin('save'));
 }
 $('#loginUser').onclick=()=>{$('#loginInfo').textContent='Загрузка личных параметров…';setTimeout(enterDesktop,800);};
-$('#logOff').onclick=()=>{$('#startMenu').hidden=true;$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;};
+$('#logOff').onclick=()=>{$('#startMenu').hidden=true;$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;savePanes[1].show();};
 const loginInfo=()=>`${num(owned())} ${plural(owned(),'стикер','стикера','стикеров')} · ◎ ${num(balance)}`;
 async function boot(){
  initWindows();
@@ -608,13 +625,13 @@ async function boot(){
   for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);
   for(const id of ['catalogRarity','inventoryRarity'])$('#'+id).insertAdjacentHTML('beforeend',Object.keys(RARITIES).map(k=>`<option value="${k}">${RARITY_NAME[k]}</option>`).join(''));
   $('#caseFamily').insertAdjacentHTML('beforeend',[...new Map(collections.map(c=>[c.family,c.familyName]))].map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join(''));
-  acceptAccount(state);
+  acceptAccount(state);saveReminder=!!state.saveHint;
   if(state.guest)joinAsHuman(state.siteKey,token=>api('join',{token})).then(d=>{acceptAccount(d);$('#loginInfo').textContent=loginInfo();balloon('Добро пожаловать',`На счету ◎ ${num(balance)} и стартовый набор стикеров.`);}).catch(e=>fail('Аккаунт не создан',e.message));
   renderRules();
   $('#loginAvatar').src=$('#startAvatar').src=avatar();
   $('#loginInfo').textContent=loginInfo();
   if(returning){$('#boot').hidden=true;enterDesktop();}
-  else{await sleep(Math.max(0,1300-(Date.now()-started)));$('#login').hidden=false;$('#boot').hidden=true;}
+  else{await sleep(Math.max(0,1300-(Date.now()-started)));$('#login').hidden=false;$('#boot').hidden=true;savePanes[1].show();}
  }catch(e){
   $('#boot').hidden=true;
   $('#connectionState').textContent='Нет соединения';

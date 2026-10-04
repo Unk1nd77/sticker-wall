@@ -1,7 +1,8 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
-import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey} from './funnel.js';
+import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
+import {googleSubject,GOOGLE_CERTS} from './google.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
@@ -46,7 +47,7 @@ async function clientKey(request){
 // Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
 const visitors=new Set();
 const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
-const STARTER_COPIES=3,ACTION_LOG_HOURS=24;
+const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=10000;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
 // Accounts older than nicknames get one the first time they are read.
 async function named(db,a){
@@ -75,12 +76,26 @@ async function account(db,id,cat,seen,client){
   if(client){const wait=await rateLimit(db,'ip-new:'+client,clock(),clockScale,IP_ACCOUNT_LIMITS);if(wait)fail('С этого адреса пришло слишком много новых игроков. Попробуй позже.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
   const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
   const day=funnelDay(clock());
-  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day) VALUES (?,?,?,0,0,?,?)').bind(id,10000,JSON.stringify(kit),freshNick(),day),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
+  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day) VALUES (?,?,?,0,0,?,?)').bind(id,START_BALANCE,JSON.stringify(kit),freshNick(),day),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
    [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
  }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
 }
 const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(inventory).filter(([id])=>cat.byId.has(id)));
+// Sign-in (GOOGLE_CLIENT_ID set). What the page needs to offer it: the public client id, whether this account has an
+// identity (linked), whether this browser reached it by signing in (signedIn: it can sign out to its own guest
+// account), and whether to remind a guest who came back on a later day (saveHint). No identity ever leaves the server.
+const identityOf=(db,account)=>db.prepare("SELECT subject FROM identities WHERE provider='google' AND account=?").bind(account).first();
+async function signView(db,google,a,self){
+ if(!google)return {};
+ const linked=!!a&&!!await identityOf(db,a.id);
+ return {googleClientId:google,linked,signedIn:!!a&&a.id!==self,saveHint:!!a&&!linked&&funnelDay(clock())>a.created_day};
+}
+// Something a guest would be sorry to leave behind: stickers on the wall, coins spent, a nickname of their own.
+async function guestProgress(db,a){
+ const placed=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').bind(a.id).first()).n;
+ return placed>0||a.balance!==START_BALANCE||a.funnel&FUNNEL_STEPS.nick_changed?{nick:a.nick,placed,spent:Math.max(0,START_BALANCE-a.balance)}:null;
+}
 function accountView(a,cat){return {nick:a.nick,balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
 // The next draw layer, taken from the one world-wide counter inside the committing batch itself.
 const NEXT_LAYER='(SELECT coalesce(max(revision),0)+1 FROM world WHERE id=1)';
@@ -136,8 +151,11 @@ async function handle(request,env,session,ctx){
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
    return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE});
   }
-  const owner=session.id,db=env.DB;
+  const self=session.id,db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
+  // A browser that signed in acts as the account of its identity. The pointer is written in one place only, after a
+  // verified sign-in, and always to the account that identity owns: a session can never be aimed at anyone else.
+  const owner=google?(await db.prepare('SELECT account FROM session_links WHERE session=?').bind(self).first())?.account||self:self;
   const gated=!!env.TURNSTILE_SECRET;
   // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
   const client=session.preview?null:await clientKey(request),stateRead=u.pathname==='/api/state'&&request.method==='GET';
@@ -154,8 +172,8 @@ async function handle(request,env,session,ctx){
   const a=!gated&&(session.preview||stateRead)?await account(db,owner,cat,session.preview,client):await findAccount(db,owner,cat);
   if(u.pathname==='/api/state'&&request.method==='GET'){
    const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
-   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people});
-   return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people});
+   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people,...await signView(db,google,a,self)});
+   return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people,...await signView(db,google,a,self)});
   }
   if(u.pathname==='/api/wall'&&request.method==='GET'){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
@@ -172,10 +190,45 @@ async function handle(request,env,session,ctx){
    if(!a&&gated)await verifyHuman(env,body.token,request);
    return json({...accountView(await account(db,owner,cat,session.preview,client),cat),owner,serverNow:clock()});
   }
+  // Both counters move on every action: per account, and per address for scripts that keep changing accounts.
+  const limited=async owner=>{const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
+  // Sign-in routes exist only with GOOGLE_CLIENT_ID; without it they are the usual 404 below. They come before the
+  // account check: a new device has no account of its own yet and signs in to reach the one it already has.
+  if(google&&u.pathname==='/api/login/google'){
+   // Counted against this browser and its address before the token is even read: checking a signature is not free.
+   await limited(self);
+   // Real time and Google's own key set. The key set address can be replaced in local preview only, for tests.
+   const subject=await googleSubject(body?.credential,google,{now:Date.now(),certs:env.LOCAL_PREVIEW==='true'&&env.GOOGLE_CERTS_URL||GOOGLE_CERTS}).catch(e=>e?.google==='keys'?fail('Не удалось связаться с Google. Попробуй чуть позже.',503):e?.google?fail('Google не подтвердил вход. Попробуй войти ещё раз.',401):Promise.reject(e));
+   const identity=()=>db.prepare("SELECT account FROM identities WHERE provider='google' AND subject=?").bind(subject).first();
+   const guest=await findAccount(db,self,cat);let found=await identity();
+   if(!found){
+    // A Google account seen for the first time is attached to what this browser already has: nothing is lost.
+    if(owner!==self)fail('Этот браузер уже вошёл в сохранённый аккаунт. Сначала выйди из него.',409);
+    if(!guest)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
+    if(await identityOf(db,self))fail('Этот прогресс уже сохранён в другом аккаунте Google. Войди в него.',409);
+    const day=funnelDay(clock());
+    // The step is counted only if this very row went in: of two sign-ins racing for one identity, one account gets it.
+    await counted(db,[db.prepare("INSERT OR IGNORE INTO identities (provider,subject,account,linked_at) VALUES ('google',?,?,?)").bind(subject,self,clock())],funnelMark(db,self,'account_linked',day,"EXISTS (SELECT 1 FROM identities WHERE provider='google' AND subject=? AND account=?)",[subject,self]));
+    found=await identity();if(!found)fail('Не удалось сохранить прогресс. Попробуй войти ещё раз.',409);
+   }
+   if(found.account!==owner){
+    // The identity already owns another account: this browser switches to it. The guest account stays as it is and
+    // is not merged (merging would turn every new guest into a free starter kit); if it holds anything, ask first.
+    const leaving=owner===self&&guest&&!await identityOf(db,self)?await guestProgress(db,guest):null;
+    if(leaving&&body?.confirm!==true)return json({confirm:true,guest:leaving});
+    await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self):db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock())).run();
+   }
+   const b=await findAccount(db,found.account,cat);
+   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...await signView(db,google,b,self)});
+  }
+  if(google&&u.pathname==='/api/logout'){
+   // Back to this browser's own guest account. The saved account is untouched and one sign-in away.
+   await limited(self);await db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run();
+   return json({ok:true});
+  }
   if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
-  // Both counters move on every action: per account, and per address for scripts that keep changing accounts.
-  const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
+  await limited(owner);
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
    // The account version moves like on any other account write: a placement of this player decided meanwhile is

@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, real, index, primaryKey } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, index, uniqueIndex, primaryKey } from 'drizzle-orm/sqlite-core';
 export const accounts = sqliteTable('accounts', {
  id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default(''), funnel: integer('funnel').notNull().default(0), createdDay: text('created_day').notNull().default('')
 });
@@ -14,3 +14,7 @@ export const stickerReports = sqliteTable('sticker_reports',{
 export const rateLimits = sqliteTable('rate_limits',{owner:text('owner').primaryKey(),burstStart:integer('burst_start').notNull(),burstCount:integer('burst_count').notNull(),minuteStart:integer('minute_start').notNull(),minuteCount:integer('minute_count').notNull()});
 // Daily counters of players reaching each step. No per-player rows: who was counted is a bit mask on the account.
 export const funnel = sqliteTable('funnel',{day:text('day').notNull(),step:text('step').notNull(),count:integer('count').notNull().default(0)},(t)=>[primaryKey({columns:[t.day,t.step]})]);
+// Sign-in. identities: the outside identity (provider + its stable subject id) that owns an account; no email, name or picture.
+export const identities = sqliteTable('identities',{provider:text('provider').notNull(),subject:text('subject').notNull(),account:text('account').notNull(),linkedAt:integer('linked_at').notNull()},(t)=>[primaryKey({columns:[t.provider,t.subject]}),uniqueIndex('identities_account').on(t.provider,t.account)]);
+// A signed-in browser session pointing at an account that is not its own guest account.
+export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()});

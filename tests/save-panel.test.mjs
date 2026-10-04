@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+
+// The panel from public/save.js on a stand-in page: just enough of the DOM for it to draw into, and a stand-in for
+// Google's script that remembers the page's callback, so a "sign-in" can be delivered by hand.
+class El{
+ constructor(tag){this.tag=tag;this.kids=[];this.className='';this.text='';this.isConnected=true;this.offsetParent={};this.disabled=false;}
+ set textContent(v){this.kids=[];this.text=String(v);}
+ get textContent(){return this.text+this.kids.map(k=>k.textContent).join('');}
+ append(...list){for(const k of list)if(typeof k!=='string')this.kids.push(k);}
+ remove(){}
+ find(cls){for(const k of this.kids){if(k.className.split(' ').includes(cls))return k;const deep=k.find(cls);if(deep)return deep;}return null;}
+}
+const gis={inits:[],buttons:0,initialize(o){this.inits.push(o);},renderButton(){this.buttons++;}};
+let scripts=0;
+globalThis.window=globalThis;
+globalThis.document={createElement:tag=>new El(tag),head:{append(script){scripts++;globalThis.google={accounts:{id:gis}};queueMicrotask(()=>script.onload());}}};
+const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))};
+const {savePanel,hintDue,worthSaving}=await import('../public/save.js');
+const settle=()=>new Promise(r=>setTimeout(r,5));
+
+test('the panel offers Google only when shown, asks before leaving a guest behind, and offers sign-out',async()=>{
+ const box=new El('div'),calls=[],changes=[],states=[];let answer;
+ const pane=savePanel(box,{api:async(path,body)=>{calls.push([path,body]);return answer(body);},changed:async(d,how)=>{changes.push(how);if(d)pane.update(d);},state:s=>states.push(s)});
+ // Feature off: nothing drawn, and answers without sign-in fields (a placement, a drop) are ignored.
+ pane.update({balance:5});pane.update({linked:false,signedIn:false});await settle();
+ assert.equal(box.kids.length,0);assert.equal(scripts,0);assert.equal(states.at(-1).clientId,'');
+ // Off screen: the state is known to the entry button, but Google's script is not fetched.
+ box.offsetParent=null;pane.update({googleClientId:'cid',linked:false,signedIn:false});await settle();
+ assert.equal(scripts,0);assert.equal(states.at(-1).clientId,'cid');
+ box.offsetParent={};pane.show();await settle();
+ assert.equal(scripts,1);assert.equal(gis.inits.length,1);assert.equal(gis.inits[0].client_id,'cid');assert.equal(gis.buttons,1);assert.ok(box.find('save-google'));
+ // Google answers with a token; the server says this guest has something to lose.
+ answer=body=>body.confirm?{googleClientId:'cid',linked:true,signedIn:true,nick:'Старый'}:{confirm:true,guest:{nick:'Гость_1',placed:3,spent:199}};
+ gis.inits[0].callback({credential:'token-1'});await settle();
+ assert.deepEqual(calls,[['login/google',{credential:'token-1'}]]);assert.deepEqual(changes,[]);
+ assert.match(box.textContent,/Гость_1/);assert.match(box.textContent,/стикеров на стене: 3/);assert.match(box.textContent,/потрачено монет: 199/);assert.match(box.textContent,/не перенесётся/);
+ // "Stay": nothing is sent, the button is back.
+ box.find('save-stay').onclick();await settle();assert.equal(calls.length,1);assert.ok(box.find('save-google'));
+ gis.inits[0].callback({credential:'token-2'});await settle();box.find('save-go').onclick();await settle();
+ assert.deepEqual(calls.slice(1),[['login/google',{credential:'token-2'}],['login/google',{credential:'token-2',confirm:true}]]);assert.deepEqual(changes,['in']);
+ assert.match(box.textContent,/Прогресс сохранён/);assert.ok(!box.find('save-google'));assert.equal(states.at(-1).linked,true);
+ // A token arriving while already saved goes nowhere.
+ gis.inits[0].callback({credential:'token-3'});await settle();assert.equal(calls.length,3);
+ // Sign-out is offered because this browser came in by signing in.
+ answer=()=>({ok:true});box.find('save-out').onclick();await settle();
+ assert.deepEqual(calls.at(-1),['logout',{}]);assert.deepEqual(changes,['in','out']);
+ // The original browser of a saved account has nothing to sign out to.
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});pane.update({googleClientId:'cid',linked:true,signedIn:false});await settle();
+ assert.match(box.textContent,/Прогресс сохранён/);assert.ok(!box.find('save-out'));
+ // A server refusal is shown in the panel, in the server's words.
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});await settle();answer=()=>{throw Error('Google не подтвердил вход. Попробуй войти ещё раз.');};
+ gis.inits[0].callback({credential:'bad'});await settle();assert.match(box.find('save-error').textContent,/Google не подтвердил вход/);
+ assert.equal(scripts,1);assert.equal(gis.inits.length,1);
+});
+
+test('reminders: rare or better only, once a day per kind, never without storage',()=>{
+ assert.deepEqual(['common','rare','epic','legendary','mythic',undefined].map(worthSaving),[false,true,true,true,true,false]);
+ assert.equal(hintDue('drop'),true);assert.equal(hintDue('drop'),false);assert.equal(hintDue('return'),true);assert.equal(hintDue('return'),false);
+ store.set('sw-save-drop','2020-01-01');assert.equal(hintDue('drop'),true);
+ globalThis.localStorage={getItem(){throw Error('blocked');},setItem(){}};assert.equal(hintDue('other'),false);
+});
+
+test('both clients carry the entry, the panel and the two reminders, and the page ids exist',async()=>{
+ const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),html=await readFile('public/index.html','utf8'),xpHtml=await readFile('public/xp.html','utf8');
+ for(const src of [app,xp]){assert.match(src,/import \{savePanel,hintDue,worthSaving\} from '\.\/save\.js'/);assert.match(src,/hintDue\('drop'\)/);assert.match(src,/hintDue\('return'\)/);assert.match(src,/\.update\(d\)/);}
+ for(const id of ['saveButton','saveLabel','saveDialog','saveClose','savePanel'])assert.ok(html.includes(`id="${id}"`),id);
+ for(const id of ['saveItem','saveItemText','w-save','savePanel','loginSave','loginSavePanel'])assert.ok(xpHtml.includes(`id="${id}"`),id);
+ // Hidden until the server offers sign-in.
+ assert.match(html,/id="saveButton" hidden/);assert.match(xpHtml,/id="saveItem" hidden/);assert.match(xpHtml,/id="loginSave" hidden/);
+ // The panel builds its text with textContent only: a nickname from the server never becomes markup.
+ assert.ok(!/innerHTML/.test(await readFile('public/save.js','utf8')));
+});

@@ -81,6 +81,18 @@
 .nick-form{display:flex;margin:0}
 .nick-form input{width:150px;height:28px;padding:0 8px;border:1px solid var(--control-line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600}
 .target-info p{overflow-wrap:anywhere}
+/* Saving progress: a small quiet entry after the nickname; on narrow headers only its sign stays. */
+.save-button{border:0;background:none;padding:0 0 0 4px;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.save-button b{font-weight:600}.save-button:hover b{text-decoration:underline}.save-button.saved{color:#58b97a}
+.save-dialog{width:min(440px,calc(100% - 32px))}
+.save-panel{display:grid;gap:12px;justify-items:start}.save-panel p{margin:0}.save-panel .save-note{color:var(--muted);font-size:11px}
+.save-panel .save-google{min-height:44px;color-scheme:light}.save-panel .save-error{color:#ff8f8f}.save-panel .save-done{color:#58b97a}
+.save-panel .save-actions{display:flex;flex-wrap:wrap;gap:8px}
+.save-panel button{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.save-panel .save-go{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.save-inline{border:0;background:none;padding:0;color:#ad6eff;font:inherit;text-decoration:underline;cursor:pointer}
+.toast.action.show{pointer-events:auto;cursor:pointer}
+@media(max-width:1500px){.save-button b{display:none}.save-button{font-size:15px}}
 /* Narrow header: the avatar goes, the nickname stays, so it can be seen and changed at any width. */
 @media(max-width:1350px){.topbar{grid-template-columns:auto minmax(300px,1fr) minmax(140px,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
 @media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto auto}}

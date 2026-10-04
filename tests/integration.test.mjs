@@ -23,7 +23,7 @@ const funnel=db=>Object.fromEntries(db.prepare('SELECT step,sum(count) AS n FROM
 
 test('migrations 0004-0007 are all present and the account row carries both chains\' columns',{skip:!sqlite},async()=>{
  const files=(await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort();
- assert.deepEqual(files.slice(4).map(f=>f.slice(0,4)),['0004','0005','0006','0007']);
+ assert.deepEqual(files.slice(4,8).map(f=>f.slice(0,4)),['0004','0005','0006','0007']);
  const {db}=await wall(),tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r=>r.name);
  for(const t of ['regions','rate_limits','funnel'])assert.ok(tables.includes(t),t);
  const columns=db.prepare('PRAGMA table_info(accounts)').all().map(c=>c.name);

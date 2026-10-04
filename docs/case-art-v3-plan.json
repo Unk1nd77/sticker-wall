@@ -1,0 +1,348 @@
+{
+  "version": 3,
+  "tool": "built-in image_gen",
+  "background": "#000000",
+  "orientation": "Original supplied three-quarter angle, right side visible; never frontal",
+  "preserve": "Only artwork and case-card styling; all collection economics, contents and actions unchanged",
+  "interiorPolicy": "Curated miniature scene with 2-3 meme-specific attributes. Non-pet cases: no bowls, kibble, pet toys or terry bedding. Preserve thematic props and original meme identity. Final targeted prompts are recorded in case-art-v3-results.",
+  "cases": [
+    {
+      "caseId": "cats-1",
+      "number": 1,
+      "heroId": "iconic:grumpy-cat",
+      "label": "Grumpy Cat",
+      "accent": "#aad8ed",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-97f39cd2-53ab-43a3-bd6f-7f8d3c2f86d1.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "cats-2",
+      "number": 2,
+      "heroId": "iconic:smudge-the-cat",
+      "label": "Smudge the Cat",
+      "accent": "#edc887",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-09b509d8-c1f7-4bcf-a3b7-caf701cae411.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "cats-3",
+      "number": 3,
+      "heroId": "iconic:crying-cat",
+      "label": "Crying Cat",
+      "accent": "#9dcaf4",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-9025d62d-59cd-4cf7-9315-c867322f918e.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "cats-4",
+      "number": 4,
+      "heroId": "7tv:01F6MQ33FG000FFJ97ZB8MWV52",
+      "label": "Vibing Cat",
+      "accent": "#efb5aa",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-61c7807e-602d-4a17-8547-e5e58ca32f2d.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "cats-5",
+      "number": 5,
+      "heroId": "7tv:01JEMBAA71ZW1QJR22RQFH2S81",
+      "label": "OIIA Cat",
+      "accent": "#c3c7a0",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-d17a6039-4d28-4c65-9dc7-629502916943.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "cats-6",
+      "number": 6,
+      "heroId": "7tv:01F6NPEJT0000B70V1XA8MNBC9",
+      "label": "Pop Cat",
+      "accent": "#edba9b",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-1",
+      "number": 7,
+      "heroId": "7tv:01GV5V16EG000BPQW0TVXQ4F6X",
+      "label": "Nyan Cat",
+      "accent": "#f9a4d1",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-d7f487c9-7fe1-46ec-bce4-74b6c9bc384b.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-2",
+      "number": 8,
+      "heroId": "7tv:01F6NT49D8000AAS5FM9Q48AZ2",
+      "label": "KEKW",
+      "accent": "#f6b369",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-cb8f52a1-6425-4d56-8113-bd39658bc978.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-3",
+      "number": 9,
+      "heroId": "7tv:01F5GVWSZR0001A689QW2R8A6Q",
+      "label": "LULW",
+      "accent": "#f5d67e",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-c66eefb6-495e-438c-ae10-d75e33c56783.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-4",
+      "number": 10,
+      "heroId": "iconic:disaster-girl",
+      "label": "Disaster Girl",
+      "accent": "#f8a06f",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-a31a22e7-faa4-4ae9-a335-dabcba0f4c92.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-5",
+      "number": 11,
+      "heroId": "iconic:success-kid",
+      "label": "Success Kid",
+      "accent": "#9bd0a0",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-72f6ae8c-5094-4468-98dc-cf71201a26a6.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-6",
+      "number": 12,
+      "heroId": "iconic:hide-the-pain-harold",
+      "label": "Hide the Pain Harold",
+      "accent": "#edba8b",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-f21b94ef-5c4c-43dc-9b72-e9dd1031d496.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-7",
+      "number": 13,
+      "heroId": "7tv:01F6QHXZZR0000TEKRM6BF7J21",
+      "label": "Rickroll",
+      "accent": "#dfab87",
+      "kind": "normalize",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1c2bfcf8-4161-49d5-a9b8-e481dec8b775.png"
+      ],
+      "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark."
+    },
+    {
+      "caseId": "classic-8",
+      "number": 14,
+      "heroId": "iconic:drake-hotline-bling",
+      "label": "Drake Hotline Bling",
+      "accent": "#d8b3e8",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/14 - classic-8 - Drake Hotline Bling.jpg"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Drake Hotline Bling. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and lavender metallic trim, lavender LED ring. Replace the cat with the recognizable Drake Hotline Bling meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: classic-8."
+    },
+    {
+      "caseId": "classic-9",
+      "number": 15,
+      "heroId": "iconic:surprised-pikachu",
+      "label": "Surprised Pikachu",
+      "accent": "#efda82",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/15 - classic-9 - Surprised Pikachu.png"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Surprised Pikachu. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: warm ivory with yellow/gold trim, warm yellow LED ring. Replace the cat with the recognizable Surprised Pikachu meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: classic-9."
+    },
+    {
+      "caseId": "classic-10",
+      "number": 16,
+      "heroId": "7tv:01F6NHAQMR00015NVG2J8J00CX",
+      "label": "Amogus",
+      "accent": "#f6a8a9",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/16 - classic-10 - Amogus.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Amogus. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: red and ivory hard-shell body, red tinted upholstery, warm white LED. Replace the cat with the recognizable Amogus meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: classic-10."
+    },
+    {
+      "caseId": "doge-1",
+      "number": 17,
+      "heroId": "7tv:01FKVSZXF00008TM5NY9QEG8PW",
+      "label": "Swole Doge",
+      "accent": "#e2be76",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/17 - doge-1 - Swole Doge.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Swole Doge. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: sand-beige and gold case with warm LED lighting. Replace the cat with the recognizable Swole Doge meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: doge-1."
+    },
+    {
+      "caseId": "doge-2",
+      "number": 18,
+      "heroId": "7tv:01G464EGZG000EG77XRC690R3Y",
+      "label": "Doge",
+      "accent": "#ecc88a",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/18 - doge-2 - Doge.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Doge. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and amber/gold trim with soft warm LED lighting. Replace the cat with the recognizable Doge meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: doge-2."
+    },
+    {
+      "caseId": "doge-3",
+      "number": 19,
+      "heroId": "7tv:01FWGZBKY0000EGAS9XF7552AK",
+      "label": "BONK",
+      "accent": "#e9bd89",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/19 - doge-3 - BONK.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: BONK. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and copper trim, warm amber LED ring. Replace the cat with the recognizable BONK meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: doge-3."
+    },
+    {
+      "caseId": "pepe-1",
+      "number": 20,
+      "heroId": "iconic:feels-good-man",
+      "label": "Feels Good Man",
+      "accent": "#9bdcb3",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/20 - pepe-1 - Feels Good Man.png"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Feels Good Man. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and forest-green case, pale mint LED ring. Replace the cat with the recognizable Feels Good Man meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-1."
+    },
+    {
+      "caseId": "pepe-2",
+      "number": 21,
+      "heroId": "7tv:01F6Q76NN80005589X3BDK9CN1",
+      "label": "PepeLaugh",
+      "accent": "#b0df8d",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/21 - pepe-2 - PepeLaugh.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: PepeLaugh. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and vibrant emerald/lime-green trim, warm pale green LED. Replace the cat with the recognizable PepeLaugh meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-2."
+    },
+    {
+      "caseId": "pepe-3",
+      "number": 22,
+      "heroId": "7tv:01F6P0803G000898NRWSAKGYXT",
+      "label": "POGGERS",
+      "accent": "#93dddc",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/22 - pepe-3 - POGGERS.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: POGGERS. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and teal-green trim, pale cyan LED ring. Replace the cat with the recognizable POGGERS meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-3."
+    },
+    {
+      "caseId": "pepe-4",
+      "number": 23,
+      "heroId": "7tv:01GB8HJ61R0000X4MX5ZF49QE8",
+      "label": "Feels Bad Man",
+      "accent": "#9aafd9",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/23 - pepe-4 - Feels Bad Man.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Feels Bad Man. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and muted navy-green trim, cool blue LED ring. Replace the cat with the recognizable Feels Bad Man meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-4."
+    },
+    {
+      "caseId": "pepe-5",
+      "number": 24,
+      "heroId": "iconic:smug-pepe",
+      "label": "Smug Pepe",
+      "accent": "#d4cc8b",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/24 - pepe-5 - Smug Pepe.jpg"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Smug Pepe. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and olive-gold trim, warm yellow LED ring. Replace the cat with the recognizable Smug Pepe meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-5."
+    },
+    {
+      "caseId": "pepe-6",
+      "number": 25,
+      "heroId": "7tv:01EZPGBXMR0001DCZS00AD662R",
+      "label": "Feels Rain Man",
+      "accent": "#94badb",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/25 - pepe-6 - Feels Rain Man.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Feels Rain Man. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and storm blue trim, pale blue LED ring. Replace the cat with the recognizable Feels Rain Man meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: pepe-6."
+    },
+    {
+      "caseId": "troll-1",
+      "number": 26,
+      "heroId": "7tv:01J6PY52YR000CKHTDYB3MA5EN",
+      "label": "Trollface",
+      "accent": "#d1c5f2",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/26 - troll-1 - Trollface.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Trollface. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and graphite-purple trim, cool white LED ring. Replace the cat with the recognizable Trollface meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: troll-1."
+    },
+    {
+      "caseId": "wojak-1",
+      "number": 27,
+      "heroId": "7tv:01F6NA1050000EJ3T4BS1X0N0T",
+      "label": "GigaChad",
+      "accent": "#c3d3e1",
+      "kind": "generate",
+      "referencedImagePaths": [
+        "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+        "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/27 - wojak-1 - GigaChad.webp"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: GigaChad. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: graphite and brushed silver trim, cool white LED ring. Replace the cat with the recognizable GigaChad meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. For Drake keep both reactions in stacked inset panels. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: wojak-1."
+    }
+  ]
+}

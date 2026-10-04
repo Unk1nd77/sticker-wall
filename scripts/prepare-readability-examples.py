@@ -4,7 +4,7 @@ import json,sys
 import imagehash
 from PIL import Image,ImageDraw,ImageOps
 SITE=Path(__file__).resolve().parents[1]
-CURATOR=Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR=SITE / 'materials' / 'sticker_curator'
 sys.path.insert(0,str(CURATOR))
 from sticker_curator import _representative_frame
 items=[s for s in json.loads((SITE/'public/catalog.json').read_text()) if s['name'].lower()=='kekw']

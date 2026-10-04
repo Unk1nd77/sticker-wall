@@ -1,0 +1,11 @@
+{
+  "caseId": "doge-2",
+  "path": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-0fc3cce8-bfdc-4822-8f22-4035be8e6383.png",
+  "kind": "generate",
+  "referenceImages": [
+    "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-1830d208-5416-4427-af4e-fd1c87c4e629.png",
+    "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/18 - doge-2 - Doge.webp"
+  ],
+  "prompt": "Use case: product-mockup. Asset type: one premium square website case illustration. Image 1 is the CASE HOUSING / CAMERA / STYLE REFERENCE only, NOT the cat. Image 2 is the MEME SUBJECT REFERENCE: Doge. Create an open hard-shell case in EXACTLY the same three-quarter spatial orientation as Image 1: front handle visible, right side visible, top of base visible, lid upright. LOCK the case silhouette, lid angle, perspective, camera height and scale to Image 1. Palette: ivory and amber/gold trim with soft warm LED lighting. Replace the cat with the recognizable Doge meme from Image 2 inside the case, large and immediately readable. Match the reference's premium photorealistic 3D molded housing, metallic latches, handle, upholstered insert and LED rim. Keep meme identity, expression and characteristic shape faithful. Cartoon memes must stay the original cartoon artwork as thick upright printed cutouts, not realistic animals. Human/canine memes retain their iconic recognizable face and pose as faithful busts or cutouts. Single complete case centered on a square true transparent alpha background; no studio backdrop or floor; about 82% canvas occupancy, 9% clean padding, no clipped parts. No caption, typography, watermark or unrelated characters. Never rotate the case toward a frontal view. Collection: doge-2.",
+  "tool": "built-in image_gen"
+}

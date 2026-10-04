@@ -62,6 +62,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .featured-case .case-copy p { color: var(--muted); }
 .odds-art { background: var(--surface-2); border-color: var(--control-line); }
 .case-dialog, .rules-dialog { background: var(--surface); border-color: var(--control-line); box-shadow: 0 24px 80px #0008; }
+.case-wallet { display: flex; justify-content: center; gap: 7px; padding: 4px 20px 12px; color: var(--muted); font-size: 13px; }
+.case-wallet strong { color: #ffcf61; font-variant-numeric: tabular-nums; }
+.case-dialog.won #revealButton { background: var(--surface-2); border: 1px solid var(--control-line); }
 .rules-content { color: var(--muted); }
 .placement-tools { background: #18191bf5; border-color: var(--accent); box-shadow: 0 6px 20px #0002; }
 .placement-tools small { color: #d6e1ff; }
@@ -95,9 +98,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .case-carousel-progress-track { width: 38px; height: 2px; background: var(--line); overflow: hidden; }
 #featuredCaseProgress { display: block; height: 100%; background: var(--accent-text); transform-origin: left; transform: scaleX(0); }
 #featuredCaseProgress[data-playing="false"] { background: var(--muted); }
-.case-illustration { display: block; width: 100%; height: 100%; }
+.case-render .case-illustration,
+.featured-case .case-render .case-illustration,
+.case-art .case-illustration {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  left: auto;
+  top: auto;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
 .case-stage .case-render { background: none; }
-.case-art .case-illustration { width: 225px; max-width: 90%; height: 135px; }
+.case-art .case-illustration { width: 100%; max-width: 100%; height: 100%; }
 #featuredCasePosition { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .case-carousel { position: relative; flex: 1; min-height: 0; display: flex; }
 .case-carousel-window { position: relative; flex: 1; min-width: 0; display: flex; overflow: hidden; }
@@ -143,3 +159,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   #view-wall>.favorites-panel { padding: 12px; }
   .favorite-grid { grid-auto-columns: 104px; }
 }
+
+/* Open-case series: identical dark stage, metal-inspired card trim. */
+.cases-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; }
+.case-card { --case-accent: #dfc7a5; --case-art-bg: #141619; background: #141619; border: 1px solid color-mix(in srgb,var(--case-accent) 26%,#24282e); border-radius: 12px; padding: 14px; min-width: 0; box-shadow: inset 0 1px 0 #ffffff08,0 8px 24px #0002; }
+.case-card .eyebrow { color: var(--case-accent); }
+.case-card h2 { color: #f0f0ee; font-size: 18px; line-height: 1.25; min-height: 2.5em; overflow-wrap: anywhere; }
+.case-card > p, .case-tier { color: #b0b4ba; font-size: 11px; }
+.case-card .case-art { height: auto; aspect-ratio: 1; width: 100%; margin: 12px 0; border-radius: 10px; background: none; }
+/* Case art blends into its surface: transparent PNG areas show the panel, and any baked-in black (e.g. classic-4) is lifted to the same colour by `lighten`. */
+.case-image-frame { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--case-art-bg,var(--surface)); isolation: isolate; }
+.case-image-frame img.case-illustration { position: absolute; width: var(--art-size,100%); height: var(--art-size,100%); max-width: none; left: var(--art-left,0%); top: var(--art-top,0%); object-fit: contain; filter: none; mix-blend-mode: lighten; }
+.case-card .drop-miniatures { gap: 5px; margin-bottom: 12px; }
+.case-card .drop-miniatures img { width: 27px; height: 27px; background: #101114; border-color: #393e45; border-radius: 6px; }
+.case-card .case-card-bottom { gap: 8px; padding-top: 10px; border-top: 1px solid #30343a; }
+.case-card .case-card-bottom .price { color: #f0ece5; font-size: 20px; white-space: nowrap; }
+.case-card .primary { background: #e7d2ae; color: #191713; border: 1px solid #f2e3c6; border-radius: 8px; padding: 10px 12px; font-size: 12px; white-space: nowrap; box-shadow: inset 0 1px 0 #fff4; }
+.case-card .primary:hover { background: #f3dfba; }
+.case-card > .text-button { color: var(--case-accent); font-size: 11px; margin-top: 12px; white-space: normal; }
+.featured-case .case-render, .case-stage .case-render { background: none; }
+@media (max-width: 1199px) { .cases-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 979px) { .cases-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 759px) { .cases-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 479px) { .cases-grid { grid-template-columns: minmax(0,1fr); } .case-card { padding: 16px; } }

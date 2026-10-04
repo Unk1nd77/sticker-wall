@@ -7,7 +7,7 @@ import shutil
 import sys
 
 SITE = Path(__file__).resolve().parents[1]
-CURATOR = Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR = SITE / 'materials' / 'sticker_curator'
 sys.path.insert(0,str(CURATOR))
 from sticker_curator import _make_review_html
 

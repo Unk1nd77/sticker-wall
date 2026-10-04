@@ -1,0 +1,18 @@
+[
+  {
+    "caseId": "classic-8",
+    "body": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-4e601a28-379a-4538-80dd-cde5a256671c.png",
+    "photo": "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/14 - classic-8 - Drake Hotline Bling.jpg",
+    "coordinateSize": 1254,
+    "screenQuad": [[382,273],[998,292],[998,700],[382,655]],
+    "foregroundPolygons": [[[909,640],[915,627],[969,617],[1056,639],[1058,815],[909,788]]]
+  },
+  {
+    "caseId": "classic-9",
+    "body": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-c9f4ebfc-b684-446d-a8f6-04e5839812c2.png",
+    "photo": "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/15 - classic-9 - Surprised Pikachu.png",
+    "coordinateSize": 1254,
+    "screenQuad": [[381,322],[980,350],[957,707],[359,650]],
+    "foregroundPolygons": []
+  }
+]

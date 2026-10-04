@@ -5,7 +5,7 @@ import json,sys,shutil
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageOps
 SITE=Path(__file__).resolve().parents[1]
-CURATOR=Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR=SITE / 'materials' / 'sticker_curator'
 sys.path.insert(0,str(CURATOR))
 from sticker_curator import _representative_frame,_make_review_html
 def read(path):return json.loads(path.read_text())

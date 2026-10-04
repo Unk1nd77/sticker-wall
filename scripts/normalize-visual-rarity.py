@@ -11,7 +11,7 @@ import sys
 from PIL import Image, ImageDraw, ImageOps
 
 SITE=Path(__file__).resolve().parents[1]
-CURATOR=Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR=SITE / 'materials' / 'sticker_curator'
 OUT=CURATOR/'duplicate_rarity'
 FIELDS=('rarity','value','hp','damage','shieldHours','size')
 RANK={'common':0,'rare':1,'epic':2,'legendary':3,'mythic':4}

@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "numbering": "Finder/natural sort: cats 1–6, classic 1–10, doge 1–3, pepe 1–6, troll, wojak",
+  "policy": "User-requested replacements only. Actual images visually checked. Editorial global recognition, not a 7TV popularity ranking. Existing stickers preserved. New distinct source images are Epic; cover selection does not change existing rarity or drop weights.",
+  "replacements": [
+    {
+      "number": 1,
+      "caseId": "cats-1",
+      "slug": "grumpy-cat",
+      "label": "Grumpy Cat",
+      "file": "grumpy-cat.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/011/365/GRUMPYCAT.jpg",
+      "reference": "https://knowyourmeme.com/memes/grumpy-cat"
+    },
+    {
+      "number": 2,
+      "caseId": "cats-2",
+      "slug": "smudge-the-cat",
+      "label": "Smudge the Cat",
+      "file": "smudge-single.jpg",
+      "sourceAssetUrl": "https://i.imgflip.com/381z0l.jpg",
+      "reference": "https://knowyourmeme.com/memes/smudge-the-cat"
+    },
+    {
+      "number": 3,
+      "caseId": "cats-3",
+      "slug": "crying-cat",
+      "label": "Crying Cat",
+      "file": "crying-cat.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/026/489/crying.jpg",
+      "reference": "https://knowyourmeme.com/memes/crying-cat"
+    },
+    {
+      "number": 10,
+      "caseId": "classic-4",
+      "slug": "disaster-girl",
+      "label": "Disaster Girl",
+      "file": "disaster-girl.jpg",
+      "sourceAssetUrl": "https://i.imgflip.com/23ls.jpg",
+      "reference": "https://knowyourmeme.com/memes/disaster-girl"
+    },
+    {
+      "number": 11,
+      "caseId": "classic-5",
+      "slug": "success-kid",
+      "label": "Success Kid",
+      "file": "success-kid.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/000/745/success.jpg",
+      "reference": "https://knowyourmeme.com/memes/success-kid-i-hate-sandcastles"
+    },
+    {
+      "number": 12,
+      "caseId": "classic-6",
+      "slug": "hide-the-pain-harold",
+      "label": "Hide the Pain Harold",
+      "file": "harold-original.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/016/546/hidethepainharold.jpg",
+      "reference": "https://knowyourmeme.com/memes/hide-the-pain-harold"
+    },
+    {
+      "number": 14,
+      "caseId": "classic-8",
+      "slug": "drake-hotline-bling",
+      "label": "Drake Hotline Bling",
+      "file": "drake-original.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/020/147/drake.jpg",
+      "reference": "https://knowyourmeme.com/memes/drakeposting"
+    },
+    {
+      "number": 15,
+      "caseId": "classic-9",
+      "slug": "surprised-pikachu",
+      "label": "Surprised Pikachu",
+      "file": "surprised-pikachu.png",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/027/475/Screen_Shot_2018-10-25_at_11.02.15_AM.png",
+      "reference": "https://knowyourmeme.com/memes/surprised-pikachu"
+    },
+    {
+      "number": 17,
+      "caseId": "doge-1",
+      "slug": "swole-doge",
+      "label": "Swole Doge",
+      "file": "swole-doge.webp",
+      "existingId": "7tv:01FKVSZXF00008TM5NY9QEG8PW",
+      "sourceAssetUrl": "https://cdn.7tv.app/emote/01FKVSZXF00008TM5NY9QEG8PW/4x.webp",
+      "reference": "https://knowyourmeme.com/memes/swole-doge-vs-cheems"
+    },
+    {
+      "number": 20,
+      "caseId": "pepe-1",
+      "slug": "feels-good-man",
+      "label": "Feels Good Man",
+      "file": "feels-good-man-original.png",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/000/142/feelsgoodman.png",
+      "reference": "https://knowyourmeme.com/memes/feels-good-man"
+    },
+    {
+      "number": 24,
+      "caseId": "pepe-5",
+      "slug": "smug-pepe",
+      "label": "Smug Pepe",
+      "file": "smug-pepe.jpg",
+      "sourceAssetUrl": "https://i.kym-cdn.com/entries/icons/original/000/017/104/0e9.jpg",
+      "reference": "https://knowyourmeme.com/memes/smug-frog"
+    }
+  ]
+}

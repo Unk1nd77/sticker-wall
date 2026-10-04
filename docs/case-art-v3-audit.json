@@ -1,0 +1,574 @@
+{
+  "background": "#000000",
+  "targetSilhouette": 0.9,
+  "sourcePixels": "No rotation, perspective change, crop, or stretching in delivery pipeline",
+  "assets": [
+    {
+      "caseId": "cats-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 248308,
+      "sha256": "067d0cb98536bf649ac1b6c8067431c086663c2a663e6b83a96705b9356515c9",
+      "bounds": {
+        "count": 909186,
+        "minX": 92,
+        "minY": 62,
+        "maxX": 1205,
+        "maxY": 1224
+      },
+      "frame": {
+        "size": 97.0421,
+        "left": -0.2236,
+        "top": 0.2021
+      },
+      "sourceKind": "orientation-match"
+    },
+    {
+      "caseId": "cats-2",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 240926,
+      "sha256": "0242ff106c1a22fe6c8e3cee1604e5b8d1a5998375057b78f48fc9f9947ee2ac",
+      "bounds": {
+        "count": 888992,
+        "minX": 99,
+        "minY": 80,
+        "maxX": 1146,
+        "maxY": 1172
+      },
+      "frame": {
+        "size": 103.2571,
+        "left": -1.2992,
+        "top": -1.5874
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "cats-3",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 193910,
+      "sha256": "5475a9d71f772fd7926ac0ea2365383ca4abbc9a1fff6bdbb103d1d40164e808",
+      "bounds": {
+        "count": 852066,
+        "minX": 120,
+        "minY": 100,
+        "maxX": 1167,
+        "maxY": 1164
+      },
+      "frame": {
+        "size": 105.9718,
+        "left": -4.4225,
+        "top": -3.4507
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "cats-4",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 214042,
+      "sha256": "3ae5fa9aeacb176b712a64a3daee2f2889f51ee4d8364a095756bf854cc1ece9",
+      "bounds": {
+        "count": 908159,
+        "minX": 78,
+        "minY": 77,
+        "maxX": 1161,
+        "maxY": 1176
+      },
+      "frame": {
+        "size": 102.6,
+        "left": -0.7273,
+        "top": -1.3
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "cats-5",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 186504,
+      "sha256": "e927f880a5fbb4df0c18bbf78186a697391bd9467d6c5e6fe240aecfdead6171",
+      "bounds": {
+        "count": 821818,
+        "minX": 119,
+        "minY": 120,
+        "maxX": 1152,
+        "maxY": 1163
+      },
+      "frame": {
+        "size": 108.1034,
+        "left": -4.8276,
+        "top": -5.3448
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "cats-6",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 178410,
+      "sha256": "f6e23a6e6e5e68000e6eb9c5037225b40f2df4d6e20136119cdae319d9021a58",
+      "bounds": {
+        "count": 904655,
+        "minX": 91,
+        "minY": 109,
+        "maxX": 1177,
+        "maxY": 1199
+      },
+      "frame": {
+        "size": 103.4464,
+        "left": -2.3419,
+        "top": -3.9918
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 193460,
+      "sha256": "45ab77e7a79b1b7b7e313752d2aedc1b75d6a9351e0d670dab195caa2fe4891a",
+      "bounds": {
+        "count": 965271,
+        "minX": 89,
+        "minY": 83,
+        "maxX": 1209,
+        "maxY": 1211
+      },
+      "frame": {
+        "size": 99.9646,
+        "left": -1.7759,
+        "top": -1.6165
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-2",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 234596,
+      "sha256": "dd23085e8df0359e2b6dddd8d6064f7e69db0c3fa502ea00ad402b299bd69397",
+      "bounds": {
+        "count": 990988,
+        "minX": 63,
+        "minY": 81,
+        "maxX": 1199,
+        "maxY": 1221
+      },
+      "frame": {
+        "size": 98.9132,
+        "left": 0.1884,
+        "top": -1.3891
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-3",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 209782,
+      "sha256": "c24639c655ad045ef6696bda90a057a6fadc8dbc94ac32e95fc754b58e2237ed",
+      "bounds": {
+        "count": 912976,
+        "minX": 90,
+        "minY": 89,
+        "maxX": 1176,
+        "maxY": 1191
+      },
+      "frame": {
+        "size": 102.3209,
+        "left": -1.6908,
+        "top": -2.262
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-4",
+      "width": 1254,
+      "height": 1254,
+      "transparent": false,
+      "bytes": 125840,
+      "sha256": "6f4feb7b4eef093d94da5903da0a2173f00e79dd42b3ffd824a7d8dc08369769",
+      "bounds": {
+        "count": 496808,
+        "minX": 217,
+        "minY": 164,
+        "maxX": 1040,
+        "maxY": 993
+      },
+      "frame": {
+        "size": 135.9759,
+        "left": -18.2048,
+        "top": -12.7831
+      },
+      "sourceKind": "unchanged-user-render"
+    },
+    {
+      "caseId": "classic-5",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 222620,
+      "sha256": "6d997966c148d026fcaebd44336d93681c6221785d957e549044f7847e78bab5",
+      "bounds": {
+        "count": 840641,
+        "minX": 107,
+        "minY": 60,
+        "maxX": 1175,
+        "maxY": 1143
+      },
+      "frame": {
+        "size": 104.1144,
+        "left": -3.2611,
+        "top": 0.0185
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-6",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 226474,
+      "sha256": "bd385b39ccf8b2897ef70d3022218f80c75adc951880a4f947753a8fcdd8dbbe",
+      "bounds": {
+        "count": 839852,
+        "minX": 104,
+        "minY": 63,
+        "maxX": 1176,
+        "maxY": 1145
+      },
+      "frame": {
+        "size": 104.2105,
+        "left": -3.2271,
+        "top": -0.2355
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-7",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 168524,
+      "sha256": "8dd1c483e751569f065bb20d44a8061f9f07fb96f5365c82813387889671cc3d",
+      "bounds": {
+        "count": 806613,
+        "minX": 127,
+        "minY": 87,
+        "maxX": 1114,
+        "maxY": 1141
+      },
+      "frame": {
+        "size": 106.9763,
+        "left": -2.9763,
+        "top": -2.4218
+      },
+      "sourceKind": "normalize"
+    },
+    {
+      "caseId": "classic-8",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 210140,
+      "sha256": "0bdb130980f4f9e8f0e6d52604528fdfeb6caaba00b2d8db936f5376d63c1925",
+      "bounds": {
+        "count": 979714,
+        "minX": 73,
+        "minY": 60,
+        "maxX": 1205,
+        "maxY": 1192
+      },
+      "frame": {
+        "size": 99.6117,
+        "left": -0.7988,
+        "top": 0.2339
+      },
+      "sourceKind": "composited"
+    },
+    {
+      "caseId": "classic-9",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 234276,
+      "sha256": "c1a212318c4165c6a5de26781df49bbdfc0e6c3cf9a36f3f86f9f4e38925a373",
+      "bounds": {
+        "count": 972477,
+        "minX": 72,
+        "minY": 62,
+        "maxX": 1202,
+        "maxY": 1192
+      },
+      "frame": {
+        "size": 99.7878,
+        "left": -0.7294,
+        "top": 0.0663
+      },
+      "sourceKind": "composited"
+    },
+    {
+      "caseId": "classic-10",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 206632,
+      "sha256": "86c28863f6b99d17ba068584a18fa11514ef7c5e77e72c1092571eaf9fa6970d",
+      "bounds": {
+        "count": 884752,
+        "minX": 111,
+        "minY": 81,
+        "maxX": 1177,
+        "maxY": 1173
+      },
+      "frame": {
+        "size": 103.2571,
+        "left": -3.0695,
+        "top": -1.6697
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "doge-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 221674,
+      "sha256": "190680b2166744e24d3db629a5ee7744b1f6bcc08e8cf9e9f20e90171936c457",
+      "bounds": {
+        "count": 969024,
+        "minX": 76,
+        "minY": 51,
+        "maxX": 1191,
+        "maxY": 1183
+      },
+      "frame": {
+        "size": 99.6117,
+        "left": -0.3619,
+        "top": 0.9488
+      },
+      "sourceKind": "generate"
+    },
+    {
+      "caseId": "doge-2",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 204342,
+      "sha256": "19e4bb6ae9d8f29521979764cbcaaced57bc3c099423ccaa8d7ecae186a234c5",
+      "bounds": {
+        "count": 900823,
+        "minX": 109,
+        "minY": 75,
+        "maxX": 1168,
+        "maxY": 1176
+      },
+      "frame": {
+        "size": 102.4138,
+        "left": -2.1869,
+        "top": -1.1252
+      },
+      "sourceKind": "generate"
+    },
+    {
+      "caseId": "doge-3",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 230114,
+      "sha256": "21cec53fe99ce544fa4e9e3b398fe1f341d1c73bf99c5c2ef33430839c7adabb",
+      "bounds": {
+        "count": 992621,
+        "minX": 69,
+        "minY": 63,
+        "maxX": 1216,
+        "maxY": 1198
+      },
+      "frame": {
+        "size": 98.3101,
+        "left": -0.4094,
+        "top": 0.5314
+      },
+      "sourceKind": "generate"
+    },
+    {
+      "caseId": "pepe-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 225170,
+      "sha256": "1a85c802ea09dc02758c0188afeeb4e760f8407e63e75a2c2c1a9197f433046d",
+      "bounds": {
+        "count": 974502,
+        "minX": 71,
+        "minY": 61,
+        "maxX": 1201,
+        "maxY": 1190
+      },
+      "frame": {
+        "size": 99.7878,
+        "left": -0.6499,
+        "top": 0.1857
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "pepe-2",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 233860,
+      "sha256": "ee4e257c4888adaada814c6f189e40e59222bfb1c6878aad85593158fd38da84",
+      "bounds": {
+        "count": 964159,
+        "minX": 79,
+        "minY": 68,
+        "maxX": 1203,
+        "maxY": 1195
+      },
+      "frame": {
+        "size": 100.0532,
+        "left": -1.1835,
+        "top": -0.4255
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "pepe-3",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 222676,
+      "sha256": "16e03db828f11e8c0e4bad622938eefcee15bcf590080ebdcfe0ca2d80f546db",
+      "bounds": {
+        "count": 937803,
+        "minX": 99,
+        "minY": 72,
+        "maxX": 1199,
+        "maxY": 1186
+      },
+      "frame": {
+        "size": 101.2197,
+        "left": -2.426,
+        "top": -0.8117
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "pepe-4",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 258150,
+      "sha256": "b36513f3ba289153fcc8fa8e125d0ed9851ef018391d228023d910fc6b8da8dc",
+      "bounds": {
+        "count": 991984,
+        "minX": 69,
+        "minY": 65,
+        "maxX": 1205,
+        "maxY": 1199
+      },
+      "frame": {
+        "size": 99.2612,
+        "left": -0.4617,
+        "top": -0.066
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "pepe-5",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 228160,
+      "sha256": "534298e7d87adbfd305f4468f2a326614712fd23d4d3e0ce63c01855427b2f12",
+      "bounds": {
+        "count": 940234,
+        "minX": 94,
+        "minY": 59,
+        "maxX": 1197,
+        "maxY": 1188
+      },
+      "frame": {
+        "size": 99.8761,
+        "left": -1.4513,
+        "top": 0.3009
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "pepe-6",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 283074,
+      "sha256": "97eb15e6a33b64dad0c33302fbf6322de65a28703dc98438e17d50baffddd655",
+      "bounds": {
+        "count": 931307,
+        "minX": 95,
+        "minY": 63,
+        "maxX": 1196,
+        "maxY": 1176
+      },
+      "frame": {
+        "size": 101.3106,
+        "left": -2.1903,
+        "top": -0.0898
+      },
+      "sourceKind": "thematic-interior"
+    },
+    {
+      "caseId": "troll-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 238324,
+      "sha256": "ccfff63da83fef219a6b76c9144e1650296b68c041a10119b7cf01f75b8b046a",
+      "bounds": {
+        "count": 976104,
+        "minX": 73,
+        "minY": 61,
+        "maxX": 1202,
+        "maxY": 1192
+      },
+      "frame": {
+        "size": 99.6996,
+        "left": -0.7244,
+        "top": 0.1502
+      },
+      "sourceKind": "thematic-generated"
+    },
+    {
+      "caseId": "wojak-1",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "bytes": 230254,
+      "sha256": "1f832b9c12877d379d2404945ce0ce11ef0d0777bcec6c09f6d31033ac7e926c",
+      "bounds": {
+        "count": 979062,
+        "minX": 71,
+        "minY": 62,
+        "maxX": 1203,
+        "maxY": 1193
+      },
+      "frame": {
+        "size": 99.6117,
+        "left": -0.6399,
+        "top": 0.1147
+      },
+      "sourceKind": "thematic-generated"
+    }
+  ]
+}

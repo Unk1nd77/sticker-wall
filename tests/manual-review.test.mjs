@@ -14,6 +14,7 @@ test('final manual classics decisions are applied without losing archival defini
  assert.equal(approved.length,batch.kept);assert.equal(rejected.length,batch.retired);
  assert.ok(approved.every(s=>s.manualReviewDecision==='KEEP'));
  assert.ok(rejected.every(s=>s.retired&&s.manualReviewDecision==='REJECT'&&s.collectionId===''));
- assert.equal(active.length+retired.length,25025);
- assert.equal(active.filter(s=>!s.caseExcluded).length,batch.available);
+ const added=report.iconicExpansion?.added||0;
+ assert.equal(active.length+retired.length,25025+added);
+ assert.equal(active.filter(s=>!s.caseExcluded).length,batch.available+added);
 });

@@ -1,0 +1,11 @@
+{
+  "caseId": "pepe-3",
+  "path": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-cf4aca96-22d1-4ae0-94dc-d91e18e5d491.png",
+  "previousPath": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-da9dd7ce-be0a-41d5-bccc-bf780a9548b8.png",
+  "kind": "thematic-interior",
+  "referenceImages": [
+    "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-da9dd7ce-be0a-41d5-bccc-bf780a9548b8.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Asset type: premium website case render.\nImage 1 is the EDIT TARGET. Change ONLY the miniature interior scenery and small thematic props, NOT the case or the large meme.\nRemove every pet food bowl, water bowl, kibble, fish/mouse/pet toy. Replace the shaggy terry towel / pet bedding with a coherent miniature interior appropriate to the meme described below. Add two or three recognizable thematic attributes, arranged to support the meme, never cover the face. This must feel like a curated meme diorama, not an empty suitcase and not random clutter.\nLOCK the entire case exterior, exact original three-quarter viewpoint with visible RIGHT side, lid angle, silhouette, handle, latches, LED frame, exterior colors, position, proportions, scale and framing. Keep the main meme artwork, facial expression, pose, contours and identity exactly unchanged. Preserve its original graphic style, do not redraw into a realistic frog. Do not rotate, turn frontal, mirror, zoom, shrink or crop.\nKeep a true transparent alpha background. No floor or outside backdrop, no caption or watermark. No food bowls, no pet toys, no towel, no shag carpet. All new props must stay INSIDE the case and smaller than the main meme.\nInterior theme: POGGERS excited gaming reaction: a miniature charcoal gaming desktop instead of bedding, one small RGB mechanical keyboard and a small over-ear gaming headset to the sides, subtle cyan monitor-like light in lid. Keep the original open-mouthed Pepe and its existing texture unchanged; props must not cover expression.",
+  "tool": "built-in image_gen"
+}

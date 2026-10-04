@@ -1,0 +1,15 @@
+{
+  "caseId": "classic-8",
+  "path": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/case-composites-v2/classic-8.png",
+  "kind": "composited",
+  "referenceImages": [
+    "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/cases-v3/pepe-1.png"
+  ],
+  "prompt": "Use case: stylized-concept. Asset: premium collectible open suitcase for a meme case gallery. Image 1 is ONLY the housing proportions, 3/4 camera angle and realistic product materials reference. Match its exact orientation with RIGHT side visible and full open lid, not frontal, same outer silhouette size on a square transparent canvas. Create a distinct RED-ORANGE metallic suitcase with graphite black clasps and handle. Interior is a miniature warm YELLOW GEOMETRIC DANCE-VIDEO ROOM: yellow architectural cube planes and a warm yellow smooth satin floor lining, built directly into the case, subtle shadows and spatial depth. One tiny crumpled red-orange puffer fabric detail off to one far side echoes the video wardrobe, not bedding. The CENTER is completely empty for later compositing a large physical meme cutout standing inside it, approximately from y=300 to y=850, no stand needed. Keep the front rim visible. Only original-style single perimeter warm-white lid LED, no added light props. No humans, no character, NO screen, monitor, picture, framed insert, black rectangle, speakers, microphone, stage, platform, wooden table, pedestal, pet bowls, pet food, toys or terry towel. Transparent outside alpha, full case centered and no cropping or text.",
+  "tool": "built-in image_gen (empty housing) + user-approved Sharp silhouette compositing",
+  "compositionConfig": "docs/case-composites-v2-config.json",
+  "compositionProvenance": "artwork-sources/case-composites-v2/classic-8-composition.json",
+  "previousPath": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/case-composites-v1/classic-8.png",
+  "reviewStatus": "local-preview",
+  "sourcePage": "https://www.pinterest.com/pin/drake-meme-png-image--1076923329629839225/"
+}

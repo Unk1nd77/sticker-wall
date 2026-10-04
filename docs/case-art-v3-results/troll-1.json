@@ -1,0 +1,11 @@
+{
+  "caseId": "troll-1",
+  "path": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-53fb4539-a07e-49b4-b7fa-9297331bcdd3.png",
+  "kind": "thematic-generated",
+  "referenceImages": [
+    "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-02e2f527-468e-4e97-98f4-9e8394bfb746.png",
+    "/Users/dmitriy/Downloads/27-case-memes-v2-vzKOKc/26 - troll-1 - Trollface.webp"
+  ],
+  "prompt": "Use case: product-mockup. Asset type: premium website case render.\nImage 1: HOUSING, THREE-QUARTER CAMERA, SCALE and render-quality reference ONLY. Do not copy the Pepe character, drink, sunglasses or lounge from image 1. Image 2: EXACT MEME SUBJECT reference.\nMake one open hard-shell case with EXACTLY image 1's spatial orientation: right side visible, front handle visible, lid upright, same case exterior geometry, proportions, camera height and scale. Do not turn frontal, mirror, shrink or crop. Match premium molded housing, metallic latches and LED rim. Preserve original meme identity and expression. Subject from image 2 should be immediately recognizable as faithful original artwork, not a new character.\nInterior: Trollface: large faithful black-and-white printed meme cutout with its original mischievous grin. Miniature prank workshop with dark graphite tabletop, a small spring-loaded prank box and a compact hand buzzer, subtle abstract internet cursor silhouettes on the inside lid. Ivory case with graphite-purple accents. Props smaller than face.\nCreate a curated miniature scene with coherent thematic attributes, not a meme on a towel. All scenery inside case, no outside floor. True transparent alpha background, square composition, same case occupancy and clean padding as reference.\nAvoid all pet food bowls, water bowls, kibble, cat/dog/fish/mouse toys, pet beds, terry towels, shaggy bedding, captions, watermarks, extra people or animals.",
+  "tool": "built-in image_gen"
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "classic-2",
+  "path": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-afadeb5e-3241-4ee8-9f98-051fe20b84df.png",
+  "kind": "normalize",
+  "referenceImages": [
+    "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-cb8f52a1-6425-4d56-8113-bd39658bc978.png"
+  ],
+  "prompt": "Use case: background-extraction. Image 1: EDIT TARGET. Remove ONLY the surrounding studio backdrop and floor, replacing them with true transparent alpha. LOCK the exact existing three-quarter camera orientation, perspective, open lid angle, proportions, case shape, character face, pose, contents, original colors, lighting and materials. The right side must remain visible EXACTLY as in the input. DO NOT turn it toward the viewer, straighten, mirror or rotate; do not redraw the character or case. A square canvas with the complete original case centered, approx 82% canvas occupancy, without distortion or crop. Only outer padding may change to normalize framing. No new props, no typography or watermark.",
+  "tool": "built-in image_gen"
+}

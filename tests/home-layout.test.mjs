@@ -11,7 +11,7 @@ test('home keeps profile in the header and a full-width picker after the canvas 
  for(const [,id] of app.matchAll(/\$\('#([A-Za-z][\w-]*)'\)/g))assert.ok(ids.includes(id),`Missing DOM target ${id}`);
  for(const id of ['heroCatalogCount','profileCollections','catalogCounter','participantCount','wallCount','inventoryCount','profilePlaced'])assert.ok(!ids.includes(id));
  assert.ok(!html.includes('Этот браузер'));
- assert.match(html,/<span class="hero-title">Интернет клеит одну общую стену<\/span>/);
+ assert.ok(!html.includes('class="hero"'));
  assert.ok(!html.includes('hero-status'));
  assert.match(html,/<button class="mini-profile"[\s\S]*?<strong>Гость<\/strong>/);
  const wall=html.indexOf('<div class="play-layout">'),picker=html.indexOf('class="panel favorites-panel"'),sidebar=html.indexOf('<aside class="sidebar">');

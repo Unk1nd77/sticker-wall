@@ -26,7 +26,7 @@ main{width:min(1489px,calc(100% - 40px))}
 .wall-card{overflow:visible}
 .wall-topline{right:12px}
 .collection-picker{display:block;white-space:nowrap;background:#251c3de8;color:#e7d7ff;border-color:#9060d1;box-shadow:0 4px 15px #1a143329}
-.wall-bottom{min-height:39px;margin-top:-39px;position:relative;z-index:9;padding:0 165px 0 170px;align-items:center;background:linear-gradient(transparent,#fff9);color:#506078;font-size:10px}
+.wall-bottom{min-height:40px;margin:0;padding:8px 2px;align-items:center;color:#93a3b9;font-size:12px;line-height:1.35}
 .sidebar{display:flex;flex-direction:column;gap:14px}
 .sidebar .panel{padding:16px 15px}
 .featured-case{min-height:396px}

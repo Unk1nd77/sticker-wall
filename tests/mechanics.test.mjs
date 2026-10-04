@@ -37,7 +37,9 @@ test('curated assets: rejected excluded, families consistent, each image in one 
  const collections=JSON.parse(await readFile('public/collections.json'));
  const report=JSON.parse(await readFile('public/curation-report.json'));
  const rejected=JSON.parse(await readFile('public/retired-catalog.json'));
- assert.equal(stickers.length,report.retained);assert.equal(stickers.length+rejected.length,25025);
+ const added=report.iconicExpansion?.added||0;
+ assert.equal(stickers.length,report.retained+added);
+ assert.equal(stickers.length+rejected.length,(report.iconicExpansion?.originalImportTotal||25025)+added);
  assert.equal(new Set(stickers.map(s=>s.id)).size,stickers.length);assert.equal(new Set(stickers.map(s=>s.url)).size,stickers.length);
  const excluded=new Set(rejected.map(s=>s.id));assert.ok(stickers.every(s=>!excluded.has(s.id)));
  const available=stickers.filter(s=>!s.caseExcluded);
@@ -46,4 +48,15 @@ test('curated assets: rejected excluded, families consistent, each image in one 
  assert.equal(new Set(identities).size,identities.length,'Known visual duplicates cannot appear in multiple cases');
  for(const c of collections){const pool=available.filter(s=>s.collectionId===c.id);assert.equal(pool.length,c.count);assert.ok(pool.every(s=>s.family===c.family));assert.ok(c.cost>0);assert.ok(c.count>0&&c.count<=900);for(let i=0;i<100;i++)assert.equal(weightedPick(pool).collectionId,c.id);for(const s of c.preview)assert.ok(pool.some(x=>x.id===s.id));}
  for(const s of stickers){assert.ok(collections.some(c=>c.id===s.collectionId));assert.ok(s.hp>0&&s.damage>0);assert.equal(s.shieldHours,RARITIES[s.rarity].shieldHours);if(s.rarity==='epic')assert.equal(s.shieldHours,24);}
+});
+
+test('measured stickers collide by their visible box, unmeasured ones by the full square',async()=>{
+ const {footprintSize,overlaps,corners}=await import('../public/rules.js');
+ const wide={hitBounds:{x:0,y:20,width:100,height:40,sourceWidth:100,sourceHeight:100}};
+ assert.deepEqual(footprintSize(wide,200),{w:200,h:80,ox:0,oy:-20});
+ assert.deepEqual(footprintSize({},200),{w:200,h:200,ox:0,oy:0});
+ const a={x:0,y:0,size:200,rotation:0,...footprintSize(wide,200)},above={x:0,y:-100,size:200,rotation:0,...footprintSize(wide,200)};
+ assert.deepEqual(corners(a)[0],[-100,-60]);
+ assert.equal(overlaps(a,above),false);
+ assert.equal(overlaps({x:0,y:0,size:200,rotation:0},{x:0,y:-100,size:200,rotation:0}),true);
 });

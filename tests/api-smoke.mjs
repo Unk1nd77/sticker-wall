@@ -3,7 +3,7 @@ const root=process.argv[2]||'http://127.0.0.1:4173';
 if(!root.startsWith('http://127.0.0.1:'))throw Error('Use local preview for destructive gameplay tests');
 const player='test-'+crypto.randomUUID();
 async function api(path,body){const r=await fetch(root+'/api/'+path,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();assert.equal(r.status,200,JSON.stringify(d));return d;}
-const state=await api('state'),req={requestId:crypto.randomUUID(),stickerId:'legacy-peepo-torch',x:2000+Math.random()*10000,y:2000,size:1,hp:999999};
+const state=await api('state'),req={requestId:crypto.randomUUID(),stickerId:'legacy-peepo-sad',x:2000+Math.random()*10000,y:2000,size:1,hp:999999};
 const placed=await api('place',req);assert.equal(placed.kind,'place');assert.equal(placed.placement.hp,1000);assert.equal(placed.placement.size,172);assert.ok(Math.abs(placed.placement.shieldUntil-placed.placement.placedAt-86400000)<10);
 const replay=await api('place',req);assert.equal(replay.placement.id,placed.placement.id);assert.equal(replay.inventory[req.stickerId],state.inventory[req.stickerId]-1);
 const blocked=await api('place',{requestId:crypto.randomUUID(),stickerId:'legacy-peepo-tired',x:req.x,y:req.y});assert.equal(blocked.kind,'shield');assert.equal(blocked.inventory['legacy-peepo-tired'],state.inventory['legacy-peepo-tired']);

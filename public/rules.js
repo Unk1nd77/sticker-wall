@@ -27,8 +27,16 @@ export function stickerImageRect(sticker,width,height,size){
  const scale=size/Math.max(w,h),dw=w*scale,dh=h*scale;
  return [x,y,w,h,-dw/2,-dh/2,dw,dh];
 }
-export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),h=p.size/2;return [[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
-// Separating-axis test: the visible rotated sticker footprint, not its bounding circle.
+// A measured sticker collides by its visible box, placed where it sits inside the drawn image;
+// an unmeasured one keeps the full square. Drawing size is the same either way.
+export function footprintSize(sticker,size){
+ const b=sticker?.hitBounds;
+ if(!(b&&b.width>0&&b.height>0&&b.sourceWidth>0&&b.sourceHeight>0))return {w:size,h:size,ox:0,oy:0};
+ const scale=size/Math.max(b.sourceWidth,b.sourceHeight);
+ return {w:b.width*scale,h:b.height*scale,ox:(b.x+b.width/2-b.sourceWidth/2)*scale,oy:(b.y+b.height/2-b.sourceHeight/2)*scale};
+}
+export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=(p.w??p.size)/2,h=(p.h??p.size)/2,ox=p.ox||0,oy=p.oy||0;return [[ox-w,oy-h],[ox+w,oy-h],[ox+w,oy+h],[ox-w,oy+h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
+// Separating-axis test on the rotated footprint rectangles.
 export function overlaps(a,b){const aa=corners(a),bb=corners(b);for(const poly of [aa,bb])for(let i=0;i<4;i++){const p=poly[i],q=poly[(i+1)%4],axis=[q[1]-p[1],p[0]-q[0]],project=v=>v[0]*axis[0]+v[1]*axis[1],av=aa.map(project),bv=bb.map(project);if(Math.max(...av)<=Math.min(...bv)||Math.max(...bv)<=Math.min(...av))return false;}return true;}
 export function placementOutcome(proposal,placed,sticker,now){
  const hits=placed.filter(p=>overlaps(proposal,p));

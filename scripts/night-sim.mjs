@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+// A month of the wall in one night.
+//
+// Starts its own local server on a separate port with its own empty database and a fast clock, lets a
+// few hundred bots play by the real rules through the real API, and writes a report. Nothing here
+// touches the everyday local database or production.
+//
+//   node scripts/night-sim.mjs                 8 hours, 300 bots, clock x90 (about 30 wall-days)
+//   node scripts/night-sim.mjs --minutes 3     quick check
+//   options: --hours N --minutes N --bots N --scale N --port N
+//
+// Ctrl+C stops early and still writes the report.
+
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdir,writeFile,copyFile,readdir,rm,stat} from 'node:fs/promises';
+import {createWriteStream} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {placementOutcome,footprintSize,WORLD_SIZE,RARITIES} from '../public/rules.js';
+
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const arg=(name,fallback)=>{const i=process.argv.indexOf('--'+name);return i>0?Number(process.argv[i+1]):fallback;};
+const MINUTES=arg('minutes',arg('hours',8)*60),BOTS=arg('bots',300),SCALE=arg('scale',90),PORT=arg('port',4391);
+const BASE=`http://127.0.0.1:${PORT}`,STATE=path.join(ROOT,'.wrangler','night-sim');
+const STAMP=new Date().toISOString().slice(0,16).replace(/[:T]/g,'-'),OUT=path.join(ROOT,'sim-report',STAMP);
+const CENTER=WORLD_SIZE/2,SPREAD=1500,REACH=3500;   // bots live in a 7000 x 7000 patch around the centre
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)/1.2;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rarities=Object.keys(RARITIES);
+
+/* ---------- server ---------- */
+let server,serverLog;
+async function startServer(){
+ await rm(STATE,{recursive:true,force:true});
+ await mkdir(OUT,{recursive:true});
+ const vars=path.join(OUT,'sim.vars');
+ await writeFile(vars,`LOCAL_PREVIEW=true\nTIME_SCALE=${SCALE}\nTIME_ANCHOR=${Date.now()}\n`);
+ execFileSync('npx',['wrangler','d1','migrations','apply','sticker-wall','--local','--persist-to',STATE],{cwd:ROOT,stdio:'pipe',env:{...process.env,CI:'true'}});
+ serverLog=createWriteStream(path.join(OUT,'server.log'));
+ server=spawn('npx',['wrangler','dev','--port',String(PORT),'--persist-to',STATE,'--env-file',vars],{cwd:ROOT,env:{...process.env,CI:'true'},detached:true});
+ server.stdout.pipe(serverLog);server.stderr.pipe(serverLog);
+ for(let i=0;i<180;i++){try{if((await fetch(BASE+'/api/catalog')).ok)return;}catch{}await sleep(1000);}
+ stopServer();
+ throw Error('Сервер симуляции не поднялся, смотри '+path.join(OUT,'server.log'));
+}
+function stopServer(){try{process.kill(-server.pid);}catch{}}
+
+/* ---------- API ---------- */
+const metrics={started:Date.now(),requests:0,kinds:{},byType:{},levels:{},errors:{},kills:[],drops:{},spent:{},series:[],bots:0,retired:0};
+async function call(bot,route,body){
+ const t=performance.now();
+ let status=0,data={};
+ try{
+  const r=await fetch(BASE+'/api/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':bot.id,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({...body,requestId:crypto.randomUUID()}):undefined});
+  status=r.status;data=await r.json();
+ }catch(e){data={error:e.message};}
+ return {status,data,ms:performance.now()-t,ok:status>=200&&status<300};
+}
+function record(level,bot,result,kind){
+ metrics.requests++;
+ const slot=metrics.levels[level]??={n:0,ms:[],conflicts:0,failed:0};
+ slot.n++;if(slot.ms.length<40000)slot.ms.push(result.ms);else slot.ms[Math.floor(Math.random()*40000)]=result.ms;
+ if(!result.ok){
+  if(result.status===409)slot.conflicts++;else slot.failed++;
+  const key=result.status+' '+String(result.data.error||'').slice(0,60);metrics.errors[key]=(metrics.errors[key]||0)+1;
+  return;
+ }
+ metrics.kinds[kind]=(metrics.kinds[kind]||0)+1;
+ const mine=metrics.byType[bot.type]??={};mine[kind]=(mine[kind]||0)+1;
+}
+
+/* ---------- bots ---------- */
+let collections=[],counter=0;
+const stickers=new Map();
+const learn=list=>{for(const s of list||[])if(s)stickers.set(s.id,s);};
+function newBot(){
+ const type=pick(['settler','settler','settler','settler','raider','raider','raider','guardian','guardian','guardian']);
+ metrics.bots++;
+ return {id:`sim-${type}-${++counter}`,type,home:{x:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH),y:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH)},balance:0,inventory:{},joined:false,busy:false};
+}
+const owned=bot=>Object.keys(bot.inventory).filter(id=>bot.inventory[id]>0&&stickers.has(id));
+const strongest=bot=>owned(bot).map(id=>stickers.get(id)).sort((a,b)=>b.hp-a.hp)[0];
+function accept(bot,d){if(d.balance!==undefined)bot.balance=d.balance;if(d.inventory)bot.inventory=d.inventory;learn(d.stickers);}
+const proposal=(s,x,y)=>({x,y,size:s.size,...footprintSize(s,s.size),rotation:Math.floor(Math.random()*24)*15});
+
+async function step(bot,level){
+ if(!bot.joined){const r=await call(bot,'state');if(!r.ok)return record(level,bot,r,'state');accept(bot,r.data);bot.joined=true;}
+ if(!owned(bot).length){
+  const can=collections.filter(c=>c.cost<=bot.balance).sort((a,b)=>a.cost-b.cost);
+  if(!can.length){bot.retired=true;metrics.retired++;return;}
+  const c=bot.type==='settler'?can[0]:bot.type==='raider'?can.at(-1):pick(can);
+  const r=await call(bot,'open',{collectionId:c.id});
+  record(level,bot,r,'open');
+  if(r.ok){accept(bot,r.data);learn([r.data.sticker]);const rar=r.data.sticker.rarity;metrics.drops[rar]=(metrics.drops[rar]||0)+1;metrics.spent[bot.type]=(metrics.spent[bot.type]||0)+c.cost;}
+  return;
+ }
+ // look around: settlers and guardians at home, raiders wherever the crowd is
+ const focus=bot.type==='raider'?{x:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH),y:clamp(CENTER+gauss()*SPREAD,CENTER-REACH,CENTER+REACH)}:bot.home;
+ const view=await call(bot,`wall?x=${Math.round(focus.x)}&y=${Math.round(focus.y)}&width=1400&height=1000`);
+ if(!view.ok)return record(level,bot,view,'wall');
+ learn(view.data.stickers);
+ const now=view.data.serverNow,placed=view.data.placements;
+ const foreign=placed.filter(p=>p.owner!==bot.id&&p.hp>0&&p.shieldUntil<=now);
+ const near=(p,r)=>Math.hypot(p.x-focus.x,p.y-focus.y)<=r;
+ const freeSpot=(s,radius)=>{for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*radius*(1+i/20);const q=proposal(s,clamp(focus.x+Math.cos(a)*d,200,WORLD_SIZE-200),clamp(focus.y+Math.sin(a)*d,200,WORLD_SIZE-200));if(placementOutcome(q,placed,s,now).kind==='place')return q;}return null;};
+ let s,q;
+ if(bot.type==='settler'){
+  s=stickers.get(pick(owned(bot)));q=freeSpot(s,350);
+  if(!q){const weak=foreign.filter(p=>p.hp<strongest(bot).hp).sort((a,b)=>a.hp-b.hp)[0];if(weak){s=strongest(bot);q=proposal(s,weak.x,weak.y);}}
+ }else if(bot.type==='raider'){
+  const prize=foreign.sort((a,b)=>b.maxHp-a.maxHp).slice(0,5);
+  s=strongest(bot);
+  for(const t of prize){const tryAt=proposal(s,t.x+gauss()*8,t.y+gauss()*8);if(placementOutcome(tryAt,placed,s,now).kind!=='shield'){q=tryAt;break;}}
+  if(q){}
+  else{s=stickers.get(pick(owned(bot)));q=freeSpot(s,500);}
+ }else{
+  const intruder=foreign.filter(p=>near(p,260)).sort((a,b)=>Math.hypot(a.x-focus.x,a.y-focus.y)-Math.hypot(b.x-focus.x,b.y-focus.y))[0];
+  if(intruder){s=strongest(bot);q=proposal(s,intruder.x,intruder.y);}
+  else{s=stickers.get(pick(owned(bot)));q=freeSpot(s,220);}
+ }
+ if(!q)return;                                    // nothing sensible to do this turn
+ const expected=placementOutcome(q,placed,s,now);
+ if(expected.kind==='shield'){metrics.skippedShield=(metrics.skippedShield||0)+1;return;}
+ const r=await call(bot,'place',{stickerId:s.id,x:q.x,y:q.y,rotation:q.rotation});
+ record(level,bot,r,r.data.kind||'place');
+ if(!r.ok)return;
+ accept(bot,r.data);
+ const dead=r.data.kind==='conquer'||(r.data.kind==='attack'&&r.data.destroyed);
+ if(dead&&expected.target&&metrics.kills.length<200000){const t=stickers.get(expected.target.stickerId);metrics.kills.push({rarity:t?.rarity||'common',maxHp:expected.target.maxHp,lifeH:(now-expected.target.placedAt)/3600000,shieldH:t?.shieldHours||0});}
+}
+
+/* ---------- measurements ---------- */
+const observer={id:'sim-observer'};
+async function census(){
+ const seen=new Map();
+ for(const dx of [-1,1])for(const dy of [-1,1]){const r=await call(observer,`wall?x=${CENTER+dx*REACH/2}&y=${CENTER+dy*REACH/2}&width=${REACH}&height=${REACH}`);if(r.ok){learn(r.data.stickers);for(const p of r.data.placements)seen.set(p.id,p);observer.now=r.data.serverNow;}}
+ return [...seen.values()];
+}
+const pct=(list,p)=>{if(!list.length)return 0;const s=[...list].sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.floor(s.length*p))];};
+async function dbBytes(){try{const dir=path.join(STATE,'v3','d1','miniflare-D1DatabaseObject');let total=0;for(const f of await readdir(dir))total+=(await stat(path.join(dir,f))).size;return total;}catch{return 0;}}
+async function sample(level){
+ const wall=await census(),by={};for(const p of wall){const r=stickers.get(p.stickerId)?.rarity||'common';by[r]=(by[r]||0)+1;}
+ const slot=metrics.levels[level]||{ms:[]};
+ metrics.series.push({realMin:+((Date.now()-metrics.started)/60000).toFixed(1),wallDay:+((Date.now()-metrics.started)*SCALE/86400000).toFixed(2),alive:wall.length,owners:new Set(wall.map(p=>p.owner)).size,byRarity:by,requests:metrics.requests,level,p95:+pct(slot.ms.slice(-2000),.95).toFixed(1),dbMb:+((await dbBytes())/1048576).toFixed(1)});
+ return wall;
+}
+
+/* ---------- report ---------- */
+const table=(head,rows)=>`| ${head.join(' | ')} |\n|${head.map(()=>'---').join('|')}|\n${rows.map(r=>`| ${r.join(' | ')} |`).join('\n')}\n`;
+async function report(final,wall){
+ const realMin=(Date.now()-metrics.started)/60000,wallDays=realMin*SCALE/1440;
+ const levels=Object.entries(metrics.levels).sort((a,b)=>a[0]-b[0]).map(([c,s])=>[c,s.n,pct(s.ms,.5).toFixed(1),pct(s.ms,.95).toFixed(1),pct(s.ms,.99).toFixed(1),s.conflicts,(s.conflicts/Math.max(1,s.n)*100).toFixed(2)+'%',s.failed]);
+ const life=rarities.map(r=>{const k=metrics.kills.filter(x=>x.rarity===r),h=k.map(x=>x.lifeH);return [r,k.length,RARITIES[r].shieldHours,pct(h,.5).toFixed(1),pct(h,.9).toFixed(1),metrics.drops[r]||0];});
+ const alive=rarities.map(r=>{const w=(wall||[]).filter(p=>(stickers.get(p.stickerId)?.rarity||'common')===r),age=w.map(p=>((observer.now||0)-p.placedAt)/3600000);return [r,w.length,pct(age,.5).toFixed(1),pct(age,.9).toFixed(1)];});
+ const spent=Object.values(metrics.spent).reduce((a,b)=>a+b,0);
+ const md=`# Ночная симуляция стены${final?'':' (промежуточный отчёт)'}
+
+Реального времени: ${realMin.toFixed(0)} мин · время стены: ${wallDays.toFixed(1)} суток (ускорение ×${SCALE}) · ботов одновременно: ${BOTS} · всего ботов прошло: ${metrics.bots} (ушли без монет: ${metrics.retired}) · запросов-действий: ${metrics.requests}
+
+## Действия
+${table(['действие','всего','поселенцы','рейдеры','охранники'],Object.keys(metrics.kinds).sort().map(k=>[k,metrics.kinds[k],metrics.byType.settler?.[k]||0,metrics.byType.raider?.[k]||0,metrics.byType.guardian?.[k]||0]))}
+## Одновременные игроки
+Столько ботов действовали в один и тот же момент. «Конфликт» — сервер шесть раз пересчитал исход и сдался (ответ 409).
+${table(['одновременно','запросов','медиана, мс','95%, мс','99%, мс','конфликтов','доля','прочих ошибок'],levels)}
+## Сколько живёт стикер
+По уничтоженным стикерам: часы стены от наклейки до гибели.
+${table(['редкость','уничтожено','щит, ч','медиана жизни, ч','90% живут меньше, ч','выпало из кейсов'],life)}
+## Что осталось на стене
+${table(['редкость','на стене','медиана возраста, ч','90% моложе, ч'],alive)}
+Попыток, от которых бот отказался, увидев чужую защиту: ${metrics.skippedShield||0}.
+
+Всего на участке 7000×7000: ${(wall||[]).length} стикеров, владельцев: ${new Set((wall||[]).map(p=>p.owner)).size}.
+
+## Экономика
+Потрачено монет на кейсы: ${spent} (${Object.entries(metrics.spent).map(([t,v])=>t+': '+v).join(', ')}). Монет на один выживший стикер: ${((spent)/Math.max(1,(wall||[]).length)).toFixed(0)}.
+
+## Рост стены
+${table(['сутки стены','стикеров','владельцев','запросов всего','одновременно','95%, мс','база, МБ'],metrics.series.filter((_,i,a)=>i%Math.max(1,Math.floor(a.length/40))===0||i===a.length-1).map(s=>[s.wallDay,s.alive,s.owners,s.requests,s.level,s.p95,s.dbMb]))}
+## Ошибки
+${Object.keys(metrics.errors).length?table(['ответ','раз'],Object.entries(metrics.errors).sort((a,b)=>b[1]-a[1]).slice(0,15)):'Ошибок не было.\n'}`;
+ await writeFile(path.join(OUT,'report.md'),md);
+ await writeFile(path.join(OUT,'report.json'),JSON.stringify({minutes:realMin,wallDays,scale:SCALE,bots:BOTS,...metrics,levels:Object.fromEntries(Object.entries(metrics.levels).map(([c,s])=>[c,{n:s.n,conflicts:s.conflicts,failed:s.failed,p50:pct(s.ms,.5),p95:pct(s.ms,.95),p99:pct(s.ms,.99)}])),kills:metrics.kills.length>5000?metrics.kills.filter(()=>Math.random()<5000/metrics.kills.length):metrics.kills}));
+}
+
+/* ---------- run ---------- */
+// One cycle: bots act one at a time, then in simultaneous bursts of 10, 50 and 200. The gaps keep the
+// overall pace near 15-20 actions a second in every phase, so only simultaneity changes.
+const PHASES=[{level:1,gap:200},{level:10,gap:700},{level:50,gap:3000},{level:200,gap:10000}];
+let stopping=false;
+process.on('SIGINT',()=>{if(stopping)process.exit(1);stopping=true;console.log('\nОстанавливаю и пишу отчёт…');});
+
+await startServer();
+if(process.platform==='darwin')spawn('caffeinate',['-i','-w',String(process.pid)],{stdio:'ignore',detached:true}).unref();
+collections=(await (await fetch(BASE+'/api/catalog')).json()).collections;
+// Self-check: the experiment is meaningless if the clock is not fast or shields are off.
+{const a=await call(observer,'state');await sleep(1000);const b=await call(observer,'state');const ratio=(b.data.serverNow-a.data.serverNow)/1000/((b.ms+1000)/1000);
+ if(!(ratio>SCALE*.6))throw (stopServer(),Error(`Часы сервера не ускорены (×${ratio.toFixed(1)} вместо ×${SCALE}).`));
+ learn(a.data.stickers);const s=stickers.get(Object.keys(a.data.inventory)[0]);const p=await call(observer,'place',{stickerId:s.id,x:400,y:400,rotation:0});
+ if(!(p.data.placement?.shieldUntil>p.data.serverNow))throw (stopServer(),Error('Щиты выключены — симуляция шла бы не по настоящим правилам.'));}
+console.log(`Симуляция идёт: ${MINUTES} мин, ${BOTS} ботов, часы ×${SCALE}. Отчёт: ${path.relative(ROOT,OUT)}/report.md`);
+
+const bots=Array.from({length:BOTS},newBot),endAt=Date.now()+MINUTES*60000,phaseMs=Math.min(15,MINUTES/8)*60000;
+let lastSample=0,lastSave=Date.now(),wall=[];
+while(Date.now()<endAt&&!stopping){
+ const phase=PHASES[Math.floor((Date.now()-metrics.started)/phaseMs)%PHASES.length];
+ const idle=bots.filter(b=>!b.busy);
+ const crew=[];while(crew.length<phase.level&&idle.length)crew.push(idle.splice(Math.floor(Math.random()*idle.length),1)[0]);
+ const started=Date.now();
+ await Promise.all(crew.map(async bot=>{bot.busy=true;try{await step(bot,phase.level);}catch(e){metrics.errors['bot '+e.message.slice(0,60)]=(metrics.errors['bot '+e.message.slice(0,60)]||0)+1;}bot.busy=false;if(bot.retired)bots[bots.indexOf(bot)]=newBot();}));
+ if(Date.now()-lastSample>60000){wall=await sample(phase.level);lastSample=Date.now();const s=metrics.series.at(-1);console.log(`${s.realMin} мин · сутки стены ${s.wallDay} · на стене ${s.alive} · запросов ${s.requests} · одновременно ${phase.level}`);}
+ if(Date.now()-lastSave>300000){await report(false,wall);lastSave=Date.now();}
+ // Safety stop: never let the simulation database grow past 4 GB.
+ if((metrics.series.at(-1)?.dbMb||0)>4000){console.log('База выросла больше 4 ГБ — останавливаюсь раньше срока.');break;}
+ await sleep(Math.max(0,phase.gap-(Date.now()-started)));
+}
+wall=await sample(0);
+await report(true,wall);
+stopServer();await sleep(1500);
+try{const dir=path.join(STATE,'v3','d1','miniflare-D1DatabaseObject');await mkdir(path.join(OUT,'database'),{recursive:true});for(const f of await readdir(dir))await copyFile(path.join(dir,f),path.join(OUT,'database',f));}catch{}
+console.log(`Готово. Отчёт: ${path.join(OUT,'report.md')}`);
+process.exit(0);

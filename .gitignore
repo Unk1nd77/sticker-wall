@@ -21,3 +21,15 @@ __pycache__/
 curator/cache/
 curator/backups/
 curator/sheets*/
+
+# Local working materials and quarantine (not part of the repo)
+/materials/
+/_к-удалению/
+
+# Night simulation output
+/sim-report/
+/sim-night.log
+/sim-raid.log
+
+# Local tool settings
+/.claude/

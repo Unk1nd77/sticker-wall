@@ -40,5 +40,9 @@ export async function firstToday(db,key,day){
  const start=Date.parse(day),row=await db.prepare(RATE_SQL).bind(key,start,start,86400000,86400000,86400000,86400000).first();
  return row.minute_count===1;
 }
+// Rows are never reused by another key, so ones nobody has touched for longer than the longest window (a day) are
+// dropped a few at a time; a key that comes back simply starts a new row. Placeholder to tune: how long a row is kept.
+export const RATE_KEEP_MS=2*86400000;
+export const rateSweep=(db,now,scale=1)=>db.prepare('DELETE FROM rate_limits WHERE owner IN (SELECT owner FROM rate_limits WHERE minute_start<? LIMIT 2000)').bind(now-RATE_KEEP_MS*scale).run();
 const seconds=n=>`${n} ${n%10===1&&n%100!==11?'секунду':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'секунды':'секунд'}`;
 export const rateMessage=waitMs=>`Слишком много действий подряд. Подожди ${seconds(Math.max(1,Math.ceil(waitMs/1000)))} и продолжай.`;

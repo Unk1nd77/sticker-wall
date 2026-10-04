@@ -13,12 +13,12 @@ export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:t
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
 },(t)=>[index('sticker_reports_sticker').on(t.stickerId)]);
-export const rateLimits = sqliteTable('rate_limits',{owner:text('owner').primaryKey(),burstStart:integer('burst_start').notNull(),burstCount:integer('burst_count').notNull(),minuteStart:integer('minute_start').notNull(),minuteCount:integer('minute_count').notNull()});
+export const rateLimits = sqliteTable('rate_limits',{owner:text('owner').primaryKey(),burstStart:integer('burst_start').notNull(),burstCount:integer('burst_count').notNull(),minuteStart:integer('minute_start').notNull(),minuteCount:integer('minute_count').notNull()},(t)=>[index('rate_limits_minute_start').on(t.minuteStart)]);
 // Daily counters of players reaching each step. No per-player rows: who was counted is a bit mask on the account.
 export const funnel = sqliteTable('funnel',{day:text('day').notNull(),step:text('step').notNull(),count:integer('count').notNull().default(0)},(t)=>[primaryKey({columns:[t.day,t.step]})]);
 // Sign-in. identities: the outside identity (provider + its stable subject id) that owns an account; no email, name or picture.
 export const identities = sqliteTable('identities',{provider:text('provider').notNull(),subject:text('subject').notNull(),account:text('account').notNull(),linkedAt:integer('linked_at').notNull()},(t)=>[primaryKey({columns:[t.provider,t.subject]}),uniqueIndex('identities_account').on(t.provider,t.account)]);
-// A signed-in browser session pointing at an account that is not its own guest account.
-export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()});
+// A signed-in browser session pointing at an account that is not its own guest account. An empty account: a closed session.
+export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()},(t)=>[index('session_links_account').on(t.account)]);
 // Every sticker an account has ever obtained: collection progress survives using the last copy.
 export const collected = sqliteTable('collected',{account:text('account').notNull(),stickerId:text('sticker_id').notNull(),firstAt:integer('first_at').notNull()},(t)=>[primaryKey({columns:[t.account,t.stickerId]})]);

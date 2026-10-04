@@ -53,10 +53,12 @@ export function savePanel(box,{api,changed,state}){
    row.append(button('save-go','Перейти к сохранённому',()=>signIn(pending.credential,true)),button('save-stay','Остаться здесь',()=>{pending=null;error='';draw();}));
   }else if(s.linked){
    add('p','save-text save-done','✓ Прогресс сохранён. Войди через Google на другом устройстве — стикеры, монеты и ник будут там же.');
-   if(s.signedIn){
-    button('save-out','Выйти из аккаунта',()=>run(async()=>{await api('logout',{});await changed(null,'out');}));
-    add('small','save-note','Этот браузер вернётся к своему гостевому прогрессу. Сохранённое никуда не денется.');
-   }
+   // Any browser of a saved account can leave it: one that signed in returns to its own guest, the one the account
+   // was made in becomes a new guest. "Everywhere" also signs out every other browser, for a device left behind.
+   const out=everywhere=>run(async()=>{await api('logout',everywhere?{everywhere:true}:{});await changed(null,'out');});
+   const row=add('div','save-actions','');
+   row.append(button('save-out','Выйти из аккаунта',()=>out(false)),button('save-out-all','Выйти на всех устройствах',()=>out(true)));
+   add('small','save-note',s.signedIn?'Этот браузер вернётся к своему гостевому прогрессу. Сохранённое никуда не денется.':'В этом браузере начнётся новая гостевая игра. Сохранённое никуда не денется: войди через Google снова, и оно вернётся.');
   }else{
    add('p','save-text','Войди через Google — стикеры, монеты и ник останутся за тобой и откроются на любом устройстве. Играть можно и без входа.');
    const slot=add('div','save-google','');

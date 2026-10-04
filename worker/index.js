@@ -1,6 +1,6 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
-import {rateLimit,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
+import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
 import {BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
@@ -55,6 +55,8 @@ async function clientKey(request){
 const visitors=new Set();
 const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
 const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=10000;
+// Placeholder to tune: the most browsers kept signed in to one saved account; one more signs the oldest out.
+const SESSIONS_PER_ACCOUNT=20;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
 // Accounts older than nicknames get one the first time they are read.
 async function named(db,a){
@@ -63,17 +65,19 @@ async function named(db,a){
 }
 // Accounts older than the collection record get it the first time they are read: every sticker their inventory has
 // an entry for (a used-up sticker keeps its entry at zero) and every sticker of theirs on the wall.
+// A database still waiting for its migrations has no such record: the account stays unseeded and is tried again on
+// the next read, so the wall and the state keep answering and only the collection counts are missing meanwhile.
 async function seeded(db,a,cat){
- if(a&&!a.collection_seeded){
+ if(a&&!a.collection_seeded)try{
   const wall=await db.prepare('SELECT DISTINCT sticker_id FROM placements WHERE owner=?').bind(a.id).all();
   const ids=[...new Set([...Object.keys(JSON.parse(a.inventory)),...wall.results.map(r=>r.sticker_id)].filter(id=>cat.byId.has(id)).map(cat.canon))];
   await db.batch([collect(db,a.id,ids,clock()),db.prepare('UPDATE accounts SET collection_seeded=1 WHERE id=?').bind(a.id)]);a.collection_seeded=1;
- }
+ }catch(e){try{console.error('StickerWall collection record',e?.message||e);}catch{}}
  return a;
 }
-// How many stickers of each case the account has ever obtained.
+// How many stickers of each case the account has ever obtained. Nothing while the record's table is not there yet.
 async function collectedCounts(db,id,cat){
- const rows=await db.prepare('SELECT sticker_id FROM collected WHERE account=?').bind(id).all(),counts={};
+ const rows=await db.prepare('SELECT sticker_id FROM collected WHERE account=?').bind(id).all().catch(()=>({results:[]})),counts={};
  for(const r of rows.results)for(const c of cat.collectionsOf.get(r.sticker_id)||[])counts[c]=(counts[c]||0)+1;
  return counts;
 }
@@ -112,8 +116,8 @@ async function account(db,id,cat,seen,client){
 }
 const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(inventory).filter(([id])=>cat.byId.has(id)));
 // Sign-in (GOOGLE_CLIENT_ID set). What the page needs to offer it: the public client id, whether this account has an
-// identity (linked), whether this browser reached it by signing in (signedIn: it can sign out to its own guest
-// account), and whether to remind a guest who came back on a later day (saveHint). No identity ever leaves the server.
+// identity (linked), whether this browser reached it by signing in (signedIn: signing out returns it to its own guest
+// account; the browser the account was made in signs out to a new guest), and whether to remind a guest who came back on a later day (saveHint). No identity ever leaves the server.
 const identityOf=(db,account)=>db.prepare("SELECT subject FROM identities WHERE provider='google' AND account=?").bind(account).first();
 async function signView(db,google,a,self){
  if(!google)return {};
@@ -163,7 +167,8 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
   const committed=await stored();
   if(committed){
    // The action log only exists to make a retried request safe; a day is far more than a retry needs.
-   if(Math.random()<.02)await db.prepare('DELETE FROM actions WHERE id IN (SELECT id FROM actions WHERE created_at<? LIMIT 2000)').bind(clock()-ACTION_LOG_HOURS*3600000).run().catch(()=>{});
+   // Limiter rows nobody has touched for days go the same way.
+   if(Math.random()<.02){await db.prepare('DELETE FROM actions WHERE id IN (SELECT id FROM actions WHERE created_at<? LIMIT 2000)').bind(clock()-ACTION_LOG_HOURS*3600000).run().catch(()=>{});await rateSweep(db,clock(),clockScale).catch(()=>{});}
    return JSON.parse(committed.result);
   }
  }
@@ -181,11 +186,15 @@ async function handle(request,env,session,ctx){
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
    return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE});
   }
-  const self=session.id,db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
+  const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
   // A browser that signed in acts as the account of its identity. The pointer is written in one place only, after a
   // verified sign-in, and always to the account that identity owns: a session can never be aimed at anyone else.
-  const owner=google?(await db.prepare('SELECT account FROM session_links WHERE session=?').bind(self).first())?.account||self:self;
+  let link=google?await db.prepare('SELECT account FROM session_links WHERE session=?').bind(session.id).first():null;
+  // An empty pointer is a closed session: the browser a saved account was made in has signed out of it. Its cookie no
+  // longer opens anything: whoever sends it gets a new one and goes on as a new guest. (Local preview has no cookies.)
+  if(link&&!link.account){link=null;if(!session.preview)Object.assign(session,await userSession(new Request(request.url),env));}
+  const self=session.id,owner=link?.account||self;
   const gated=!!env.TURNSTILE_SECRET;
   // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
   const client=session.preview?null:await clientKey(request),stateRead=u.pathname==='/api/state'&&request.method==='GET';
@@ -226,9 +235,13 @@ async function handle(request,env,session,ctx){
   const limited=async owner=>{const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
   // Sign-in routes exist only with GOOGLE_CLIENT_ID; without it they are the usual 404 below. They come before the
   // account check: a new device has no account of its own yet and signs in to reach the one it already has.
+  // Sign-in and sign-out come before the account check, so they are reached by cookies nobody has seen (a script can
+  // send a new one every time). The address is counted first and a request over its limit stops there; the browser's
+  // own counter is kept only for a session that has an account or a pointer, and those are limited in number.
+  const limitedSession=async()=>{let wait=client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0;if(!wait&&(a||link))wait=await rateLimit(db,self,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
   if(google&&u.pathname==='/api/login/google'){
-   // Counted against this browser and its address before the token is even read: checking a signature is not free.
-   await limited(self);
+   // Counted before the token is even read: checking a signature is not free.
+   await limitedSession();
    // Real time and Google's own key set. The key set address can be replaced in local preview only, for tests.
    const subject=await googleSubject(body?.credential,google,{now:Date.now(),certs:env.LOCAL_PREVIEW==='true'&&env.GOOGLE_CERTS_URL||GOOGLE_CERTS}).catch(e=>e?.google==='keys'?fail('Не удалось связаться с Google. Попробуй чуть позже.',503):e?.google?fail('Google не подтвердил вход. Попробуй войти ещё раз.',401):Promise.reject(e));
    const identity=()=>db.prepare("SELECT account FROM identities WHERE provider='google' AND subject=?").bind(subject).first();
@@ -248,14 +261,25 @@ async function handle(request,env,session,ctx){
     // is not merged (merging would turn every new guest into a free starter kit); if it holds anything, ask first.
     const leaving=owner===self&&guest&&!await identityOf(db,self)?await guestProgress(db,guest):null;
     if(leaving&&body?.confirm!==true)return json({confirm:true,guest:leaving});
-    await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self):db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock())).run();
+    const point=db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock());
+    // One account keeps a limited number of signed-in browsers: a token replayed from new cookies cannot pile up pointers.
+    await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run():db.batch([point,db.prepare('DELETE FROM session_links WHERE account=? AND session NOT IN (SELECT session FROM session_links WHERE account=? ORDER BY since DESC,rowid DESC LIMIT ?)').bind(found.account,found.account,SESSIONS_PER_ACCOUNT)]));
    }
    const b=await findAccount(db,found.account,cat),sign=await signView(db,google,b,self);
    return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,!sign.linked)});
   }
   if(google&&u.pathname==='/api/logout'){
-   // Back to this browser's own guest account. The saved account is untouched and one sign-in away.
-   await limited(self);await db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run();
+   // The saved account is untouched and one sign-in away. A browser that came in by signing in goes back to its own
+   // guest account. The browser the account was made in has no other account: its session is closed (an empty pointer,
+   // never one to an account) and it gets a new cookie. Without a saved account behind it there is nothing to sign out of.
+   await limitedSession();
+   const saved=!!a&&!!await identityOf(db,owner),origin=saved&&owner===self&&!session.preview;
+   const closed=()=>db.prepare("INSERT INTO session_links (session,account,since) VALUES (?,'',?) ON CONFLICT(session) DO UPDATE SET account='',since=excluded.since").bind(owner,clock());
+   // everywhere: every browser signed in to this account is signed out, and so is the one it was made in, wherever it is.
+   if(body?.everywhere===true&&saved)await db.batch([db.prepare('DELETE FROM session_links WHERE account=?').bind(owner),...(session.preview?[]:[closed()])]);
+   else if(owner!==self)await db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run();
+   else if(origin)await closed().run();
+   if(origin)Object.assign(session,await userSession(new Request(request.url),env));
    return json({ok:true});
   }
   if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
@@ -325,10 +349,12 @@ async function handle(request,env,session,ctx){
     const outcome=placementOutcome(proposal,nearby.results.map(r=>mapPlacement(r,cat)),sticker,now);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
-    // Coins for taking the last HP of another player's sticker, by its full strength, up to the daily cap. Never for
-    // one's own. Paid inside the action's own batch: a retried request gets the stored answer and is paid once.
+    // Coins for taking the last HP of another player's sticker, by the HP that blow removed (the same HP it burned in
+    // the attacker's own sticker), up to the daily cap: a sticker worn down to a few HP pays for those few, whatever
+    // it was at full strength. Never for one's own. Paid inside the action's own batch: a retried request gets the
+    // stored answer and is paid once.
     const day=funnelDay(now),killed=outcome.kind==='conquer'||(outcome.kind==='attack'&&outcome.hp===0),theirs=killed&&outcome.target.owner!==owner,before=bountyToday(a,day);
-    const bounty=theirs?bountyFor(outcome.target.maxHp,before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
+    const bounty=theirs?bountyFor(outcome.damage,before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
     a.balance+=bounty;
     const paid=(g,k)=>bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
     if(outcome.kind==='attack')return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,...reward,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[...paid(g,k),outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};

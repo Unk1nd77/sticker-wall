@@ -47,7 +47,7 @@ $('#nickButton').onclick=()=>editNick(true);$('#nickInput').addEventListener('ke
 // with Google's button; nothing appears over the wall on its own.
 let save={clientId:'',linked:false,signedIn:false};
 const savePane=savePanel($('#savePanel'),{api,state:s=>{save=s;$('#saveButton').hidden=!s.clientId;$('#saveButton').classList.toggle('saved',s.linked);$('#saveLabel').textContent=s.linked?'Прогресс сохранён':'Сохранить прогресс';$('#saveButton').title=s.linked?'Прогресс сохранён в аккаунте Google':'Сохранить прогресс через Google';},
- changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});loadWall();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере снова его гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
+ changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});loadWall();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
 function openSave(){if(!save.clientId)return;if(!$('#saveDialog').open)$('#saveDialog').showModal();savePane.show();}
 $('#saveButton').onclick=openSave;$('#saveClose').onclick=()=>$('#saveDialog').close();
 // One reminder a day, inside the case dialog, when a rare or better sticker drops for a guest.

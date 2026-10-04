@@ -46,9 +46,14 @@ test('the panel offers Google only when shown, asks before leaving a guest behin
  // Sign-out is offered because this browser came in by signing in.
  answer=()=>({ok:true});box.find('save-out').onclick();await settle();
  assert.deepEqual(calls.at(-1),['logout',{}]);assert.deepEqual(changes,['in','out']);
- // The original browser of a saved account has nothing to sign out to.
- pane.update({googleClientId:'cid',linked:false,signedIn:false});pane.update({googleClientId:'cid',linked:true,signedIn:false});await settle();
- assert.match(box.textContent,/Прогресс сохранён/);assert.ok(!box.find('save-out'));
+ // The browser the account was made in can leave it too, and is told it starts anew; either one can sign out everywhere.
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});pane.update({googleClientId:'cid',linked:true,signedIn:true});await settle();
+ assert.match(box.textContent,/вернётся к своему гостевому прогрессу/);assert.ok(box.find('save-out')&&box.find('save-out-all'));
+ pane.update({googleClientId:'cid',linked:true,signedIn:false});await settle();
+ assert.match(box.textContent,/Прогресс сохранён/);assert.match(box.textContent,/новая гостевая игра/);
+ box.find('save-out').onclick();await settle();assert.deepEqual(calls.at(-1),['logout',{}]);assert.deepEqual(changes,['in','out','out']);
+ pane.update({googleClientId:'cid',linked:true,signedIn:false});await settle();
+ box.find('save-out-all').onclick();await settle();assert.deepEqual(calls.at(-1),['logout',{everywhere:true}]);assert.deepEqual(changes,['in','out','out','out']);
  // A server refusal is shown in the panel, in the server's words.
  pane.update({googleClientId:'cid',linked:false,signedIn:false});await settle();answer=()=>{throw Error('Google не подтвердил вход. Попробуй войти ещё раз.');};
  gis.inits[0].callback({credential:'bad'});await settle();assert.match(box.find('save-error').textContent,/Google не подтвердил вход/);

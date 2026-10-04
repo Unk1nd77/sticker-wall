@@ -34,7 +34,7 @@ const give=(db,player,sticker,n=1)=>{const inventory=JSON.parse(row(db,player).i
 // The clock a day (or more) ahead: the worker reads these in local preview.
 const later=(w,days=1)=>{w.env.TIME_SCALE='2';w.env.TIME_ANCHOR=String(Date.now()-days*86400000);};
 
-test('the numbers: a kill pays by the full strength of what was destroyed, at least the minimum, never past the daily cap',()=>{
+test('the numbers: a kill pays by the HP the blow removed, at least the minimum, never past the daily cap',()=>{
  assert.equal(bountyFor(400,0),Math.round(400*BOUNTY_PER_HP));assert.equal(bountyFor(1,0),BOUNTY_MIN);
  assert.ok(bountyFor(400,0)<bountyFor(2000,0)&&bountyFor(2000,0)<bountyFor(10000,0));
  assert.equal(bountyFor(60000,0),BOUNTY_DAILY_CAP);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP-3),3);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP),0);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP+50),0);
@@ -128,7 +128,7 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
  // A hit that leaves HP pays nothing.
  give(w.db,victim,rare.id);assert.equal((await get(w,victim,'api/place',at(9000,9000,rare.id))).kind,'place');
  const chip=await get(w,hunter,'api/place',at(9000,9000));assert.equal(chip.kind,'attack');assert.equal(chip.destroyed,false);assert.ok(!('bounty' in chip));assert.equal(chip.balance,start+pay);
- // Conquering pays too, by the full strength of what fell, not by what was left of it.
+ // Conquering pays too: a full-strength sticker falls, so the blow removed all of its HP.
  give(w.db,hunter,rare.id);assert.equal((await get(w,victim,'api/place',at(13000,13000))).kind,'place');
  const won=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(won.kind,'conquer');assert.equal(won.bounty,pay);assert.equal(won.balance,start+2*pay);
  // One's own sticker: destroyed just the same, nothing earned.
@@ -146,6 +146,54 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
  later(w);const fresh=await duel(9000);assert.equal(fresh.bounty,full);assert.equal(fresh.bountyToday,full);assert.equal(row(w.db,hunter).bounty_earned,full);
  // Each step once per player.
  assert.equal(funnel(w.db).first_bounty,1);assert.equal(row(w.db,hunter).funnel&FUNNEL_STEPS.first_bounty,FUNNEL_STEPS.first_bounty);assert.equal(row(w.db,victim).funnel&FUNNEL_STEPS.first_bounty,0);
+});
+
+test('a worn-down sticker pays for the HP the killing blow removed, not for its full strength',{skip:!sqlite},async()=>{
+ const w=await wall(),mule='remnant-mule',hunter='remnant-hunter',at=(x,y,stickerId)=>({requestId:id(),stickerId,x,y});
+ await get(w,mule,'api/state');const start=(await get(w,hunter,'api/state')).balance;give(w.db,mule,rare.id,3);give(w.db,hunter,rare.id,2);
+ // The mule conquers its own common with a rare: what stands there has a rare's full strength on paper and less in fact.
+ assert.equal((await get(w,mule,'api/place',at(5000,5000,KIT))).kind,'place');
+ const remnant=await get(w,mule,'api/place',at(5000,5000,rare.id));assert.equal(remnant.kind,'conquer');assert.ok(!('bounty' in remnant));
+ assert.deepEqual([remnant.placement.hp,remnant.placement.maxHp],[rare.hp-kitHp,rare.hp]);
+ // Worn down to a single HP (by hand here: the same as hits by anyone would leave it).
+ w.db.prepare('UPDATE placements SET hp=1 WHERE id=?').run(remnant.placement.id);
+ const kill=await get(w,hunter,'api/place',at(5000,5000,KIT));
+ assert.equal(kill.kind,'conquer');assert.equal(kill.damage,1);assert.equal(kill.bounty,bountyFor(1,0));assert.equal(kill.bounty,BOUNTY_MIN);assert.ok(kill.bounty<bountyFor(rare.hp,0));
+ assert.equal(kill.balance,start+BOUNTY_MIN);assert.equal(row(w.db,hunter).bounty_earned,BOUNTY_MIN);
+ // The other way of finishing one: an equal blow, both burn. Paid for the HP that were left.
+ assert.equal((await get(w,mule,'api/place',at(9000,9000,rare.id))).kind,'place');
+ const chip=await get(w,hunter,'api/place',at(9000,9000,KIT));assert.equal(chip.kind,'attack');assert.equal(chip.destroyed,false);
+ w.db.prepare('UPDATE placements SET hp=? WHERE id=?').run(kitHp,chip.targetId);
+ const last=await get(w,hunter,'api/place',at(9000,9000,KIT));assert.equal(last.destroyed,true);assert.equal(last.damage,kitHp);assert.equal(last.bounty,bountyFor(kitHp,0));assert.ok(last.bounty<bountyFor(rare.hp,0));
+ // What a kill pays never exceeds the rate for the HP the attacker's own sticker lost in it (the minimum aside).
+ for(const blow of [kill,last])assert.ok(blow.bounty<=Math.max(BOUNTY_MIN,Math.round(blow.damage*BOUNTY_PER_HP)));
+ // A full-strength rare still pays in full.
+ assert.equal((await get(w,mule,'api/place',at(13000,13000,rare.id))).kind,'place');
+ const full=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(full.destroyed,true);assert.equal(full.bounty,bountyFor(rare.hp,0));
+});
+
+test('a database still waiting for the newest migrations keeps the wall and the state answering',{skip:!sqlite},async()=>{
+ // Migrations 0000-0007 only: the worker was published before the database was migrated.
+ const {DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');
+ for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')&&f<'0008').sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
+ const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){return db.prepare(sql).get(...args)??null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return db.prepare(sql).run(...args);}});
+ const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
+ const w={db,ctx:{waitUntil(){}},env:{LOCAL_PREVIEW:'true',DISABLE_SHIELDS:'true',ASSETS:{fetch:asset},DB}},me='before-migration',log=console.error;
+ db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,700,?,'Старик_2000','2026-01-01')").run(me,JSON.stringify({[KIT]:2}));db.prepare('INSERT INTO world (id,revision) VALUES (1,0)').run();
+ console.error=()=>{};
+ try{
+  const state=await get(w,me,'api/state');assert.equal(state.status,200);assert.equal(state.balance,700);assert.equal(state.inventory[KIT],2);assert.deepEqual(state.collected,{});
+  assert.equal((await get(w,me,'api/wall?x=5000&y=5000')).status,200);
+  // Playing goes on: a sticker is placed and seen on the wall.
+  const put=await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:5000,y:5000});assert.equal(put.status,200);assert.equal(put.kind,'place');
+  assert.equal((await get(w,me,'api/wall?x=5000&y=5000')).placements.length,1);
+  // Once the migrations arrive the account is seeded on its next read, as if nothing had happened.
+  for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')&&f>='0008').sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
+  const after=await get(w,me,'api/state');assert.equal(after.status,200);assert.equal(total(after.collected),1);assert.equal(row(db,me).collection_seeded,1);
+ }finally{console.error=log;}
+ // Publishing is one command that migrates first; the bare deploy is not what the README tells anyone to run.
+ const pkg=JSON.parse(await readFile('package.json','utf8')),readme=await readFile('README.md','utf8');
+ assert.equal(pkg.scripts.deploy,'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy');assert.match(readme,/Публикация: `npm run deploy`/);assert.ok(!/Публикация: `npx wrangler deploy`/.test(readme));
 });
 
 test('eight copies of one killing request pay once',{skip:!sqlite},async()=>{

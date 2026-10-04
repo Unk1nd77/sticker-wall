@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {googleSubject,GOOGLE_CERTS,KEYS_REFRESH_MS} from '../worker/google.js';
-import {RATE_BURST} from '../worker/rate-limit.js';
+import {RATE_BURST,RATE_KEEP_MS,IP_ACTION_LIMITS,rateSweep} from '../worker/rate-limit.js';
 
 // Google is replaced by a key pair made here: its public half is served as the key set at Google's address,
 // its private half signs the tokens. The worker runs its real code and SQL on SQLite with every migration applied.
@@ -102,9 +102,87 @@ test('a guest with progress is asked first, and signing out returns the original
   const out=await ask(w,b.cookie,'api/logout',{});assert.equal(out.status,200);
   const back=await state(w,b);assert.deepEqual([back.owner,back.nick,back.balance,back.inventory,back.mine,back.linked,back.signedIn],[mine.owner,mine.nick,mine.balance,mine.inventory,mine.mine,false,false],what);
  }
- // Signing out where nobody signed in changes nothing, and the linked account stays linked for its own browser.
- assert.equal((await ask(w,first.cookie,'api/logout',{})).status,200);
+ // Signing out where there is nothing saved changes nothing: no new cookie, the same guest, no rows.
+ const plain=await browser(w),links=count(w.db,'session_links'),out=await ask(w,plain.cookie,'api/logout',{everywhere:true});
+ assert.equal(out.status,200);assert.equal(out.headers.get('Set-Cookie'),null);assert.equal((await state(w,plain)).owner,plain.state.owner);assert.equal(count(w.db,'session_links'),links);
+ // None of this touched the saved account or its own browser.
  const own=await state(w,first);assert.equal(own.owner,first.state.owner);assert.equal(own.linked,true);assert.equal(own.signedIn,false);
+});
+
+const cookieOf=r=>r.headers.get('Set-Cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1];
+test('the browser a saved account was made in can sign out: it becomes a new guest and its old cookie opens nothing',{skip:!sqlite},async()=>{
+ const w=await wall(),b=await browser(w);await ask(w,b.cookie,'api/nick',{nick:'Хозяин_1'});await ask(w,b.cookie,'api/place',place());
+ await login(w,b,await idToken('sub-origin'));const saved=await state(w,b);assert.equal(saved.linked,true);assert.equal(saved.signedIn,false);
+ const out=await ask(w,b.cookie,'api/logout',{}),fresh=cookieOf(out);assert.equal(out.status,200);assert.ok(fresh&&fresh!==b.cookie,'a new cookie is issued');
+ // The next person at this computer: a guest with nothing of the saved account.
+ const next=await (await ask(w,fresh,'api/state')).json();
+ assert.notEqual(next.owner,saved.owner);assert.equal(next.linked,false);assert.equal(next.signedIn,false);assert.notEqual(next.nick,'Хозяин_1');assert.equal(next.balance,10000);assert.equal(next.mine||0,0);
+ // The old cookie, kept by someone: every request with it is answered as a new guest with a new cookie, reads and actions alike.
+ const stale=await ask(w,b.cookie,'api/state'),seen=await stale.json();assert.ok(cookieOf(stale)&&cookieOf(stale)!==b.cookie);assert.notEqual(seen.owner,saved.owner);assert.notEqual(seen.nick,'Хозяин_1');
+ assert.equal((await ask(w,b.cookie,'api/nick',{nick:'Чужой_1'})).status,401);assert.equal((await ask(w,b.cookie,'api/place',place())).status,401);assert.equal((await ask(w,b.cookie,'api/logout',{})).status,200);
+ // Nothing was lost or changed, and signing in again from the new guest opens it.
+ const row=w.db.prepare('SELECT nick,balance FROM accounts WHERE id=?').get(saved.owner);assert.deepEqual([row.nick,row.balance],['Хозяин_1',saved.balance]);
+ assert.equal(count(w.db,'placements',`owner='${saved.owner}'`),1);assert.equal(count(w.db,'identities',`account='${saved.owner}'`),1);
+ const again=await login(w,{cookie:fresh},await idToken('sub-origin'));assert.equal(again.status,200);assert.equal(again.owner,saved.owner);assert.equal(again.nick,'Хозяин_1');assert.equal(again.signedIn,true);
+ // From here it signs out like any signed-in browser: back to the guest it was, with the cookie it has.
+ const back=await ask(w,fresh,'api/logout',{});assert.equal(cookieOf(back),undefined);assert.equal((await (await ask(w,fresh,'api/state')).json()).owner,next.owner);
+ // A closed session is an empty pointer, never one to an account.
+ assert.deepEqual(w.db.prepare('SELECT session,account FROM session_links').all().map(r=>({...r})),[{session:saved.owner,account:''}]);
+});
+
+test('signing out everywhere closes every browser of the account, the one it was made in included',{skip:!sqlite},async()=>{
+ const w=await wall(),origin=await browser(w);await login(w,origin,await idToken('sub-all'));
+ const second=await browser(w),third=await browser(w),other=await browser(w),bystander=await browser(w);
+ for(const b of [second,third])assert.equal((await login(w,b,await idToken('sub-all'))).owner,origin.state.owner);
+ await login(w,other,await idToken('sub-else'));assert.equal((await login(w,bystander,await idToken('sub-else'))).owner,other.state.owner);
+ // The owner, on the third device, about a computer they no longer sit at.
+ const out=await ask(w,third.cookie,'api/logout',{everywhere:true});assert.equal(out.status,200);assert.equal(cookieOf(out),undefined);
+ for(const b of [second,third]){const s=await state(w,b);assert.equal(s.owner,b.state.owner);assert.equal(s.linked,false);}
+ const left=await ask(w,origin.cookie,'api/state');assert.ok(cookieOf(left));assert.notEqual((await left.json()).owner,origin.state.owner);
+ // Another saved account and its browsers are not touched.
+ assert.equal((await state(w,bystander)).owner,other.state.owner);assert.equal((await state(w,other)).linked,true);
+ // The account itself is one sign-in away.
+ assert.equal((await login(w,third,await idToken('sub-all'))).owner,origin.state.owner);
+ // The same from the browser the account was made in: it leaves too.
+ const all=await ask(w,other.cookie,'api/logout',{everywhere:true});assert.ok(cookieOf(all));assert.equal((await state(w,bystander)).owner,bystander.state.owner);
+ assert.notEqual((await (await ask(w,cookieOf(all),'api/state')).json()).owner,other.state.owner);
+});
+
+test('sign-in and sign-out leave no rows behind for cookies nobody has seen',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.40',own=()=>count(w.db,'rate_limits',"owner NOT LIKE 'ip-%' AND owner NOT LIKE 'visit:%'");
+ const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ // No cookie at all, and a made-up one each time: only the address is counted.
+ for(let i=0;i<20;i++){assert.equal((await ask(w,null,'api/logout',{},ip)).status,200);assert.equal((await ask(w,random(),'api/logout',{},ip)).status,200);assert.equal((await ask(w,i%2?null:random(),'api/login/google',{credential:'x'},ip)).status,401);}
+ assert.equal(own(),0);assert.equal(count(w.db,'rate_limits'),1);assert.equal(count(w.db,'session_links'),0);assert.equal(count(w.db,'accounts'),0);
+ // The address limit still stops the flood, and a refused request writes nothing but that one counter.
+ let last;for(let i=0;i<=IP_ACTION_LIMITS[0];i++)last=await ask(w,null,'api/logout',{},ip);assert.equal(last.status,429);assert.ok(Number(last.headers.get('Retry-After'))>=1);
+ const known=await browser(w),before=count(w.db,'rate_limits');assert.equal((await ask(w,known.cookie,'api/logout',{},ip)).status,429);assert.equal(count(w.db,'rate_limits'),before);
+ // A browser with an account keeps its own counter as before (another address, under its limit).
+ assert.equal((await ask(w,known.cookie,'api/logout',{},'198.51.100.41')).status,200);assert.equal(own(),1);
+});
+
+test('a token replayed from new cookies cannot pile up signed-in sessions',{skip:!sqlite},async()=>{
+ const w=await wall(),first=await browser(w),token=await idToken('sub-replay');await login(w,first,token);
+ const src=await readFile('worker/index.js','utf8'),cap=Number(src.match(/const SESSIONS_PER_ACCOUNT=(\d+);/)[1]);assert.ok(cap>=2);
+ let cookie;for(let i=0;i<cap+15;i++){const r=await ask(w,null,'api/login/google',{credential:token},'198.51.100.'+(50+i%100));assert.equal(r.status,200);cookie=cookieOf(r);}
+ assert.equal(count(w.db,'session_links'),cap);
+ // The only browser with a counter of its own is the one that has an account.
+ assert.deepEqual(w.db.prepare("SELECT owner FROM rate_limits WHERE owner NOT LIKE 'ip-%' AND owner NOT LIKE 'visit:%'").all().map(r=>r.owner),[first.state.owner]);
+ // The newest stay signed in, the browser the account was made in is not affected, and the same browser signing in again adds nothing.
+ assert.equal((await (await ask(w,cookie,'api/state')).json()).owner,first.state.owner);assert.equal((await state(w,first)).owner,first.state.owner);
+ await ask(w,cookie,'api/login/google',{credential:token});assert.equal(count(w.db,'session_links'),cap);
+});
+
+test('limiter rows nobody has touched for days are swept, live ones stay',{skip:!sqlite},async()=>{
+ const w=await wall(),now=Date.now(),put=(owner,start)=>w.db.prepare('INSERT INTO rate_limits (owner,burst_start,burst_count,minute_start,minute_count) VALUES (?,?,1,?,1)').run(owner,start,start);
+ put('old-account',now-RATE_KEEP_MS-1000);put('ip-act:old',now-10*86400000);put('visit:old',now-RATE_KEEP_MS-1);put('fresh-account',now-60000);put('ip-new:today',now-86400000+1000);put('ip-daily:today',Date.parse(new Date(now).toISOString().slice(0,10)));
+ await rateSweep(w.env.DB,now);
+ assert.deepEqual(w.db.prepare('SELECT owner FROM rate_limits ORDER BY owner').all().map(r=>r.owner),['fresh-account','ip-daily:today','ip-new:today']);
+ // A faster local clock stretches the windows, and what is kept with them.
+ put('scaled',now-RATE_KEEP_MS*3);await rateSweep(w.env.DB,now,10);assert.equal(count(w.db,'rate_limits',"owner='scaled'"),1);await rateSweep(w.env.DB,now,1);assert.equal(count(w.db,'rate_limits',"owner='scaled'"),0);
+ // The worker runs it on the same occasional pass that trims the action log, with its own clock.
+ const src=await readFile('worker/index.js','utf8');assert.match(src,/DELETE FROM actions[^\n]*await rateSweep\(db,clock\(\),clockScale\)/);
+ assert.match(await readFile('drizzle/0010_cleanup_indexes.sql','utf8'),/CREATE INDEX rate_limits_minute_start ON rate_limits \(minute_start\)/);
 });
 
 test('every token Google did not issue for this site is refused',{skip:!sqlite},async()=>{
@@ -146,7 +224,12 @@ test('a session cannot be aimed at an account, and the wall tells nothing that w
  // Naming the account in the request does nothing: only a token for its identity opens it.
  for(const extra of [{account:victim.state.owner},{owner:victim.state.owner},{session:victim.state.owner,confirm:true}]){
   const d=await login(w,thief,await idToken('sub-thief'),extra);assert.equal(d.owner,thief.state.owner);
-  assert.equal((await ask(w,thief.cookie,'api/logout',extra)).status,200);assert.equal((await state(w,thief)).owner,thief.state.owner);
+ }
+ // Nor in a sign-out: the thief leaves its own saved account and is a new guest, the victim's account is as it was.
+ for(const extra of [{account:victim.state.owner},{owner:victim.state.owner,everywhere:true},{session:victim.state.owner}]){
+  const out=await ask(w,thief.cookie,'api/logout',extra);assert.equal(out.status,200);
+  const now=await (await ask(w,out.headers.get('Set-Cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1]||thief.cookie,'api/state')).json();assert.notEqual(now.owner,victim.state.owner);
+  const kept=await state(w,victim);assert.equal(kept.owner,victim.state.owner);assert.equal(kept.linked,true);assert.equal(kept.mine,1);
  }
  // A signed-in browser that presents a Google account nobody linked is told to sign out first: it is not attached to the account it is visiting.
  const guest=await browser(w);await login(w,guest,await idToken('sub-5'));
@@ -202,6 +285,9 @@ test('the migration has its schema mirror and the worker uses real time for the 
  assert.match(src,/googleSubject\(body\?\.credential,google,\{now:Date\.now\(\)/);
  assert.match(src,/env\.LOCAL_PREVIEW==='true'&&env\.GOOGLE_CERTS_URL\|\|GOOGLE_CERTS/);
  // Every write of a session pointer follows the token check, and its target is the identity's own account.
- assert.equal(src.match(/INSERT INTO session_links/g).length,1);assert.ok(src.indexOf('INSERT INTO session_links')>src.indexOf('await googleSubject('));
+ // The only other write is a closed session: its account is the empty string in the SQL itself, so it cannot name anyone.
+ assert.equal(src.match(/INSERT INTO session_links/g).length,2);assert.ok(src.indexOf('INSERT INTO session_links')>src.indexOf('await googleSubject('));
+ assert.equal(src.match(/INSERT INTO session_links \(session,account,since\) VALUES \(\?,'',\?\) ON CONFLICT\(session\) DO UPDATE SET account='',/g).length,1);
+ assert.equal(src.match(/UPDATE session_links/g),null);
  assert.match(src,/INSERT INTO session_links[^;]*\.bind\(self,found\.account,clock\(\)\)/);
 });

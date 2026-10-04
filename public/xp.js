@@ -156,7 +156,7 @@ const saveChanged=async(d,how)=>{
  if(d)acceptAccount(d);
  await api('state').then(acceptAccount).catch(()=>{});
  $('#loginAvatar').src=$('#startAvatar').src=avatar();$('#loginInfo').textContent=loginInfo();loadWall();
- balloon(how==='out'?'Выход выполнен':'Прогресс сохранён',how==='out'?'В этом браузере снова его гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Войди через Google на другом устройстве, чтобы продолжить там.');
+ balloon(how==='out'?'Выход выполнен':'Прогресс сохранён',how==='out'?'В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Войди через Google на другом устройстве, чтобы продолжить там.');
 };
 const saveState=s=>{save=s;$('#saveItem').hidden=$('#loginSave').hidden=!s.clientId;$('#saveItemText').textContent=s.linked?'Прогресс сохранён':'Сохранить прогресс';};
 const savePanes=[savePanel($('#savePanel'),{api,changed:saveChanged,state:saveState}),savePanel($('#loginSavePanel'),{api,changed:saveChanged})];

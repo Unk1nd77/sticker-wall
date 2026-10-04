@@ -1,4 +1,4 @@
-import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
@@ -12,7 +12,10 @@ const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catc
 async function catalog(env,request){
  if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
   // Older catalog snapshots stored a separate damage value. Combat now trades HP.
-  for(const s of stickers)s.damage=s.hp;
+  // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case; the numbers
+  // stored in the catalog files are older and are overwritten here, for retired stickers too.
+  const cheapest=Math.min(...collections.map(c=>c.cost)),costOf=new Map(collections.map(c=>[c.id,c.cost]));
+  for(const s of [...stickers,...retired]){s.hp=s.value=s.damage=RARITIES[s.rarity].hp;s.shieldHours=shieldHoursFor(s.rarity,costOf.get(s.collectionId)||cheapest,cheapest);}
   // Names do not establish image identity or collection relevance. Only recorded
   // visual decisions and confirmed aliases affect case eligibility.
   const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
@@ -53,8 +56,8 @@ async function clientKey(request){
 }
 // Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
 const visitors=new Set();
-const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
-const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=10000;
+const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,rarity:cat.wallById.get(p.sticker_id)?.rarity||'common',owner:p.owner,ownerNick:p.owner_nick||'',x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
+const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=500;
 // Placeholder to tune: the most browsers kept signed in to one saved account; one more signs the oldest out.
 const SESSIONS_PER_ACCOUNT=20;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
@@ -306,11 +309,17 @@ async function handle(request,env,session,ctx){
    const c=cat.collections.find(c=>c.id===body.collectionId);if(!c)fail('Коллекция не найдена');
    return json(await mutate(db,owner,body,cat,async a=>{
     if(a.balance<c.cost)fail('Недостаточно монет для этого кейса');
-    const pool=cat.byCollection.get(c.id);const s=weightedPick(pool,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
+    // The guarantee: counts of paid cases of this price opened in a row without a legendary and without a mythic.
+    // On the last one of the run the rarity drops for certain (the rarer first, if both are due).
+    const pool=cat.byCollection.get(c.id),roll=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
+    let runs={};try{runs=JSON.parse(a.pity||'{}');}catch{}
+    const [dry,drier]=runs[c.cost]||[0,0],due=['mythic','legendary'].find(r=>(r==='mythic'?drier:dry)+1>=GUARANTEE[r]&&pool.some(s=>s.rarity===r));
+    const s=weightedPick(due?pool.filter(s=>s.rarity===due):pool,roll);
+    runs[c.cost]=[s.rarity==='legendary'?0:dry+1,s.rarity==='mythic'?0:drier+1];
     a.balance-=c.cost;const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     // fresh: the first copy this account has ever had, so the collection count goes up by one.
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
-    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k])]};
+    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{legendary:GUARANTEE.legendary-runs[c.cost][0],mythic:GUARANTEE.mythic-runs[c.cost][1]}},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify(runs),owner,k)]};
    }));
   }
   if(u.pathname==='/api/daily'){
@@ -325,12 +334,19 @@ async function handle(request,env,session,ctx){
     const now=clock(),day=funnelDay(now);
     if(a.daily_day===day)fail('Бесплатный кейс на сегодня уже открыт. Следующий — завтра.',409);
     if(capped&&await dailyTaken(db,capped,day)>=DAILY_PER_ADDRESS)fail('С этого адреса сегодня уже открыли все бесплатные кейсы. Приходи завтра.',429);
-    const s=weightedPick(cat.byCollection.get(c.id),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
+    const s=weightedPick(cat.byCollection.get(c.id),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,DAILY_WEIGHTS);
     const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
     return {funnel:'daily_claimed',require:capped?dailyRoom(capped,day):null,result:{kind:'drop',sticker:s,collectionId:c.id,fresh,free:true,daily:{collectionId:c.id,available:false,needsSignIn:false,nextAt:nextDayAt(now)}},statements:(g,k)=>[
      db.prepare(`UPDATE accounts SET daily_day=? WHERE id=? AND ${g}`).bind(day,owner,k),collect(db,owner,[kept],now,g,[k]),...(capped?[dailyCount(db,capped,day,g,[k])]:[])]};
    }));
+  }
+  // Local simulations only (scripts/night-sim.mjs): coins a paying bot "buys". Never reachable in production:
+  // it needs the local preview session and its own switch.
+  if(u.pathname==='/api/sim-grant'&&session.preview&&env.LOCAL_PREVIEW==='true'&&env.SIM_GRANT==='true'){
+   const coins=Math.max(0,Math.min(1e6,Math.floor(Number(body?.coins)||0)));
+   const row=await db.prepare('UPDATE accounts SET balance=balance+? WHERE id=? RETURNING balance').bind(coins,owner).first();
+   return json({balance:row?.balance??0});
   }
   if(u.pathname==='/api/place'){
    const sticker=cat.byId.get(body.stickerId);if(!sticker)fail('Стикер не найден');
@@ -358,7 +374,9 @@ async function handle(request,env,session,ctx){
     a.balance+=bounty;
     const paid=(g,k)=>bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
     if(outcome.kind==='attack')return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,...reward,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[...paid(g,k),db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
-    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
+    // Past the limit of shielded stickers the new one goes up without a shield.
+    const shielded=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=? AND shield_until>? AND hp>0').bind(owner,now).first()).n,bare=shieldsOff||shielded>=SHIELDED_LIMIT;
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,rarity:sticker.rarity,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(bare?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
     // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
     // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
     // order is the commit order: placements in different regions can never need a tie-break, and a sticker is

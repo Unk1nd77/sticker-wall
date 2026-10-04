@@ -44,7 +44,7 @@ test('a request that brings no cookie cannot act and leaves no account behind',{
 
 test('the ordinary way still works: the state read gives the cookie and the account, then actions pass',{skip:!sqlite},async()=>{
  const w=await wall(),first=await ask(w,'198.51.100.2','api/state'),cookie=issued(first),state=await first.json();
- assert.ok(cookie);assert.equal(state.balance,10000);assert.ok(state.nick);
+ assert.ok(cookie);assert.equal(state.balance,500);assert.ok(state.nick);
  const placed=await ask(w,'198.51.100.2','api/place',place(),cookie);assert.equal(placed.status,200);assert.equal((await placed.json()).kind,'place');
  assert.equal((await ask(w,'198.51.100.2','api/nick',{nick:'Сосед'},cookie)).status,200);
  // Join without the gate creates the account too, as before.

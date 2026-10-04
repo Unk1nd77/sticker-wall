@@ -12,13 +12,23 @@ export function regionsAround(x,y,reach=NEIGHBOUR_REACH){
  for(let ry=regionIndex(y-reach);ry<=regionIndex(y+reach);ry++)for(let rx=regionIndex(x-reach);rx<=regionIndex(x+reach);rx++)ids.push(ry*REGION_SPAN+rx);
  return ids;
 }
+// Strength comes from rarity alone: hp is what a sticker has, takes and deals. shieldHours is the shield of a sticker
+// from the cheapest case; a dearer case stretches it in proportion to its price (see shieldHoursFor).
 export const RARITIES = {
- common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,value:10,damage:10,size:92},
- rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,value:200,damage:200,size:124},
- epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,value:1000,damage:1000,size:172},
- legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,value:5000,damage:5000,size:220},
- mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,value:15000,damage:15000,size:264}
+ common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,value:30,damage:30,size:92},
+ rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,value:600,damage:600,size:124},
+ epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,value:3000,damage:3000,size:172},
+ legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,value:15000,damage:15000,size:220},
+ mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,value:45000,damage:45000,size:264}
 };
+export const shieldHoursFor=(rarity,caseCost,cheapestCost)=>RARITIES[rarity].shieldHours*Math.max(1,caseCost/cheapestCost||1);
+// How much of its HP a sticker turns into damage. Equal, weaker and the next rarity up take it in full; every
+// further step up takes four times less, so a crowd of cheap stickers does not bring down a rare one.
+const RANK=Object.keys(RARITIES);
+export const STEP_WEAKER=4;
+export const strikeShare=(attacker,target)=>STEP_WEAKER**-Math.max(0,RANK.indexOf(target||'common')-RANK.indexOf(attacker||'common')-1);
+// Shielded stickers one account may have on the wall at once; one placed beyond that gets no shield.
+export const SHIELDED_LIMIT=30;
 // Preserve every owned copy while collapsing confirmed image aliases to one ID.
 export function canonicalInventory(inventory,byId){
  const result={};
@@ -70,14 +80,19 @@ export function placementOutcome(proposal,placed,sticker,now){
  if(shielded)return {kind:'shield',target:shielded,remaining:shielded.shieldUntil-now};
  const target=hits.filter(p=>p.hp>0).sort((a,b)=>b.layer-a.layer)[0];
  if(target){
-  const damage=Math.min(target.hp,sticker.hp);
-  const hp=target.hp-damage,attackerHp=sticker.hp-damage;
+  // The whole sticker is worth sticker.hp*share of damage, at least 1. What is left of it after a win is in its own HP.
+  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(sticker.hp*share));
+  const damage=Math.min(target.hp,reach),hp=target.hp-damage,attackerHp=reach>target.hp?Math.max(1,Math.floor(sticker.hp-target.hp/share)):0;
   return {kind:attackerHp>0?'conquer':'attack',target,damage,hp,attackerHp};
  }
  return {kind:'place'};
 }
-export function weightedPick(pool,random=Math.random){
- const groups=Object.entries(RARITIES).map(([r,m])=>({items:pool.filter(s=>s.rarity===r),weight:m.weight})).filter(g=>g.items.length);
+// The free daily case: the two top rarities drop eight times more rarely than from a paid one.
+export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};
+// A rarity that has not dropped in this many paid cases of one price in a row drops in the next for certain.
+export const GUARANTEE={legendary:150,mythic:1000};
+export function weightedPick(pool,random=Math.random,weights){
+ const groups=Object.entries(RARITIES).map(([r,m])=>({items:pool.filter(s=>s.rarity===r),weight:weights?.[r]??m.weight})).filter(g=>g.items.length);
  let roll=random()*groups.reduce((sum,g)=>sum+g.weight,0);
  for(const g of groups){roll-=g.weight;if(roll<0)return g.items[Math.min(g.items.length-1,Math.floor(random()*g.items.length))];}
  return groups.at(-1).items.at(-1);

@@ -79,7 +79,7 @@ test('the same subject from a second browser reaches the first account and its i
  const put=await (await ask(w,second.cookie,'api/place',place(drop.sticker.id))).json();assert.equal(put.placement.owner,first.state.owner);
  assert.equal((await state(w,first)).mine,1);assert.equal((await state(w,first)).inventory[drop.sticker.id]||0,(drop.inventory[drop.sticker.id]||0)-1);
  // The guest account the second browser had is left exactly as it was, not merged.
- const guest=w.db.prepare('SELECT * FROM accounts WHERE id=?').get(second.state.owner);assert.equal(guest.balance,10000);assert.deepEqual(JSON.parse(guest.inventory),second.state.inventory);
+ const guest=w.db.prepare('SELECT * FROM accounts WHERE id=?').get(second.state.owner);assert.equal(guest.balance,500);assert.deepEqual(JSON.parse(guest.inventory),second.state.inventory);
  assert.equal(count(w.db,'accounts'),2);
  // One limit for the account, whichever device acts: both browsers draw from the same counter.
  for(let i=0;i<RATE_BURST;i++)await ask(w,i%2?first.cookie:second.cookie,'api/report',{stickerId:'legacy-peepo-sad',reason:'duplicate'});
@@ -92,7 +92,7 @@ test('a guest with progress is asked first, and signing out returns the original
  for(const [what,act] of [['a sticker on the wall',b=>ask(w,b.cookie,'api/place',place())],['a changed nickname',b=>ask(w,b.cookie,'api/nick',{nick:'Гость_свой'})],['coins spent',async b=>ask(w,b.cookie,'api/open',{requestId:crypto.randomUUID(),collectionId:(await (await ask(w,null,'api/catalog')).json()).collections[0].id})]]){
   const b=await browser(w);assert.equal((await act(b)).status,200,what);
   const mine=await state(w,b),token=await idToken('sub-3'),asked=await login(w,b,token);
-  assert.equal(asked.status,200,what);assert.equal(asked.confirm,true,what);assert.equal(asked.guest.nick,mine.nick);assert.equal(asked.guest.placed,mine.mine||0);assert.equal(asked.guest.spent,10000-mine.balance);
+  assert.equal(asked.status,200,what);assert.equal(asked.confirm,true,what);assert.equal(asked.guest.nick,mine.nick);assert.equal(asked.guest.placed,mine.mine||0);assert.equal(asked.guest.spent,500-mine.balance);
   assert.ok(!('inventory' in asked)&&!('owner' in asked));
   // Nothing happened yet: still the guest.
   assert.equal(count(w.db,'session_links','session=?'.replace('?',`'${b.state.owner}'`)),0);assert.equal((await state(w,b)).owner,b.state.owner);
@@ -116,7 +116,7 @@ test('the browser a saved account was made in can sign out: it becomes a new gue
  const out=await ask(w,b.cookie,'api/logout',{}),fresh=cookieOf(out);assert.equal(out.status,200);assert.ok(fresh&&fresh!==b.cookie,'a new cookie is issued');
  // The next person at this computer: a guest with nothing of the saved account.
  const next=await (await ask(w,fresh,'api/state')).json();
- assert.notEqual(next.owner,saved.owner);assert.equal(next.linked,false);assert.equal(next.signedIn,false);assert.notEqual(next.nick,'Хозяин_1');assert.equal(next.balance,10000);assert.equal(next.mine||0,0);
+ assert.notEqual(next.owner,saved.owner);assert.equal(next.linked,false);assert.equal(next.signedIn,false);assert.notEqual(next.nick,'Хозяин_1');assert.equal(next.balance,500);assert.equal(next.mine||0,0);
  // The old cookie, kept by someone: every request with it is answered as a new guest with a new cookie, reads and actions alike.
  const stale=await ask(w,b.cookie,'api/state'),seen=await stale.json();assert.ok(cookieOf(stale)&&cookieOf(stale)!==b.cookie);assert.notEqual(seen.owner,saved.owner);assert.notEqual(seen.nick,'Хозяин_1');
  assert.equal((await ask(w,b.cookie,'api/nick',{nick:'Чужой_1'})).status,401);assert.equal((await ask(w,b.cookie,'api/place',place())).status,401);assert.equal((await ask(w,b.cookie,'api/logout',{})).status,200);

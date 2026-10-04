@@ -70,3 +70,17 @@ test('a destroyed sticker is hidden only when nothing of it can be seen',async()
  // A clearly larger one hides it alone; a rotated one of the same size leaves corners out.
  assert.equal(hiddenUnder(big,[{...big,size:260}]),true);assert.equal(hiddenUnder(big,[{...big,size:200,rotation:45},{...big,rotation:45}]),false);
 });
+test('strength comes from rarity; a sticker two or more steps below hits four times weaker per step',async()=>{
+ const {strikeShare,shieldHoursFor}=await import('../public/rules.js');
+ assert.equal(strikeShare('common','common'),1);assert.equal(strikeShare('common','rare'),1);assert.equal(strikeShare('mythic','common'),1);
+ assert.equal(strikeShare('common','epic'),1/4);assert.equal(strikeShare('epic','mythic'),1/4);assert.equal(strikeShare('rare','mythic'),1/16);assert.equal(strikeShare('common','mythic'),1/64);
+ const on=(rarity,hp=RARITIES[rarity].hp)=>[{id:'t',x:500,y:500,size:100,rotation:0,hp,maxHp:RARITIES[rarity].hp,shieldUntil:0,layer:1,rarity}];
+ const hit=(a,t,hp)=>placementOutcome({x:500,y:500,size:100,rotation:0},on(t,hp),{rarity:a,hp:RARITIES[a].hp},10);
+ // Three legendaries bring a mythic down; an epic takes a sixtieth, a common next to nothing but never zero.
+ assert.equal(hit('legendary','mythic').damage,15000);assert.equal(hit('epic','mythic').damage,750);assert.equal(hit('common','mythic').damage,1);
+ // A win leaves the winner what it did not spend: a rare over an epic's last 100 HP pays 400 of its own.
+ const win=hit('rare','epic',100);assert.equal(win.kind,'conquer');assert.equal(win.attackerHp,600-100);
+ const far=hit('rare','legendary',10);assert.equal(far.kind,'conquer');assert.equal(far.attackerHp,600-40);
+ // The shield follows the price of the case, the strength does not.
+ assert.equal(shieldHoursFor('mythic',149,149),168);assert.equal(shieldHoursFor('mythic',298,149),336);assert.equal(shieldHoursFor('common',100,149),.25);
+});

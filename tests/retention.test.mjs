@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
+import {RARITIES} from '../public/rules.js';
 import {funnelDay,FUNNEL_STEPS} from '../worker/funnel.js';
 import {BOUNTY_PER_HP,BOUNTY_MIN,BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,bountyFor,bountyToday,nextDayAt} from '../worker/retention.js';
 
@@ -28,8 +29,9 @@ const funnel=db=>Object.fromEntries(db.prepare('SELECT step,sum(count) AS n FROM
 const copies=inventory=>Object.values(inventory).reduce((sum,n)=>sum+n,0),total=counts=>Object.values(counts).reduce((sum,n)=>sum+n,0);
 const row=(db,player)=>db.prepare('SELECT * FROM accounts WHERE id=?').get(player);
 const catalog=JSON.parse(await readFile('public/catalog.json','utf8')),cases=JSON.parse(await readFile('public/collections.json','utf8'));
-const cheapest=[...cases].sort((a,b)=>a.cost-b.cost)[0],KIT='legacy-peepo-sad',kitHp=catalog.find(s=>s.id===KIT).hp;
-const rare=catalog.find(s=>s.rarity==='rare'&&!s.caseExcluded&&!s.visualIdentity);
+const cheapest=[...cases].sort((a,b)=>a.cost-b.cost)[0],KIT='legacy-peepo-sad',kitHp=RARITIES.common.hp;
+// Strength is set by rarity, whatever the catalog file stores.
+const rare={...catalog.find(s=>s.rarity==='rare'&&!s.caseExcluded&&!s.visualIdentity),hp:RARITIES.rare.hp};
 const give=(db,player,sticker,n=1)=>{const inventory=JSON.parse(row(db,player).inventory);inventory[sticker]=(inventory[sticker]||0)+n;db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
 // The clock a day (or more) ahead: the worker reads these in local preview.
 const later=(w,days=1)=>{w.env.TIME_SCALE='2';w.env.TIME_ANCHOR=String(Date.now()-days*86400000);};
@@ -254,4 +256,23 @@ test('an account older than the collection record gets its starting count the fi
  const late='old-actor';w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,5000,?,'Старик_1001','2026-01-01')").run(late,JSON.stringify({[a.id]:1}));
  const drop=await get(w,late,'api/open',{requestId:id(),collectionId:cheapest.id});assert.equal(drop.status,200);
  assert.equal((await get(w,late,'api/state')).collected[cheapest.id],drop.fresh?2:1);assert.equal(row(w.db,late).collection_seeded,1);
+});
+
+test('the guarantee: the 150th case without a legendary gives one, the 1000th without a mythic gives one; counted per price',{skip:!sqlite},async()=>{
+ const {GUARANTEE,DAILY_WEIGHTS,weightedPick}=await import('../public/rules.js');
+ const w=await wall(),me='guarantee-one',dearer=cases.find(c=>c.cost>cheapest.cost);await get(w,me,'api/state');
+ const set=runs=>w.db.prepare('UPDATE accounts SET balance=100000,pity=? WHERE id=?').run(JSON.stringify(runs),me);
+ const open=c=>get(w,me,'api/open',{requestId:id(),collectionId:c.id});
+ // One short of both: the rarer one comes first, and only its own count starts again.
+ set({[cheapest.cost]:[GUARANTEE.legendary-1,GUARANTEE.mythic-1]});
+ const first=await open(cheapest);assert.equal(first.sticker.rarity,'mythic');assert.equal(first.guaranteed,true);
+ assert.deepEqual(JSON.parse(row(w.db,me).pity)[cheapest.cost],[GUARANTEE.legendary,0]);
+ const second=await open(cheapest);assert.equal(second.sticker.rarity,'legendary');assert.equal(second.guarantee.legendary,GUARANTEE.legendary);
+ // Another price has its own count; the free daily case moves none.
+ const other=await open(dearer);assert.equal(other.guaranteed,false);assert.equal(JSON.parse(row(w.db,me).pity)[dearer.cost].length,2);
+ const before=row(w.db,me).pity;assert.equal((await get(w,me,'api/daily',{requestId:id()})).status,200);assert.equal(row(w.db,me).pity,before);
+ // The daily case draws the two top rarities eight times more rarely.
+ assert.equal(DAILY_WEIGHTS.legendary*8,1.8);assert.equal(DAILY_WEIGHTS.mythic*8,.2);assert.equal(Object.values(DAILY_WEIGHTS).reduce((a,b)=>a+b),100);
+ const pool=['common','rare','epic','legendary','mythic'].map(rarity=>({rarity}));
+ assert.equal(weightedPick(pool,()=>.9985).rarity,'mythic');assert.equal(weightedPick(pool,()=>.9985,DAILY_WEIGHTS).rarity,'legendary');
 });

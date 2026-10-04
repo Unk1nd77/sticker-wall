@@ -2,7 +2,7 @@ import { sqliteTable, text, integer, real, index, uniqueIndex, primaryKey } from
 export const accounts = sqliteTable('accounts', {
  id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default(''), funnel: integer('funnel').notNull().default(0), createdDay: text('created_day').notNull().default(''),
  // Retention: the UTC day of the last free daily case; coins earned for kills on bountyDay; whether `collected` holds this account's stickers yet.
- dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0)
+ dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0), pity: text('pity').notNull().default('{}')
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});

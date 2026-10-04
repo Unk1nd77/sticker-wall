@@ -45,7 +45,7 @@ test('one player end to end: nickname, case, sticker, and the funnel counts each
  assert.equal(db.prepare('SELECT revision FROM accounts WHERE id=?').get(me).revision,before+1);
  await ask(env,me,'api/nick',{nick:'Стенолаз_8'});assert.equal(funnel(db).nick_changed,1);
  const cases=(await (await ask(env,me,'api/catalog')).json()).collections.sort((a,b)=>a.cost-b.cost);
- const drop=await (await ask(env,me,'api/open',{requestId:id(),collectionId:cases[0].id})).json();assert.equal(drop.kind,'drop');assert.equal(drop.balance,10000-cases[0].cost);
+ const drop=await (await ask(env,me,'api/open',{requestId:id(),collectionId:cases[0].id})).json();assert.equal(drop.kind,'drop');assert.equal(drop.balance,500-cases[0].cost);
  assert.equal(funnel(db).first_sticker,undefined);
  // The same placement sent eight times at once is applied once, answers the same, and counts once.
  const requestId=id(),twins=await Promise.all(Array.from({length:8},()=>ask(env,me,'api/place',{requestId,stickerId:'legacy-peepo-sad',x:9000,y:9000}).then(r=>r.json())));

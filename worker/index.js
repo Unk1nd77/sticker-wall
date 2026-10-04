@@ -1,6 +1,7 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, placementOutcome, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateMessage} from './rate-limit.js';
+import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey} from './funnel.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
@@ -30,7 +31,7 @@ function setClock(env){
  clock=fast?()=>Math.round(anchor+(Date.now()-anchor)*scale):()=>Date.now();clockScale=fast?scale:1;
 }
 async function userSession(request,env){
- if(env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname))return {id:request.headers.get('x-preview-user')||'preview-player'};
+ if(env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname))return {id:request.headers.get('x-preview-user')||'preview-player',preview:true};
  const cookie=request.headers.get('Cookie')||'',match=cookie.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/);
  const token=match?.[1]||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
@@ -57,11 +58,14 @@ async function verifyHuman(env,token,request){
  const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:form}).then(r=>r.json()).catch(()=>({}));
  if(!check.success)fail('Проверка не пройдена. Обнови страницу и попробуй ещё раз.',403);
 }
-async function account(db,id,cat){
+// seen: local preview has no cookies, so there a session counts as visited together with its account.
+async function account(db,id,cat,seen){
  let a=await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first());
  // A small taste, commons only: enough to try the wall, not enough to skip the cases.
  if(!a){const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
-  await db.batch([db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick) VALUES (?,?,?,0,0,?)').bind(id,10000,JSON.stringify(kit),freshNick()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')]);
+  const day=funnelDay(clock());
+  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day) VALUES (?,?,?,0,0,?,?)').bind(id,10000,JSON.stringify(kit),freshNick(),day),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
+   [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
  }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
 }
@@ -89,6 +93,8 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
   if(plan.noCommit){const twin=await stored();return twin?JSON.parse(twin.result):plan.result;}
   const result={...plan.result,balance:a.balance,inventory:visibleInventory(a.inventory,cat)};
   const guard='EXISTS (SELECT 1 FROM actions WHERE id=? AND applied=0)';
+  // Counters ride in the action's own batch, under the same guard, so a retried request counts nothing twice.
+  const day=funnelDay(clock()),counters=funnelDue(a,day,plan.funnel,'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day,guard,[key]));
   // The stored answer gets its layer in the same statement that decides the commit, so a replay returns the real one.
   const answer=plan.layerPath?`json_set(?,'${plan.layerPath}',${NEXT_LAYER})`:'?';
   const batch=[db.prepare(`INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,${answer},?,0 WHERE (SELECT revision FROM accounts WHERE id=?)=?${guarded.length?` AND (SELECT coalesce(sum(revision),0) FROM regions WHERE id IN (${marks}))=?`:''}`).bind(key,owner,JSON.stringify(result),clock(),owner,a.revision,...(guarded.length?[...guarded,seen]:[])),
@@ -96,9 +102,8 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
    ...plan.statements(guard,key),
    ...(plan.touched||[]).map(id=>db.prepare(`INSERT INTO regions (id,revision) SELECT ?,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(id,key)),
    // world.revision is no longer a lock, only a counter of wall changes: it numbers the layers.
-   ...(guarded.length?[db.prepare(`INSERT INTO world (id,revision) SELECT 1,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(key)]:[]),
-   db.prepare('UPDATE actions SET applied=1 WHERE id=? AND applied=0').bind(key)];
-  await db.batch(batch);
+   ...(guarded.length?[db.prepare(`INSERT INTO world (id,revision) SELECT 1,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(key)]:[])];
+  await counted(db,batch,counters,[db.prepare('UPDATE actions SET applied=1 WHERE id=? AND applied=0').bind(key)]);
   const committed=await stored();
   if(committed){
    // The action log only exists to make a retried request safe; a day is far more than a retry needs.
@@ -108,7 +113,7 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
  }
  fail(guarded.length?'Стена только что изменилась. Попробуй ещё раз.':'Не удалось подтвердить действие. Повтори попытку.',409);
 }
-async function handle(request,env,session){
+async function handle(request,env,session,ctx){
  const u=new URL(request.url);
  if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
  try{
@@ -123,7 +128,10 @@ async function handle(request,env,session){
   const owner=session.id,db=env.DB;
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
   const gated=!!env.TURNSTILE_SECRET;
-  const a=gated?await findAccount(db,owner,cat):await account(db,owner,cat);
+  // A session that arrived without a cookie is a new visitor. Counted on the page's first state read (other calls of the
+  // same page load may race it without a cookie too), off the request path; a failure is dropped.
+  if(session.cookie&&u.pathname==='/api/state'){const visit=funnelBump(db,funnelDay(clock()),'visited').run().catch(()=>{});ctx?.waitUntil(visit);}
+  const a=gated?await findAccount(db,owner,cat):await account(db,owner,cat,session.preview);
   if(u.pathname==='/api/state'&&request.method==='GET'){
    const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
    if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people});
@@ -142,22 +150,26 @@ async function handle(request,env,session){
   const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
   if(u.pathname==='/api/join'){
    if(!a)await verifyHuman(env,body.token,request);
-   return json({...accountView(await account(db,owner,cat),cat),owner,serverNow:clock()});
+   return json({...accountView(await account(db,owner,cat,session.preview),cat),owner,serverNow:clock()});
   }
   if(!a)fail('Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
   const wait=await rateLimit(db,owner,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
+   // The account version moves like on any other account write: a placement of this player decided meanwhile is
+   // decided again and its stored answer carries the new nickname.
    const nick=cleanNick(body?.nick);if(!nick)fail(NICK_RULE);
-   await db.prepare('UPDATE accounts SET nick=? WHERE id=?').bind(nick,owner).run();
+   const day=funnelDay(clock());
+   await counted(db,[db.prepare('UPDATE accounts SET nick=?,revision=revision+1 WHERE id=?').bind(nick,owner)],funnelDue(a,day,nick!==a.nick&&'nick_changed','returned_next_day').flatMap(s=>funnelMark(db,owner,s,day)));
    return json({nick});
   }
   if(u.pathname==='/api/report'){
    if(!cat.byId.has(body.stickerId))fail('Стикер не найден');
    if(!['wrong_collection','not_meme','duplicate','blank_image'].includes(body.reason))fail('Выбери причину жалобы');
    const id=owner+':'+body.stickerId;
-   await db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at').bind(id,body.stickerId,owner,body.reason,clock()).run();
+   const day=funnelDay(clock());
+   await counted(db,[db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at').bind(id,body.stickerId,owner,body.reason,clock())],funnelDue(a,day,'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day)));
    return json({ok:true});
   }
   if(u.pathname==='/api/open'){
@@ -186,13 +198,13 @@ async function handle(request,env,session){
     const outcome=placementOutcome(proposal,nearby.results.map(r=>mapPlacement(r,cat)),sticker,now);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
-    if(outcome.kind==='attack')return {result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
+    if(outcome.kind==='attack')return {funnel:'first_sticker',result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[outcome.hp===0?db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k):db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
     const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(shieldsOff?0:sticker.shieldHours*3600000),placedAt:now,layer:0};
     // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
     // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
     // order is the commit order: placements in different regions can never need a tie-break, and a sticker is
     // always above everything it was decided against, because anything newer nearby would have failed its guard.
-    return {result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},layerPath:'$.placement.layer',touched:outcome.kind==='conquer'?touch(p,outcome.target):touch(p),statements:(g,k)=>[
+    return {funnel:'first_sticker',result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,serverNow:now},layerPath:'$.placement.layer',touched:outcome.kind==='conquer'?touch(p,outcome.target):touch(p),statements:(g,k)=>[
      ...(outcome.kind==='conquer'?[db.prepare(`DELETE FROM placements WHERE id=? AND ${g}`).bind(outcome.target.id,k)]:[]),
      db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};
@@ -203,12 +215,14 @@ async function handle(request,env,session){
 }
 // Nothing may leave the worker as a bare exception: the runtime would answer 500 with the error text, and the
 // clients read every answer as JSON. This covers what runs outside handle()'s own try (session, static files, cookie).
-export default {async fetch(request,env){
+export default {async fetch(request,env,ctx){
  try{
   setClock(env);
   if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
-  if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null);
-  const session=await userSession(request,env);const response=await handle(request,env,session);
+  if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null,ctx);
+  // The owner's funnel view. Without the right key this is not a route at all: it falls through to the usual 404.
+  if(new URL(request.url).pathname==='/api/funnel'&&request.method==='GET'&&env.DB&&sameKey(request.headers.get('x-admin-key'),env.ADMIN_KEY))return await funnelReport(env.DB,clock()).then(json,()=>json({error:'Стена временно недоступна. Попробуй чуть позже.'},503));
+  const session=await userSession(request,env);const response=await handle(request,env,session,ctx);
   if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
  }catch(e){return errorResponse(e);}
 }};

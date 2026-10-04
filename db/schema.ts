@@ -1,6 +1,6 @@
-import { sqliteTable, text, integer, real, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, index, primaryKey } from 'drizzle-orm/sqlite-core';
 export const accounts = sqliteTable('accounts', {
- id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default('')
+ id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default(''), funnel: integer('funnel').notNull().default(0), createdDay: text('created_day').notNull().default('')
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
@@ -12,3 +12,5 @@ export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
 },(t)=>[index('sticker_reports_sticker').on(t.stickerId)]);
 export const rateLimits = sqliteTable('rate_limits',{owner:text('owner').primaryKey(),burstStart:integer('burst_start').notNull(),burstCount:integer('burst_count').notNull(),minuteStart:integer('minute_start').notNull(),minuteCount:integer('minute_count').notNull()});
+// Daily counters of players reaching each step. No per-player rows: who was counted is a bit mask on the account.
+export const funnel = sqliteTable('funnel',{day:text('day').notNull(),step:text('step').notNull(),count:integer('count').notNull().default(0)},(t)=>[primaryKey({columns:[t.day,t.step]})]);

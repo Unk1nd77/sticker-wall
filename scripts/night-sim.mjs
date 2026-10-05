@@ -144,7 +144,12 @@ async function step(bot,level){
  const view=await call(bot,`wall?x=${Math.round(focus.x)}&y=${Math.round(focus.y)}&width=1400&height=1000`);
  if(!view.ok)return record(level,bot,view,'wall');
  learn(view.data.stickers);
- const now=view.data.serverNow,placed=view.data.placements,day=Math.floor(now/86400000);
+ // Destroyed stickers do not take part in anything, and only what stands near a spot can touch it: without these two
+ // cuts a bot spends seconds of processor time per move on a crowded wall, and the whole simulation stalls.
+ const now=view.data.serverNow,placed=view.data.placements.filter(p=>p.hp>0),day=Math.floor(now/86400000);
+ const around=(x,y)=>placed.filter(p=>Math.abs(p.x-x)<450&&Math.abs(p.y-y)<450);
+ // one sticker of each rarity stands for the rest: they hit alike
+ const kinds=pool=>[...new Map(pool.map(s=>[s.rarity,s])).values()];
  // a new wall-day: yesterday with nothing to do counts towards leaving; coins a paying player buys; the free case
  if(bot.day!==day){
   if(bot.day>=0){bot.strikes=bot.dayActions<=1?bot.strikes+1:0;if(bot.strikes>=2){bot.retired=true;per('classes',bot.cls,'left');return;}}
@@ -181,9 +186,9 @@ async function step(bot,level){
  for(let move=0;move<3;move++){
   const have=owned(bot);if(!have.length){if(!move)per('classes',bot.cls,'idle');return;}
   const gems=have.filter(s=>rank(s.rarity)>=rank('epic')).sort((a,b)=>rank(b.rarity)-rank(a.rarity)),ammo=have.filter(s=>rank(s.rarity)<rank('epic'));
-  const foreign=placed.filter(p=>p.owner!==bot.id&&p.hp>0&&p.shieldUntil<=now);
-  const freeSpot=(s,radius)=>{for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*radius*(1+i/15);const q=proposal(s,clamp(focus.x+Math.cos(a)*d,200,WORLD_SIZE-200),clamp(focus.y+Math.sin(a)*d,200,WORLD_SIZE-200));if(placementOutcome(q,placed,s,now).kind==='place'&&(bot.club||!inClubZone(q)))return q;}return null;};
-  const tries=(pool,t)=>pool.map(s=>({s,q:proposal(s,t.x,t.y)})).map(o=>({...o,out:placementOutcome(o.q,placed,o.s,now)})).filter(o=>o.out.kind!=='shield'&&o.out.target?.id===t.id&&(bot.club||!inClubZone(o.q)));
+  const foreign=placed.filter(p=>p.owner!==bot.id&&p.shieldUntil<=now).sort((a,b)=>Math.hypot(a.x-focus.x,a.y-focus.y)-Math.hypot(b.x-focus.x,b.y-focus.y)).slice(0,24);
+  const freeSpot=(s,radius)=>{for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*radius*(1+i/15);const q=proposal(s,clamp(focus.x+Math.cos(a)*d,200,WORLD_SIZE-200),clamp(focus.y+Math.sin(a)*d,200,WORLD_SIZE-200));if(placementOutcome(q,around(q.x,q.y),s,now).kind==='place'&&(bot.club||!inClubZone(q)))return q;}return null;};
+  const tries=(pool,t)=>{const local=around(t.x,t.y);return kinds(pool).map(s=>({s,q:proposal(s,t.x,t.y)})).map(o=>({...o,out:placementOutcome(o.q,local,o.s,now)})).filter(o=>o.out.kind!=='shield'&&o.out.target?.id===t.id&&(bot.club||!inClubZone(o.q)));};
   const kills=o=>o.out.kind==='conquer'||o.out.hp===0;
   let s,q;
   if(raid){
@@ -211,7 +216,7 @@ async function step(bot,level){
    if(!q&&ammo.length>2){s=pick(ammo);q=freeSpot(s,raid?500:300);}
   }
   if(!q){if(!move)per('classes',bot.cls,'idle');return;}
-  const expected=placementOutcome(q,placed,s,now);
+  const expected=placementOutcome(q,around(q.x,q.y),s,now);
   if(expected.kind==='shield'){metrics.skippedShield=(metrics.skippedShield||0)+1;return;}
   const r=await call(bot,'place',{stickerId:s.id,x:q.x,y:q.y,rotation:q.rotation});
   if(!done(r,r.data.kind||'place'))return;

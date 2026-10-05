@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>СтикерСтена xp</title>
-<link rel="stylesheet" href="/xp.css">
+<link rel="stylesheet" href="/xp.css?v=8">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
     <button data-open="stickers"><i>🗂️</i><span>Мои стикеры</span></button>
     <button data-open="cases"><i>📦</i><span>Кейсы</span></button>
     <button data-open="catalog"><i>🌐</i><span>Каталог</span></button>
+    <button data-open="leaders"><i>🏆</i><span>Лидеры</span></button>
     <button data-open="rules"><i>📄</i><span>Правила.txt</span></button>
     <button data-open="msn"><i>💬</i><span>Разговор</span></button>
   </nav>
@@ -78,6 +79,17 @@
     <pre class="notepad" id="rulesText"></pre>
   </section>
 
+  <section class="win" id="w-leaders" data-title="Лидеры стены" data-icon="🏆" hidden>
+    <div class="toolbar"><button class="btn" id="leadersRefresh">Обновить</button><span class="grow hint">Щёлкни стикер в списке, чтобы найти его на стене.</span></div>
+    <div class="leaders" id="leadersBody"></div>
+    <div class="statusbar"><span id="leadersStatus" class="grow"></span></div>
+  </section>
+
+  <section class="win dialog" id="w-props" data-title="Свойства стикера" data-icon="🏷️" hidden>
+    <div class="dialog-body props"><img id="propsImage" alt=""><div id="propsBody"></div></div>
+    <div class="dialog-foot"><button class="btn def" id="propsExtend" hidden></button><button class="btn" data-close="props">Закрыть</button></div>
+  </section>
+
   <section class="win dialog" id="w-error" data-title="СтикерСтена" data-icon="⚠️" hidden>
     <div class="dialog-body"><i class="stop">✕</i><div><b id="errorTitle"></b><p id="errorText"></p></div></div>
     <div class="dialog-foot"><button class="btn def" data-close="error">ОК</button></div>
@@ -100,14 +112,16 @@
 <div id="balloon" class="balloon" hidden><button aria-label="Закрыть">✕</button><b id="balloonTitle"></b><span id="balloonText"></span></div>
 
 <div id="startMenu" class="start-menu" hidden>
-  <header><img id="startAvatar" alt=""><button class="nick-button" id="nickButton" title="Сменить ник" aria-label="Сменить ник" disabled><b id="startName">Игрок</b><span aria-hidden="true">✎</span></button><form id="nickForm" hidden><input id="nickInput" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Новый ник, Enter — сохранить"></form></header>
+  <header><img id="startAvatar" alt=""><button class="nick-button" id="nickButton" title="Сменить ник" aria-label="Сменить ник" disabled><b id="startName">Игрок</b><span aria-hidden="true">✎</span></button><form id="nickForm" hidden><input id="nickInput" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Новый ник, Enter — сохранить"></form><mark class="club" id="startClub" title="Участник клуба" hidden>★ клуб</mark></header>
   <div class="start-items">
     <button data-open="wall"><i>🖼️</i>Общая стена</button>
     <button data-open="case"><i>📦</i>Открыть кейс</button>
     <button data-open="stickers"><i>🗂️</i>Мои стикеры</button>
+    <button data-charge id="chargeItem" hidden><i>🔋</i><span id="chargeItemText">Заряд</span></button>
     <button data-open="cases"><i>💻</i>Все кейсы</button>
     <button data-open="catalog"><i>🌐</i>Каталог</button>
     <button data-open="msn"><i>💬</i>Разговор</button>
+    <button data-open="leaders"><i>🏆</i>Лидеры</button>
     <button data-open="rules"><i>📄</i>Правила</button>
     <button data-open="save" id="saveItem" hidden><i>💾</i><span id="saveItemText">Сохранить прогресс</span></button>
   </div>
@@ -117,7 +131,7 @@
 <footer class="taskbar">
   <button class="start" id="startButton"><i></i>пуск</button>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
+  <div class="tray"><button data-charge id="chargeButton" class="charge" hidden><i class="battery" id="chargeMeter"></i><b id="chargeValue"></b></button><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
 </footer>
 
 <script type="module" src="/xp.js"></script>

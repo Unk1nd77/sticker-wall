@@ -64,11 +64,12 @@ img{display:block}
 
 #w-wall{left:100px;top:10px;right:374px;bottom:10px}
 #w-case{right:12px;top:10px;width:350px}
-#w-msn{right:12px;top:440px;bottom:10px;width:350px}
+#w-msn{right:12px;top:474px;bottom:10px;width:350px}
 #w-stickers{left:130px;top:44px;width:min(780px,calc(100vw - 160px));height:min(560px,calc(100vh - 110px))}
 #w-catalog{left:170px;top:70px;width:min(780px,calc(100vw - 200px));height:min(560px,calc(100vh - 130px))}
 #w-cases{left:210px;top:56px;width:min(720px,calc(100vw - 240px));height:min(520px,calc(100vh - 120px))}
 #w-rules{left:250px;top:84px;width:min(560px,calc(100vw - 280px));height:min(460px,calc(100vh - 150px))}
+#w-leaders{left:290px;top:36px;width:min(430px,calc(100vw - 320px));height:min(560px,calc(100vh - 100px))}
 .dialog{left:50%;top:32%;width:360px;transform:translateX(-50%);min-height:0}
 
 /* controls */
@@ -104,6 +105,9 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .tip b{display:block}
 .tip .hp{height:6px;margin-top:4px;background:#fff;border:1px solid #686868}
 .tip .hp i{display:block;height:100%;background:var(--c)}
+.tip small{display:block;margin-top:4px;color:#555}
+/* the mark of a club member, next to a nick wherever one is shown */
+mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .clippy{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;align-items:flex-end;gap:6px}
 .clippy>i{font:normal 54px/1 sans-serif;transform:rotate(18deg);filter:drop-shadow(2px 3px 2px #0005);position:relative}
 .clippy>i::after{content:"👀";position:absolute;left:13px;top:11px;font-size:16px;transform:rotate(-18deg)}
@@ -121,8 +125,8 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .wizard-main{flex:1;min-width:0;padding:10px 12px 12px;min-height:318px}
 .wizard-main h3{font:700 18px/1.15 var(--head)}
 .wizard-main p{font-size:12px;color:#444}
-.case-pic{height:150px;display:flex;justify-content:center;margin:2px 0}
-.case-pic img,.case-pic .case-image-frame{height:150px;width:150px;object-fit:contain}
+.case-pic{height:132px;display:flex;justify-content:center;margin:2px 0}
+.case-pic img,.case-pic .case-image-frame{height:132px;width:132px;object-fit:contain}
 .case-pic .case-image-frame{display:block}
 .case-pic .case-image-frame img{width:100%;height:100%}
 .progress{height:18px;padding:2px;background:#fff;border:1px solid #686868;border-radius:4px;box-shadow:inset 1px 1px 2px #0003;display:flex}
@@ -130,6 +134,11 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .odds-key{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-size:11px}
 .odds-key b{color:var(--c)}
 .linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;font-size:12px}
+/* The guarantee counter: how many paid cases of this price are left before a rarity is certain. */
+.pity,.wizard-main .pity{display:block;margin:6px 0 3px;font-size:11px;line-height:1.35;color:#444}
+button.pity{display:flex;gap:4px;border:0;background:none;padding:0;text-align:left;cursor:help}
+button.pity:hover span+span{text-decoration:underline dotted #8a8a8a;text-underline-offset:2px}
+.drop .pity{margin:12px auto 0}
 /* The free daily case line in the wizard. */
 .wizard-main .daily{display:block;margin:8px 0 0;font-size:12px;color:#555}.wizard-main .daily.ready{color:#1a7a1a;font-weight:700}
 .drop{text-align:center}
@@ -179,7 +188,26 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item em{position:absolute;right:3px;top:3px;font-style:normal;background:#ffffe1;border:1px solid #000;border-radius:3px;padding:0 4px;font-size:10px}
 .item small{display:block;color:#666}
+.item .pity{margin:2px 0 0;font-size:smaller;line-height:inherit;color:#666;cursor:help}
 .empty{grid-column:1/-1;padding:30px 10px;text-align:center;color:#555}
+
+/* leaders: one list in groups, as Explorer shows a folder arranged in groups */
+.toolbar .hint{font-size:11px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaders{flex:1;overflow:auto;background:#fff;border:1px solid #7f9db9;margin:0 2px;padding:0 10px 10px}
+.leaders h4{margin:10px 0 4px;padding-bottom:3px;font:700 12px var(--ui);color:#0c327d;background:linear-gradient(90deg,#7ba2e7,#fff 85%) left bottom/100% 1px no-repeat}
+.leaders ol{list-style:none;padding:0;counter-reset:place}
+.leaders li{counter-increment:place}
+.leaders li>*{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:3px 6px;border:1px solid transparent;border-radius:0;background:none;text-align:left;font-size:12px}
+.leaders li>*::before{content:counter(place);color:#666;text-align:right}
+.leaders li>button{grid-template-columns:20px 32px minmax(0,1fr) auto}
+.leaders li>button:hover,.leaders li>button:focus-visible{background:var(--sel);border-color:#1c3f7c;color:#fff;outline:0}
+.leaders li>button:hover *,.leaders li>button:focus-visible *,.leaders li>button:hover::before,.leaders li>button:focus-visible::before{color:#fff}
+.leaders img{width:32px;height:32px;object-fit:contain}
+.leaders span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaders strong,.leaders small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaders small{color:#555}
+.leaders b{white-space:nowrap}
+.leaders .none{padding:3px 6px;color:#555;font-size:12px}
 
 /* notepad + dialogs */
 .notepad{flex:1;overflow:auto;background:#fff;border:1px solid #7f9db9;margin:0 2px 2px;padding:8px 10px;font:400 13px/1.5 'Lucida Console','Courier New',monospace;white-space:pre-wrap}
@@ -189,7 +217,20 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .dialog-body .ask{background:radial-gradient(circle at 35% 30%,#8ab8ff,#1c4fc0)}
 .dialog-body p{margin-top:4px}
 .dialog-body select{margin-top:8px;width:100%}
-.dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:6px 14px 12px}
+.dialog-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:6px 14px 12px}
+/* sticker properties: the sheet a click on a sticker opens */
+.props img{flex:none;width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid #7f9db9}
+.props>div{flex:1;min-width:0}
+.props>div>b{display:block;overflow-wrap:anywhere}
+.props .rar{margin-top:2px;font-size:12px;color:#444}
+.props .rar::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--c);border:1px solid #0007}
+.props dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--edge);box-shadow:inset 0 1px #fff}
+.props dt{color:#444}
+.props .hp{height:8px;margin-top:3px;background:#fff;border:1px solid #686868}
+.props .hp i{display:block;height:100%;background:var(--c)}
+.props .note{margin-top:9px;padding-top:9px;border-top:1px solid var(--edge);box-shadow:inset 0 1px #fff;font-size:12px;color:#444}
+.props .note b{color:#b02a12}
+.props .note.gone{color:#b02a12;font-weight:700}
 
 /* saving progress: the panel drawn by save.js, in its window and on the login screen */
 .save-panel{display:grid;gap:8px;justify-items:start;min-width:0}.save-panel p{margin:0}
@@ -210,6 +251,15 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .tray button{border:0;background:none;color:#fff;padding:2px 4px;border-radius:3px}
 .tray button:hover{background:#ffffff33}
 .tray button span{color:#ffe44d}
+/* the charge: a battery with a cell per waiting sticker, then their number or the time to the next one */
+.tray .charge{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.tray .charge b{font-weight:400}
+.tray .charge.ready b{font-weight:700}
+.tray .charge:disabled{opacity:.6;cursor:default}
+.battery{position:relative;display:flex;gap:1px;height:12px;padding:1px;border:1px solid #fff;border-radius:2px;box-shadow:0 1px 1px #0005}
+.battery::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:6px;background:#fff;border-radius:0 1px 1px 0}
+.battery span{width:3px;background:#ffffff38}
+.battery span.on{background:linear-gradient(#e2ffb0,#7be53a 45%,#3fae12)}
 
 /* start menu */
 .start-menu{position:fixed;left:0;bottom:var(--bar);z-index:31;width:270px;border:2px solid #1a56c9;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;box-shadow:4px -2px 14px #0006;overflow:hidden}
@@ -219,6 +269,7 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .nick-button:hover:not(:disabled) b{text-decoration:underline}.nick-button:disabled span{display:none}
 .start-menu header form{min-width:0}.start-menu header input{width:100%;height:24px;padding:0 5px;border:1px solid #7f9db9;font:400 13px var(--body,Tahoma,sans-serif);color:#000;background:#fff}
 .start-menu header img{width:42px;height:42px;object-fit:contain;background:#fff;border:2px solid #dbe6ff;border-radius:4px}
+.start-menu header mark.club{flex:none;margin-left:auto;color:#ffe44d;font:700 12px var(--ui)}
 .start-items{padding:6px}
 .start-items button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 8px;text-align:left;font-weight:700}
 .start-items button:hover{background:var(--sel);color:#fff}
@@ -246,8 +297,25 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
   .taskpane{width:auto}
   .taskpane .card img{height:80px}
   .msn-feed{height:170px;flex:none}
-  .dialog{position:fixed;left:8px!important;right:8px;top:22%!important;z-index:25!important}
-  .tasks button{flex-basis:44px;font-size:0}
+  .dialog{position:fixed;left:8px!important;right:8px!important;top:22%!important;z-index:25!important;max-height:calc(76% - var(--bar))}
+  .dialog>.dialog-body{overflow:auto}
+  /* Dialogs share one place on a phone: the one opened last (an error over the sheet it is about) lies on top. */
+  .dialog:not(.idle){z-index:26!important}
+  /* A window brought into view stops clear of the taskbar. The leaders list keeps one height, loaded or not, so the
+     window is already its full size when the page scrolls to it. */
+  .win{scroll-margin:8px 0 calc(var(--bar) + 8px)}
+  .leaders{flex:none;height:60vh}
+  .win.max .leaders{flex:1;height:auto}
+  .toolbar .hint{white-space:normal}
+  /* Room for the charge in the tray; the strip of windows scrolls sideways instead of losing its last buttons. */
+  .start{padding:0 9px 2px 6px}
+  .tray{gap:4px;padding:0 6px}
+  .tray button{padding:2px}
+  .tray .charge{gap:5px}
+  .battery span{width:2px}
+  .tasks{margin-left:3px;overflow-x:auto;scrollbar-width:none}
+  .tasks::-webkit-scrollbar{display:none}
+  .tasks button{flex:none;width:40px;font-size:0}
   .tasks button::first-letter{font-size:15px}
   .login{flex-direction:column;gap:20px}
   .login>div{flex:none}

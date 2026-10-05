@@ -3,7 +3,7 @@ import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
-import {BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
+import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 let catalogPromise;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
@@ -104,7 +104,7 @@ async function purchase(db,owner,cat,coins,starter){
 // The free daily case, coins earned for kills today, collection progress. needsSignIn: sign-in is on and this account has no identity.
 async function retentionView(db,a,cat,needsSignIn){
  const now=clock(),day=funnelDay(now),free=a.daily_day!==day;
- return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP},collected:await collectedCounts(db,a.id,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter};
+ return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:await collectedCounts(db,a.id,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter};
 }
 async function findAccount(db,id,cat){
  const a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
@@ -367,8 +367,20 @@ async function handle(request,env,session,ctx){
   // The stickers that have stood the longest. Everyone sees the list; a club member's nick carries the mark.
   if(u.pathname==='/api/leaders'){
    const rows=await db.prepare('SELECT p.id,p.sticker_id,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at').all();
-   const now=clock();
-   return json({leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+   const now=clock(),day=funnelDay(now),top=column=>db.prepare(`SELECT nick,purchased,${column} AS n FROM accounts WHERE score_day=? AND ${column}>0 ORDER BY ${column} DESC LIMIT 10`).bind(day).all().then(r=>r.results.map(a=>({nick:a.nick||'',club:(a.purchased||0)>=CLUB_COINS,n:a.n})));
+   const today={killers:await top('kills_today'),pasters:await top('placed_today')};
+   return json({today,leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+  }
+  // The charge: every sticker that has come since the last time, at once. Commons of the cheapest case.
+  if(u.pathname==='/api/charge'){
+   return json(await mutate(db,owner,body,cat,async a=>{
+    const now=clock(),c=chargeView(a.charge_at,now);
+    if(!c.ready)fail('Заряд ещё копится. Следующий стикер — через несколько минут.',409);
+    const pool=cat.byCollection.get(cat.daily.id).filter(s=>s.rarity==='common'),got=[];
+    for(let i=0;i<c.ready;i++){const s=pool[Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*pool.length)];a.inventory[s.id]=(a.inventory[s.id]||0)+1;got.push(s);}
+    const left=chargeView(c.from,now);
+    return {result:{kind:'charge',stickers:got,charge:{ready:left.ready,max:left.max,every:left.every,nextAt:left.nextAt},serverNow:now},statements:(g,k)=>[db.prepare(`UPDATE accounts SET charge_at=? WHERE id=? AND ${g}`).bind(c.from,owner,k),collect(db,owner,[...new Set(got.map(s=>cat.canon(s.id)))],now,g,[k])]};
+   }));
   }
   // Extending the shield of one's own sticker while the shield is still on. The price doubles with each extension.
   if(u.pathname==='/api/extend'){
@@ -402,14 +414,15 @@ async function handle(request,env,session,ctx){
     if(inClubZone(proposal)&&!((a.purchased||0)>=CLUB_COINS))fail('Это квартал клуба: клеить здесь могут только его участники. Смотреть можно всем.',403);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     a.inventory[sticker.id]--;
-    // Coins for taking the last HP of another player's sticker, by the HP that blow removed (the same HP it burned in
-    // the attacker's own sticker), up to the daily cap: a sticker worn down to a few HP pays for those few, whatever
-    // it was at full strength. Never for one's own. Paid inside the action's own batch: a retried request gets the
-    // stored answer and is paid once.
+    // Coins for destroying another player's sticker, the same for any sticker, up to the daily cap. Never for one's
+    // own. Paid inside the action's own batch: a retried request gets the stored answer and is paid once. The same
+    // statement keeps the day's scores (destroyed, placed) for the list of the day.
     const day=funnelDay(now),killed=outcome.kind==='conquer'||(outcome.kind==='attack'&&outcome.hp===0),theirs=killed&&outcome.target.owner!==owner,before=bountyToday(a,day);
-    const bounty=theirs?bountyFor(outcome.damage,before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
+    const bounty=theirs?bountyFor(before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
     a.balance+=bounty;
-    const paid=(g,k)=>bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
+    const today=a.score_day===day,stays=outcome.kind!=='attack';
+    // scored: the columns of the day's scores exist (a database not migrated yet still lets people play).
+    const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+(theirs?1:0),(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
     if(outcome.kind==='attack')return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,...reward,serverNow:now},touched:touch(outcome.target),statements:(g,k)=>[...paid(g,k),db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k)]};
     // Past the limit of shielded stickers the new one goes up without a shield.
     const shielded=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=? AND shield_until>? AND hp>0').bind(owner,now).first()).n,bare=shieldsOff||shielded>=SHIELDED_LIMIT;

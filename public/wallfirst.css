@@ -119,3 +119,14 @@
 .leaders strong,.leaders small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leaders small{color:#8f9bb0;font-size:12px}
 .leaders b{font-size:13px;white-space:nowrap}
+
+/* the charge button and the lists of the day */
+.favorites-panel .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.charge-button{padding:6px 12px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff0a;color:#8f9bb0;font:600 12px/1.2 inherit;white-space:nowrap}
+.charge-button.ready{border-color:#57c98a;background:#57c98a26;color:#bff3d6;cursor:pointer}
+.charge-button.ready:hover{background:#57c98a40}
+.leaders-title{margin:14px 0 6px;font-size:13px;color:#8f9bb0;font-weight:600}
+.leaders-title:first-child{margin-top:0}
+.leaders.day div{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08}
+.leaders.day div::before{content:counter(leader);color:#8f9bb0;font-size:12px;text-align:right}
+.leaders .none{color:#8f9bb0;font-size:13px;counter-increment:none}

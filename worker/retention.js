@@ -1,16 +1,19 @@
 import {funnelDay} from './funnel.js';
-// Retention: reasons to come back. Every number here is a placeholder to tune, none of them is settled balance.
-// Coins per HP the killing blow removed; the least a kill pays; the most an account earns this way in a UTC day.
-// The rate must stay below what an HP costs in the cheapest case (about 0.27 coins), or two accounts of one person
-// could trade kills at a profit: the blow burns exactly the HP it is paid for in the attacker's own sticker. This is
-// why the pay goes by the HP removed and not by the victim's full strength: a sticker left with 1 HP costs 1 HP to finish.
-export const BOUNTY_PER_HP=.05,BOUNTY_MIN=1,BOUNTY_DAILY_CAP=300;
+// Retention: reasons to come back and to stay. Every number here is a placeholder to tune, none of them is settled balance.
+// Coins for destroying another player's sticker: the same for any sticker, up to a small daily cap. The cap is what
+// keeps two accounts of one person from feeding each other: past it a kill pays nothing, and a month of it buys
+// about ten of the cheapest cases, which is the free income the economy is counted on (docs/economy.md).
+export const BOUNTY_PER_KILL=10,BOUNTY_DAILY_CAP=50;
+// The charge: one free common sticker every CHARGE_MS, up to CHARGE_MAX waiting, whether the player is here or not.
+export const CHARGE_MS=600000,CHARGE_MAX=6;
+// ready: stickers waiting; nextAt: when the next one arrives (0 when full); from: the charge_at left after taking them.
+export const chargeView=(chargeAt,now)=>{const since=Math.max(0,now-(chargeAt||0)),ready=Math.min(CHARGE_MAX,Math.floor(since/CHARGE_MS)),full=since>=CHARGE_MS*CHARGE_MAX;return {ready,max:CHARGE_MAX,every:CHARGE_MS,nextAt:full?0:now+CHARGE_MS-since%CHARGE_MS,from:full?now:(chargeAt||0)+ready*CHARGE_MS};};
 // Free daily cases one network address may open in a UTC day while there is no sign-in to tie a case to a person.
 export const DAILY_PER_ADDRESS=5;
 export const nextDayAt=ms=>Date.parse(funnelDay(ms))+86400000;
 export const bountyToday=(a,day)=>a.bounty_day===day?a.bounty_earned:0;
-// What a killing blow that removed `hp` pays an account that already earned `earned` today.
-export const bountyFor=(hp,earned)=>Math.max(0,Math.min(Math.max(BOUNTY_MIN,Math.round(hp*BOUNTY_PER_HP)),BOUNTY_DAILY_CAP-earned));
+// What destroying a sticker pays an account that already earned `earned` today.
+export const bountyFor=earned=>Math.max(0,Math.min(BOUNTY_PER_KILL,BOUNTY_DAILY_CAP-earned));
 // Records stickers as obtained; ones already recorded stay as they are. One statement whatever the number of ids.
 export const collect=(db,account,ids,now,cond='1',binds=[])=>db.prepare(`INSERT OR IGNORE INTO collected (account,sticker_id,first_at) SELECT ?,value,? FROM json_each(?) WHERE ${cond}`).bind(account,now,JSON.stringify(ids),...binds);
 // The per-address count of free cases lives in the limiter's table: one row per address, the day's start and a count.

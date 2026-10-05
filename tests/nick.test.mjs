@@ -21,7 +21,7 @@ test('the worker validates, stores and joins nicknames without leaking anything 
  const worker=await readFile('worker/index.js','utf8');
  assert.match(worker,/const nick=cleanNick\(body\?\.nick\);if\(!nick\)fail\(NICK_RULE\);/);
  assert.match(worker,/LEFT JOIN accounts a ON a\.id=p\.owner/);
- assert.equal(worker.match(/FROM accounts WHERE id=\?/g).length,worker.match(/FROM accounts/g).length-1);
+ assert.equal(worker.match(/FROM accounts WHERE id=\?/g).length,worker.match(/FROM accounts/g).length-2);   // the join on the wall and the list of the day, which shows nicks and counts only
  assert.match(await readFile('drizzle/0006_account_nick.sql','utf8'),/ALTER TABLE accounts ADD COLUMN nick text NOT NULL DEFAULT ''/);
  assert.match(await readFile('db/schema.ts','utf8'),/nick: text\('nick'\)\.notNull\(\)\.default\(''\)/);
 });

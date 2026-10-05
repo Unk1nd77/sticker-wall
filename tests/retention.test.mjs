@@ -4,7 +4,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {RARITIES} from '../public/rules.js';
 import {funnelDay,FUNNEL_STEPS} from '../worker/funnel.js';
-import {BOUNTY_PER_HP,BOUNTY_MIN,BOUNTY_DAILY_CAP,DAILY_PER_ADDRESS,bountyFor,bountyToday,nextDayAt} from '../worker/retention.js';
+import {BOUNTY_PER_KILL,BOUNTY_DAILY_CAP,CHARGE_MS,CHARGE_MAX,chargeView,DAILY_PER_ADDRESS,bountyFor,bountyToday,nextDayAt} from '../worker/retention.js';
 
 // Retention: the free daily case, coins for destroying another player's sticker, collection progress.
 // The worker's real code and SQL on SQLite with every migration applied, D1's shape (each call yields, a batch is one transaction).
@@ -36,18 +36,19 @@ const give=(db,player,sticker,n=1)=>{const inventory=JSON.parse(row(db,player).i
 // The clock a day (or more) ahead: the worker reads these in local preview.
 const later=(w,days=1)=>{w.env.TIME_SCALE='2';w.env.TIME_ANCHOR=String(Date.now()-days*86400000);};
 
-test('the numbers: a kill pays by the HP the blow removed, at least the minimum, never past the daily cap',()=>{
- assert.equal(bountyFor(400,0),Math.round(400*BOUNTY_PER_HP));assert.equal(bountyFor(1,0),BOUNTY_MIN);
- assert.ok(bountyFor(400,0)<bountyFor(2000,0)&&bountyFor(2000,0)<bountyFor(10000,0));
- assert.equal(bountyFor(60000,0),BOUNTY_DAILY_CAP);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP-3),3);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP),0);assert.equal(bountyFor(400,BOUNTY_DAILY_CAP+50),0);
+test('the numbers: a kill pays the same for any sticker, never past the daily cap; the charge fills in an hour',()=>{
+ assert.equal(bountyFor(0),BOUNTY_PER_KILL);assert.equal(bountyFor(BOUNTY_DAILY_CAP-3),3);assert.equal(bountyFor(BOUNTY_DAILY_CAP),0);assert.equal(bountyFor(BOUNTY_DAILY_CAP+50),0);
  assert.equal(bountyToday({bounty_day:'2026-10-03',bounty_earned:40},'2026-10-04'),0);assert.equal(bountyToday({bounty_day:'2026-10-04',bounty_earned:40},'2026-10-04'),40);
  assert.equal(nextDayAt(Date.UTC(2026,9,4,23,59,59)),Date.UTC(2026,9,5));assert.equal(nextDayAt(Date.UTC(2026,9,5)),Date.UTC(2026,9,6));
- // Trading kills between two accounts of one person must lose coins: an HP costs more in the cheapest case than a kill pays for it.
- const pool=catalog.filter(s=>s.collectionId===cheapest.id&&!s.caseExcluded),weights={common:70,rare:20,epic:8,legendary:1.8,mythic:.2};
- const present=Object.keys(weights).filter(r=>pool.some(s=>s.rarity===r)),sum=present.reduce((n,r)=>n+weights[r],0);
- const hpPerCase=present.reduce((n,r)=>{const list=pool.filter(s=>s.rarity===r);return n+weights[r]/sum*list.reduce((m,s)=>m+s.hp,0)/list.length;},0);
- assert.ok(BOUNTY_PER_HP<cheapest.cost/hpPerCase/2,`an HP costs ${(cheapest.cost/hpPerCase).toFixed(3)} coins, a kill pays ${BOUNTY_PER_HP}`);
+ // A month of the cap buys about ten of the cheapest cases: the free income the economy is counted on.
+ assert.ok(BOUNTY_DAILY_CAP*30/cheapest.cost<=11);
+ const now=1e12;
+ assert.deepEqual(chargeView(now,now),{ready:0,max:CHARGE_MAX,every:CHARGE_MS,nextAt:now+CHARGE_MS,from:now});
+ assert.equal(chargeView(now-CHARGE_MS*2.5,now).ready,2);assert.equal(chargeView(now-CHARGE_MS*2.5,now).nextAt,now+CHARGE_MS/2);assert.equal(chargeView(now-CHARGE_MS*2.5,now).from,now-CHARGE_MS/2);
+ // Full: nothing more comes, and taking them starts the count from now, not from the past.
+ assert.deepEqual(chargeView(0,now),{ready:CHARGE_MAX,max:CHARGE_MAX,every:CHARGE_MS,nextAt:0,from:now});
 });
+
 
 test('migration 0009 and the schema mirror carry the retention columns and the collection record',{skip:!sqlite},async()=>{
  const {db}=await wall(),columns=db.prepare('PRAGMA table_info(accounts)').all().map(c=>c.name);
@@ -116,9 +117,9 @@ test('without sign-in one address gets a few daily cases a day, however many gue
 });
 
 test('destroying another player\'s sticker pays; one\'s own does not; a replay pays once; the daily cap holds',{skip:!sqlite},async()=>{
- const w=await wall(),victim='bounty-victim',hunter='bounty-hunter',pay=bountyFor(kitHp,0);
+ const w=await wall(),victim='bounty-victim',hunter='bounty-hunter',pay=bountyFor(0);
  await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
- assert.deepEqual((await get(w,hunter,'api/state')).bounty,{today:0,cap:BOUNTY_DAILY_CAP});give(w.db,hunter,KIT,5);
+ assert.deepEqual((await get(w,hunter,'api/state')).bounty,{today:0,cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL});give(w.db,hunter,KIT,5);
  const at=(x,y,stickerId=KIT)=>({requestId:id(),stickerId,x,y});
  // An equal sticker takes the last HP: both burn, the attacker is paid.
  assert.equal((await get(w,victim,'api/place',at(5000,5000))).kind,'place');
@@ -140,7 +141,7 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
  // The cap: the last coins under it are paid, then nothing until the next day.
  w.db.prepare('UPDATE accounts SET bounty_earned=?,inventory=? WHERE id=?').run(BOUNTY_DAILY_CAP-1,JSON.stringify({[rare.id]:9}),hunter);
  w.db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify({[rare.id]:9}),victim);
- const full=bountyFor(rare.hp,0);assert.ok(full>1);
+ const full=bountyFor(0);assert.ok(full>1);
  const duel=async(x)=>{assert.equal((await get(w,victim,'api/place',at(x,25000,rare.id))).kind,'place');return get(w,hunter,'api/place',at(x,25000,rare.id));};
  const balance=row(w.db,hunter).balance,last=await duel(3000);assert.equal(last.bounty,1);assert.equal(last.bountyToday,BOUNTY_DAILY_CAP);assert.equal(last.balance,balance+1);
  const over=await duel(6000);assert.equal(over.destroyed,true);assert.equal(over.bounty,0);assert.equal(over.bountyToday,BOUNTY_DAILY_CAP);assert.equal(over.balance,balance+1);
@@ -150,28 +151,36 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
  assert.equal(funnel(w.db).first_bounty,1);assert.equal(row(w.db,hunter).funnel&FUNNEL_STEPS.first_bounty,FUNNEL_STEPS.first_bounty);assert.equal(row(w.db,victim).funnel&FUNNEL_STEPS.first_bounty,0);
 });
 
-test('a worn-down sticker pays for the HP the killing blow removed, not for its full strength',{skip:!sqlite},async()=>{
+test('any destroyed sticker pays the same, and the day\'s scores count what was destroyed and placed',{skip:!sqlite},async()=>{
  const w=await wall(),mule='remnant-mule',hunter='remnant-hunter',at=(x,y,stickerId)=>({requestId:id(),stickerId,x,y});
  await get(w,mule,'api/state');const start=(await get(w,hunter,'api/state')).balance;give(w.db,mule,rare.id,3);give(w.db,hunter,rare.id,2);
- // The mule conquers its own common with a rare: what stands there has a rare's full strength on paper and less in fact.
- assert.equal((await get(w,mule,'api/place',at(5000,5000,KIT))).kind,'place');
- const remnant=await get(w,mule,'api/place',at(5000,5000,rare.id));assert.equal(remnant.kind,'conquer');assert.ok(!('bounty' in remnant));
- assert.deepEqual([remnant.placement.hp,remnant.placement.maxHp],[rare.hp-kitHp,rare.hp]);
- // Worn down to a single HP (by hand here: the same as hits by anyone would leave it).
- w.db.prepare('UPDATE placements SET hp=1 WHERE id=?').run(remnant.placement.id);
- const kill=await get(w,hunter,'api/place',at(5000,5000,KIT));
- assert.equal(kill.kind,'conquer');assert.equal(kill.damage,1);assert.equal(kill.bounty,bountyFor(1,0));assert.equal(kill.bounty,BOUNTY_MIN);assert.ok(kill.bounty<bountyFor(rare.hp,0));
- assert.equal(kill.balance,start+BOUNTY_MIN);assert.equal(row(w.db,hunter).bounty_earned,BOUNTY_MIN);
- // The other way of finishing one: an equal blow, both burn. Paid for the HP that were left.
- assert.equal((await get(w,mule,'api/place',at(9000,9000,rare.id))).kind,'place');
- const chip=await get(w,hunter,'api/place',at(9000,9000,KIT));assert.equal(chip.kind,'attack');assert.equal(chip.destroyed,false);
- w.db.prepare('UPDATE placements SET hp=? WHERE id=?').run(kitHp,chip.targetId);
- const last=await get(w,hunter,'api/place',at(9000,9000,KIT));assert.equal(last.destroyed,true);assert.equal(last.damage,kitHp);assert.equal(last.bounty,bountyFor(kitHp,0));assert.ok(last.bounty<bountyFor(rare.hp,0));
- // What a kill pays never exceeds the rate for the HP the attacker's own sticker lost in it (the minimum aside).
- for(const blow of [kill,last])assert.ok(blow.bounty<=Math.max(BOUNTY_MIN,Math.round(blow.damage*BOUNTY_PER_HP)));
- // A full-strength rare still pays in full.
+ // A rare worn down to one HP and a full-strength rare pay alike.
+ const worn=await get(w,mule,'api/place',at(5000,5000,rare.id));w.db.prepare('UPDATE placements SET hp=1 WHERE id=?').run(worn.placement.id);
+ const kill=await get(w,hunter,'api/place',at(5000,5000,KIT));assert.equal(kill.kind,'conquer');assert.equal(kill.bounty,BOUNTY_PER_KILL);
  assert.equal((await get(w,mule,'api/place',at(13000,13000,rare.id))).kind,'place');
- const full=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(full.destroyed,true);assert.equal(full.bounty,bountyFor(rare.hp,0));
+ const full=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(full.destroyed,true);assert.equal(full.bounty,BOUNTY_PER_KILL);
+ assert.equal(row(w.db,hunter).balance,start+BOUNTY_PER_KILL*2);
+ // The hunter destroyed two and has one sticker standing; the mule placed two and destroyed none.
+ const h=row(w.db,hunter),m=row(w.db,mule);assert.deepEqual([h.kills_today,h.placed_today,m.kills_today,m.placed_today],[2,1,0,2]);
+ const top=await get(w,mule,'api/leaders',{});assert.equal(top.today.killers.length,1);assert.equal(top.today.killers[0].n,2);assert.deepEqual(top.today.pasters.map(p=>p.n),[2,1]);
+ // A new day starts the scores again.
+ later(w);await get(w,hunter,'api/place',at(20000,20000,KIT));assert.deepEqual([row(w.db,hunter).kills_today,row(w.db,hunter).placed_today],[0,1]);
+});
+
+test('the charge: a free common every ten minutes, six at most, taken all at once',{skip:!sqlite},async()=>{
+ const w=await wall(),me='charge-one',before=await get(w,me,'api/state');
+ // A new account starts full.
+ assert.equal(before.charge.ready,CHARGE_MAX);assert.equal(before.charge.nextAt,0);
+ const requestId=id(),got=await get(w,me,'api/charge',{requestId});
+ assert.equal(got.kind,'charge');assert.equal(got.stickers.length,CHARGE_MAX);assert.ok(got.stickers.every(s=>s.rarity==='common'&&s.collectionId===cheapest.id));
+ assert.equal(copies(got.inventory),copies(before.inventory)+CHARGE_MAX);assert.equal(got.balance,before.balance);assert.equal(got.charge.ready,0);
+ // The same request again is the same answer; a new one has nothing to take yet.
+ assert.deepEqual((await get(w,me,'api/charge',{requestId})).stickers.map(s=>s.id),got.stickers.map(s=>s.id));
+ assert.equal((await get(w,me,'api/charge',{requestId:id()})).status,409);assert.equal(copies((await get(w,me,'api/state')).inventory),copies(before.inventory)+CHARGE_MAX);
+ // Twenty-five minutes later: two, and the five minutes towards the third are kept.
+ w.db.prepare('UPDATE accounts SET charge_at=charge_at-? WHERE id=?').run(CHARGE_MS*2.5,me);
+ const state=await get(w,me,'api/state');assert.equal(state.charge.ready,2);
+ const two=await get(w,me,'api/charge',{requestId:id()});assert.equal(two.stickers.length,2);assert.ok(two.charge.nextAt-two.serverNow<=CHARGE_MS/2+50&&two.charge.nextAt-two.serverNow>CHARGE_MS/2-5000);
 });
 
 test('a database still waiting for the newest migrations keeps the wall and the state answering',{skip:!sqlite},async()=>{
@@ -203,8 +212,8 @@ test('eight copies of one killing request pay once',{skip:!sqlite},async()=>{
  await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
  await get(w,victim,'api/place',{requestId:id(),stickerId:KIT,x:7000,y:7000});
  const requestId=id(),twins=await Promise.all(Array.from({length:8},()=>get(w,hunter,'api/place',{requestId,stickerId:KIT,x:7000,y:7000})));
- for(const t of twins){assert.equal(t.kind,'attack',JSON.stringify(t));assert.equal(t.bounty,bountyFor(kitHp,0));}
- assert.equal(row(w.db,hunter).balance,start+bountyFor(kitHp,0));assert.equal(row(w.db,hunter).bounty_earned,bountyFor(kitHp,0));
+ for(const t of twins){assert.equal(t.kind,'attack',JSON.stringify(t));assert.equal(t.bounty,bountyFor(0));}
+ assert.equal(row(w.db,hunter).balance,start+bountyFor(0));assert.equal(row(w.db,hunter).bounty_earned,bountyFor(0));
 });
 
 test('collection progress: counted once per sticker ever obtained, kept after the last copy is used',{skip:!sqlite},async()=>{

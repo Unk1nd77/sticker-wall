@@ -37,7 +37,9 @@ test('curated assets: rejected excluded, families consistent, each image in one 
  const collections=JSON.parse(await readFile('public/collections.json'));
  const report=JSON.parse(await readFile('public/curation-report.json'));
  const rejected=JSON.parse(await readFile('public/retired-catalog.json'));
- assert.equal(stickers.length,report.retained);assert.equal(stickers.length+rejected.length,25025);
+ const added=report.iconicExpansion?.added||0;
+ assert.equal(stickers.length,report.retained+added);
+ assert.equal(stickers.length+rejected.length,(report.iconicExpansion?.originalImportTotal||25025)+added);
  assert.equal(new Set(stickers.map(s=>s.id)).size,stickers.length);assert.equal(new Set(stickers.map(s=>s.url)).size,stickers.length);
  const excluded=new Set(rejected.map(s=>s.id));assert.ok(stickers.every(s=>!excluded.has(s.id)));
  const available=stickers.filter(s=>!s.caseExcluded);
@@ -46,4 +48,39 @@ test('curated assets: rejected excluded, families consistent, each image in one 
  assert.equal(new Set(identities).size,identities.length,'Known visual duplicates cannot appear in multiple cases');
  for(const c of collections){const pool=available.filter(s=>s.collectionId===c.id);assert.equal(pool.length,c.count);assert.ok(pool.every(s=>s.family===c.family));assert.ok(c.cost>0);assert.ok(c.count>0&&c.count<=900);for(let i=0;i<100;i++)assert.equal(weightedPick(pool).collectionId,c.id);for(const s of c.preview)assert.ok(pool.some(x=>x.id===s.id));}
  for(const s of stickers){assert.ok(collections.some(c=>c.id===s.collectionId));assert.ok(s.hp>0&&s.damage>0);assert.equal(s.shieldHours,RARITIES[s.rarity].shieldHours);if(s.rarity==='epic')assert.equal(s.shieldHours,24);}
+});
+
+test('measured stickers collide by their visible box, unmeasured ones by the full square',async()=>{
+ const {footprintSize,overlaps,corners}=await import('../public/rules.js');
+ const wide={hitBounds:{x:0,y:20,width:100,height:40,sourceWidth:100,sourceHeight:100}};
+ assert.deepEqual(footprintSize(wide,200),{w:200,h:80,ox:0,oy:-20});
+ assert.deepEqual(footprintSize({},200),{w:200,h:200,ox:0,oy:0});
+ const a={x:0,y:0,size:200,rotation:0,...footprintSize(wide,200)},above={x:0,y:-100,size:200,rotation:0,...footprintSize(wide,200)};
+ assert.deepEqual(corners(a)[0],[-100,-60]);
+ assert.equal(overlaps(a,above),false);
+ assert.equal(overlaps({x:0,y:0,size:200,rotation:0},{x:0,y:-100,size:200,rotation:0}),true);
+});
+test('a destroyed sticker is hidden only when nothing of it can be seen',async()=>{
+ const {hiddenUnder}=await import('../public/rules.js');
+ const big={x:1000,y:1000,size:200,rotation:0},nick={x:1090,y:1000,size:40,rotation:0};
+ // A small sticker that beat a big one by its edge hides nothing of it.
+ assert.equal(hiddenUnder(big,[nick]),false);
+ // One sticker of the same size on the same spot leaves the edges in doubt, two do not.
+ assert.equal(hiddenUnder(big,[{...big}]),false);assert.equal(hiddenUnder(big,[{...big},{...big,rotation:0}]),true);
+ // A clearly larger one hides it alone; a rotated one of the same size leaves corners out.
+ assert.equal(hiddenUnder(big,[{...big,size:260}]),true);assert.equal(hiddenUnder(big,[{...big,size:200,rotation:45},{...big,rotation:45}]),false);
+});
+test('strength comes from rarity; a sticker two or more steps below hits four times weaker per step',async()=>{
+ const {strikeShare,shieldHoursFor}=await import('../public/rules.js');
+ assert.equal(strikeShare('common','common'),1);assert.equal(strikeShare('common','rare'),1);assert.equal(strikeShare('mythic','common'),1);
+ assert.equal(strikeShare('common','epic'),1/4);assert.equal(strikeShare('epic','mythic'),1/4);assert.equal(strikeShare('rare','mythic'),1/16);assert.equal(strikeShare('common','mythic'),1/64);
+ const on=(rarity,hp=RARITIES[rarity].hp)=>[{id:'t',x:500,y:500,size:100,rotation:0,hp,maxHp:RARITIES[rarity].hp,shieldUntil:0,layer:1,rarity}];
+ const hit=(a,t,hp)=>placementOutcome({x:500,y:500,size:100,rotation:0},on(t,hp),{rarity:a,hp:RARITIES[a].hp},10);
+ // Three legendaries bring a mythic down; an epic takes a sixtieth, a common next to nothing but never zero.
+ assert.equal(hit('legendary','mythic').damage,15000);assert.equal(hit('epic','mythic').damage,750);assert.equal(hit('common','mythic').damage,1);
+ // A win leaves the winner what it did not spend: a rare over an epic's last 100 HP pays 400 of its own.
+ const win=hit('rare','epic',100);assert.equal(win.kind,'conquer');assert.equal(win.attackerHp,600-100);
+ const far=hit('rare','legendary',10);assert.equal(far.kind,'conquer');assert.equal(far.attackerHp,600-40);
+ // The shield follows the price of the case, the strength does not.
+ assert.equal(shieldHoursFor('mythic',149,149),168);assert.equal(shieldHoursFor('mythic',298,149),336);assert.equal(shieldHoursFor('common',100,149),.25);
 });

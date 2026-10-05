@@ -1,8 +1,11 @@
-import { sqliteTable, text, integer, real, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, index, uniqueIndex, primaryKey } from 'drizzle-orm/sqlite-core';
 export const accounts = sqliteTable('accounts', {
- id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0)
+ id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default(''), funnel: integer('funnel').notNull().default(0), createdDay: text('created_day').notNull().default(''),
+ // Retention: the UTC day of the last free daily case; coins earned for kills on bountyDay; whether `collected` holds this account's stickers yet.
+ dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0), pity: text('pity').notNull().default('{}'), purchased: integer('purchased').notNull().default(0), starter: integer('starter').notNull().default(0), chargeAt: integer('charge_at').notNull().default(0), scoreDay: text('score_day').notNull().default(''), killsToday: integer('kills_today').notNull().default(0), placedToday: integer('placed_today').notNull().default(0)
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
+export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const placements = sqliteTable('placements', {
  id:text('id').primaryKey(), stickerId:text('sticker_id').notNull(), owner:text('owner').notNull(), x:real('x').notNull(), y:real('y').notNull(), size:real('size').notNull(), rotation:real('rotation').notNull(), hp:integer('hp').notNull(), maxHp:integer('max_hp').notNull(), shieldUntil:integer('shield_until').notNull(), placedAt:integer('placed_at').notNull(), layer:integer('layer').notNull()
 }, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner)]);
@@ -10,3 +13,12 @@ export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:t
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
 },(t)=>[index('sticker_reports_sticker').on(t.stickerId)]);
+export const rateLimits = sqliteTable('rate_limits',{owner:text('owner').primaryKey(),burstStart:integer('burst_start').notNull(),burstCount:integer('burst_count').notNull(),minuteStart:integer('minute_start').notNull(),minuteCount:integer('minute_count').notNull()},(t)=>[index('rate_limits_minute_start').on(t.minuteStart)]);
+// Daily counters of players reaching each step. No per-player rows: who was counted is a bit mask on the account.
+export const funnel = sqliteTable('funnel',{day:text('day').notNull(),step:text('step').notNull(),count:integer('count').notNull().default(0)},(t)=>[primaryKey({columns:[t.day,t.step]})]);
+// Sign-in. identities: the outside identity (provider + its stable subject id) that owns an account; no email, name or picture.
+export const identities = sqliteTable('identities',{provider:text('provider').notNull(),subject:text('subject').notNull(),account:text('account').notNull(),linkedAt:integer('linked_at').notNull()},(t)=>[primaryKey({columns:[t.provider,t.subject]}),uniqueIndex('identities_account').on(t.provider,t.account)]);
+// A signed-in browser session pointing at an account that is not its own guest account. An empty account: a closed session.
+export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()},(t)=>[index('session_links_account').on(t.account)]);
+// Every sticker an account has ever obtained: collection progress survives using the last copy.
+export const collected = sqliteTable('collected',{account:text('account').notNull(),stickerId:text('sticker_id').notNull(),firstAt:integer('first_at').notNull()},(t)=>[primaryKey({columns:[t.account,t.stickerId]})]);

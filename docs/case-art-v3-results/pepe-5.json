@@ -1,0 +1,11 @@
+{
+  "caseId": "pepe-5",
+  "path": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-7865e78c-7e0f-4da0-a822-4a3793b7a83c.png",
+  "previousPath": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-8d12c429-9174-49ed-b987-d4547f923ff2.png",
+  "kind": "thematic-interior",
+  "referenceImages": [
+    "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-8d12c429-9174-49ed-b987-d4547f923ff2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Asset type: premium website case render.\nImage 1 is the EDIT TARGET. Change ONLY the miniature interior scenery and small thematic props, NOT the case or the large meme.\nRemove every pet food bowl, water bowl, kibble, fish/mouse/pet toy. Replace the shaggy terry towel / pet bedding with a coherent miniature interior appropriate to the meme described below. Add two or three recognizable thematic attributes, arranged to support the meme, never cover the face. This must feel like a curated meme diorama, not an empty suitcase and not random clutter.\nLOCK the entire case exterior, exact original three-quarter viewpoint with visible RIGHT side, lid angle, silhouette, handle, latches, LED frame, exterior colors, position, proportions, scale and framing. Keep the main meme artwork, facial expression, pose, contours and identity exactly unchanged. Preserve its original graphic style, do not redraw into a realistic frog. Do not rotate, turn frontal, mirror, zoom, shrink or crop.\nKeep a true transparent alpha background. No floor or outside backdrop, no caption or watermark. No food bowls, no pet toys, no towel, no shag carpet. All new props must stay INSIDE the case and smaller than the main meme.\nInterior theme: SmugPepe knowing smile: a miniature elegant casino lounge inside case, dark olive baize platform instead of terry bedding, a short stack of poker chips and two playing cards at the sides, understated geometric gold wall detail. Keep original smirking Pepe and finger gesture unchanged and larger than any props.",
+  "tool": "built-in image_gen"
+}

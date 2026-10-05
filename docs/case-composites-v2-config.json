@@ -1,0 +1,27 @@
+[
+  {
+    "caseId": "classic-8",
+    "removeNeutralChecker": true,
+    "body": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-40686698-6b4e-4995-b8ca-9a07c6e8a765.png",
+    "photo": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/case-composites-v2/inputs/drake-approval.png",
+    "maskPath": "M 432 104 C 477 103 521 143 536 187 C 554 224 551 273 548 296 L 550 321 C 575 328 618 338 638 355 C 660 381 663 421 656 455 L 671 522 L 693 560 L 716 601 L 716 831 L 0 831 L 0 775 L 32 665 L 77 594 L 116 515 L 148 465 C 156 451 178 451 193 438 L 235 397 L 278 346 C 293 326 317 319 339 318 L 340 280 L 351 261 L 357 223 C 353 176 375 124 407 112 Z",
+    "maxWidth": 680,
+    "maxHeight": 660,
+    "left": 322,
+    "top": 226,
+    "edgeColor": "#33251e",
+    "frontLipPath": "M 72 799 L 119 794 L 830 888 L 1062 777 L 1110 810 L 1135 1270 L 60 1270 Z"
+  },
+  {
+    "caseId": "classic-9",
+    "body": "/Users/dmitriy/.codex/generated_images/01a0e88e-be66-7f21-b058-8583e8d7206f/exec-1b21d292-725e-457a-b32e-ad16959b63ca.png",
+    "photo": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/case-composites-v2/inputs/pikachu-surprised.png",
+    "maskPath": "M 10 97 C 68 116 219 177 308 278 C 386 268 492 259 539 273 C 632 223 733 178 834 153 Q 842 177 828 209 C 803 280 746 342 679 387 C 723 490 743 628 769 762 L 168 762 L 181 713 C 153 671 128 632 127 587 C 128 517 156 427 188 368 C 112 309 41 191 10 106 Z",
+    "maxWidth": 700,
+    "maxHeight": 620,
+    "left": 320,
+    "top": 310,
+    "edgeColor": "#38351e",
+    "frontLipPath": "M 65 799 L 129 793 L 830 883 L 1068 772 L 1110 810 L 1160 1265 L 60 1265 Z"
+  }
+]

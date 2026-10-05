@@ -1,0 +1,9 @@
+{
+  "caseId": "classic-9",
+  "kind": "empty-composite-body",
+  "referenceImages": [
+    "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/cases-v3/pepe-1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Image 1 is the housing, camera and premium 3D materials reference. Create ONE empty collectible open suitcase at exactly this three-quarter angle with the RIGHT side visible, same proportions and framing. Ivory body with yellow gold metallic details, warm white LED around lid. Replace ALL current frog and lounge contents with a miniature ELECTRIC LAB SCENE: smooth dark graphite insulated floor, two small metallic energy cells at outside edges, a restrained little lightning-shaped metal ornament on one side. In the central space place ONE large freestanding landscape 16:9 dark blank display panel, no picture, no text. The panel must face nearly the viewer but follow the same slight case perspective, fit entirely above the front rim and cover most of the central lid area; all four panel corners unobstructed. It is a real metallic framed screen with narrow border and black matte flat screen, suitable for later photographic compositing. Keep screen surface uniform dark, no glare or graphics. No characters or animals. No pet bowls, food, kibble, pet toys, cushions or terry blanket. Case fully visible, transparent outside alpha, no watermark. Preserve the housing geometry and camera, do not turn frontal or mirror.",
+  "tool": "built-in image_gen"
+}

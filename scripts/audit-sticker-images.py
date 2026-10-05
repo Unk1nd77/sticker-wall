@@ -10,7 +10,7 @@ from PIL import Image, ImageStat
 import httpx
 
 SITE = Path(__file__).resolve().parents[1]
-CURATOR = Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR = SITE / 'materials' / 'sticker_curator'
 OUT = CURATOR / 'image_health'
 
 def read(path):

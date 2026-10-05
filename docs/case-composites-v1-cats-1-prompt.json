@@ -1,0 +1,10 @@
+{
+  "caseId": "cats-1",
+  "kind": "orientation-match",
+  "referenceImages": [
+    "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/cases-v3/cats-1.png",
+    "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/cases-v3/pepe-1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Image 1 EDIT TARGET: Grumpy Cat ivory collectible suitcase. Image 2 CAMERA ORIENTATION reference only. Correct ONLY the spatial orientation of the suitcase in image 1 to EXACTLY MATCH the three-quarter camera and perspective of image 2, visible RIGHT side, matching front-panel slope, top-plane foreshortening and lid orientation. Do not use a frontal view. Keep image 1's ivory housing, bronze clasps, black handle, blue LED, grey cushions, mouse toy and recognizable Grumpy Cat face and seated pose. No frog or lounge props from image 2. Maintain original case proportions and same occupied canvas size, complete case centered on a square transparent alpha canvas, no crop, no extra objects or text. Cat remains central and clearly recognizable. Only adjust the necessary 3D viewing angle to match image 2; do not stylize or change design.",
+  "tool": "built-in image_gen"
+}

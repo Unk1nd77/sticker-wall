@@ -7,7 +7,7 @@ import shutil
 from PIL import Image
 
 SITE=Path(__file__).resolve().parents[1]
-CURATOR=Path('/Users/dmitriy/Downloads/sticker_curator')
+CURATOR=SITE / 'materials' / 'sticker_curator'
 def read(path):return json.loads(path.read_text())
 def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False))
 

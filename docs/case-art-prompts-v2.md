@@ -1,0 +1,39 @@
+# Premium case assets · v2
+
+Generated on 2026-10-02 using the built-in imagegen tool (no API/CLI fallback).
+
+Design direction: restore the original site's rendered 3D chest quality after the flat SVG replacement was rejected. CSCASЕ.com was a visual reference, not an asset source. Six meme-family editions; volumes keep their existing names and contents. Carousel layout, sizes, 5-second autoplay and 600ms slide transitions remain unchanged.
+
+Web assets: `public/assets/cases/{pepe,doge,cats,troll,wojak,classic}-premium-v2.webp`.
+Original RGBA PNGs: `public/assets/cases/sources/`. All are 1536×1024. WebP encoding uses quality 90, alpha quality 100, without resizing, flattening or content edits.
+
+## Anchor prompt · Pepe
+
+Reference: `public/sticker-wall-reference.png` (style reference only). `transparent_background: true`.
+
+Use case: stylized-concept. Asset: a premium game loot-case illustration for an actual website, one isolated object, transparent background. The input is ONLY a STYLE reference: use the beautifully rendered purple chest in the upper-right website panel as the quality/material/perspective reference; do not render any webpage, UI, lettering or other content from the input. Create an original chunky futuristic collectible chest with emerald green accent rails, black gunmetal armor, rounded machined metal corners, heavy polished clasps, subtle beveled surfaces and convincing three-dimensional depth, as a high-budget game item product render. A small raised enamel Pepe frog face medallion on the broad front panel identifies the meme family. Front three-quarter view, front face broad, right side visible, a little lid visible, similar to that reference chest. Rich controlled emerald emissive edges, specular metallic highlights, studio illumination, realistic ambient occlusion, tactile premium materials, sharp recognizable silhouette. Exactly one CLOSED chest, entire chest visible and centered, fills most of a landscape 3:2 composition with only 5% transparent margin; no floor, no scenery, no floating accessories, no text, no numbers, no branding, no watermark. It must look like a polished rendered 3D game asset, NOT a vector illustration, NOT flat geometry, NOT a cheap cardboard box.
+
+## Family variant prompts
+
+Reference for each: the generated Pepe anchor. `transparent_background: true`.
+
+### doge
+
+Create one isolated premium game loot chest for a website. Use the supplied chest as a precise design and quality reference: keep its three-quarter camera, proportions, heavy gunmetal armor, convincing machined beveled corners, metal clasps, tactile materials, detailed 3D rendering, full-object framing and clear silhouette. Make a distinct doge themed edition: change emerald accent rails to warm amber-gold emissive rails; replace the front frog medallion with an unmistakable smiling golden Shiba Inu Doge face enamel medallion. Add subtly distinctive armor-panel details, but retain the same premium family of chests. Entire closed chest visible and centered in landscape 3:2 canvas, 5% transparent margin, transparent background including all space outside the object. No ground, no dark background, no scenery, no external glow filling the canvas, no floating accessories. No text, no numbers, no labels, no logos, no watermark. This must be a polished photorealistic 3D game item render with rich metallic studio highlights and ambient occlusion, not an illustration, not vector shapes, not a flat box.
+
+### cats
+
+Create one isolated premium game loot chest for a website. Use the supplied chest as a precise design and quality reference: keep its three-quarter camera, proportions, heavy gunmetal armor, convincing machined beveled corners, metal clasps, tactile materials, detailed 3D rendering, full-object framing and clear silhouette. Make a distinct cats themed edition: change emerald accent rails to ice cyan-blue emissive rails; replace the front frog medallion with a cute smiling white meme cat face enamel medallion. Add subtly distinctive armor-panel details, but retain the same premium family of chests. Entire closed chest visible and centered in landscape 3:2 canvas, 5% transparent margin, transparent background including all space outside the object. No ground, no dark background, no scenery, no external glow filling the canvas, no floating accessories. No text, no numbers, no labels, no logos, no watermark. This must be a polished photorealistic 3D game item render with rich metallic studio highlights and ambient occlusion, not an illustration, not vector shapes, not a flat box.
+
+### troll
+
+Create one isolated premium game loot chest for a website. Use the supplied chest as a precise design and quality reference: keep its three-quarter camera, proportions, heavy gunmetal armor, convincing machined beveled corners, metal clasps, tactile materials, detailed 3D rendering, full-object framing and clear silhouette. Make a distinct troll themed edition: change emerald accent rails to crimson red emissive rails; replace the front frog medallion with a recognizable grinning black and white Trollface enamel medallion. Add subtly distinctive armor-panel details, but retain the same premium family of chests. Entire closed chest visible and centered in landscape 3:2 canvas, 5% transparent margin, transparent background including all space outside the object. No ground, no dark background, no scenery, no external glow filling the canvas, no floating accessories. No text, no numbers, no labels, no logos, no watermark. This must be a polished photorealistic 3D game item render with rich metallic studio highlights and ambient occlusion, not an illustration, not vector shapes, not a flat box.
+
+### wojak
+
+Create one isolated premium game loot chest for a website. Use the supplied chest as a precise design and quality reference: keep its three-quarter camera, proportions, heavy gunmetal armor, convincing machined beveled corners, metal clasps, tactile materials, detailed 3D rendering, full-object framing and clear silhouette. Make a distinct wojak themed edition: change emerald accent rails to cool steel-blue emissive rails; replace the front frog medallion with a recognizable simple bald white Wojak reaction face enamel medallion. Add subtly distinctive armor-panel details, but retain the same premium family of chests. Entire closed chest visible and centered in landscape 3:2 canvas, 5% transparent margin, transparent background including all space outside the object. No ground, no dark background, no scenery, no external glow filling the canvas, no floating accessories. No text, no numbers, no labels, no logos, no watermark. This must be a polished photorealistic 3D game item render with rich metallic studio highlights and ambient occlusion, not an illustration, not vector shapes, not a flat box.
+
+### classic
+
+Create one isolated premium game loot chest for a website. Use the supplied chest as a precise design and quality reference: keep its three-quarter camera, proportions, heavy gunmetal armor, convincing machined beveled corners, metal clasps, tactile materials, detailed 3D rendering, full-object framing and clear silhouette. Make a distinct classic themed edition: change emerald accent rails to violet-purple emissive rails; replace the front frog medallion with a grinning laughing KEKW meme face enamel medallion. Add subtly distinctive armor-panel details, but retain the same premium family of chests. Entire closed chest visible and centered in landscape 3:2 canvas, 5% transparent margin, transparent background including all space outside the object. No ground, no dark background, no scenery, no external glow filling the canvas, no floating accessories. No text, no numbers, no labels, no logos, no watermark. This must be a polished photorealistic 3D game item render with rich metallic studio highlights and ambient occlusion, not an illustration, not vector shapes, not a flat box.
+

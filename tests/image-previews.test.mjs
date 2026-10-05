@@ -7,7 +7,7 @@ test('transparent CDN previews use recovered local WebP in catalog, cases and co
  const collections=JSON.parse(await readFile('public/collections.json'));
  const report=JSON.parse(await readFile('public/curation-report.json'));
  assert.ok(report.imageAudit);
- assert.equal(report.imageAudit.checked,stickers.length+report.imageAudit.excluded+(report.classicsPolicy?.retired||0)+(report.manualClassicsReview?.retired||0));
+ assert.equal(report.imageAudit.checked,stickers.length-(report.iconicExpansion?.added||0)+report.imageAudit.excluded+(report.classicsPolicy?.retired||0)+(report.manualClassicsReview?.retired||0));
  const archived=JSON.parse(await readFile('public/retired-catalog.json'));
  const restored=[...stickers,...archived].filter(s=>s.imageSourceUrl);
  assert.ok(restored.length>=report.imageAudit.recovered);

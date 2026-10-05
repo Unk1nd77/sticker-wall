@@ -1,11 +1,44 @@
 export const WORLD_SIZE = 32000;
+// The wall is cut into fixed squares; each has its own version, so players far apart never make each
+// other retry. NEIGHBOUR_REACH is how far around itself a placement looks for stickers it could touch.
+// Smaller squares mean fewer needless retries in a crowded place (measured: 1000 gives about a quarter
+// of the conflicts 2000 does); below twice the reach a placement would guard more than four of them.
+export const REGION_SIZE = 1000, REGION_SPAN = Math.ceil(WORLD_SIZE/REGION_SIZE), NEIGHBOUR_REACH = 500;
+const regionIndex=v=>Math.max(0,Math.min(REGION_SPAN-1,Math.floor(v/REGION_SIZE)));
+export const regionOf=(x,y)=>regionIndex(y)*REGION_SPAN+regionIndex(x);
+// Every region the box x±reach, y±reach touches: one to four of them, since the box is no wider than a region.
+export function regionsAround(x,y,reach=NEIGHBOUR_REACH){
+ const ids=[];
+ for(let ry=regionIndex(y-reach);ry<=regionIndex(y+reach);ry++)for(let rx=regionIndex(x-reach);rx<=regionIndex(x+reach);rx++)ids.push(ry*REGION_SPAN+rx);
+ return ids;
+}
+// Strength comes from rarity alone: hp is what a sticker has, takes and deals. shieldHours is the shield of a sticker
+// from the cheapest case; a dearer case stretches it in proportion to its price (see shieldHoursFor).
 export const RARITIES = {
- common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,value:10,damage:10,size:92},
- rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,value:200,damage:200,size:124},
- epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,value:1000,damage:1000,size:172},
- legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,value:5000,damage:5000,size:220},
- mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,value:15000,damage:15000,size:264}
+ common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,value:30,damage:30,size:92},
+ rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,value:600,damage:600,size:124},
+ epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,value:3000,damage:3000,size:172},
+ legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,value:15000,damage:15000,size:220},
+ mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,value:45000,damage:45000,size:264}
 };
+export const shieldHoursFor=(rarity,caseCost,cheapestCost)=>RARITIES[rarity].shieldHours*Math.max(1,caseCost/cheapestCost||1);
+// How much of its HP a sticker turns into damage. Equal, weaker and the next rarity up take it in full; every
+// further step up takes four times less, so a crowd of cheap stickers does not bring down a rare one.
+const RANK=Object.keys(RARITIES);
+export const STEP_WEAKER=4;
+export const strikeShare=(attacker,target)=>STEP_WEAKER**-Math.max(0,RANK.indexOf(target||'common')-RANK.indexOf(attacker||'common')-1);
+// Extending a shield adds the sticker's own shield length again. The first extension costs a tenth of what a sticker
+// of this rarity costs to get from its case on average; each next one for the same sticker costs twice the last.
+export const extendPrice=(rarity,caseCost,done)=>Math.round(caseCost/(RARITIES[rarity].weight/100)*.1*2**done);
+// Coins bought with money (1 $ = 1000) that open the club, and the quarter of the wall only its members paste in.
+// Everyone can look at it; inside, the usual rules apply. The club gives nothing in a fight.
+export const COINS_PER_DOLLAR=1000,CLUB_COINS=100*COINS_PER_DOLLAR;
+export const CLUB_ZONE={x0:14500,y0:11000,x1:17500,y1:14000};
+export const inClubZone=p=>corners(p).some(([x,y])=>x>CLUB_ZONE.x0&&x<CLUB_ZONE.x1&&y>CLUB_ZONE.y0&&y<CLUB_ZONE.y1);
+// The one-time starter pack: 2 $ of coins (thirteen cheapest cases) and one legendary for certain.
+export const STARTER_COINS=2*COINS_PER_DOLLAR;
+// Shielded stickers one account may have on the wall at once; one placed beyond that gets no shield.
+export const SHIELDED_LIMIT=30;
 // Preserve every owned copy while collapsing confirmed image aliases to one ID.
 export function canonicalInventory(inventory,byId){
  const result={};
@@ -27,24 +60,56 @@ export function stickerImageRect(sticker,width,height,size){
  const scale=size/Math.max(w,h),dw=w*scale,dh=h*scale;
  return [x,y,w,h,-dw/2,-dh/2,dw,dh];
 }
-export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),h=p.size/2;return [[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
-// Separating-axis test: the visible rotated sticker footprint, not its bounding circle.
+// A measured sticker collides by its visible box, placed where it sits inside the drawn image;
+// an unmeasured one keeps the full square. Drawing size is the same either way.
+export function footprintSize(sticker,size){
+ const b=sticker?.hitBounds;
+ if(!(b&&b.width>0&&b.height>0&&b.sourceWidth>0&&b.sourceHeight>0))return {w:size,h:size,ox:0,oy:0};
+ const scale=size/Math.max(b.sourceWidth,b.sourceHeight);
+ return {w:b.width*scale,h:b.height*scale,ox:(b.x+b.width/2-b.sourceWidth/2)*scale,oy:(b.y+b.height/2-b.sourceHeight/2)*scale};
+}
+export function corners(p){const a=(p.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=(p.w??p.size)/2,h=(p.h??p.size)/2,ox=p.ox||0,oy=p.oy||0;return [[ox-w,oy-h],[ox+w,oy-h],[ox+w,oy+h],[ox-w,oy+h]].map(([x,y])=>[p.x+x*c-y*s,p.y+x*s+y*c]);}
+// Separating-axis test on the rotated footprint rectangles.
 export function overlaps(a,b){const aa=corners(a),bb=corners(b);for(const poly of [aa,bb])for(let i=0;i<4;i++){const p=poly[i],q=poly[(i+1)%4],axis=[q[1]-p[1],p[0]-q[0]],project=v=>v[0]*axis[0]+v[1]*axis[1],av=aa.map(project),bv=bb.map(project);if(Math.max(...av)<=Math.min(...bv)||Math.max(...bv)<=Math.min(...av))return false;}return true;}
+// True when nothing of the destroyed sticker `d` can still be seen: every point of a 6×6 grid over its footprint,
+// edges included, lies under stickers from `covers`. The corners of a footprint are often transparent, so one cover
+// hides a point only with the middle 80% of its footprint; near the edges it takes two covers on top of each other.
+// A sticker peeking out from under another is therefore kept rather than erased.
+export function hiddenUnder(d,covers,n=6,core=.8){
+ const inside=(c,x,y,k)=>{const a=-(c.rotation||0)*Math.PI/180,dx=x-c.x,dy=y-c.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a)-(c.ox||0))<=(c.w??c.size)*k/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a)-(c.oy||0))<=(c.h??c.size)*k/2;};
+ const a=(d.rotation||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a),w=d.w??d.size,h=d.h??d.size;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const u=(d.ox||0)+w*(i/(n-1)-.5),v=(d.oy||0)+h*(j/(n-1)-.5),x=d.x+u*cos-v*sin,y=d.y+u*sin+v*cos;
+  if(!covers.some(c=>inside(c,x,y,core))&&covers.filter(c=>inside(c,x,y,1.0001)).length<2)return false;
+ }
+ return true;
+}
 export function placementOutcome(proposal,placed,sticker,now){
  const hits=placed.filter(p=>overlaps(proposal,p));
  const shielded=hits.filter(p=>p.shieldUntil>now).sort((a,b)=>b.layer-a.layer)[0];
  if(shielded)return {kind:'shield',target:shielded,remaining:shielded.shieldUntil-now};
  const target=hits.filter(p=>p.hp>0).sort((a,b)=>b.layer-a.layer)[0];
  if(target){
-  const damage=Math.min(target.hp,sticker.hp);
-  const hp=target.hp-damage,attackerHp=sticker.hp-damage;
+  // The whole sticker is worth sticker.hp*share of damage, at least 1. What is left of it after a win is in its own HP.
+  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(sticker.hp*share));
+  const damage=Math.min(target.hp,reach),hp=target.hp-damage,attackerHp=reach>target.hp?Math.max(1,Math.floor(sticker.hp-target.hp/share)):0;
   return {kind:attackerHp>0?'conquer':'attack',target,damage,hp,attackerHp};
  }
  return {kind:'place'};
 }
-export function weightedPick(pool,random=Math.random){
- const groups=Object.entries(RARITIES).map(([r,m])=>({items:pool.filter(s=>s.rarity===r),weight:m.weight})).filter(g=>g.items.length);
+// The free daily case: the two top rarities drop eight times more rarely than from a paid one.
+export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};
+// A rarity that has not dropped in this many paid cases of one price in a row drops in the next for certain.
+export const GUARANTEE={legendary:150,mythic:1000};
+export function weightedPick(pool,random=Math.random,weights){
+ const groups=Object.entries(RARITIES).map(([r,m])=>({items:pool.filter(s=>s.rarity===r),weight:weights?.[r]??m.weight})).filter(g=>g.items.length);
  let roll=random()*groups.reduce((sum,g)=>sum+g.weight,0);
  for(const g of groups){roll-=g.weight;if(roll<0)return g.items[Math.min(g.items.length-1,Math.floor(random()*g.items.length))];}
  return groups.at(-1).items.at(-1);
 }
+// Nicknames are shown to other players, so the alphabet is narrow: nothing that could be markup.
+export const NICK_WORDS=['Пепе','Доге','Кек','Лол','Жаба','Шлёпа','Сигма','Вжух','Котэ','Бобр','Чад','Думер','Нуб','Тролль','Хайп','Рофл','Краш','Чилл','Вайб','Борщ'];
+export const NICK_RULE='Ник — от 3 до 20 символов: буквы, цифры, «_» и «-», без пробелов.';
+export function generateNick(random=Math.random){return `${NICK_WORDS[Math.min(NICK_WORDS.length-1,Math.floor(random()*NICK_WORDS.length))]}_${1000+Math.min(8999,Math.floor(random()*9000))}`;}
+// Returns the trimmed nickname, or null when it breaks the rule.
+export function cleanNick(value){const nick=typeof value==='string'?value.normalize('NFC').trim():'';return /^[A-Za-zА-Яа-яЁё0-9_-]{3,20}$/.test(nick)?nick:null;}

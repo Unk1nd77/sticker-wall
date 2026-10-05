@@ -1,0 +1,10 @@
+{
+  "caseId": "classic-4",
+  "path": "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-a31a22e7-faa4-4ae9-a335-dabcba0f4c92.png",
+  "kind": "unchanged-user-render",
+  "referenceImages": [
+    "/var/folders/th/9hm5fbkd2wscr_kv0pykttg80000gn/T/codex-clipboard-a31a22e7-faa4-4ae9-a335-dabcba0f4c92.png"
+  ],
+  "prompt": "Use the supplied render unchanged after generation was rejected. Common black stage and uniform CSS framing only.",
+  "tool": "original user attachment"
+}

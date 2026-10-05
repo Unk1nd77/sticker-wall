@@ -1,0 +1,20 @@
+{
+  "caseId": "classic-9",
+  "path": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/pikachu-case-v4/classic-9.png",
+  "kind": "composited",
+  "referenceImages": [
+    "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/cases-v3/pepe-1.png"
+  ],
+  "prompt": "Existing Surprised Pikachu PNG inside the existing yellow woodland case. Preserve its expression and source artwork. Finish the silhouette with rounded relief shading, 16px projected resin thickness, contact shadow and front-lip occlusion. Preserve case geometry, orientation, colors and framing; no new props or screens.",
+  "tool": "Ordinary Sharp compositing and raster relief finishing of existing source PNG; no character generation used",
+  "compositionConfig": "scripts/compose-pikachu-case-v4.mjs",
+  "compositionProvenance": "artwork-sources/pikachu-case-v4/classic-9-composition.json",
+  "previousPath": "/Users/dmitriy/Documents/ChatGPT/Bullshit.capital/sticker-wall/artwork-sources/case-composites-v2/classic-9.png",
+  "reviewStatus": "local-preview",
+  "sourcePage": "https://toppng.com/show_download/162591/meme-sticker-memes-para-stickers",
+  "rejectedGenerationAttempt": {
+    "prompt": "Use case: compositing. Asset type: premium square website case illustration. Image 1 is the EDIT TARGET: the existing yellow/ivory open hard-shell case containing a flat Pikachu insert. Image 2 is the supporting openly sourced Surprised Pikachu meme artwork. Improve ONLY the subject integration inside Image 1. Turn the flat pasted head into a substantial dimensional Pikachu collectible figure seated directly inside the case: rounded yellow head and small upper body, long complete ears, red circular cheeks, round brown eyes and the unmistakable small round open mouth from Image 2. Preserve the surprised meme expression and recognizable design; not a generic yellow animal. Add believable smooth sculpted character volume, warm rim lighting from the case's existing LED, gentle shading around cheeks and ears, ambient occlusion and a contact shadow where the figure meets the earthen forest interior. The character is the main large hero, its head fills the central lid area and its small lower body sits behind the existing front rim. Keep the green woodland relief/background and natural leaf-and-soil lining; no empty black panel. Preserve the entire case exterior, clasps, handle, exact three-quarter camera orientation with RIGHT side visible, lid angle, square framing and case scale from Image 1. No rotation toward frontal, no mirror, no crop, no screens, monitors, speakers, microphones, pet bowls, kibble, toys, terry blankets, tables, stands or pedestals. No text or watermark. True transparent alpha outside the case, preserving existing transparency.",
+    "tool": "built-in image_gen",
+    "result": "moderation_blocked at output; category other; no output used"
+  }
+}

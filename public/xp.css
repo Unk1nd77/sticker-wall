@@ -63,8 +63,9 @@ img{display:block}
 .win>.titlebar~*{min-height:0}
 
 #w-wall{left:100px;top:10px;right:374px;bottom:10px}
-#w-case{right:12px;top:10px;width:350px}
-#w-msn{right:12px;top:474px;bottom:10px;width:350px}
+/* The wizard keeps one height whatever it shows (its picture gives way), so the chat under it starts where it always did. */
+#w-case{right:12px;top:10px;width:350px;height:424px}
+#w-msn{right:12px;top:440px;bottom:10px;width:350px}
 #w-stickers{left:130px;top:44px;width:min(780px,calc(100vw - 160px));height:min(560px,calc(100vh - 110px))}
 #w-catalog{left:170px;top:70px;width:min(780px,calc(100vw - 200px));height:min(560px,calc(100vh - 130px))}
 #w-cases{left:210px;top:56px;width:min(720px,calc(100vw - 240px));height:min(520px,calc(100vh - 120px))}
@@ -119,16 +120,19 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .clippy button:hover{text-decoration:underline}
 
 /* wizard */
-.wizard{display:flex;background:#fff;border-bottom:1px solid var(--edge)}
+.wizard{flex:1;display:flex;background:#fff;border-bottom:1px solid var(--edge)}
 .wizard aside{flex:none;width:92px;padding:12px 10px;color:#fff;font:700 12px/1.35 var(--head);background:linear-gradient(#0a3fb5,#3f7df0 60%,#7aa9f6)}
 .wizard aside small{display:block;margin-top:8px;font:400 11px var(--ui);opacity:.9}
-.wizard-main{flex:1;min-width:0;padding:10px 12px 12px;min-height:318px}
+.wizard-main{flex:1;min-width:0;padding:10px 12px 12px;min-height:318px;display:flex;flex-direction:column}
+.wizard-main>*{flex:none}
+.wizard-main>button{align-self:flex-start}
 .wizard-main h3{font:700 18px/1.15 var(--head)}
 .wizard-main p{font-size:12px;color:#444}
-.case-pic{height:132px;display:flex;justify-content:center;margin:2px 0}
-.case-pic img,.case-pic .case-image-frame{height:132px;width:132px;object-fit:contain}
-.case-pic .case-image-frame{display:block}
-.case-pic .case-image-frame img{width:100%;height:100%}
+/* The picture takes the room the text leaves: 132px where the window is as tall as its content (a phone), less in the
+   fixed window of the desktop, more when that window is stretched. */
+.wizard-main>.case-pic{flex:1 1 132px;min-height:48px;max-height:150px;display:flex;justify-content:center;margin:2px 0}
+.case-pic .case-image-frame{display:block;height:100%;aspect-ratio:1}
+.case-pic .case-image-frame img{width:100%;height:100%;object-fit:contain}
 .progress{height:18px;padding:2px;background:#fff;border:1px solid #686868;border-radius:4px;box-shadow:inset 1px 1px 2px #0003;display:flex}
 .progress i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);background:linear-gradient(#fff8,transparent 40%,#0002),var(--c,#2ed12e)}
 .odds-key{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-size:11px}
@@ -136,13 +140,15 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;font-size:12px}
 /* The guarantee counter: how many paid cases of this price are left before a rarity is certain. */
 .pity,.wizard-main .pity{display:block;margin:6px 0 3px;font-size:11px;line-height:1.35;color:#444}
-button.pity{display:flex;gap:4px;border:0;background:none;padding:0;text-align:left;cursor:help}
-button.pity:hover span+span{text-decoration:underline dotted #8a8a8a;text-underline-offset:2px}
+.wizard-main button.pity{display:flex;gap:4px;border:0;background:none;padding:0;text-align:left;cursor:help}
+.wizard-main button.pity:hover span+span{text-decoration:underline dotted #8a8a8a;text-underline-offset:2px}
 .drop .pity{margin:12px auto 0}
 /* The free daily case line in the wizard. */
 .wizard-main .daily{display:block;margin:8px 0 0;font-size:12px;color:#555}.wizard-main .daily.ready{color:#1a7a1a;font-weight:700}
-.drop{text-align:center}
-.drop img{width:128px;height:128px;object-fit:contain;margin:6px auto}
+/* The drop gives way the same way: its picture shrinks before the text can run over the buttons below. */
+.wizard-main>.drop{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;text-align:center}
+.drop>*{flex:none}
+.drop img{flex:0 1 auto;min-height:48px;width:128px;height:128px;object-fit:contain;margin:6px auto}
 .drop .rar{font:700 12px var(--head);color:var(--c)}
 .drop .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
 .unpack{padding-top:60px;text-align:center}

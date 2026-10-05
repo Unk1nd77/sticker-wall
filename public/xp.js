@@ -6,8 +6,10 @@ import {savePanel,hintDue,worthSaving} from './save.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n||0).toLocaleString('ru-RU');
-const hours=h=>h<1?`${Math.round(h*60)} мин`:h>=48?`${Math.round(h/24)} дн`:`${num(h)} ч`;
-const timeLeft=ms=>ms<3600000?`${Math.max(1,Math.ceil(ms/60000))} мин`:`${Math.floor(ms/3600000)} ч ${Math.ceil(ms%3600000/60000)} мин`;
+// A shield's length, to one decimal at most: a dearer case stretches it by a fraction (10,027 hours reads as 10 ч).
+const hours=h=>h<1?`${Math.round(h*60)} мин`:h>=48?`${num(Math.round(h/24*10)/10)} дн`:`${num(Math.round(h*10)/10)} ч`;
+// Whole minutes first, then hours and minutes, so the minutes never reach 60.
+const timeLeft=ms=>{const m=Math.max(1,Math.ceil(ms/60000));return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,one,few,many)=>{const a=n%10,b=n%100;return a===1&&b!==11?one:a>=2&&a<=4&&(b<10||b>=20)?few:many;};
 const RARITY_NAME={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'};
@@ -49,10 +51,14 @@ function chargeNext(){
 const countdown=ms=>`${Math.floor(ms/60000)}:${String(Math.floor(ms%60000/1000)).padStart(2,'0')}`;
 const chargeRule=()=>`Раз в ${num(charge.every/60000)} мин копится один бесплатный обычный стикер, до ${num(charge.max)} шт.`;
 
+// What the player reads when the request itself failed. No network is a TypeError, as fetch throws it: action() retries on that.
+const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.';
 async function api(path,body){
- const r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
- const data=await r.json();
- if(!r.ok)throw Object.assign(Error(data.error||'Не удалось загрузить данные'),{status:r.status});
+ let r,data;
+ try{r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});}catch{throw new TypeError(OFFLINE);}
+ // An answer cut off on the way is the network again; one that is not JSON is somebody's error page instead of the server.
+ try{data=await r.json();}catch(e){throw e instanceof TypeError?new TypeError(OFFLINE):Error(NO_ANSWER);}
+ if(!r.ok)throw Object.assign(Error(data?.error||'Не удалось загрузить данные'),{status:r.status});
  return data;
 }
 // One retry on a dropped connection; the requestId makes the repeat safe.
@@ -306,13 +312,16 @@ function drawQuarter(){
  if(b.x<=0||b.y<=0||a.x>=viewWidth||a.y>=viewHeight)return;
  ctx.save();
  ctx.setLineDash([10,6]);ctx.strokeStyle=OUTCOME_COLOR.club;ctx.lineWidth=2;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.setLineDash([]);
- const text=club?'★ Квартал клуба':'★ Квартал клуба · клеят только участники';
  ctx.font='bold 12px Tahoma,Verdana,sans-serif';
+ // A canvas too narrow for the whole sentence gets the name alone.
+ let text=club?'★ Квартал клуба':'★ Квартал клуба · клеят только участники';
+ if(ctx.measureText(text).width+30>viewWidth)text='★ Квартал клуба';
  const w=Math.ceil(ctx.measureText(text).width)+14,h=20,top=$('#caption').hidden?8:56;
  let x=a.x+8,y=a.y+8;
  if(b.x-a.x>w+16)x=Math.min(Math.max(x,8),b.x-8-w);
  if(b.y-a.y>h+16)y=Math.min(Math.max(y,top),b.y-8-h);
- x=Math.round(x);y=Math.round(y);
+ // Whatever the frame does (narrower than the label, or only its edge in view), the label stays whole on the canvas.
+ x=Math.round(Math.max(8,Math.min(x,viewWidth-8-w)));y=Math.round(Math.max(top,Math.min(y,viewHeight-8-h)));
  ctx.fillStyle='#ffffe1';ctx.fillRect(x,y,w,h);ctx.lineWidth=1;ctx.strokeStyle='#8a6d0b';ctx.strokeRect(x+.5,y+.5,w-1,h-1);
  ctx.fillStyle='#5c4300';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,x+7,y+h/2+1);
  ctx.restore();
@@ -517,6 +526,8 @@ if(remembered('xp-caption'))$('#caption').hidden=true;
 let props=null,propsGone=false,propsBusy=false;
 // One's own sticker, alive and still under its shield: the only one whose shield can be extended.
 const canExtend=p=>p.owner===owner&&p.hp>0&&p.shieldUntil>now()&&stickers.has(p.stickerId);
+// The server words its refusals for the main site, where the protection is a «щит»; here it is «защита».
+const extendRefusal=e=>!/щит/i.test(e.message)?e.message:e.status===403?'Продлить можно только защиту своего стикера.':'Защита уже закончилась — продлить можно, только пока она действует.';
 function retitle(id,title){const el=wins.get(id);el.dataset.title=title;el.querySelector('.titlebar span').textContent=`${el.dataset.icon} ${title}`;}
 function openProps(id){
  const p=placements.find(p=>p.id===id);
@@ -557,8 +568,11 @@ $('#propsExtend').onclick=async()=>{
   acceptAccount(d);
   balloon('Защита продлена',`За ◎ ${num(d.price)}. Следующее продление этого стикера — ◎ ${num(d.nextPrice)}.`);
   if(s)say('Ты',`продлил защиту <b>${esc(s.name)}</b> за ◎ ${num(d.price)}`,s);
- }catch(e){fail('Защита не продлена',e.message);loadWall();}
- finally{propsBusy=false;renderProps();}
+ }catch(e){
+  // Refused: the coins or the shield are not what this page thought. Ask the server for both.
+  fail('Защита не продлена',extendRefusal(e));loadWall();
+  await api('state').then(acceptAccount).catch(()=>{});
+ }finally{propsBusy=false;renderProps();}
 };
 
 /* ---------- Clippy: the three steps to a first sticker ---------- */
@@ -674,13 +688,19 @@ function renderInventory(){
  const grid=$('#inventoryGrid');
  grid.innerHTML=list.length?list.slice(inventoryPage*PAGE,(inventoryPage+1)*PAGE).map(s=>itemTile(s,inventory[s.id])).join(''):`<div class="empty">Здесь пока пусто.<br><button class="linkish" data-open="case">Открыть кейс</button></div>`;
  if(!(inventory[inventorySelected]>0))inventorySelected=null;
- selectIn(grid,inventorySelected);
- const s=stickers.get(inventorySelected);
- $('#inventoryPane').innerHTML=detailCard(s,s?`<p>В наличии: ${num(inventory[s.id])} шт</p><button class="btn def" data-arm="${esc(s.id)}">Наклеить</button>`:'');
+ selectInventory(inventorySelected);
  $('#inventoryStatus').textContent=`${num(list.length)} ${plural(list.length,'вид','вида','видов')} · всего ${num(owned())} шт`;
  pager($('#inventoryPages'),inventoryPage,pages,p=>{inventoryPage=p;renderInventory();grid.scrollTop=0;});
 }
-$('#inventoryGrid').addEventListener('click',e=>{const item=e.target.closest('.item');if(item){inventorySelected=item.dataset.id;renderInventory();}});
+// A click marks the tile and fills the side pane; the tiles themselves stay as they are, so the second click of a
+// double click lands on the same tile and the browser reports it as one.
+function selectInventory(id){
+ inventorySelected=id;
+ selectIn($('#inventoryGrid'),id);
+ const s=stickers.get(id);
+ $('#inventoryPane').innerHTML=detailCard(s,s?`<p>В наличии: ${num(inventory[s.id])} шт</p><button class="btn def" data-arm="${esc(s.id)}">Наклеить</button>`:'');
+}
+$('#inventoryGrid').addEventListener('click',e=>{const item=e.target.closest('.item');if(item)selectInventory(item.dataset.id);});
 $('#inventoryGrid').addEventListener('dblclick',e=>{const item=e.target.closest('.item');if(item)armSticker(item.dataset.id);});
 for(const id of ['inventorySearch','inventoryCollection','inventoryRarity','inventorySort'])$('#'+id).addEventListener(id.endsWith('Search')?'input':'change',()=>{inventoryPage=0;renderInventory();});
 onOpen.stickers=renderInventory;
@@ -800,6 +820,9 @@ ${rows}
 Убитый стикер остаётся на стене, пока его не заклеят
 целиком. Клеить поверх него можно сразу.
 
+За каждый добитый чужой стикер — 10 монет, не больше 50
+в день.
+
 Защиту своего стикера можно продлить за монеты, пока она
 действует; каждое следующее продление вдвое дороже. Под
 защитой у одного игрока не больше 30 стикеров. Продлевают
@@ -842,7 +865,7 @@ function enterDesktop(){
  resize();queueWall();
  if(owned()===0)balloon('Добро пожаловать',`На счету ◎ ${num(balance)}. Открой кейс, чтобы получить первый стикер.`,()=>openWin('case'));
  else if(saveReminder&&!save.linked&&hintDue('return'))balloon('С возвращением','Сохрани прогресс через Google, чтобы не потерять стикеры. Щёлкни здесь.',()=>openWin('save'));
- else if(chargeReady()>0)balloon('Заряд готов',`Бесплатных стикеров: ${num(chargeReady())}. Щёлкни здесь, чтобы забрать.`,takeCharge);
+ else if(chargeReady()>0)balloon('Заряд готов',`Накопилось: ${num(chargeReady())} ${plural(chargeReady(),'бесплатный стикер','бесплатных стикера','бесплатных стикеров')}. Щёлкни здесь, чтобы забрать.`,takeCharge);
 }
 $('#loginUser').onclick=()=>{$('#loginInfo').textContent='Загрузка личных параметров…';setTimeout(enterDesktop,800);};
 $('#logOff').onclick=()=>{$('#startMenu').hidden=true;$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;savePanes[1].show();};

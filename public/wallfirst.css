@@ -65,7 +65,7 @@
   #view-wall .favorite-card h3,#view-wall .favorite-card p,#view-wall .favorite-meta b{display:none}
   #view-wall .favorite-meta{position:absolute;right:3px;top:3px;margin:0;padding:0;border:0}
   #view-wall .favorite-all{height:82px;margin-top:1px}
-  body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px)}
+  body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px);max-width:min(640px,calc(100vw - 2*var(--side) - 56px))}
   /* with a sticker in hand the bar of that sticker stands on the same spot: the toast goes above it */
   body[data-view=wall]:has(#placementTools:not([hidden])) .toast{bottom:calc(var(--strip) + 100px)}
   #view-wall .favorite-meta span{display:block;padding:1px 6px;border-radius:99px;background:#0b111aeb;color:#fff;font-size:10px;font-weight:700}
@@ -160,6 +160,7 @@
 .case-dialog{max-height:95dvh}
 .case-dialog .dialog-actions{position:sticky;bottom:0;z-index:6;background:var(--surface)}
 @media(max-height:700px){.case-stage{height:112px}.case-stage .case-render{width:150px;height:100px}}
+@media(max-height:640px){.case-stage{height:64px}.case-stage .case-render{width:96px;height:64px}}
 @media(max-width:600px){.rules-dialog .dialog-head{padding:16px 17px 12px}}
 
 /* Narrow screens: the filters wrap two in a row so their labels are whole; the rules table fits without a sideways scroll. */

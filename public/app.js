@@ -28,7 +28,7 @@ setInterval(renderCharge,1000);
 const shieldTimes=c=>`щит ×${(c.cost/(cheapestCase||c.cost)).toFixed(1).replace('.',',')}`;
 const guaranteeText=c=>{const g=guarantee[c.cost]||GUARANTEE;return `Гарантия · до легендарного: ${num(g.legendary)} · до мифического: ${num(g.mythic)}`;};
 const GUARANTEE_HINT='Столько платных кейсов этой цены осталось открыть, чтобы редкость выпала точно. Кейс дня не считается.';
-const untilNext=ms=>ms<60000?'меньше минуты':ms<3600000?`${Math.ceil(ms/60000)} мин`:`${Math.floor(ms/3600000)} ч ${Math.floor(ms%3600000/60000)} мин`;
+const untilNext=ms=>{if(ms<60000)return 'меньше минуты';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const progress=c=>`Собрано ${num(Math.min(collected[c.id]||0,c.count))} из ${num(c.count)}`;
 const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 const dailyText=()=>!daily?'':daily.needsSignIn?'Бесплатный кейс дня — войди через Google':daily.available?'Открыть бесплатный кейс дня':`Бесплатный кейс — через ${untilNext(daily.nextAt-now())}`;

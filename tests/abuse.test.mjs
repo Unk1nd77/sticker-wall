@@ -111,7 +111,7 @@ test('the nickname control is never hidden by a narrow header',async()=>{
  }
  // The header grid has a column for it at every width where the search is still shown or gone.
  const wallfirst=await readFile('public/wallfirst.css','utf8');
- assert.match(wallfirst,/@media\(max-width:1350px\)\{\.topbar\{grid-template-columns:auto minmax\(300px,1fr\) minmax\(140px,190px\) auto auto\}/);
+ assert.match(wallfirst,/@media\(max-width:1350px\)\{\.topbar\{grid-template-columns:auto minmax\(max-content,1fr\) minmax\(0,190px\) auto auto\}/);
  assert.match(wallfirst,/@media\(max-width:1080px\)\{\.topbar\{grid-template-columns:auto 1fr auto auto\}/);
  // On a phone the wordmark gives way, or the header would be wider than the screen.
  assert.match(wallfirst,/@media\(max-width:480px\)\{\.topbar \.brand-name\{display:none\}\}/);

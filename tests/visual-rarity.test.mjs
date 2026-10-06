@@ -5,7 +5,8 @@ import {readFile} from 'node:fs/promises';
 test('visually identical stickers share rarity and all gameplay stats',async()=>{
  const catalog=JSON.parse(await readFile('public/catalog.json'));
  const byId=new Map(catalog.map(s=>[s.id,s]));
- const keys=['rarity','value','hp','damage','shieldHours','size'];
+ // Strength and shield follow from the rarity (the server sets them on load), so rarity and size are all there is to share.
+ const keys=['rarity','size'];
  const normalize=s=>keys.map(k=>s[k]);
  const linked=catalog.filter(s=>s.visualIdentity);
  assert.ok(linked.length>=7);

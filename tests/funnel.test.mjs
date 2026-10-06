@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {FUNNEL_STEPS,funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,funnelSince,sameKey} from '../worker/funnel.js';
-import {funnelTable} from '../scripts/funnel.mjs';
 
 // A D1 look-alike over node:sqlite with every migration applied: batch is one transaction, as in D1.
 async function database(){
@@ -80,19 +79,13 @@ test('the admin key must match exactly and an unset key matches nothing',()=>{
  for(const [g,e] of [['secre','secret'],['secret1','secret'],['Secret','secret'],['','secret'],[null,'secret'],['',''],[null,undefined],['undefined',undefined]])assert.equal(sameKey(g,e),false,JSON.stringify([g,e]));
 });
 
-test('the worker counts in the action batch and hides the funnel route behind the key',async()=>{
+test('the worker counts in the action batch and has no funnel route or key of its own',async()=>{
  const worker=await readFile('worker/index.js','utf8');
- assert.match(worker,/pathname==='\/api\/funnel'&&request\.method==='GET'&&env\.DB&&sameKey\(request\.headers\.get\('x-admin-key'\),env\.ADMIN_KEY\)/);
+ // The report is shown by the owner's tools (admin/), behind their sign-in. The game's server only writes the counters.
+ assert.ok(!/api\/funnel|ADMIN_KEY|x-admin-key|sameKey|funnelReport/.test(worker));
  assert.match(worker,/await counted\(db,batch,counters,\[db\.prepare\('UPDATE actions SET applied=1/);
  assert.match(worker,/funnelMark\(db,owner,s,day,guard,\[key\]\)/);
  assert.match(worker,/steps=\['first_sticker',bounty>0&&'first_bounty'\]/);assert.equal(worker.match(/funnel:steps/g).length,2);assert.match(worker,/funnel:'daily_claimed'/);
  assert.ok(!/funnel|created_day/.test(worker.match(/function accountView[^\n]*/)[0]));
  assert.match(await readFile('db/schema.ts','utf8'),/sqliteTable\('funnel',\{day:text\('day'\)\.notNull\(\),step:text\('step'\)\.notNull\(\),count:integer\('count'\)/);
-});
-
-test('the script prints days, totals and the share of visitors per step',()=>{
- const out=funnelTable({steps:Object.keys(FUNNEL_STEPS),rows:[{day:'2026-10-02',step:'visited',count:1},{day:'2026-10-01',step:'visited',count:3},{day:'2026-10-01',step:'verified',count:2}]}).split('\n');
- assert.match(out[0],/^day\s+visited\s+verified\s+first_sticker\s+nick_changed\s+returned_next_day\s+daily_claimed\s+first_bounty$/);
- assert.match(out[2],/^2026-10-01\s+3\s+2\s+0\s+0\s+0\s+0\s+0$/);assert.match(out[3],/^2026-10-02\s+1\s+0/);
- assert.match(out.at(-2),/^total\s+4\s+2\s+0/);assert.match(out.at(-1),/^of visited\s+100\.0%\s+50\.0%\s+0\.0%/);
 });

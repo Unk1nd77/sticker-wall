@@ -47,7 +47,10 @@ test('curated assets: rejected excluded, families consistent, each image in one 
  const identities=available.map(s=>s.visualIdentity||s.id);
  assert.equal(new Set(identities).size,identities.length,'Known visual duplicates cannot appear in multiple cases');
  for(const c of collections){const pool=available.filter(s=>s.collectionId===c.id);assert.equal(pool.length,c.count);assert.ok(pool.every(s=>s.family===c.family));assert.ok(c.cost>0);assert.ok(c.count>0&&c.count<=900);for(let i=0;i<100;i++)assert.equal(weightedPick(pool).collectionId,c.id);for(const s of c.preview)assert.ok(pool.some(x=>x.id===s.id));}
- for(const s of stickers){assert.ok(collections.some(c=>c.id===s.collectionId));assert.ok(s.hp>0&&s.damage>0);assert.equal(s.shieldHours,RARITIES[s.rarity].shieldHours);if(s.rarity==='epic')assert.equal(s.shieldHours,24);}
+ for(const s of stickers){assert.ok(collections.some(c=>c.id===s.collectionId));assert.ok(RARITIES[s.rarity].hp>0&&RARITIES[s.rarity].shieldHours>0);for(const k of ['value','hp','damage','shieldHours'])assert.ok(!(k in s),k);}
+ // Strength and shield are not stored with a sticker: the server sets them from its rarity and the price of its case.
+ for(const s of rejected)for(const k of ['value','hp','damage','shieldHours'])assert.ok(!(k in s),k);
+ assert.equal(RARITIES.epic.shieldHours,24);for(const c of collections)assert.ok(!('tier' in c));
 });
 
 test('measured stickers collide by their visible box, unmeasured ones by the full square',async()=>{

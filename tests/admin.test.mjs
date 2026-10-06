@@ -6,6 +6,7 @@ import admin from '../admin/index.js';
 import {KEY_MIN,LOGIN_LIMITS,SESSIONS_KEPT,BODY_MAX,IMAGE_HOSTS,LIMITS,NEAR_REACH,removePlacements,stickerBook} from '../admin/tools.js';
 import {SCRIPTS,signInPage,appPage} from '../admin/page.js';
 import {regionOf,regionsAround} from '../public/rules.js';
+import {funnelReport} from '../worker/funnel.js';
 
 // The owner's tools (admin/) and the game's server (worker/) on one database: the real SQL of both on a real SQLite
 // with every migration applied, in D1's shape (a batch is one transaction and answers with one result per statement).
@@ -384,12 +385,14 @@ test('the game\'s server has one check for a blocked account, and a database wit
  await stick(w,'early',9000,9000);assert.equal((await play(w,'early','api/nick',{nick:'Ранний'})).status,200);
 });
 
-test('the step counters are the ones the game\'s own funnel route gives',{skip:!sqlite},async()=>{
+test('the step counters are the game\'s own: the same report over the same database, and the game has no door to it',{skip:!sqlite},async()=>{
  const w=await wall(),cookie=await signIn(w);
  await play(w,'one','api/state');await play(w,'two','api/state');await stick(w,'one',9000,9000);await play(w,'two','api/nick',{nick:'Второй'});
  w.db.prepare("INSERT INTO funnel (day,step,count) VALUES ('2000-01-01','visited',99)").run();
- const theirs=await (await play(w,'one','api/funnel',null,{'x-admin-key':w.game.ADMIN_KEY})).json(),ours=await get(w,cookie,'/api/funnel');
+ // What the game's counters hold, read by the function both workers share and put through JSON as an answer would be.
+ const theirs=JSON.parse(JSON.stringify(await funnelReport(w.DB,Date.now()))),ours=await get(w,cookie,'/api/funnel');
  assert.deepEqual(ours,theirs);
+ for(const key of [w.game.ADMIN_KEY,KEY])assert.equal((await play(w,'one','api/funnel',null,{'x-admin-key':key})).status,404);
  assert.deepEqual(Object.fromEntries(ours.rows.map(r=>[r.step,r.count])),{visited:2,verified:2,first_sticker:1,nick_changed:1});assert.equal(ours.days,30);
 });
 

@@ -1,7 +1,7 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
-import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
+import {funnelDay,funnelBump,funnelMark,funnelDue,counted,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 let catalogPromise;
@@ -11,11 +11,10 @@ const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message)
 const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?Response.json({error:e.message},{status:e.status,headers:{'Cache-Control':'no-store',...e.headers}}):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
 async function catalog(env,request){
  if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
-  // Older catalog snapshots stored a separate damage value. Combat now trades HP.
-  // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case; the numbers
-  // stored in the catalog files are older and are overwritten here, for retired stickers too.
+  // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case. The catalog files
+  // store neither: both are set here, for retired stickers too.
   const cheapest=Math.min(...collections.map(c=>c.cost)),costOf=new Map(collections.map(c=>[c.id,c.cost]));
-  for(const s of [...stickers,...retired]){s.hp=s.value=s.damage=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
+  for(const s of [...stickers,...retired]){s.hp=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
   // Names do not establish image identity or collection relevance. Only recorded
   // visual decisions and confirmed aliases affect case eligibility.
   const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
@@ -455,8 +454,6 @@ export default {async fetch(request,env,ctx){
   setClock(env);
   if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
   if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null,ctx);
-  // The owner's funnel view. Without the right key this is not a route at all: it falls through to the usual 404.
-  if(new URL(request.url).pathname==='/api/funnel'&&request.method==='GET'&&env.DB&&sameKey(request.headers.get('x-admin-key'),env.ADMIN_KEY))return await funnelReport(env.DB,clock()).then(json,()=>json({error:'Стена временно недоступна. Попробуй чуть позже.'},503));
   const session=await userSession(request,env);const response=await handle(request,env,session,ctx);
   if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
  }catch(e){return errorResponse(e);}

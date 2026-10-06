@@ -775,7 +775,7 @@ onOpen.leaders=loadLeaders;
 
 /* ---------- rules and reports ---------- */
 function renderRules(){
- const rows=Object.entries(RARITIES).map(([key,r])=>`${RARITY_NAME[key].padEnd(13)}${hours(r.shieldHours).padEnd(10)}${num(r.value)}`).join('\n');
+ const rows=Object.entries(RARITIES).map(([key,r])=>`${RARITY_NAME[key].padEnd(13)}${hours(r.shieldHours).padEnd(10)}${num(r.hp)}`).join('\n');
  // The numbers of the charge are the server's; until it has named them (a guest before joining) the section waits.
  const chargeRules=charge?`ЗАРЯД
 Раз в ${num(charge.every/60000)} мин копится бесплатный обычный стикер — заряд,

@@ -162,7 +162,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 /* messenger */
 #w-msn{background:#eef3fa}
 .msn-to{flex:none;padding:5px 12px;font-size:12px;color:#444;background:#fff;border-bottom:1px solid #9db7dc}
-.msn-feed{flex:1;min-height:60px;list-style:none;padding:8px 12px;margin:8px 10px 0;overflow:hidden;background:#fff;border:1px solid #9db7dc;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end}
+.msn-feed{flex:1;list-style:none;padding:8px 12px;margin:8px 10px 0;overflow:hidden;background:#fff;border:1px solid #9db7dc;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end}
 .msn-feed li{animation:pop .3s}
 .msn-feed em{display:block;font-style:normal;color:#777;font-size:11px}
 .msn-feed span{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px}

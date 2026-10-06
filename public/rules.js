@@ -15,11 +15,11 @@ export function regionsAround(x,y,reach=NEIGHBOUR_REACH){
 // Strength comes from rarity alone: hp is what a sticker has, takes and deals. shieldHours is the shield of a sticker
 // from the cheapest case; a dearer case stretches it in proportion to its price (see shieldHoursFor).
 export const RARITIES = {
- common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,value:30,damage:30,size:92},
- rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,value:600,damage:600,size:124},
- epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,value:3000,damage:3000,size:172},
- legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,value:15000,damage:15000,size:220},
- mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,value:45000,damage:45000,size:264}
+ common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,size:92},
+ rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,size:124},
+ epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,size:172},
+ legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,size:220},
+ mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,size:264}
 };
 export const shieldHoursFor=(rarity,caseCost,cheapestCost)=>RARITIES[rarity].shieldHours*Math.max(1,caseCost/cheapestCost||1);
 // How much of its HP a sticker turns into damage. Equal, weaker and the next rarity up take it in full; every

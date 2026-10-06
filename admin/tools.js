@@ -149,7 +149,7 @@ async function api(request,env,u,now,post){
    const rows=await db.prepare(`${PLAYER} WHERE a.id=? OR (length(?)>=8 AND substr(a.id,1,length(?))=?) OR ${spellings.map(()=>"a.nick LIKE ? ESCAPE '\\'").join(' OR ')} ORDER BY (a.id=?) DESC,(a.nick=?) DESC,on_wall DESC LIMIT ?`).bind(text,text,text,text,...spellings.map(likeText),text,text,LIMITS.players).all();
    return json({players:rows.results.map(playerView),by:'search',limit:LIMITS.players});
   }
-  // The same counters the game's own /api/funnel gives its owner.
+  // The step counters the game keeps (worker/funnel.js): this is the only place they are shown.
   if(route==='funnel')return json(await funnelReport(db,now));
   if(route==='health')return json(await healthView(env,now));
   return json({error:'Не найдено'},404);

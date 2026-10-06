@@ -5,7 +5,7 @@ Generated on 2026-10-02 using the built-in imagegen tool (no API/CLI fallback).
 Design direction: restore the original site's rendered 3D chest quality after the flat SVG replacement was rejected. CSCASЕ.com was a visual reference, not an asset source. Six meme-family editions; volumes keep their existing names and contents. Carousel layout, sizes, 5-second autoplay and 600ms slide transitions remain unchanged.
 
 Web assets: `public/assets/cases/{pepe,doge,cats,troll,wojak,classic}-premium-v2.webp`.
-Original RGBA PNGs: `public/assets/cases/sources/`. All are 1536×1024. WebP encoding uses quality 90, alpha quality 100, without resizing, flattening or content edits.
+Original RGBA PNGs: `artwork-sources/case-art-v2/` (local, not in Git; until the cleanup of 6 October 2026 they were served from `public/assets/cases/sources/`). All are 1536×1024. WebP encoding uses quality 90, alpha quality 100, without resizing, flattening or content edits.
 
 ## Anchor prompt · Pepe
 

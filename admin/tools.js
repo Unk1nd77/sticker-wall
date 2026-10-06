@@ -3,7 +3,7 @@
 // time (the size of a wall region, the limiter's statement, the funnel report), and the catalog files are this
 // worker's own copy, deployed with it. If the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
-import {rateLimit,addressKey} from '../worker/rate-limit.js';
+import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {signInPage,appPage} from './page.js';
@@ -14,9 +14,15 @@ export const KEY_MIN=24,SESSION_MS=12*3600000,SESSIONS_KEPT=10,BODY_MAX=4000;
 // window]. The long window is an hour, not a day: the owner shares his address with others and mistypes too, and a
 // lock he cannot wait out would keep him away from his own tools.
 export const LOGIN_LIMITS=[5,600000,20,3600000];
+// Sign-in requests from one address that this instance lets as far as that counter in one minute. Nobody but the owner
+// signs in here, and five wrong keys already close the door for ten minutes: twenty a minute is far more than he sends.
+export const LOGIN_CEILING=20;
+const attempts=new Map();
+// For tests: the minute is over for everyone.
+export const forgetAttempts=()=>attempts.clear();
 // Where sticker pictures may come from besides this worker's own /assets/. A catalog picture from anywhere else is not shown.
 export const IMAGE_HOSTS=['https://cdn.7tv.app'];
-export const LIMITS={complaints:100,placements:200,near:50,players:20,blocked:100,stickers:50,names:200};
+export const LIMITS={complaints:100,complainers:50,placements:200,near:50,players:20,blocked:100,stickers:50,names:200};
 // How far around a point of the wall a sticker is looked for: the biggest sticker, turned, reaches about this far.
 export const NEAR_REACH=300;
 
@@ -52,11 +58,21 @@ async function readBody(request){
 }
 const wholeMinutes=ms=>{const n=Math.max(1,Math.ceil(ms/60000));return `${n} ${n%10===1&&n%100!==11?'минуту':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'минуты':'минут'}`;};
 async function signIn(request,env,now,secure){
+ // What is kept about the address is a plain hash of it and, unlike the game's rows, on purpose not a key made with a
+ // secret. The only secret this worker has is the owner's key, and a row made with it would let whoever holds a copy
+ // of the database and knows his own address try guesses of that key at home, as fast as he likes and past every count
+ // here. A plain hash can be turned back into an address by trying them all; these rows hold nothing but sign-in
+ // attempts, go with the right key and are swept below once their hour is over.
+ const address=await addressKey('admin:',request.headers.get('CF-Connecting-IP')),counter='admin-key:'+address;
+ const refused=wait=>json({error:`Слишком много попыток входа. Подожди ${wholeMinutes(wait)} и попробуй снова.`},429,{'Retry-After':String(Math.ceil(wait/1000))});
+ // The counter below is a row written on every attempt, a refused one too, and the database takes a limited number of
+ // row writes a day. So the ceiling the game keeps in memory for its own sign-in stands in front of it here as well:
+ // past LOGIN_CEILING attempts a minute from one address nothing is asked of the database. The counter stays the lock.
+ const busy=memoryLimit(attempts,address,now,LOGIN_CEILING);if(busy)return refused(busy);
  // Every attempt is counted before the key is looked at, by one statement: any number of guesses sent at once share
- // the same few tries, and while the tries are spent even the right key is not looked at. What is kept about the
- // address is a key made from it with ADMIN_KEY (see addressKey), never the address.
- const counter='admin-key:'+await addressKey('admin:',request.headers.get('CF-Connecting-IP'),env.ADMIN_KEY),wait=await rateLimit(env.DB,counter,now,1,LOGIN_LIMITS);
- if(wait)return json({error:`Слишком много попыток входа. Подожди ${wholeMinutes(wait)} и попробуй снова.`},429,{'Retry-After':String(Math.ceil(wait/1000))});
+ // the same few tries, and while the tries are spent even the right key is not looked at.
+ const wait=await rateLimit(env.DB,counter,now,1,LOGIN_LIMITS);
+ if(wait)return refused(wait);
  // Counters of attempts whose long window is over hold nothing any more. They go on every attempt that gets this far,
  // right or wrong (the game sweeps the same table, but only while people play).
  await env.DB.prepare("DELETE FROM rate_limits WHERE owner>='admin-key:' AND owner<'admin-key;' AND minute_start<?").bind(now-LOGIN_LIMITS[3]).run().catch(e=>log('sign-in sweep',e));
@@ -106,6 +122,14 @@ const PLACED='SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.hp,p.max_hp,p.shield_un
 const placedView=(p,book)=>({id:p.id,...describe(book,p.sticker_id),owner:p.owner,ownerNick:p.owner_nick||'',ownerBlocked:!!p.owner_blocked,x:Math.round(p.x),y:Math.round(p.y),hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at});
 const PLAYER='SELECT a.id,a.nick,a.balance,a.blocked,a.created_day,(SELECT count(*) FROM placements p WHERE p.owner=a.id) AS on_wall FROM accounts a';
 const playerView=a=>({id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocked||0,since:a.created_day||'',onWall:a.on_wall});
+// Where a page of the complaints list ended: the count, the latest complaint and the id of its last sticker, as the
+// page got them from here and sends them back. Read as three plain values of the right kind, or refused.
+function pageMark(raw){
+ if(raw===null||raw==='')return null;
+ let m;try{m=raw.length<=400?JSON.parse(raw):null;}catch{}
+ if(!Array.isArray(m)||m.length!==3||!Number.isSafeInteger(m[0])||m[0]<1||typeof m[1]!=='number'||!Number.isFinite(m[1])||typeof m[2]!=='string'||!m[2]||m[2].length>200)fail('Не получилось продолжить список. Нажми «Обновить».');
+ return {n:m[0],latest:m[1],id:m[2]};
+}
 
 async function api(request,env,u,now,post){
  const db=env.DB,route=u.pathname.slice(5),q=name=>(u.searchParams.get(name)||'').trim().slice(0,120);
@@ -113,15 +137,32 @@ async function api(request,env,u,now,post){
   // Complaints players filed on catalog stickers, by sticker: the most complained about first, or (order=new) the
   // ones complained about most recently first, so a flood of complaints on other stickers cannot bury a fresh one.
   // The order is one of the two written here, never anything from the request.
+  // The list comes a page at a time, LIMITS.complaints stickers each. The next page begins right after the last
+  // sticker of this one in the order of the list (the sticker's id settles equal ones), so complaints filed or closed
+  // meanwhile neither show a sticker twice nor skip one. The values of that mark are bound like any others.
   if(route==='complaints'){
    const order=u.searchParams.get('order')==='new'?'new':'count';
-   const top=(await db.prepare(`SELECT sticker_id AS id,count(*) AS n,max(created_at) AS latest FROM sticker_reports GROUP BY sticker_id ORDER BY ${order==='new'?'latest DESC,n DESC':'n DESC,latest DESC'} LIMIT ?`).bind(LIMITS.complaints).all()).results,ids=JSON.stringify(top.map(r=>r.id));
+   const after=pageMark(u.searchParams.get('after')),[first,second]=order==='new'?['max(created_at)','count(*)']:['count(*)','max(created_at)'],mark=after?(order==='new'?[after.latest,after.latest,after.n,after.n,after.id]:[after.n,after.n,after.latest,after.latest,after.id]):[];
+   const found=(await db.prepare(`SELECT sticker_id AS id,count(*) AS n,max(created_at) AS latest FROM sticker_reports GROUP BY sticker_id${after?` HAVING ${first}<? OR (${first}=? AND (${second}<? OR (${second}=? AND sticker_id>?)))`:''} ORDER BY ${first} DESC,${second} DESC,sticker_id LIMIT ?`).bind(...mark,LIMITS.complaints+1).all()).results;
+   // One sticker more than a page was asked for: if it came, there is a next page, and it begins after this one's last.
+   const top=found.slice(0,LIMITS.complaints),last=top.at(-1),next=found.length>LIMITS.complaints?JSON.stringify([last.n,last.latest,last.id]):'',ids=JSON.stringify(top.map(r=>r.id));
    const [reasons,wall,total,book]=await Promise.all([
     db.prepare('SELECT sticker_id AS id,reason,count(*) AS n FROM sticker_reports WHERE sticker_id IN (SELECT value FROM json_each(?)) GROUP BY sticker_id,reason').bind(ids).all(),
     db.prepare('SELECT sticker_id AS id,count(*) AS n FROM placements WHERE sticker_id IN (SELECT value FROM json_each(?)) GROUP BY sticker_id').bind(ids).all(),
     db.prepare('SELECT count(DISTINCT sticker_id) AS stickers,count(*) AS complaints FROM sticker_reports').first(),stickerBook(env,u.origin)]);
    const onWall=new Map(wall.results.map(r=>[r.id,r.n]));
-   return json({stickers:top.map(r=>({...describe(book,r.id),count:r.n,latest:r.latest,onWall:onWall.get(r.id)||0,reasons:Object.fromEntries(reasons.results.filter(x=>x.id===r.id).map(x=>[String(x.reason).slice(0,40),x.n]))})),totalStickers:total.stickers,totalComplaints:total.complaints,limit:LIMITS.complaints,order,now});
+   return json({stickers:top.map(r=>({...describe(book,r.id),count:r.n,latest:r.latest,onWall:onWall.get(r.id)||0,reasons:Object.fromEntries(reasons.results.filter(x=>x.id===r.id).map(x=>[String(x.reason).slice(0,40),x.n]))})),totalStickers:total.stickers,totalComplaints:total.complaints,limit:LIMITS.complaints,order,next,now});
+  }
+  // Who complained about one sticker: its latest complaints, each with the account that filed it. filed is how many
+  // complaints of that account are in the queue now: one that files them by the dozen stands out and can be blocked.
+  if(route==='complaints/accounts'){
+   const id=q('sticker');if(!STICKER_ID.test(id))fail('Стикер не найден.');
+   const rows=(await db.prepare('SELECT r.owner,r.reason,r.created_at,a.id AS known,a.nick,a.blocked FROM sticker_reports r LEFT JOIN accounts a ON a.id=r.owner WHERE r.sticker_id=? ORDER BY r.created_at DESC,r.id LIMIT ?').bind(id,LIMITS.complainers).all()).results;
+   const [filed,total,book]=await Promise.all([
+    db.prepare('SELECT owner,count(*) AS n FROM sticker_reports WHERE owner IN (SELECT value FROM json_each(?)) GROUP BY owner').bind(JSON.stringify(rows.map(r=>r.owner))).all(),
+    db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE sticker_id=?').bind(id).first(),stickerBook(env,u.origin)]);
+   const all=new Map(filed.results.map(r=>[r.owner,r.n]));
+   return json({sticker:describe(book,id),accounts:rows.map(r=>({account:r.owner,nick:r.nick||'',known:!!r.known,blocked:r.blocked||0,reason:String(r.reason).slice(0,40),at:r.created_at,filed:all.get(r.owner)||0})),total:total.n,limit:LIMITS.complainers});
   }
   // Catalog stickers by a piece of their name (or the exact id), with how many of each are on the wall now.
   if(route==='stickers'){
@@ -179,12 +220,14 @@ async function api(request,env,u,now,post){
  }
  // Blocking is one flag on the account, read by the game's server before every action. Taking the player's stickers
  // off the wall in the same step is the same transaction: there is no moment with one done and the other not.
+ // So is closing the complaints the account filed (removeComplaints): one that flooded the queue leaves it at once.
  if(route==='block'){
   const id=body.account;if(typeof id!=='string'||!ACCOUNT_ID.test(id)||typeof body.blocked!=='boolean')fail('Игрок не найден.');
   if(!await db.prepare('SELECT 1 AS yes FROM accounts WHERE id=?').bind(id).first())fail('Игрок не найден.');
-  const sweep=body.blocked&&body.removeStickers===true;
-  const done=await db.batch([db.prepare('UPDATE accounts SET blocked=CASE WHEN ?=0 THEN 0 WHEN blocked>0 THEN blocked ELSE ? END WHERE id=?').bind(body.blocked?1:0,now,id),...(sweep?removal(db,'owner',id):[])]);
-  return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),removed:sweep?done[1].results[0].n:0});
+  const sweep=body.blocked&&body.removeStickers===true,quiet=body.blocked&&body.removeComplaints===true;
+  const done=await db.batch([db.prepare('UPDATE accounts SET blocked=CASE WHEN ?=0 THEN 0 WHEN blocked>0 THEN blocked ELSE ? END WHERE id=?').bind(body.blocked?1:0,now,id),
+   ...(quiet?[db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE owner=?').bind(id),db.prepare('DELETE FROM sticker_reports WHERE owner=?').bind(id)]:[]),...(sweep?removal(db,'owner',id):[])]);
+  return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),removed:sweep?done[quiet?3:1].results[0].n:0,complaints:quiet?done[1].results[0].n:0});
  }
  if(route==='health/check'){await healthTick(env);return json(await healthView(env,Date.now()));}
  // A trial alert goes the same way as a real one. If it does not go, the page is told why in words.

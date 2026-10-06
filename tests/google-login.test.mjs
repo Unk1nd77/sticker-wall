@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {googleSubject,GOOGLE_CERTS,KEYS_REFRESH_MS} from '../worker/google.js';
-import {RATE_BURST,RATE_KEEP_MS,IP_ACTION_LIMITS,rateSweep} from '../worker/rate-limit.js';
+import {RATE_BURST,RATE_KEEP_MS,IP_ACTION_LIMITS,SIGN_LIMIT,rateSweep,forgetSigns} from '../worker/rate-limit.js';
 
 // Google is replaced by a key pair made here: its public half is served as the key set at Google's address,
 // its private half signs the tokens. The worker runs its real code and SQL on SQLite with every migration applied.
@@ -25,6 +25,9 @@ async function wall(extra={GOOGLE_CLIENT_ID:CLIENT}){
  for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
  const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){return db.prepare(sql).get(...args)??null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return db.prepare(sql).run(...args);}});
  const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
+ // The server keeps a ceiling on sign-ins and sign-outs per address in memory, a minute long. Most of this file signs
+ // in from one address, so every new wall starts a new minute.
+ forgetSigns();
  return {db,ctx:{waitUntil(){}},env:{ASSETS:{fetch:asset},DB,...extra}};
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
@@ -151,14 +154,86 @@ test('signing out everywhere closes every browser of the account, the one it was
 test('sign-in and sign-out leave no rows behind for cookies nobody has seen',{skip:!sqlite},async()=>{
  const w=await wall(),ip='198.51.100.40',own=()=>count(w.db,'rate_limits',"owner NOT LIKE 'ip-%' AND owner NOT LIKE 'visit:%'");
  const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
- // No cookie at all, and a made-up one each time: only the address is counted.
- for(let i=0;i<20;i++){assert.equal((await ask(w,null,'api/logout',{},ip)).status,200);assert.equal((await ask(w,random(),'api/logout',{},ip)).status,200);assert.equal((await ask(w,i%2?null:random(),'api/login/google',{credential:'x'},ip)).status,401);}
- assert.equal(own(),0);assert.equal(count(w.db,'rate_limits'),1);assert.equal(count(w.db,'session_links'),0);assert.equal(count(w.db,'accounts'),0);
- // The address limit still stops the flood, and a refused request writes nothing but that one counter.
- let last;for(let i=0;i<=IP_ACTION_LIMITS[0];i++)last=await ask(w,null,'api/logout',{},ip);assert.equal(last.status,429);assert.ok(Number(last.headers.get('Retry-After'))>=1);
- const known=await browser(w),before=count(w.db,'rate_limits');assert.equal((await ask(w,known.cookie,'api/logout',{},ip)).status,429);assert.equal(count(w.db,'rate_limits'),before);
- // A browser with an account keeps its own counter as before (another address, under its limit).
- assert.equal((await ask(w,known.cookie,'api/logout',{},'198.51.100.41')).status,200);assert.equal(own(),1);
+ // No cookie at all, and a made-up one each time. Such a sign-out has nothing to sign out of and is counted nowhere;
+ // of a sign-in attempt only the address is counted.
+ for(let i=0;i<15;i++){assert.equal((await ask(w,null,'api/logout',{},ip)).status,200);assert.equal((await ask(w,random(),'api/logout',{everywhere:true},ip)).status,200);assert.equal((await ask(w,i%2?null:random(),'api/login/google',{credential:'x'},ip)).status,401);}
+ assert.equal(own(),0);assert.deepEqual(w.db.prepare('SELECT owner,minute_count AS n FROM rate_limits').all().map(r=>[r.owner.slice(0,7),r.n]),[['ip-act:',15]]);assert.equal(count(w.db,'session_links'),0);assert.equal(count(w.db,'accounts'),0);
+ // A browser that has an account but nothing saved behind it: its sign-out is the same yes and leaves no row either.
+ const known=await browser(w),rows=count(w.db,'rate_limits');
+ for(const body of [{},{everywhere:true}]){const r=await ask(w,known.cookie,'api/logout',body,'198.51.100.41');assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true});assert.equal(r.headers.get('Set-Cookie'),null);}
+ assert.equal(count(w.db,'rate_limits'),rows);assert.equal(own(),0);
+ // Its sign-in attempt is counted for the address and for the browser, as before: this one has an account.
+ assert.equal((await ask(w,known.cookie,'api/login/google',{credential:'x'},'198.51.100.41')).status,401);assert.equal(own(),1);assert.equal(count(w.db,'rate_limits'),rows+2);
+ // The address counter in the database is still the limit every instance of the server shares. Each instance has its
+ // own ceiling in memory (a new one is played here by forgetting); attempts that came through several of them stop at
+ // the counter, with its own words, and a refused one writes nothing but that counter.
+ let last;for(let i=0;i<=IP_ACTION_LIMITS[0];i++){if(i%SIGN_LIMIT===0)forgetSigns();last=await ask(w,null,'api/login/google',{credential:'x'},ip);}
+ assert.equal(last.status,429);assert.ok(Number(last.headers.get('Retry-After'))>=1);assert.match((await last.json()).error,/^Слишком много действий подряд\. Подожди \d+ секунд/);
+ const before=count(w.db,'rate_limits');assert.equal((await ask(w,known.cookie,'api/login/google',{credential:'x'},ip)).status,429);assert.equal(count(w.db,'rate_limits'),before);assert.equal(own(),1);
+});
+
+test('a flood of sign-outs and sign-in attempts from one address is stopped in memory: the database is written a bounded number of times, and a refused request asks it nothing',{skip:!sqlite},async()=>{
+ const w=await wall({GOOGLE_CLIENT_ID:CLIENT,TURNSTILE_SECRET:'secret',TURNSTILE_SITE_KEY:'site'}),flood=500;
+ const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ const sqls=[],prepare=w.env.DB.prepare;w.env.DB.prepare=sql=>{sqls.push(sql);return prepare(sql);};
+ const writes=()=>sqls.filter(sql=>/^\s*(INSERT|UPDATE|DELETE)/i.test(sql)).length;
+ const send=async(ip,route,body,n,cookie=()=>null)=>{const codes={};let last;for(let i=0;i<n;i++){last=await ask(w,cookie(),route,body,ip);codes[last.status]=(codes[last.status]||0)+1;}return {codes,last};};
+ const refusal={error:'Слишком много запросов с этого адреса. Попробуй через минуту.'};
+ // What the review did: a script without a cookie posts sign-outs as fast as it can. Every one of them used to write a
+ // row. Now none does: there is nothing to sign out of, and past the ceiling the database is not even asked.
+ let run=await send('198.51.100.61','api/logout',{},flood);
+ assert.deepEqual(run.codes,{200:SIGN_LIMIT,429:flood-SIGN_LIMIT});assert.equal(writes(),0);assert.equal(count(w.db,'rate_limits'),0);
+ assert.deepEqual(await run.last.json(),refusal);assert.ok(Number(run.last.headers.get('Retry-After'))>=1&&Number(run.last.headers.get('Retry-After'))<=60);assert.equal(run.last.headers.get('X-Content-Type-Options'),'nosniff');
+ // Sign-in attempts with a made-up token and a new cookie each time, from another address. One that gets as far as
+ // the address counter is one row written, the flood writes as many as the ceiling lets through and not one more.
+ sqls.length=0;run=await send('198.51.100.62','api/login/google',{credential:'a.b.c'},flood,random);
+ assert.deepEqual(run.codes,{401:SIGN_LIMIT,429:flood-SIGN_LIMIT});assert.deepEqual(await run.last.json(),refusal);
+ assert.equal(writes(),SIGN_LIMIT);assert.deepEqual(w.db.prepare('SELECT minute_count AS n FROM rate_limits').all().map(r=>r.n),[SIGN_LIMIT]);
+ assert.equal(count(w.db,'accounts'),0);assert.equal(count(w.db,'session_links'),0);
+ // A refused request costs no statement at all, whichever of the two it is; sign-in and sign-out share the ceiling.
+ sqls.length=0;
+ for(const from of ['198.51.100.61','198.51.100.62'])for(const [route,body] of [['api/logout',{}],['api/logout',{everywhere:true}],['api/login/google',{credential:'a.b.c'}]])assert.deepEqual((await send(from,route,body,40,random)).codes,{429:40});
+ assert.deepEqual(sqls,[]);
+ // The rest of the address's requests are not touched by it, and neither is anybody else.
+ assert.equal((await ask(w,null,'api/wall',null,'198.51.100.61')).status,200);assert.equal((await ask(w,null,'api/state',null,'198.51.100.61')).status,200);assert.equal((await ask(w,null,'api/logout',{},'198.51.100.63')).status,200);
+ // The rest of an IPv6 /64 is the same address; the next /64 is another.
+ for(let i=0;i<SIGN_LIMIT;i++)assert.equal((await ask(w,null,'api/logout',{},'2001:db8:9:9::'+(i+1).toString(16))).status,200);
+ assert.equal((await ask(w,null,'api/logout',{},'2001:db8:9:9:ffff::1')).status,429);assert.equal((await ask(w,null,'api/logout',{},'2001:db8:9:a::1')).status,200);
+ // What a page of another site makes a visitor's browser send is refused as before, and takes nothing from the
+ // visitor: only requests the site's own pages could have sent are counted.
+ const victim='198.51.100.64',foreign=headers=>worker.fetch(new Request('https://wall.example/api/logout',{method:'POST',headers:{'CF-Connecting-IP':victim,...headers},body:'{}'}),w.env,w.ctx);
+ for(let i=0;i<SIGN_LIMIT+20;i++)for(const headers of [{'Content-Type':'application/json',Origin:'https://evil.example'},{'Content-Type':'text/plain'}])assert.equal((await foreign(headers)).status,403);
+ for(let i=0;i<SIGN_LIMIT+20;i++)assert.equal((await ask(w,null,'api/logout',null,victim)).status,404);
+ assert.equal((await ask(w,null,'api/logout',{},victim)).status,200);assert.equal((await ask(w,null,'api/login/google',{credential:'a.b.c'},victim)).status,401);
+ // A minute later the address is served again.
+ forgetSigns();assert.equal((await ask(w,null,'api/logout',{},'198.51.100.61')).status,200);assert.equal((await ask(w,null,'api/login/google',{credential:'a.b.c'},'198.51.100.62')).status,401);
+ w.env.DB.prepare=prepare;
+ // Local preview picks the player by a header and has no addresses: no ceiling there, as with the other limits.
+ const local=await wall({GOOGLE_CLIENT_ID:CLIENT,LOCAL_PREVIEW:'true'});
+ for(let i=0;i<SIGN_LIMIT+20;i++){const r=await worker.fetch(new Request('http://127.0.0.1/api/logout',{method:'POST',headers:{'x-preview-user':'bot-'+i%3,'Content-Type':'application/json'},body:'{}'}),local.env,local.ctx);if(r.status!==200)assert.fail('local sign-out '+i+' answered '+r.status);}
+ // Without sign-in the two addresses do not exist, and nothing is counted for them.
+ const off=await wall({});for(let i=0;i<SIGN_LIMIT+20;i++)assert.equal((await ask(off,null,'api/logout',{},'198.51.100.65')).status,401);
+});
+
+test('people signing in and out are not in the way of the ceiling, and a real sign-out is still counted like any action',{skip:!sqlite},async()=>{
+ const w=await wall(),home='198.51.100.66',counted=()=>Object.fromEntries(w.db.prepare("SELECT owner,minute_count AS n FROM rate_limits WHERE owner NOT LIKE 'ip-new:%' AND owner NOT LIKE 'visit:%'").all().map(r=>[r.owner.startsWith('ip-act:')?'address':r.owner,r.n]));
+ // One browser saves its progress and signs out: two actions of the address and of the account, as before.
+ const first=await browser(w),saved=await ask(w,first.cookie,'api/login/google',{credential:await idToken('sub-home-0')},home);
+ assert.equal(saved.status,200);assert.equal((await saved.json()).linked,true);
+ const out=await ask(w,first.cookie,'api/logout',{},home),fresh=cookieOf(out);assert.equal(out.status,200);assert.ok(fresh&&fresh!==first.cookie);
+ assert.deepEqual(counted(),{address:2,[first.state.owner]:2});
+ assert.deepEqual(w.db.prepare('SELECT session,account FROM session_links').all().map(r=>({...r})),[{session:first.state.owner,account:''}]);
+ // Signing out again, with the new cookie or the old one, has nothing left to sign out of: the same yes, nothing counted.
+ for(const cookie of [fresh,first.cookie,null]){const again=await ask(w,cookie,'api/logout',{},home);assert.equal(again.status,200);assert.deepEqual(await again.json(),{ok:true});}
+ assert.deepEqual(counted(),{address:2,[first.state.owner]:2});assert.equal(count(w.db,'session_links'),1);
+ // A household behind the same address in the same minute: everyone signs in on a second device and signs out of it.
+ const family=Math.floor((SIGN_LIMIT-6)/2);assert.ok(family>=20);
+ for(let i=0;i<family;i++){
+  const device=await browser(w),token=await idToken('sub-home-0');
+  const entered=await ask(w,device.cookie,'api/login/google',{credential:token},home);assert.equal(entered.status,200,`sign-in ${i+1}`);assert.equal((await entered.json()).owner,first.state.owner);
+  const left=await ask(w,device.cookie,'api/logout',{},home);assert.equal(left.status,200,`sign-out ${i+1}`);assert.equal((await state(w,device)).owner,device.state.owner);
+ }
+ assert.equal(count(w.db,'session_links'),1);
 });
 
 test('a token replayed from new cookies cannot pile up signed-in sessions',{skip:!sqlite},async()=>{

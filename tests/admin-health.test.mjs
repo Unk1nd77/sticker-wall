@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import admin from '../admin/index.js';
+import game from '../worker/index.js';
+import {READ_LIMIT} from '../worker/rate-limit.js';
 import {healthTick,healthView,probe,sendAlert,alertChannel,alertProblem,forgetSpoken,siteOrigin,ALERT_SENDER,RETRY_MS,CHECK_EVERY_MIN,OUTAGES_KEPT,OUTAGES_SHOWN} from '../admin/health.js';
 
 // "Is the main site alive": the scheduled check of the owner's tools against a site and a mail service (Resend) that
@@ -24,7 +26,10 @@ const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 function outside(site='up'){
  const o={site,once:[],mail:200,asked:[],sent:[],slept:[],time:Date.UTC(2026,9,6,12)};
  const answer=kind=>{
-  if(kind==='up')return Response.json({placements:[],stickers:[],serverNow:o.time,revision:7});
+  if(kind==='up')return Response.json({ok:true,serverNow:o.time});
+  if(kind==='wall')return Response.json({placements:[],stickers:[],serverNow:o.time,revision:7});
+  if(kind==='no')return Response.json({ok:false,serverNow:o.time});
+  if(kind==='timeless')return Response.json({ok:true});
   if(kind==='page')return new Response('<html>parked domain</html>',{headers:{'Content-Type':'text/html'}});
   if(kind==='offline')throw new TypeError('fetch failed: '+SITE);
   if(kind==='slow')throw new DOMException('The operation timed out','TimeoutError');
@@ -47,15 +52,49 @@ function outside(site='up'){
 const state=db=>({...db.prepare('SELECT up,since,checked_at,detail,notified FROM site_health WHERE id=1').get()});
 const outages=db=>db.prepare('SELECT started_at,ended_at,detail FROM site_outages ORDER BY started_at').all().map(r=>({...r}));
 
-test('the check asks for a corner of the wall and takes only a wall for an answer',async()=>{
+test('the check asks the game whether it is alive and takes only its yes for an answer',async()=>{
  const o=outside();
- assert.deepEqual(await probe(SITE,o.fetcher),{up:true,detail:''});assert.deepEqual(o.asked,[SITE+'/api/wall?x=0&y=0&width=100&height=100']);
- for(const [kind,detail] of [[503,'Сервер ответил ошибкой 503'],[500,'Сервер ответил ошибкой 500'],[404,'Сервер ответил ошибкой 404'],[302,'Сервер ответил ошибкой 302'],['page','Сервер ответил, но это не стена'],['offline','Не удалось соединиться с сервером'],['slow','Сервер не ответил за 10 секунд']]){
+ assert.deepEqual(await probe(SITE,o.fetcher),{up:true,detail:''});assert.deepEqual(o.asked,[SITE+'/api/alive']);
+ // Anything but that yes is down. "Too many requests" is no exception any more: the game answers this question before
+ // its limits per address, so a 429 here is somebody else's answer, or a game that is not what it should be.
+ for(const [kind,detail] of [[503,'Сервер ответил ошибкой 503'],[500,'Сервер ответил ошибкой 500'],[404,'Сервер ответил ошибкой 404'],[302,'Сервер ответил ошибкой 302'],[429,'Сервер ответил ошибкой 429'],['page','Сервер ответил, но это не стена'],['wall','Сервер ответил, но это не стена'],['no','Сервер ответил, но это не стена'],['timeless','Сервер ответил, но это не стена'],['offline','Не удалось соединиться с сервером'],['slow','Сервер не ответил за 10 секунд']]){
   o.site=kind;assert.deepEqual(await probe(SITE,o.fetcher),{up:false,detail},String(kind));
  }
+ // Asked like a visitor would, from outside: no redirect is followed, and the wait has an end.
+ let sent;await probe(SITE,async(url,init)=>{sent=init;return Response.json({ok:true,serverNow:1});});
+ assert.equal(sent.redirect,'manual');assert.ok(sent.signal instanceof AbortSignal);assert.equal(sent.method,undefined);
  // The address is the site's origin, whatever else the setting carries; without a usable one there is nothing to check.
  assert.equal(siteOrigin({MAIN_URL:SITE+'/x?y=1'}),SITE);for(const bad of [undefined,'','wall.example','ftp://wall.example','javascript:alert(1)'])assert.equal(siteOrigin({MAIN_URL:bad}),'');
  assert.equal(await healthTick({MAIN_URL:''},o.deps),null);
+});
+
+test('against the game itself: a flood of reads from the check\'s own address neither hides an outage nor raises a false alarm',{skip:!sqlite},async()=>{
+ // The game's real server on a database of its own; the check reaches it "through Cloudflare", from the one address
+ // every worker's outgoing request arrives from.
+ const site=await tools(),{db,env}=await tools(),SHARED='2a06:98c0:3600::103',sent=[];
+ const assets=async request=>{const body=await readFile('public'+new URL(request.url).pathname).catch(()=>null);return body?new Response(body):new Response('',{status:404});};
+ const wall={ASSETS:{fetch:assets},DB:site.env.DB,TURNSTILE_SECRET:'secret',TURNSTILE_SITE_KEY:'site'},ctx={waitUntil(){}};
+ const from=(ip,url,init={})=>game.fetch(new Request(url,{...init,headers:{...init.headers,'CF-Connecting-IP':ip}}),wall,ctx);
+ const fetcher=async(url,init)=>String(url).startsWith('https://api.resend.com/')?(sent.push(JSON.parse(init.body).subject),Response.json({id:'1'})):from(SHARED,url,init);
+ const deps={fetcher,sleep:async()=>{},now:()=>Date.now()},corner=SITE+'/api/wall?x=0&y=0&width=100&height=100';
+ assert.deepEqual(await probe(SITE,fetcher),{up:true,detail:''});
+ assert.deepEqual(await healthTick(env,deps),{up:true,detail:'',stored:true,announced:false});
+ // Somebody else's worker reads the wall from that address until the game's ceiling on reads is spent for the minute.
+ await Promise.all(Array.from({length:READ_LIMIT},()=>from(SHARED,corner)));
+ assert.equal((await from(SHARED,corner)).status,429);
+ // The site is fine: the check still says so (it used to need an exception for that refusal).
+ assert.deepEqual(await probe(SITE,fetcher),{up:true,detail:''});
+ assert.deepEqual(await healthTick(env,deps),{up:true,detail:'',stored:true,announced:false});assert.deepEqual(sent,[]);
+ // The game's database stops answering in that very minute. The read ceiling is still spent, and the outage is seen all the same.
+ const working=wall.DB;wall.DB={prepare(){throw new Error('D1_ERROR: database is unavailable');},batch:async()=>{throw new Error('D1_ERROR: database is unavailable');}};
+ assert.equal((await from(SHARED,corner)).status,429);assert.equal((await from('203.0.113.5',corner)).status,503);
+ assert.deepEqual(await probe(SITE,fetcher),{up:false,detail:'Сервер ответил ошибкой 503'});
+ assert.deepEqual(await healthTick(env,deps),{up:false,detail:'Сервер ответил ошибкой 503',stored:true,announced:true});
+ assert.deepEqual(sent,['СтикерСтена не отвечает']);assert.equal(state(db).up,0);assert.equal(outages(db).length,1);
+ // It comes back, the flood goes on: one "works again", and nothing more however long the flood lasts.
+ wall.DB=working;await Promise.all(Array.from({length:50},()=>from(SHARED,corner)));
+ for(let i=0;i<3;i++)assert.equal((await healthTick(env,deps)).up,true);
+ assert.deepEqual(sent,['СтикерСтена не отвечает','СтикерСтена снова работает']);assert.deepEqual([state(db).up,state(db).notified],[1,1]);
 });
 
 test('the owner hears once when the site goes down and once when it comes back, never on every check',{skip:!sqlite},async()=>{
@@ -209,7 +248,7 @@ test('the schedule runs the check, and the owner can run it and try the alert fr
  try{
   const pending=[];await admin.scheduled({cron:`*/${CHECK_EVERY_MIN} * * * *`},env,{waitUntil:p=>pending.push(p)});
   assert.equal(pending.length,1);await Promise.all(pending);
-  assert.deepEqual(o.asked,[SITE+'/api/wall?x=0&y=0&width=100&height=100']);assert.equal(state(db).up,1);assert.ok(Math.abs(state(db).checked_at-Date.now())<5000);
+  assert.deepEqual(o.asked,[SITE+'/api/alive']);assert.equal(state(db).up,1);assert.ok(Math.abs(state(db).checked_at-Date.now())<5000);
   // A check that throws never takes the worker down with it.
   const broken=[];await admin.scheduled({},{...env,DB:null,MAIN_URL:SITE},{waitUntil:p=>broken.push(p)});await Promise.all(broken);
   const cookie=(await call('/login',{body:{key:KEY}})).headers.get('Set-Cookie').split(';')[0];

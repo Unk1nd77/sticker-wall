@@ -3,17 +3,16 @@
 export const CHECK_EVERY_MIN=2,RETRY_MS=5000,TIMEOUT_MS=10000,OUTAGES_KEPT=200,OUTAGES_SHOWN=10;
 // The address of the main site comes from the MAIN_URL var. Without one there is nothing to check.
 export const siteOrigin=env=>{try{const u=new URL(env.MAIN_URL);return ['https:','http:'].includes(u.protocol)?u.origin:'';}catch{return '';}};
-// One question that only a working server with a working database and catalog can answer: a corner of the wall.
-// The corner is nearly empty, so the answer is small. Asked like any visitor would, from the public address.
+// One question that only a working server with a working database and catalog can answer, and that the game keeps for
+// this check: /api/alive (worker/index.js) reads one row and says yes. Asked from the public address, like a visitor.
+// The game answers it before any of its limits per address, so there is no refusal to forgive here (this check shares
+// its address with every other worker on Cloudflare): anything but that yes, a "too many requests" included, is down.
 export async function probe(origin,fetcher=fetch){
  try{
-  const r=await fetcher(origin+'/api/wall?x=0&y=0&width=100&height=100',{headers:{'Cache-Control':'no-cache'},redirect:'manual',signal:AbortSignal.timeout(TIMEOUT_MS)});
-  // 429 is the game's own ceiling on reads from one address, and this check shares its address with every other
-  // worker on Cloudflare: the server is there and answering, so it is not an outage.
-  if(r.status===429){await r.body?.cancel().catch(()=>{});return {up:true,detail:''};}
+  const r=await fetcher(origin+'/api/alive',{headers:{'Cache-Control':'no-cache'},redirect:'manual',signal:AbortSignal.timeout(TIMEOUT_MS)});
   if(r.status!==200){await r.body?.cancel().catch(()=>{});return {up:false,detail:`Сервер ответил ошибкой ${r.status}`};}
   const d=await r.json().catch(()=>null);
-  return d&&Array.isArray(d.placements)&&typeof d.serverNow==='number'?{up:true,detail:''}:{up:false,detail:'Сервер ответил, но это не стена'};
+  return d&&d.ok===true&&typeof d.serverNow==='number'?{up:true,detail:''}:{up:false,detail:'Сервер ответил, но это не стена'};
  }catch(e){return {up:false,detail:['TimeoutError','AbortError'].includes(e?.name)?`Сервер не ответил за ${TIMEOUT_MS/1000} секунд`:'Не удалось соединиться с сервером'};}
 }
 // The one place that knows where an alert goes. Today: an e-mail through Resend (secrets RESEND_API_KEY and ALERT_EMAIL,

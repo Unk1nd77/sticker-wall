@@ -1,6 +1,6 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
-import {rateLimit,rateSweep,rateMessage,firstToday,addressKey,readLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
+import {rateLimit,rateSweep,rateMessage,firstToday,addressKey,readLimit,signLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
@@ -223,11 +223,24 @@ async function handle(request,env,session,ctx){
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
+  // "Is the site alive", asked by the owner's scheduled check (admin/health.js). The answer is yes only if the catalog
+  // above has loaded and the database answers a read of one row. It stands before every limit kept per address: the
+  // check comes from an address it shares with every other worker on Cloudflare, and a refusal there would either be
+  // taken for an outage or hide a real one. It has no player behind it: no cookie, no account, nothing written.
+  if(u.pathname==='/api/alive'){if(request.method!=='GET')return json({error:'Не найдено'},404);await db.prepare('SELECT revision FROM world WHERE id=1').first();return json({ok:true,serverNow:clock()});}
   // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
   const client=session.preview?null:await clientKey(request,env),stateRead=u.pathname==='/api/state'&&request.method==='GET',wallRead=u.pathname==='/api/wall'&&request.method==='GET';
   // The two reads have a limit per address, counted in memory and checked before the database is asked anything.
   // A page over it keeps what it has on screen and asks again on its next refresh.
-  if(client&&(stateRead||wallRead)){const wait=readLimit(client,Date.now());if(wait)fail('Слишком много запросов с этого адреса. Попробуй через минуту.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
+  const ceiling=wait=>{if(wait)fail('Слишком много запросов с этого адреса. Попробуй через минуту.',429,{'Retry-After':String(Math.ceil(wait/1000))});};
+  if(client&&(stateRead||wallRead))ceiling(readLimit(client,Date.now()));
+  // Every action is a POST that names this site as its origin, if it names any, and carries JSON: a page of another
+  // site cannot send that without asking first, and nothing here answers that question with a yes.
+  const ours=request.method==='POST'&&!(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)&&JSON_TYPE.test(request.headers.get('Content-Type')||'');
+  // Sign-in and sign-out have a ceiling per address too, in memory as well (see signLimit): a request over it is
+  // answered here, before the database is asked or told anything. Only the site's own requests are counted, so a page
+  // of another site cannot spend a visitor's.
+  if(client&&ours&&google&&(u.pathname==='/api/login/google'||u.pathname==='/api/logout'))ceiling(signLimit(client,Date.now()));
   // A browser that signed in acts as the account of its identity. The pointer is written in one place only, after a
   // verified sign-in, and always to the account that identity owns: a session can never be aimed at anyone else.
   let link=google?await db.prepare('SELECT account FROM session_links WHERE session=?').bind(session.id).first():null;
@@ -265,9 +278,7 @@ async function handle(request,env,session,ctx){
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
   if(request.method!=='POST')return json({error:'Не найдено'},404);
-  // Every action is a POST that names this site as its origin, if it names any, and carries JSON: a page of another
-  // site cannot send that without asking first, and nothing here answers that question with a yes.
-  if((request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)||!JSON_TYPE.test(request.headers.get('Content-Type')||''))fail('Недопустимый источник запроса',403);
+  if(!ours)fail('Недопустимый источник запроса',403);
   const body=await readBody(request);
   if(u.pathname==='/api/join'){
    if(!a&&gated)await verifyHuman(env,body.token,request);
@@ -281,6 +292,8 @@ async function handle(request,env,session,ctx){
   // Sign-in and sign-out come before the account check, so they are reached by cookies nobody has seen (a script can
   // send a new one every time). The address is counted first and a request over its limit stops there; the browser's
   // own counter is kept only for a session that has an account or a pointer, and those are limited in number.
+  // Each of these counts is a row written, also for a request it refuses: the ceiling in memory above keeps their
+  // number per address small, and a sign-out with nothing to sign out of never gets here.
   const limitedSession=async()=>{let wait=client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0;if(!wait&&(a||link))wait=await rateLimit(db,self,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
   if(google&&u.pathname==='/api/login/google'){
    // Counted before the token is even read: checking a signature is not free.
@@ -314,9 +327,11 @@ async function handle(request,env,session,ctx){
   if(google&&u.pathname==='/api/logout'){
    // The saved account is untouched and one sign-in away. A browser that came in by signing in goes back to its own
    // guest account. The browser the account was made in has no other account: its session is closed (an empty pointer,
-   // never one to an account) and it gets a new cookie. Without a saved account behind it there is nothing to sign out of.
-   await limitedSession();
+   // never one to an account) and it gets a new cookie. Without a saved account behind it there is nothing to sign out
+   // of: the answer is the same yes, and nothing is counted or written for it (a script without a cookie is always that).
    const saved=!!a&&!!await identityOf(db,owner),origin=saved&&owner===self&&!session.preview;
+   if(!saved&&owner===self)return json({ok:true});
+   await limitedSession();
    const closed=()=>db.prepare("INSERT INTO session_links (session,account,since) VALUES (?,'',?) ON CONFLICT(session) DO UPDATE SET account='',since=excluded.since").bind(owner,clock());
    // everywhere: every browser signed in to this account is signed out, and so is the one it was made in, wherever it is.
    if(body?.everywhere===true&&saved)await db.batch([db.prepare('DELETE FROM session_links WHERE account=?').bind(owner),...(session.preview?[]:[closed()])]);
@@ -486,7 +501,8 @@ export default {async fetch(request,env,ctx){
  try{
   setClock(env);
   if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
-  if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null,ctx);
+  // The catalog and the check that the site is alive have no player behind them: no session, no cookie.
+  if(['/api/catalog','/api/alive'].includes(new URL(request.url).pathname))return await handle(request,env,null,ctx);
   const session=await userSession(request,env);const response=await handle(request,env,session,ctx);
   if(session.cookie&&!foreign(request)){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
  }catch(e){return errorResponse(e);}

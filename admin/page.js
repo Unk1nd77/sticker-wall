@@ -25,7 +25,9 @@ button.danger{color:var(--danger);border-color:currentColor}
 button.quiet{background:transparent}
 button.link{min-height:0;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;text-align:left;overflow-wrap:anywhere}
 input{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--accent)}
 label{display:block;font-weight:600;margin-bottom:6px}
+label.check{display:flex;align-items:center;gap:10px;font-weight:400;margin-bottom:16px;cursor:pointer}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
 .top-side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
@@ -55,6 +57,8 @@ section{padding-top:20px;display:grid;gap:14px}
 .badge{margin-left:8px;font-weight:600;vertical-align:middle}
 .badge.bad{color:var(--danger);border-color:currentColor}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.who{display:grid;gap:10px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.who-row{display:grid;gap:4px}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
 .state{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
 .state strong{font-size:20px}
@@ -125,11 +129,13 @@ const plural=(n,one,few,many)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20
 const lasted=ms=>{const m=Math.max(1,Math.round(ms/60000));if(m<60)return m+' мин.';const h=Math.floor(m/60);return h<48?h+' ч. '+(m%60)+' мин.':Math.round(h/24)+' дн.';};
 let toastTimer;
 const toast=(text,bad)=>{const t=$('toast');t.textContent=text;t.className=bad?'toast bad':'toast';t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},bad?8000:4000);};
-// Nothing is removed or blocked without a second, explicit yes.
-const ask=(text,yes)=>new Promise(done=>{
- const d=$('confirm'),ok=$('confirmYes'),no=$('confirmNo');
+// Nothing is removed or blocked without a second, explicit yes. option: one more thing to decide in the same question,
+// a box that starts ticked; a yes then tells how the box was left.
+const ask=(text,yes,option)=>new Promise(done=>{
+ const d=$('confirm'),ok=$('confirmYes'),no=$('confirmNo'),box=$('confirmOption');
  $('confirmText').textContent=text;ok.textContent=yes;
- const close=answer=>{ok.onclick=no.onclick=d.oncancel=null;d.close();done(answer);};
+ $('confirmOptionRow').hidden=!option;$('confirmOptionText').textContent=option||'';box.checked=!!option;
+ const close=answer=>{ok.onclick=no.onclick=d.oncancel=null;d.close();done(answer&&{option:box.checked});};
  ok.onclick=()=>close(true);no.onclick=()=>close(false);d.oncancel=event=>{event.preventDefault();close(false);};
  d.showModal();no.focus();
 });
@@ -143,7 +149,30 @@ const removeFromWall=async(button,what,question,after)=>{
 
 // Complaints.
 const REASONS={wrong_collection:'Не из этой коллекции',not_meme:'Не мем',duplicate:'Повтор',blank_image:'Пустая или битая картинка'};
+// Who complained about a sticker: its latest complaints with the accounts behind them. An account that files them by
+// the dozen is seen by its count, and can be blocked right here; its complaints then leave the queue with it.
+const shortId=id=>id.length>14?id.slice(0,12)+'…':id;
+let whoOpen='';
+const showWho=async(box,s)=>{
+ try{
+  const d=await api('/api/complaints/accounts?sticker='+encodeURIComponent(s.stickerId));
+  fill(box,el('p',{class:'meta',text:d.total>d.accounts.length?'Кто жаловался — последние '+num(d.accounts.length)+' из '+num(d.total)+':':'Кто жаловался:'}),d.accounts.map(c=>{
+   const stop=c.known&&!c.blocked?el('button',{class:'danger',text:'Заблокировать'}):null;
+   if(stop)stop.addEventListener('click',()=>block(stop,{id:c.account,nick:c.nick},true,false,loadComplaints));
+   return el('div',{class:'who-row'},
+    el('p',{class:'meta'},c.known?el('button',{class:'link',text:c.nick||'игрок без ника',click:()=>openPlayer(c.account)}):'Такого игрока уже нет',' · номер ',el('code',{text:shortId(c.account)}),c.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
+    el('p',{class:'meta',text:(REASONS[c.reason]||c.reason)+' · '+when(c.at)+' · всего жалоб от этого игрока: '+num(c.filed)}),
+    stop?el('div',{class:'actions'},stop):null);
+  }));
+ }catch(e){failed(box,e);}
+};
 const complaintCard=s=>{
+ const who=el('div',{class:'who'}),asked=el('button',{text:'Кто жаловался'});
+ who.hidden=s.stickerId!==whoOpen;if(!who.hidden)showWho(who,s);
+ asked.addEventListener('click',()=>act(asked,async()=>{
+  if(!who.hidden){who.hidden=true;whoOpen='';fill(who);return;}
+  whoOpen=s.stickerId;who.hidden=false;await showWho(who,s);
+ }));
  const remove=el('button',{class:'danger',disabled:!s.onWall,text:s.onWall?'Убрать со стены ('+num(s.onWall)+')':'На стене его нет'});
  remove.addEventListener('click',()=>removeFromWall(remove,{stickerId:s.stickerId},'Убрать со стены все стикеры «'+s.name+'» ('+num(s.onWall)+' шт.)? Вернуть их будет нельзя.',loadComplaints));
  const close=el('button',{text:'Закрыть жалобы'});
@@ -153,25 +182,40 @@ const complaintCard=s=>{
   el('p',{class:'meta',text:num(s.count)+' '+plural(s.count,'жалоба','жалобы','жалоб')+' · последняя '+when(s.latest)}),
   el('p',{class:'chips'},Object.keys(s.reasons).map(r=>el('span',{class:'chip',text:(REASONS[r]||r)+' · '+num(s.reasons[r])}))),
   el('p',{class:'meta',text:s.onWall?'Сейчас на стене: '+num(s.onWall):'Сейчас на стене его нет.'}),
-  el('div',{class:'actions'},remove,s.onWall?el('button',{text:'Показать на стене',click:()=>{show('wall');showWall({kind:'sticker',id:s.stickerId});}}):null,close)));
+  el('div',{class:'actions'},remove,s.onWall?el('button',{text:'Показать на стене',click:()=>{show('wall');showWall({kind:'sticker',id:s.stickerId});}}):null,asked,close),who));
 };
 // The list comes by the number of complaints, or with the most recently complained about first: many complaints on
-// other stickers cannot hide a fresh one from the owner then.
-let complaintsNow=0,complaintsOrder='count';
+// other stickers cannot hide a fresh one from the owner then. It comes a page at a time: «Показать ещё» puts the next
+// page under what is on screen, and loading the list anew brings as many pages as were shown.
+let complaintsNow=0,complaintsOrder='count',complaintsPages=1,complaintsNext='',complaintsShown=0;
+const complaintsPage=after=>{const q=[complaintsOrder==='new'?'order=new':'',after?'after='+encodeURIComponent(after):''].filter(Boolean).join('&');return api('/api/complaints'+(q?'?'+q:''));};
+const complaintsGot=(d,shown)=>{
+ complaintsShown=shown;complaintsNext=d.next||'';
+ $('navCount').textContent=d.totalStickers?num(d.totalStickers):'';$('navCount').hidden=!d.totalStickers;
+ $('complaintsNote').textContent=d.totalStickers?'Стикеров с жалобами: '+num(d.totalStickers)+', жалоб всего: '+num(d.totalComplaints)+'.'+(d.totalStickers>shown?' Показаны первые '+num(shown)+(d.order==='new'?', с самыми новыми жалобами.':', с самым большим числом жалоб.'):''):'Жалоб нет.';
+ $('complaintsAll').hidden=!d.totalStickers;$('complaintsMore').hidden=!complaintsNext;
+};
 const loadComplaints=async()=>{
  const box=$('complaintsList');
  try{
-  const d=await api('/api/complaints'+(complaintsOrder==='new'?'?order=new':''));complaintsNow=d.now;
-  $('navCount').textContent=d.totalStickers?num(d.totalStickers):'';$('navCount').hidden=!d.totalStickers;
-  $('complaintsNote').textContent=d.totalStickers?'Стикеров с жалобами: '+num(d.totalStickers)+', жалоб всего: '+num(d.totalComplaints)+'.'+(d.totalStickers>d.stickers.length?' Показаны первые '+num(d.stickers.length)+(d.order==='new'?', с самыми новыми жалобами.':', с самым большим числом жалоб.'):''):'Жалоб нет.';
-  $('complaintsAll').hidden=!d.totalStickers;
-  fill(box,...d.stickers.map(complaintCard));
- }catch(e){failed(box,e);}
+  const cards=[];let d,after='';
+  for(let page=0;page<complaintsPages;page++){
+   // "Close all" closes what the owner saw: nothing filed after the first page was read.
+   d=await complaintsPage(after);if(!page)complaintsNow=d.now;
+   cards.push(...d.stickers.map(complaintCard));after=d.next;
+   if(!after){complaintsPages=page+1;break;}
+  }
+  complaintsGot(d,cards.length);fill(box,...cards);
+ }catch(e){$('complaintsMore').hidden=true;failed(box,e);}
 };
+$('complaintsMore').addEventListener('click',()=>act($('complaintsMore'),async()=>{
+ const d=await complaintsPage(complaintsNext);complaintsPages++;
+ $('complaintsList').append(...d.stickers.map(complaintCard));complaintsGot(d,complaintsShown+d.stickers.length);
+}));
 $('complaintsReload').addEventListener('click',()=>act($('complaintsReload'),loadComplaints));
 const orderButtons={count:$('complaintsByCount'),new:$('complaintsByNew')};
 for(const order of Object.keys(orderButtons))orderButtons[order].addEventListener('click',()=>act(orderButtons[order],async()=>{
- complaintsOrder=order;
+ complaintsOrder=order;complaintsPages=1;
  for(const k of Object.keys(orderButtons))orderButtons[k].setAttribute('aria-pressed',String(k===order));
  await loadComplaints();
 }));
@@ -234,13 +278,18 @@ $('wallForm').addEventListener('submit',event=>{
 
 // Players.
 let playersView=null;
-const block=async(button,a,blocked,removeStickers)=>{
- const nick=a.nick||'без ника';
- if(blocked&&!await ask(removeStickers?'Заблокировать игрока '+nick+' и убрать со стены все его стикеры ('+num(a.onWall)+' шт.)? Вернуть стикеры будет нельзя.':'Заблокировать игрока '+nick+'? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.',removeStickers?'Заблокировать и убрать':'Заблокировать'))return;
+// Blocking asks, in the same question, whether the complaints this account filed should go too (ticked from the start):
+// they are closed together with the block. after: what to show anew when it is done, the list of players unless told.
+const block=async(button,a,blocked,removeStickers,after)=>{
+ const nick=a.nick||'без ника';let removeComplaints=false;
+ if(blocked){
+  const yes=await ask(removeStickers?'Заблокировать игрока '+nick+' и убрать со стены все его стикеры ('+num(a.onWall)+' шт.)? Вернуть стикеры будет нельзя.':'Заблокировать игрока '+nick+'? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.',removeStickers?'Заблокировать и убрать':'Заблокировать','Убрать жалобы этого аккаунта');
+  if(!yes)return;removeComplaints=yes.option;
+ }
  await act(button,async()=>{
-  const d=await api('/api/block',{account:a.id,blocked,removeStickers});
-  toast(blocked?'Игрок '+nick+' заблокирован.'+(removeStickers?' Убрано со стены: '+num(d.removed)+'.':''):'Игрок '+nick+' разблокирован.');
-  await showPlayers(playersView);
+  const d=await api('/api/block',{account:a.id,blocked,removeStickers,removeComplaints});
+  toast(blocked?'Игрок '+nick+' заблокирован.'+(removeStickers?' Убрано со стены: '+num(d.removed)+'.':'')+(d.complaints?' Закрыто его жалоб: '+num(d.complaints)+'.':''):'Игрок '+nick+' разблокирован.');
+  if(after)await after();else{await showPlayers(playersView);if(d.complaints)loadComplaints();}
  });
 };
 const playerCard=a=>{
@@ -354,12 +403,13 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 <div class="switch" role="group" aria-label="Порядок списка"><button id="complaintsByCount" type="button" aria-pressed="true">По числу жалоб</button><button id="complaintsByNew" type="button" aria-pressed="false">Сначала новые</button></div>
 <p id="complaintsNote" class="meta">Загружаю…</p>
 <div id="complaintsList" class="list"></div>
+<div><button id="complaintsMore" type="button" hidden>Показать ещё</button></div>
 <div><button id="complaintsAll" class="quiet" type="button" hidden>Закрыть все жалобы</button></div>
 </section>
 <section id="tab-wall" hidden>
 <h2>Стикеры на стене</h2>
 <form id="wallForm" method="post"><label for="wallQuery">Что найти</label><div class="row"><input id="wallQuery" type="search" maxlength="120" placeholder="Название или место: 16000 15800" autocomplete="off"><button id="wallGo" class="primary" type="submit">Найти</button></div></form>
-<p class="hint">Напиши название стикера или место на стене — два числа, X и Y. В игре они видны под стеной, когда наводишь на стикер; там же написано, кто его наклеил. Самый близкий к этому месту стикер будет первым в списке.</p>
+<p class="hint">Напиши название стикера или место на стене — два числа, X и Y. Название стикера и ник того, кто его наклеил, видны в игре на карточке стикера, когда наводишь на него. X и Y показывает XP-версия игры (адрес /xp) в строке под стеной. Самый близкий к этому месту стикер будет первым в списке.</p>
 <div id="wallHead" class="bar"></div>
 <div id="wallList" class="list"></div>
 </section>
@@ -384,7 +434,7 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 </section>
 </main>
 </div>
-<dialog id="confirm"><p id="confirmText"></p><div class="actions"><button id="confirmNo" type="button">Отмена</button><button id="confirmYes" class="danger" type="button"></button></div></dialog>
+<dialog id="confirm"><p id="confirmText"></p><label id="confirmOptionRow" class="check" hidden><input id="confirmOption" type="checkbox"><span id="confirmOptionText"></span></label><div class="actions"><button id="confirmNo" type="button">Отмена</button><button id="confirmYes" class="danger" type="button"></button></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script nonce="${nonce}">${APP_SCRIPT}</script></body></html>`;
 export const SCRIPTS=[SIGN_SCRIPT,APP_SCRIPT];

@@ -15,6 +15,34 @@ export function ipBlock(ip){
  const groups=tail===undefined?h:[...h,...Array(Math.max(0,8-h.length-t.length)).fill('0'),...t];
  return groups.slice(0,4).map(g=>g.replace(/^0+(?=.)/,'')).join(':')+'::/64';
 }
+// What is kept about a network address: never the address itself, only a key made from it. With a secret the key is an
+// HMAC of the address: without the secret nobody can get the address back by trying every address there is (all of
+// IPv4 through a plain hash takes minutes). Without a secret (local runs, tests) it is the plain hash. label keeps the
+// keys of different uses apart. A changed secret changes every key: the counters kept per address start again once.
+export async function addressKey(label,ip,secret){
+ const text=new TextEncoder().encode(label+ipBlock(ip));
+ const bytes=secret?await crypto.subtle.sign('HMAC',await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']),text):await crypto.subtle.digest('SHA-256',text);
+ return Array.from(new Uint8Array(bytes).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('');
+}
+// Reads of the wall and of the state, the two requests a page repeats, are limited per address in the memory of this
+// instance only: a database write on every refresh of the wall would cost more than the flood it stops. A page reads
+// the wall about nine times a minute (more while the player drags it) and its state now and then, so 1200 a minute is
+// dozens of players behind one address at once. Each instance counts for itself: the real ceiling can be higher,
+// never lower. Placeholders to tune: the count, and how many addresses one instance remembers.
+export const READ_LIMIT=1200,READ_WINDOW_MS=60000,READ_KEYS=10000;
+const reads=new Map();
+// Counts one read. Returns 0 when it may go on, otherwise the milliseconds until this address's window ends.
+// A key is put in when its window begins, so the map keeps them oldest first: windows that are over are dropped from
+// the front, and when READ_KEYS addresses are remembered the oldest one gives its place to a new one.
+export function readLimit(key,now,counts=reads){
+ let entry=counts.get(key);
+ if(!entry||now-entry.start>=READ_WINDOW_MS||now<entry.start){
+  counts.delete(key);
+  for(const [old,seen] of counts){if(now-seen.start<READ_WINDOW_MS&&now>=seen.start&&counts.size<READ_KEYS)break;counts.delete(old);}
+  counts.set(key,entry={start:now,count:0});
+ }
+ return ++entry.count>READ_LIMIT?entry.start+READ_WINDOW_MS-now:0;
+}
 // One row per key (an account, or an address with a prefix), two fixed windows in it. The single statement counts the request and returns the
 // counters, so simultaneous requests cannot all read the same "still under the limit" value. A request over
 // the limit is counted too: flooding does not get through sooner. A window start a whole window or more in the future
@@ -40,6 +68,13 @@ export async function firstToday(db,key,day){
  const start=Date.parse(day),row=await db.prepare(RATE_SQL).bind(key,start,start,86400000,86400000,86400000,86400000).first();
  return row.minute_count===1;
 }
+// A count per key and UTC day ('YYYY-MM-DD') in the same table: one row per key, the day's start as its window.
+// dayCount is a statement for a batch: the count moves only when cond holds, together with what it counts.
+export const dayTaken=async(db,key,day)=>(await db.prepare('SELECT minute_count AS n FROM rate_limits WHERE owner=? AND minute_start=?').bind(key,Date.parse(day)).first())?.n||0;
+export const dayCount=(db,key,day,cond='1',binds=[])=>db.prepare(`INSERT INTO rate_limits (owner,burst_start,burst_count,minute_start,minute_count) SELECT ?,?,1,?,1 WHERE ${cond} ON CONFLICT(owner) DO UPDATE SET minute_count=CASE WHEN minute_start=excluded.minute_start THEN minute_count+1 ELSE 1 END,minute_start=excluded.minute_start,burst_start=excluded.burst_start`).bind(key,Date.parse(day),Date.parse(day),...binds);
+// Complaints one account may file in a UTC day. Someone looking through the catalog files a few; a script filing them
+// on every sticker in sight would push the really bad ones out of the owner's list.
+export const REPORTS_PER_DAY=30;
 // Rows are never reused by another key, so ones nobody has touched for longer than the longest window (a day) are
 // dropped a few at a time; a key that comes back simply starts a new row. Placeholder to tune: how long a row is kept.
 export const RATE_KEEP_MS=2*86400000;

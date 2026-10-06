@@ -35,7 +35,6 @@ test('only requested 11 covers change; additions preserve existing rarity weight
   const hash=createHash('sha256').update(await readFile('public'+h.url)).digest('hex');
   assert.ok(!hashes.has(hash),'Replacement covers must not be exact duplicates');hashes.add(hash);
   if(!p.existingId){assert.equal(s.manualReviewDecision,'KEEP');assert.equal(s.assetSha256,hash);assert.equal(s.rarity,'epic');}
-  assert.equal(s.hp,s.damage);
  }
  for(const c of collections){const pool=stickers.filter(s=>!s.caseExcluded&&s.collectionId===c.id);assert.equal(c.count,pool.length);assert.equal(Object.values(c.rarityCounts).reduce((a,b)=>a+b,0),pool.length);}
  // Unrequested choices remain exactly the previous selected IDs.

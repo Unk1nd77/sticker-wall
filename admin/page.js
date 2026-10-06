@@ -1,0 +1,390 @@
+// The two pages of the owner's tools. Neither holds a single piece of data: the sign-in page is a bare form that says
+// nothing about what is behind it, and the tools page is an empty frame its script fills from the JSON API.
+// The script builds every element by hand and puts every text in as text (textContent), never as markup: a nickname or
+// a sticker name is shown exactly as it is written and cannot become a tag. Styles and scripts carry the answer's nonce.
+// The texts below are plain strings (String.raw): they must not contain a backtick or a dollar sign before a brace.
+const STYLE=String.raw`
+:root{--bg:#f5f6f9;--card:#fff;--ink:#1b2130;--muted:#5f6b7c;--line:#dfe3ea;--accent:#2f62d8;--danger:#c0352f;--ok:#17834f;--warn:#9a6508;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#11141a;--card:#1a1f28;--ink:#e9ecf2;--muted:#9aa4b3;--line:#2c3442;--accent:#86a9ff;--danger:#ff8880;--ok:#56c996;--warn:#e2b25a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:18px;margin:0;line-height:1.25}
+h2{font-size:20px;margin:0}
+h3{font-size:16px;margin:0;overflow-wrap:anywhere}
+p{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:center}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:transparent;color:#fff}
+@media(prefers-color-scheme:dark){button.primary{color:#0c1220}}
+button.danger{color:var(--danger);border-color:currentColor}
+button.quiet{background:transparent}
+button.link{min-height:0;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;text-align:left;overflow-wrap:anywhere}
+input{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+label{display:block;font-weight:600;margin-bottom:6px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.top-side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.pill.ok::before{background:var(--ok)}.pill.bad::before{background:var(--danger)}.pill.bad{color:var(--danger);border-color:currentColor}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 12px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.count{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--danger);color:#fff;font-size:13px;font-weight:600;line-height:22px}
+@media(prefers-color-scheme:dark){.count{color:#200a08}}
+section{padding-top:20px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{flex:none}
+.switch{display:flex;flex-wrap:wrap;gap:8px}
+.switch button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.hint,.meta{color:var(--muted);font-size:14px}
+.meta{overflow-wrap:anywhere}
+.error{color:var(--danger)}
+.list{display:grid;gap:10px}
+.card{display:flex;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.body{flex:1;min-width:0;display:grid;gap:6px}
+.pic{width:64px;height:64px;flex:none;object-fit:contain;border-radius:8px;background:var(--bg)}
+.pic.none{display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.badge{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.badge{margin-left:8px;font-weight:600;vertical-align:middle}
+.badge.bad{color:var(--danger);border-color:currentColor}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.state{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.state strong{font-size:20px}
+.state.ok strong{color:var(--ok)}.state.bad strong{color:var(--danger)}
+.warn{color:var(--warn);font-weight:600}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+thead th{white-space:normal;min-width:86px;vertical-align:bottom;font-weight:600}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);min-width:0}
+tbody tr.sum td{font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+td.zero{color:var(--muted)}
+dialog{width:min(92vw,440px);padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin-bottom:16px;overflow-wrap:anywhere}
+dialog .actions{justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5;overflow-wrap:anywhere}
+.toast.bad{background:var(--danger);color:#fff}
+@media(prefers-color-scheme:dark){.toast.bad{color:#200a08}}
+.sign{min-height:100vh;display:grid;place-items:center;padding:16px}
+.sign form{width:min(100%,340px);display:grid;gap:12px}
+@media(max-width:520px){.actions button{flex:1 1 100%}.card{padding:10px}.pic{width:52px;height:52px}}
+`;
+const SIGN_SCRIPT=String.raw`(()=>{
+'use strict';
+const form=document.getElementById('f'),key=document.getElementById('k'),note=document.getElementById('m'),go=document.getElementById('b');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(!key.value)return;
+ go.disabled=true;note.textContent='';
+ try{
+  const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key.value}),credentials:'same-origin',cache:'no-store'});
+  if(r.ok){location.reload();return;}
+  let d=null;try{d=await r.json();}catch(e){}
+  note.textContent=d&&d.error||'Не получилось войти.';
+ }catch(e){note.textContent='Нет связи. Попробуй ещё раз.';}
+ go.disabled=false;key.select();
+});
+})();`;
+const APP_SCRIPT=String.raw`(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+// The only way anything gets on the page: an element made by hand, with text put in as text.
+const el=(tag,props,...kids)=>{
+ const n=document.createElement(tag);
+ for(const k of Object.keys(props||{})){
+  const v=props[k];if(v===undefined||v===null||v===false)continue;
+  if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='click')n.addEventListener('click',v);else if(k==='disabled')n.disabled=true;else n.setAttribute(k,String(v));
+ }
+ for(const kid of kids.flat())if(kid!==null&&kid!==undefined&&kid!==false)n.append(kid);
+ return n;
+};
+// Puts these and only these into a box. Empty places in the list are skipped (the page itself would print them as words).
+const fill=(box,...kids)=>box.replaceChildren(...kids.flat().filter(kid=>kid!==null&&kid!==undefined&&kid!==false));
+const api=async(path,body)=>{
+ let r;
+ try{r=await fetch(path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store'});}
+ catch(e){throw new Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.');}
+ if(r.status===401){location.reload();throw new Error('Нужно войти заново.');}
+ let d=null;try{d=await r.json();}catch(e){}
+ if(!r.ok)throw new Error(d&&d.error||'Не получилось. Попробуй ещё раз.');
+ return d||{};
+};
+const num=n=>Number(n||0).toLocaleString('ru-RU');
+const when=ms=>ms?new Date(ms).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const day=text=>{const d=new Date(text+'T00:00:00Z');return isNaN(d)?text:d.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
+const plural=(n,one,few,many)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?many:b===1?one:b>=2&&b<=4?few:many;};
+const lasted=ms=>{const m=Math.max(1,Math.round(ms/60000));if(m<60)return m+' мин.';const h=Math.floor(m/60);return h<48?h+' ч. '+(m%60)+' мин.':Math.round(h/24)+' дн.';};
+let toastTimer;
+const toast=(text,bad)=>{const t=$('toast');t.textContent=text;t.className=bad?'toast bad':'toast';t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},bad?8000:4000);};
+// Nothing is removed or blocked without a second, explicit yes.
+const ask=(text,yes)=>new Promise(done=>{
+ const d=$('confirm'),ok=$('confirmYes'),no=$('confirmNo');
+ $('confirmText').textContent=text;ok.textContent=yes;
+ const close=answer=>{ok.onclick=no.onclick=d.oncancel=null;d.close();done(answer);};
+ ok.onclick=()=>close(true);no.onclick=()=>close(false);d.oncancel=event=>{event.preventDefault();close(false);};
+ d.showModal();no.focus();
+});
+const act=async(button,work)=>{button.disabled=true;try{await work();}catch(e){toast(e.message,true);}finally{button.disabled=false;}};
+const pic=s=>s.image?el('img',{class:'pic',src:s.image,alt:'',loading:'lazy',referrerpolicy:'no-referrer',width:64,height:64}):el('div',{class:'pic none',text:'нет картинки'});
+const failed=(box,e)=>fill(box,el('p',{class:'error',text:e.message}));
+const removeFromWall=async(button,what,question,after)=>{
+ if(!await ask(question,'Убрать со стены'))return;
+ await act(button,async()=>{const d=await api('/api/remove',what);toast(d.removed?'Убрано со стены: '+num(d.removed):'На стене уже ничего не было.');await after();});
+};
+
+// Complaints.
+const REASONS={wrong_collection:'Не из этой коллекции',not_meme:'Не мем',duplicate:'Повтор',blank_image:'Пустая или битая картинка'};
+const complaintCard=s=>{
+ const remove=el('button',{class:'danger',disabled:!s.onWall,text:s.onWall?'Убрать со стены ('+num(s.onWall)+')':'На стене его нет'});
+ remove.addEventListener('click',()=>removeFromWall(remove,{stickerId:s.stickerId},'Убрать со стены все стикеры «'+s.name+'» ('+num(s.onWall)+' шт.)? Вернуть их будет нельзя.',loadComplaints));
+ const close=el('button',{text:'Закрыть жалобы'});
+ close.addEventListener('click',()=>act(close,async()=>{await api('/api/complaints/dismiss',{stickerId:s.stickerId,before:s.latest});toast('Жалобы на «'+s.name+'» закрыты.');await loadComplaints();}));
+ return el('article',{class:'card'},pic(s),el('div',{class:'body'},
+  el('h3',{text:s.name}),
+  el('p',{class:'meta',text:num(s.count)+' '+plural(s.count,'жалоба','жалобы','жалоб')+' · последняя '+when(s.latest)}),
+  el('p',{class:'chips'},Object.keys(s.reasons).map(r=>el('span',{class:'chip',text:(REASONS[r]||r)+' · '+num(s.reasons[r])}))),
+  el('p',{class:'meta',text:s.onWall?'Сейчас на стене: '+num(s.onWall):'Сейчас на стене его нет.'}),
+  el('div',{class:'actions'},remove,s.onWall?el('button',{text:'Показать на стене',click:()=>{show('wall');showWall({kind:'sticker',id:s.stickerId});}}):null,close)));
+};
+// The list comes by the number of complaints, or with the most recently complained about first: many complaints on
+// other stickers cannot hide a fresh one from the owner then.
+let complaintsNow=0,complaintsOrder='count';
+const loadComplaints=async()=>{
+ const box=$('complaintsList');
+ try{
+  const d=await api('/api/complaints'+(complaintsOrder==='new'?'?order=new':''));complaintsNow=d.now;
+  $('navCount').textContent=d.totalStickers?num(d.totalStickers):'';$('navCount').hidden=!d.totalStickers;
+  $('complaintsNote').textContent=d.totalStickers?'Стикеров с жалобами: '+num(d.totalStickers)+', жалоб всего: '+num(d.totalComplaints)+'.'+(d.totalStickers>d.stickers.length?' Показаны первые '+num(d.stickers.length)+(d.order==='new'?', с самыми новыми жалобами.':', с самым большим числом жалоб.'):''):'Жалоб нет.';
+  $('complaintsAll').hidden=!d.totalStickers;
+  fill(box,...d.stickers.map(complaintCard));
+ }catch(e){failed(box,e);}
+};
+$('complaintsReload').addEventListener('click',()=>act($('complaintsReload'),loadComplaints));
+const orderButtons={count:$('complaintsByCount'),new:$('complaintsByNew')};
+for(const order of Object.keys(orderButtons))orderButtons[order].addEventListener('click',()=>act(orderButtons[order],async()=>{
+ complaintsOrder=order;
+ for(const k of Object.keys(orderButtons))orderButtons[k].setAttribute('aria-pressed',String(k===order));
+ await loadComplaints();
+}));
+$('complaintsAll').addEventListener('click',async()=>{
+ if(!await ask('Закрыть все жалобы сразу? Стикеры останутся на стене и в кейсах, исчезнет только этот список.','Закрыть все'))return;
+ await act($('complaintsAll'),async()=>{const d=await api('/api/complaints/dismiss',{all:true,before:complaintsNow});toast('Закрыто жалоб: '+num(d.dismissed));await loadComplaints();});
+});
+
+// Stickers on the wall.
+let wallView=null;
+const placementCard=p=>{
+ const remove=el('button',{class:'danger',text:'Убрать со стены'});
+ remove.addEventListener('click',()=>removeFromWall(remove,{placementId:p.id},'Убрать со стены стикер «'+p.name+'» игрока '+(p.ownerNick||'без ника')+'? Вернуть его будет нельзя.',()=>showWall(wallView)));
+ return el('article',{class:'card'},pic(p),el('div',{class:'body'},
+  el('h3',{text:p.name}),
+  el('p',{class:'meta'},'Наклеил: ',el('button',{class:'link',text:p.ownerNick||'игрок без ника',click:()=>openPlayer(p.owner)}),p.ownerBlocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
+  el('p',{class:'meta',text:'Место: X '+num(p.x)+' · Y '+num(p.y)+' · наклеен '+when(p.placedAt)}),
+  el('p',{class:'meta',text:p.hp>0?'Прочность: '+num(p.hp)+' из '+num(p.maxHp):'Разбит, но ещё виден на стене'}),
+  el('div',{class:'actions'},remove,wallView&&wallView.kind==='owner'?null:el('button',{text:'Все стикеры этого игрока',click:()=>showWall({kind:'owner',id:p.owner})}))));
+};
+const showWall=async view=>{
+ if(!view)return;
+ wallView=view;const head=$('wallHead'),box=$('wallList');
+ const path=view.kind==='id'?'id='+encodeURIComponent(view.id):view.kind==='sticker'?'sticker='+encodeURIComponent(view.id):view.kind==='owner'?'owner='+encodeURIComponent(view.id):'x='+view.x+'&y='+view.y;
+ try{
+  const d=await api('/api/placements?'+path),n=d.placements.length,more=d.total>n?' Показаны последние '+num(n)+'.':'';
+  let title='',all=null;
+  if(view.kind==='sticker'){
+   title='Стикер «'+d.sticker.name+'»: на стене '+num(d.total)+'.'+more;
+   if(d.total){all=el('button',{class:'danger',text:'Убрать все ('+num(d.total)+')'});all.addEventListener('click',()=>removeFromWall(all,{stickerId:view.id},'Убрать со стены все стикеры «'+d.sticker.name+'» ('+num(d.total)+' шт.)? Вернуть их будет нельзя.',()=>showWall(view)));}
+  }else if(view.kind==='owner'){
+   const nick=d.player.nick||'без ника';
+   title='Стикеры игрока '+nick+': на стене '+num(d.total)+'.'+more;
+   if(d.total){all=el('button',{class:'danger',text:'Убрать все ('+num(d.total)+')'});all.addEventListener('click',()=>removeFromWall(all,{owner:view.id},'Убрать со стены все стикеры игрока '+nick+' ('+num(d.total)+' шт.)? Вернуть их будет нельзя.',()=>showWall(view)));}
+  }else if(view.kind==='place')title=n?'Рядом с местом X '+num(view.x)+' · Y '+num(view.y)+': ближайшие сверху.':'Рядом с местом X '+num(view.x)+' · Y '+num(view.y)+' стикеров нет.';
+  else title=n?'Стикер с этим номером:':'Стикера с таким номером на стене нет.';
+  fill(head,el('p',{text:title}),all,view.kind==='owner'?el('button',{text:'К игроку',click:()=>openPlayer(view.id)}):null);
+  fill(box,...d.placements.map(placementCard));
+ }catch(e){fill(head);failed(box,e);}
+};
+const showStickers=async name=>{
+ const head=$('wallHead'),box=$('wallList');wallView=null;
+ try{
+  const d=await api('/api/stickers?name='+encodeURIComponent(name));
+  if(d.stickers.length===1&&!d.more)return showWall({kind:'sticker',id:d.stickers[0].stickerId});
+  fill(head,el('p',{text:d.stickers.length?'Стикеры на стене с похожим названием. Выбери нужный.'+(d.more?' Похожих названий очень много — напиши точнее, если нужного тут нет.':''):d.known?'Стикер с таким названием есть, но на стене его сейчас нет.':'Стикера с таким названием нет.'}));
+  fill(box,...d.stickers.map(s=>el('article',{class:'card'},pic(s),el('div',{class:'body'},el('h3',{text:s.name}),el('p',{class:'meta',text:'Сейчас на стене: '+num(s.onWall)}),el('div',{class:'actions'},el('button',{text:'Показать на стене',click:()=>showWall({kind:'sticker',id:s.stickerId})}))))));
+ }catch(e){fill(head);failed(box,e);}
+};
+// A place is two numbers, typed plainly or copied the way the game shows them: "X: 16 000 · Y: 15 800".
+const parsePlace=text=>{
+ const parts=/[·,;yYуУ]/.test(text)?text.split(/[·,;]|[yYуУ]\s*:?/).map(p=>p.replace(/\D/g,'')).filter(Boolean):(text.trim().match(/^(\d+)\s+(\d+)$/)||[]).slice(1);
+ return parts.length===2?{x:Number(parts[0]),y:Number(parts[1])}:null;
+};
+$('wallForm').addEventListener('submit',event=>{
+ event.preventDefault();const text=$('wallQuery').value.trim();if(!text)return;
+ const place=parsePlace(text);
+ act($('wallGo'),()=>/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(text)?showWall({kind:'id',id:text.toLowerCase()}):place?showWall({kind:'place',x:place.x,y:place.y}):showStickers(text));
+});
+
+// Players.
+let playersView=null;
+const block=async(button,a,blocked,removeStickers)=>{
+ const nick=a.nick||'без ника';
+ if(blocked&&!await ask(removeStickers?'Заблокировать игрока '+nick+' и убрать со стены все его стикеры ('+num(a.onWall)+' шт.)? Вернуть стикеры будет нельзя.':'Заблокировать игрока '+nick+'? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.',removeStickers?'Заблокировать и убрать':'Заблокировать'))return;
+ await act(button,async()=>{
+  const d=await api('/api/block',{account:a.id,blocked,removeStickers});
+  toast(blocked?'Игрок '+nick+' заблокирован.'+(removeStickers?' Убрано со стены: '+num(d.removed)+'.':''):'Игрок '+nick+' разблокирован.');
+  await showPlayers(playersView);
+ });
+};
+const playerCard=a=>{
+ const actions=[];
+ const add=(text,cls,work)=>{const b=el('button',{class:cls,text});b.addEventListener('click',()=>work(b));actions.push(b);};
+ if(a.blocked){
+  add('Разблокировать','',b=>block(b,a,false,false));
+  if(a.onWall)add('Убрать его стикеры ('+num(a.onWall)+')','danger',b=>removeFromWall(b,{owner:a.id},'Убрать со стены все стикеры игрока '+(a.nick||'без ника')+' ('+num(a.onWall)+' шт.)? Вернуть их будет нельзя.',()=>showPlayers(playersView)));
+ }else{
+  add('Заблокировать','danger',b=>block(b,a,true,false));
+  if(a.onWall)add('Заблокировать и убрать стикеры ('+num(a.onWall)+')','danger',b=>block(b,a,true,true));
+ }
+ if(a.onWall)add('Его стикеры на стене','',()=>{show('wall');showWall({kind:'owner',id:a.id});});
+ return el('article',{class:'card'},el('div',{class:'body'},
+  el('h3',null,a.nick||'Игрок без ника',a.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
+  el('p',{class:'meta'},'Номер игрока: ',el('code',{text:a.id})),
+  el('p',{class:'meta',text:'Монеты: '+num(a.balance)+' · стикеров на стене: '+num(a.onWall)+(a.since?' · в игре с '+day(a.since):'')}),
+  a.blocked?el('p',{class:'meta',text:'Заблокирован '+when(a.blocked)}):null,
+  el('div',{class:'actions'},actions)));
+};
+const showPlayers=async view=>{
+ if(!view)return;
+ playersView=view;const box=$('playersList'),note=$('playersNote');
+ try{
+  const d=await api(view.blocked?'/api/players?blocked=1':'/api/players?q='+encodeURIComponent(view.q)),n=d.players.length;
+  note.textContent=view.blocked?(n?'Заблокированные игроки: '+num(n)+'.':'Заблокированных игроков нет.'):n?(n>=d.limit?'Показаны первые '+num(n)+'. Если нужного нет — напиши ник точнее.':'Найдено: '+num(n)+'.'):'Никого не нашлось. Проверь большие и маленькие буквы в нике.';
+  fill(box,...d.players.map(playerCard));
+ }catch(e){note.textContent='';failed(box,e);}
+};
+const openPlayer=id=>{show('players');$('playersQuery').value=id;showPlayers({q:id});};
+$('playersForm').addEventListener('submit',event=>{event.preventDefault();const q=$('playersQuery').value.trim();if(q)act($('playersGo'),()=>showPlayers({q}));});
+$('playersBlocked').addEventListener('click',()=>act($('playersBlocked'),()=>showPlayers({blocked:true})));
+
+// Steps of the funnel.
+const STEPS={visited:'Зашли на сайт',verified:'Начали играть',first_sticker:'Наклеили первый стикер',nick_changed:'Сменили ник',returned_next_day:'Вернулись в другой день',account_linked:'Сохранили прогресс',purchased:'Купили монеты',daily_claimed:'Открыли кейс дня',first_bounty:'Получили монеты за чужой стикер'};
+const loadFunnel=async()=>{
+ const box=$('funnelBox');
+ try{
+  const d=await api('/api/funnel');
+  $('funnelNote').textContent='Сколько игроков впервые дошли до каждого шага, по дням, с '+day(d.since)+' по '+day(d.today)+'. Сутки считаются по всемирному времени (UTC).';
+  if(!d.rows.length){fill(box,el('p',{class:'hint',text:'Счётчиков пока нет: никто ещё не заходил.'}));return;}
+  const steps=d.steps.filter(s=>d.rows.some(r=>r.step===s)||!['account_linked','purchased'].includes(s)),days=[...new Set(d.rows.map(r=>r.day))].sort().reverse();
+  const at=(dayKey,step)=>{const r=d.rows.find(r=>r.day===dayKey&&r.step===step);return r?r.count:0;};
+  const total=step=>d.rows.filter(r=>r.step===step).reduce((n,r)=>n+r.count,0),visited=total('visited');
+  const cell=n=>el('td',{class:n?'':'zero',text:num(n)});
+  fill(box,el('div',{class:'table-wrap'},el('table',null,
+   el('thead',null,el('tr',null,el('th',{text:'День'}),steps.map(s=>el('th',{text:STEPS[s]||s})))),
+   el('tbody',null,
+    el('tr',{class:'sum'},el('td',{text:'Всего'}),steps.map(s=>cell(total(s)))),
+    el('tr',{class:'sum'},el('td',{text:'Из зашедших'}),steps.map(s=>el('td',{text:visited?(total(s)/visited*100).toFixed(1).replace('.',',')+'%':'—'}))),
+    days.map(k=>el('tr',null,el('td',{text:day(k)}),steps.map(s=>cell(at(k,s)))))))));
+ }catch(e){failed(box,e);}
+};
+
+// Is the site alive.
+const renderHealth=d=>{
+ const pill=$('sitePill'),box=$('siteState'),known=d.up!==null;
+ pill.className='pill '+(!known?'':d.up?'ok':'bad');pill.textContent=!d.site?'Проверка не настроена':!known?'Сайт ещё не проверялся':d.up?'Сайт работает':'Сайт не отвечает';
+ box.className='state '+(!known?'':d.up?'ok':'bad');
+ fill(box,
+  el('strong',{text:!d.site?'Проверка не настроена':!known?'Сайт ещё не проверялся':d.up?'Сайт работает':'Сайт не отвечает'}),
+  known?el('p',{text:(d.up?'Работает с ':'Не отвечает с ')+when(d.since)+' — уже '+lasted(d.now-d.since)}):null,
+  known&&!d.up&&d.detail?el('p',{text:'Что видно: '+d.detail+'.'}):null,
+  d.site?el('p',{class:'meta',text:'Проверяется адрес '+d.site+' раз в '+d.every+' мин.'+(known?' Последняя проверка: '+when(d.checkedAt)+'.':' Первая проверка придёт по расписанию, или нажми «Проверить сейчас».')}):el('p',{class:'meta',text:'Не задан адрес сайта (MAIN_URL).'}),
+  d.stale?el('p',{class:'warn',text:'Проверки по расписанию перестали приходить. Состояние выше могло устареть.'}):null,
+  el('p',{class:d.alerts?'meta':'warn',text:d.alerts?'Оповещения подключены (почта): письмо придёт, когда сайт упадёт и когда поднимется.':'Оповещения не подключены: о сбое можно узнать только на этой странице.'}));
+ fill($('outages'),...(d.outages.length?d.outages.map(o=>el('article',{class:'card'},el('div',{class:'body'},
+  el('h3',{text:when(o.from)+(o.to?' — '+when(o.to)+' · '+lasted(o.to-o.from):' — ещё не отвечает')}),
+  el('p',{class:'meta',text:o.detail||'Причина не записана'})))):[el('p',{class:'hint',text:'Сбоев не было.'})]));
+};
+const loadHealth=async()=>{try{renderHealth(await api('/api/health'));}catch(e){$('sitePill').className='pill';$('sitePill').textContent='Нет данных о сайте';if(tab==='site')failed($('siteState'),e);}};
+$('siteCheck').addEventListener('click',()=>act($('siteCheck'),async()=>{renderHealth(await api('/api/health/check',{}));toast('Проверка сделана.');}));
+$('alertTest').addEventListener('click',()=>act($('alertTest'),async()=>{const d=await api('/api/alert-test',{});toast(d.sent?'Пробное письмо отправлено. Проверь почту — и папку «Спам» тоже.':d.error,!d.sent);}));
+$('sitePill').addEventListener('click',()=>show('site'));
+
+// Tabs.
+const TABS=['complaints','wall','players','funnel','site'],onOpen={complaints:loadComplaints,funnel:loadFunnel,site:loadHealth};
+let tab='';
+function show(name){
+ if(!TABS.includes(name))name='complaints';
+ tab=name;
+ for(const t of TABS){$('tab-'+t).hidden=t!==name;$('nav-'+t).setAttribute('aria-selected',String(t===name));}
+ if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);
+ if(onOpen[name])onOpen[name]();
+}
+for(const t of TABS)$('nav-'+t).addEventListener('click',()=>show(t));
+$('signOut').addEventListener('click',()=>act($('signOut'),async()=>{await api('/logout',{});location.reload();}));
+show(location.hash.slice(1));
+if(tab!=='complaints')loadComplaints();
+if(tab!=='site')loadHealth();
+setInterval(()=>{if(!document.hidden)loadHealth();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadHealth();});
+})();`;
+const head=(title,nonce)=>`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>${title}</title><style nonce="${nonce}">${STYLE}</style></head>`;
+// What anyone without a session gets: one field and one button. The form itself can go nowhere (the script sends the
+// key in the body of a POST, and the page's policy forbids every form target), so the key can never end up in an address.
+export const signInPage=nonce=>`${head('Вход',nonce)}<body><main class="sign"><form id="f" method="post" autocomplete="on"><input type="text" name="username" value="owner" autocomplete="username" hidden><label for="k">Ключ</label><input id="k" name="password" type="password" autocomplete="current-password" maxlength="200" required autofocus><button id="b" class="primary" type="submit">Войти</button><p id="m" class="error" role="alert"></p></form></main><script nonce="${nonce}">${SIGN_SCRIPT}</script></body></html>`;
+export const appPage=nonce=>`${head('Инструменты владельца',nonce)}<body><div class="wrap">
+<header class="top"><h1>СтикерСтена · инструменты владельца</h1><div class="top-side"><button id="sitePill" class="pill" type="button">Проверяю сайт…</button><button id="signOut" class="quiet" type="button">Выйти</button></div></header>
+<nav class="tabs" role="tablist" aria-label="Разделы">
+<button id="nav-complaints" role="tab" type="button">Жалобы<span id="navCount" class="count" hidden></span></button>
+<button id="nav-wall" role="tab" type="button">Стена</button>
+<button id="nav-players" role="tab" type="button">Игроки</button>
+<button id="nav-funnel" role="tab" type="button">Шаги</button>
+<button id="nav-site" role="tab" type="button">Сайт</button>
+</nav>
+<main>
+<section id="tab-complaints" hidden>
+<div class="bar"><h2>Жалобы на стикеры</h2><button id="complaintsReload" class="quiet" type="button">Обновить</button></div>
+<p class="hint">Игроки жалуются на стикеры из каталога. Стикер можно убрать со стены или закрыть жалобы, если всё в порядке. Из кейсов стикер этим не убирается.</p>
+<div class="switch" role="group" aria-label="Порядок списка"><button id="complaintsByCount" type="button" aria-pressed="true">По числу жалоб</button><button id="complaintsByNew" type="button" aria-pressed="false">Сначала новые</button></div>
+<p id="complaintsNote" class="meta">Загружаю…</p>
+<div id="complaintsList" class="list"></div>
+<div><button id="complaintsAll" class="quiet" type="button" hidden>Закрыть все жалобы</button></div>
+</section>
+<section id="tab-wall" hidden>
+<h2>Стикеры на стене</h2>
+<form id="wallForm" method="post"><label for="wallQuery">Что найти</label><div class="row"><input id="wallQuery" type="search" maxlength="120" placeholder="Название или место: 16000 15800" autocomplete="off"><button id="wallGo" class="primary" type="submit">Найти</button></div></form>
+<p class="hint">Напиши название стикера или место на стене — два числа, X и Y. В игре они видны под стеной, когда наводишь на стикер; там же написано, кто его наклеил. Самый близкий к этому месту стикер будет первым в списке.</p>
+<div id="wallHead" class="bar"></div>
+<div id="wallList" class="list"></div>
+</section>
+<section id="tab-players" hidden>
+<h2>Игроки</h2>
+<form id="playersForm" method="post"><label for="playersQuery">Ник или номер игрока</label><div class="row"><input id="playersQuery" type="search" maxlength="80" placeholder="Например: Пепе_1234" autocomplete="off"><button id="playersGo" class="primary" type="submit">Найти</button></div></form>
+<p class="hint">Ник виден в игре, когда наводишь на стикер игрока. Один ник может быть у нескольких игроков — сверяйся по стикерам на стене.</p>
+<div class="bar"><p id="playersNote" class="meta"></p><button id="playersBlocked" class="quiet" type="button">Показать заблокированных</button></div>
+<div id="playersList" class="list"></div>
+</section>
+<section id="tab-funnel" hidden>
+<h2>Шаги игроков</h2>
+<p id="funnelNote" class="hint">Загружаю…</p>
+<div id="funnelBox"></div>
+</section>
+<section id="tab-site" hidden>
+<h2>Жив ли сайт</h2>
+<div id="siteState" class="state"><p class="meta">Загружаю…</p></div>
+<div class="actions"><button id="siteCheck" class="primary" type="button">Проверить сейчас</button><button id="alertTest" type="button">Отправить пробное оповещение</button></div>
+<h2>Последние сбои</h2>
+<div id="outages" class="list"></div>
+</section>
+</main>
+</div>
+<dialog id="confirm"><p id="confirmText"></p><div class="actions"><button id="confirmNo" type="button">Отмена</button><button id="confirmYes" class="danger" type="button"></button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script nonce="${nonce}">${APP_SCRIPT}</script></body></html>`;
+export const SCRIPTS=[SIGN_SCRIPT,APP_SCRIPT];

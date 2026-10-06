@@ -2,13 +2,16 @@ import { sqliteTable, text, integer, real, index, uniqueIndex, primaryKey } from
 export const accounts = sqliteTable('accounts', {
  id: text('id').primaryKey(), balance: integer('balance').notNull(), inventory: text('inventory').notNull(), revision: integer('revision').notNull().default(0), migrated: integer('migrated').notNull().default(0), nick: text('nick').notNull().default(''), funnel: integer('funnel').notNull().default(0), createdDay: text('created_day').notNull().default(''),
  // Retention: the UTC day of the last free daily case; coins earned for kills on bountyDay; whether `collected` holds this account's stickers yet.
- dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0), pity: text('pity').notNull().default('{}'), purchased: integer('purchased').notNull().default(0), starter: integer('starter').notNull().default(0), chargeAt: integer('charge_at').notNull().default(0), scoreDay: text('score_day').notNull().default(''), killsToday: integer('kills_today').notNull().default(0), placedToday: integer('placed_today').notNull().default(0)
+ dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0), pity: text('pity').notNull().default('{}'), purchased: integer('purchased').notNull().default(0), starter: integer('starter').notNull().default(0), chargeAt: integer('charge_at').notNull().default(0), scoreDay: text('score_day').notNull().default(''), killsToday: integer('kills_today').notNull().default(0), placedToday: integer('placed_today').notNull().default(0),
+ // Owner's tools: 0, or the time (ms) the owner blocked this account. A blocked account can look but cannot act.
+ // (The migration also keeps a partial index accounts_blocked over the blocked ones.)
+ blocked: integer('blocked').notNull().default(0)
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const placements = sqliteTable('placements', {
  id:text('id').primaryKey(), stickerId:text('sticker_id').notNull(), owner:text('owner').notNull(), x:real('x').notNull(), y:real('y').notNull(), size:real('size').notNull(), rotation:real('rotation').notNull(), hp:integer('hp').notNull(), maxHp:integer('max_hp').notNull(), shieldUntil:integer('shield_until').notNull(), placedAt:integer('placed_at').notNull(), layer:integer('layer').notNull()
-}, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner)]);
+}, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner),index('placements_sticker').on(t.stickerId)]);
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
@@ -22,3 +25,9 @@ export const identities = sqliteTable('identities',{provider:text('provider').no
 export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()},(t)=>[index('session_links_account').on(t.account)]);
 // Every sticker an account has ever obtained: collection progress survives using the last copy.
 export const collected = sqliteTable('collected',{account:text('account').notNull(),stickerId:text('sticker_id').notNull(),firstAt:integer('first_at').notNull()},(t)=>[primaryKey({columns:[t.account,t.stickerId]})]);
+// Owner's tools (admin/). siteHealth: the main site as the scheduled check last saw it, one row (id 1); notified is the state the owner was last told about.
+export const siteHealth = sqliteTable('site_health',{id:integer('id').primaryKey(),up:integer('up').notNull().default(1),since:integer('since').notNull().default(0),checkedAt:integer('checked_at').notNull().default(0),detail:text('detail').notNull().default(''),notified:integer('notified').notNull().default(1)});
+// Every time the site was found down: from when, until when (0: still down), what the check saw.
+export const siteOutages = sqliteTable('site_outages',{startedAt:integer('started_at').primaryKey(),endedAt:integer('ended_at').notNull().default(0),detail:text('detail').notNull().default('')});
+// Sign-ins to the owner's tools: the SHA-256 of the random token in the owner's cookie. Nothing about players.
+export const adminSessions = sqliteTable('admin_sessions',{id:text('id').primaryKey(),expiresAt:integer('expires_at').notNull()});

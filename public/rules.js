@@ -15,11 +15,11 @@ export function regionsAround(x,y,reach=NEIGHBOUR_REACH){
 // Strength comes from rarity alone: hp is what a sticker has, takes and deals. shieldHours is the shield of a sticker
 // from the cheapest case; a dearer case stretches it in proportion to its price (see shieldHoursFor).
 export const RARITIES = {
- common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,value:30,damage:30,size:92},
- rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,value:600,damage:600,size:124},
- epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,value:3000,damage:3000,size:172},
- legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,value:15000,damage:15000,size:220},
- mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,value:45000,damage:45000,size:264}
+ common:{label:'Common',color:'#8491a6',weight:70,shieldHours:.25,hp:30,size:92},
+ rare:{label:'Rare',color:'#479dff',weight:20,shieldHours:6,hp:600,size:124},
+ epic:{label:'Epic',color:'#b663ff',weight:8,shieldHours:24,hp:3000,size:172},
+ legendary:{label:'Legendary',color:'#ffc745',weight:1.8,shieldHours:72,hp:15000,size:220},
+ mythic:{label:'Mythic',color:'#ff5fba',weight:.2,shieldHours:168,hp:45000,size:264}
 };
 export const shieldHoursFor=(rarity,caseCost,cheapestCost)=>RARITIES[rarity].shieldHours*Math.max(1,caseCost/cheapestCost||1);
 // How much of its HP a sticker turns into damage. Equal, weaker and the next rarity up take it in full; every
@@ -34,7 +34,16 @@ export const extendPrice=(rarity,caseCost,done)=>Math.round(caseCost/(RARITIES[r
 // Everyone can look at it; inside, the usual rules apply. The club gives nothing in a fight.
 export const COINS_PER_DOLLAR=1000,CLUB_COINS=100*COINS_PER_DOLLAR;
 export const CLUB_ZONE={x0:14500,y0:11000,x1:17500,y1:14000};
-export const inClubZone=p=>corners(p).some(([x,y])=>x>CLUB_ZONE.x0&&x<CLUB_ZONE.x1&&y>CLUB_ZONE.y0&&y<CLUB_ZONE.y1);
+// A sticker is in the quarter when any part of its turned footprint is: a corner inside is not needed, a side cut by a
+// corner of the quarter is enough. Only touching the border from outside is not being in. Separating-axis test between
+// the footprint and the quarter's rectangle: its own two axes first, then the footprint's two (a rectangle has no more).
+const CLUB_EDGE=1e-6;
+export function inClubZone(p){
+ const c=corners(p),z=CLUB_ZONE,box=[[z.x0,z.y0],[z.x1,z.y0],[z.x1,z.y1],[z.x0,z.y1]],xs=c.map(q=>q[0]),ys=c.map(q=>q[1]);
+ if(Math.max(...xs)<=z.x0+CLUB_EDGE||Math.min(...xs)>=z.x1-CLUB_EDGE||Math.max(...ys)<=z.y0+CLUB_EDGE||Math.min(...ys)>=z.y1-CLUB_EDGE)return false;
+ for(let i=0;i<2;i++){const [px,py]=c[i],[qx,qy]=c[i+1],length=Math.hypot(qx-px,qy-py)||1,project=v=>(v[0]*(qy-py)-v[1]*(qx-px))/length,a=c.map(project),b=box.map(project);if(Math.max(...a)<=Math.min(...b)+CLUB_EDGE||Math.max(...b)<=Math.min(...a)+CLUB_EDGE)return false;}
+ return true;
+}
 // The one-time starter pack: 2 $ of coins (thirteen cheapest cases) and one legendary for certain.
 export const STARTER_COINS=2*COINS_PER_DOLLAR;
 // Shielded stickers one account may have on the wall at once; one placed beyond that gets no shield.

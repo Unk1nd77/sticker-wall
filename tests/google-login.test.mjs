@@ -28,7 +28,7 @@ async function wall(extra={GOOGLE_CLIENT_ID:CLIENT}){
  return {db,ctx:{waitUntil(){}},env:{ASSETS:{fetch:asset},DB,...extra}};
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
-const ask=(w,cookie,route,body,ip='203.0.113.5')=>worker.fetch(new Request('https://wall.example/'+route,{method:body?'POST':'GET',headers:{'CF-Connecting-IP':ip,...(cookie?{Cookie:'sw_session='+cookie}:{})},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
+const ask=(w,cookie,route,body,ip='203.0.113.5')=>worker.fetch(new Request('https://wall.example/'+route,{method:body?'POST':'GET',headers:{'CF-Connecting-IP':ip,...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:'sw_session='+cookie}:{})},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
 // A browser: the first state read gives it a cookie and a guest account.
 let browsers=0;
 async function browser(w){const r=await ask(w,null,'api/state',null,'203.0.113.'+(++browsers%200+1));return {cookie:r.headers.get('Set-Cookie').match(/sw_session=([a-f0-9]{64})/)[1],state:await r.json()};}

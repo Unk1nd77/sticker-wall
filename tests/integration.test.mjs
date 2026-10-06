@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {RATE_BURST} from '../worker/rate-limit.js';
-import {funnelDay} from '../worker/funnel.js';
+import {funnelDay,funnelReport} from '../worker/funnel.js';
 
 // Nicknames and funnel counters on top of region versions and the action limit: the worker's real SQL on a real
 // SQLite with every migration applied, D1's shape (each call yields, a batch is one transaction).
 const asset=async request=>{const body=await readFile('public'+new URL(request.url).pathname).catch(()=>null);return body?new Response(body):new Response('',{status:404});};
-const ask=(env,player,route,body,headers={})=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...headers},body:body?JSON.stringify(body):undefined}),env);
+const ask=(env,player,route,body,headers={})=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined}),env);
 async function wall(extra={}){
  const {DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');
  for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
@@ -61,9 +61,9 @@ test('one player end to end: nickname, case, sticker, and the funnel counts each
  db.prepare("UPDATE accounts SET created_day='2020-01-01' WHERE id=?").run(me);
  await ask(env,me,'api/open',{requestId:id(),collectionId:cases[0].id});await ask(env,me,'api/open',{requestId:id(),collectionId:cases[0].id});
  assert.equal(funnel(db).returned_next_day,1);
- // The owner's view needs the key; without it the route does not exist.
- assert.equal((await ask(env,me,'api/funnel')).status,404);assert.equal((await ask(env,me,'api/funnel',null,{'x-admin-key':'wrong'})).status,404);
- const report=await (await ask(env,me,'api/funnel',null,{'x-admin-key':env.ADMIN_KEY})).json();
+ // The owner reads the counters in the owner's tools (admin/). The game has no route for them, whatever key comes along.
+ assert.equal((await ask(env,me,'api/funnel')).status,404);assert.equal((await ask(env,me,'api/funnel',null,{'x-admin-key':env.ADMIN_KEY})).status,404);
+ const report=await funnelReport(env.DB,Date.now());
  assert.deepEqual(Object.fromEntries(report.rows.map(r=>[r.step,r.count])),{visited:2,verified:2,nick_changed:1,first_sticker:1,returned_next_day:1});
 });
 

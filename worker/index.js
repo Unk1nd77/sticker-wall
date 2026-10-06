@@ -1,21 +1,22 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
-import {rateLimit,rateSweep,rateMessage,firstToday,ipBlock,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
-import {funnelDay,funnelBump,funnelMark,funnelDue,counted,funnelReport,sameKey,FUNNEL_STEPS} from './funnel.js';
+import {rateLimit,rateSweep,rateMessage,firstToday,addressKey,readLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
+import {funnelDay,funnelBump,funnelMark,funnelDue,counted,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 let catalogPromise;
-const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+// Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
+const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+const json=(data,status=200)=>Response.json(data,{status,headers:HEADERS});
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
 // Only messages written here for the player (fail) are shown; anything else, whatever it carries, becomes a plain 503.
-const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?Response.json({error:e.message},{status:e.status,headers:{'Cache-Control':'no-store',...e.headers}}):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
+const errorResponse=e=>{try{console.error('StickerWall API',e?.message||e);}catch{}return e?.shown?Response.json({error:e.message},{status:e.status,headers:{...HEADERS,...e.headers}}):json({error:'Не удалось сохранить действие. Проверь соединение и повтори.'},503);};
 async function catalog(env,request){
  if(!catalogPromise)catalogPromise=Promise.all(['catalog.json','collections.json','retired-catalog.json'].map(path=>env.ASSETS.fetch(new Request(new URL('/'+path,request.url))).then(r=>{if(!r.ok)throw Error('Каталог недоступен');return r.json();}))).then(([stickers,collections,retired])=>{
-  // Older catalog snapshots stored a separate damage value. Combat now trades HP.
-  // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case; the numbers
-  // stored in the catalog files are older and are overwritten here, for retired stickers too.
+  // Strength is set by rarity alone and the shield by rarity and the price of the sticker's case. The catalog files
+  // store neither: both are set here, for retired stickers too.
   const cheapest=Math.min(...collections.map(c=>c.cost)),costOf=new Map(collections.map(c=>[c.id,c.cost]));
-  for(const s of [...stickers,...retired]){s.hp=s.value=s.damage=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
+  for(const s of [...stickers,...retired]){s.hp=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
   // Names do not establish image identity or collection relevance. Only recorded
   // visual decisions and confirmed aliases affect case eligibility.
   const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
@@ -42,18 +43,33 @@ function setClock(env){
  const fast=env.LOCAL_PREVIEW==='true'&&scale>1&&anchor>0;
  clock=fast?()=>Math.round(anchor+(Date.now()-anchor)*scale):()=>Date.now();clockScale=fast?scale:1;
 }
+// The cookie is SameSite=Lax: a link to the site followed from somewhere else arrives with it. With Strict it arrived
+// without, got a new cookie in the answer, and the browser kept that one instead of the player's own. Requests another
+// site makes by itself (pictures, frames, forms) still come without it, and no action is a GET.
 async function userSession(request,env){
  if(env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname))return {id:request.headers.get('x-preview-user')||'preview-player',preview:true};
  const cookie=request.headers.get('Cookie')||'',match=cookie.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/);
  const token=match?.[1]||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
- return {id:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join(''),cookie:match?null:`sw_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000`};
+ return {id:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join(''),cookie:match?null:`sw_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`};
 }
-// The network address behind the request, hashed: the key of the per-address limits and of the visitor count.
+// The network address behind the request as the key of the per-address limits and of the visitor count: the one place
+// it is made (see addressKey). Keyed with TURNSTILE_SECRET, which production always has, so what the database keeps
+// cannot be turned back into addresses; no secret of its own is needed for that.
 // Cloudflare always sets the header; without it everyone shares one key, which only makes the limits stricter.
-async function clientKey(request){
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ip:'+ipBlock(request.headers.get('CF-Connecting-IP'))));
- return Array.from(new Uint8Array(digest).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('');
+const clientKey=(request,env)=>addressKey('ip:',request.headers.get('CF-Connecting-IP'),env.TURNSTILE_SECRET);
+// A request another site made, as the browser itself reports it. It never gets a new cookie: sent without the player's
+// own (a form posted from another page is such a request even with SameSite=Lax), it would replace it in the browser.
+const foreign=request=>request.headers.get('Sec-Fetch-Site')==='cross-site'||(request.headers.get('Origin')||new URL(request.url).origin)!==new URL(request.url).origin;
+// A request body is read as it comes and never past BODY_MAX bytes, whatever the request says about its length.
+const BODY_MAX=16000,JSON_TYPE=/^application\/json\s*(;|$)/i;
+async function readBody(request){
+ if(Number(request.headers.get('Content-Length')||0)>BODY_MAX)fail('Слишком большой запрос',413);
+ const reader=request.body?.getReader(),decoder=new TextDecoder();let raw='',size=0;
+ if(reader)for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>BODY_MAX){await reader.cancel().catch(()=>{});fail('Слишком большой запрос',413);}raw+=decoder.decode(value,{stream:true});}
+ let body;try{body=JSON.parse(raw+decoder.decode());}catch{}
+ if(!body||typeof body!=='object'||Array.isArray(body))fail('Неверный запрос',400);
+ return body;
 }
 // Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
 const visitors=new Set();
@@ -207,6 +223,11 @@ async function handle(request,env,session,ctx){
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
+  // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
+  const client=session.preview?null:await clientKey(request,env),stateRead=u.pathname==='/api/state'&&request.method==='GET',wallRead=u.pathname==='/api/wall'&&request.method==='GET';
+  // The two reads have a limit per address, counted in memory and checked before the database is asked anything.
+  // A page over it keeps what it has on screen and asks again on its next refresh.
+  if(client&&(stateRead||wallRead)){const wait=readLimit(client,Date.now());if(wait)fail('Слишком много запросов с этого адреса. Попробуй через минуту.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
   // A browser that signed in acts as the account of its identity. The pointer is written in one place only, after a
   // verified sign-in, and always to the account that identity owns: a session can never be aimed at anyone else.
   let link=google?await db.prepare('SELECT account FROM session_links WHERE session=?').bind(session.id).first():null;
@@ -215,8 +236,6 @@ async function handle(request,env,session,ctx){
   if(link&&!link.account){link=null;if(!session.preview)Object.assign(session,await userSession(new Request(request.url),env));}
   const self=session.id,owner=link?.account||self;
   const gated=!!env.TURNSTILE_SECRET;
-  // Local preview picks the player by a header and has no addresses to tell apart: no per-address limits there.
-  const client=session.preview?null:await clientKey(request),stateRead=u.pathname==='/api/state'&&request.method==='GET';
   // A session that arrived without a cookie is a new visitor. Counted on the page's first state read (other calls of the
   // same page load may race it without a cookie too), off the request path; a failure is dropped. One address counts
   // once a day, however many cookie-less requests it sends: a script or a browser that drops cookies cannot inflate it.
@@ -228,13 +247,15 @@ async function handle(request,env,session,ctx){
   // Without the gate an account is created by the page's state read (or by join), never by an action: a request
   // that just got its cookie has nothing to act with. Local preview keeps creating on first contact.
   const a=!gated&&(session.preview||stateRead)?await account(db,owner,cat,session.preview,client):await findAccount(db,owner,cat);
-  if(u.pathname==='/api/state'&&request.method==='GET'){
-   const [counts,people]=await Promise.all([db.prepare('SELECT count(*) AS total,sum(CASE WHEN owner=? THEN 1 ELSE 0 END) AS mine FROM placements').bind(owner).first(),db.prepare('SELECT count(*) AS participants FROM accounts').first()]);
+  if(stateRead){
+   // mine: how many stickers of this player are on the wall, found by the owner index. Nothing here counts the whole
+   // wall or every account: no page shows those numbers, and counting them on every state read cost a full pass.
+   const mine=a?(await db.prepare('SELECT count(*) AS mine FROM placements WHERE owner=?').bind(owner).first()).mine:0;
    const sign=await signView(db,google,a,self);
-   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),...counts,...people,...sign});
-   return json({...accountView(a,cat),owner,serverNow:clock(),...counts,...people,...sign,...await retentionView(db,a,cat,!!google&&!sign.linked)});
+   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),mine,...sign});
+   return json({...accountView(a,cat),owner,serverNow:clock(),mine,...sign,...await retentionView(db,a,cat,!!google&&!sign.linked)});
   }
-  if(u.pathname==='/api/wall'&&request.method==='GET'){
+  if(wallRead){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
    const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
    // The club mark needs a column of a later migration; a database not migrated yet still shows the wall, without it.
@@ -244,9 +265,10 @@ async function handle(request,env,session,ctx){
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
   if(request.method!=='POST')return json({error:'Не найдено'},404);
-  if(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)fail('Недопустимый источник запроса',403);
-  if(Number(request.headers.get('content-length')||0)>16000)fail('Слишком большой запрос',413);
-  const raw=await request.text();if(raw.length>16000)fail('Слишком большой запрос',413);const body=JSON.parse(raw);
+  // Every action is a POST that names this site as its origin, if it names any, and carries JSON: a page of another
+  // site cannot send that without asking first, and nothing here answers that question with a yes.
+  if((request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)||!JSON_TYPE.test(request.headers.get('Content-Type')||''))fail('Недопустимый источник запроса',403);
+  const body=await readBody(request);
   if(u.pathname==='/api/join'){
    if(!a&&gated)await verifyHuman(env,body.token,request);
    const b=await account(db,owner,cat,session.preview,client);
@@ -306,6 +328,9 @@ async function handle(request,env,session,ctx){
   if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
   await limited(owner);
+  // An account the owner has blocked (accounts.blocked, set by the owner's tools in admin/) still reads the wall, its
+  // state and the lists, but cannot act. A database not migrated yet has no such column and blocks nobody.
+  if(a.blocked&&u.pathname!=='/api/leaders')fail('Этот аккаунт заблокирован за нарушение правил. Смотреть стену можно, клеить и открывать кейсы — нельзя.',403);
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
    // The account version moves like on any other account write: a placement of this player decided meanwhile is
@@ -318,9 +343,19 @@ async function handle(request,env,session,ctx){
   if(u.pathname==='/api/report'){
    if(!cat.byId.has(body.stickerId))fail('Стикер не найден');
    if(!['wrong_collection','not_meme','duplicate','blank_image'].includes(body.reason))fail('Выбери причину жалобы');
-   const id=owner+':'+body.stickerId;
-   const day=funnelDay(clock());
-   await counted(db,[db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at').bind(id,body.stickerId,owner,body.reason,clock())],funnelDue(a,day,'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day)));
+   const id=owner+':'+body.stickerId,now=clock();
+   const day=funnelDay(now),tally='reports:'+owner;
+   // A new complaint is counted for the account's UTC day and refused past REPORTS_PER_DAY. Changing one's own earlier
+   // complaint is not a new one: it is not counted and keeps the time it was first filed, so it cannot be kept at the
+   // top of the owner's newest-first list by rewriting it. The count moves in the batch that stores the complaint, and
+   // the complaint is stored only while the count is within the limit: of any number sent at once, no more than the
+   // limit get in.
+   const stored=()=>db.prepare('SELECT 1 AS yes FROM sticker_reports WHERE id=?').bind(id).first(),known=await stored();
+   const enough=()=>fail(`Дневной предел жалоб с одного аккаунта: ${REPORTS_PER_DAY}. Остальные можно отправить завтра.`,429);
+   if(!known&&await dayTaken(db,tally,day)>=REPORTS_PER_DAY)enough();
+   await counted(db,[dayCount(db,tally,day,'NOT EXISTS (SELECT 1 FROM sticker_reports WHERE id=?)',[id]),
+    db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) SELECT ?,?,?,?,? WHERE EXISTS (SELECT 1 FROM sticker_reports WHERE id=?) OR NOT EXISTS (SELECT 1 FROM rate_limits WHERE owner=? AND minute_start=? AND minute_count>?) ON CONFLICT(id) DO UPDATE SET reason=excluded.reason').bind(id,body.stickerId,owner,body.reason,now,id,tally,Date.parse(day),REPORTS_PER_DAY)],funnelDue(a,day,'returned_next_day').flatMap(s=>funnelMark(db,owner,s,day)));
+   if(!known&&!await stored())enough();
    return json({ok:true});
   }
   if(u.pathname==='/api/open'){
@@ -391,7 +426,7 @@ async function handle(request,env,session,ctx){
     const now=clock(),p=await db.prepare('SELECT * FROM placements WHERE id=?').bind(target.id).first();
     if(!p||!(p.hp>0)||!(p.shield_until>now))fail('Щит уже закончился — продлить можно, только пока он действует.',409);
     const price=extendPrice(sticker.rarity,sticker.caseCost,p.extensions||0);
-    if(a.balance<price)fail(`Продление стоит ${price} монет — не хватает.`);
+    if(a.balance<price)fail(`Продление стоит ◎ ${price} — монет не хватает.`);
     a.balance-=price;const until=p.shield_until+sticker.shieldHours*3600000;
     return {result:{kind:'extend',placementId:p.id,shieldUntil:until,extensions:(p.extensions||0)+1,price,nextPrice:extendPrice(sticker.rarity,sticker.caseCost,(p.extensions||0)+1),serverNow:now},touched:[regionOf(p.x,p.y)],statements:(g,k)=>[db.prepare(`UPDATE placements SET shield_until=?,extensions=? WHERE id=? AND extensions=? AND ${g}`).bind(until,(p.extensions||0)+1,p.id,p.extensions||0,k)]};
    },[regionOf(target.x,target.y)]));
@@ -452,9 +487,7 @@ export default {async fetch(request,env,ctx){
   setClock(env);
   if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
   if(new URL(request.url).pathname==='/api/catalog')return await handle(request,env,null,ctx);
-  // The owner's funnel view. Without the right key this is not a route at all: it falls through to the usual 404.
-  if(new URL(request.url).pathname==='/api/funnel'&&request.method==='GET'&&env.DB&&sameKey(request.headers.get('x-admin-key'),env.ADMIN_KEY))return await funnelReport(env.DB,clock()).then(json,()=>json({error:'Стена временно недоступна. Попробуй чуть позже.'},503));
   const session=await userSession(request,env);const response=await handle(request,env,session,ctx);
-  if(session.cookie){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
+  if(session.cookie&&!foreign(request)){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
  }catch(e){return errorResponse(e);}
 }};

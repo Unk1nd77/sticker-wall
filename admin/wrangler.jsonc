@@ -1,0 +1,25 @@
+{
+ // The owner's tools: a separate worker with its own address, on the same database as the game.
+ // Deploy: npm run deploy:admin (applies the migrations first). Local run: npm run admin:dev.
+ //
+ // Secrets, typed by the owner (nothing here opens without the first one):
+ //   npx wrangler secret put ADMIN_KEY --name sticker-wall-admin            the key for signing in, at least 24 characters
+ //   npx wrangler secret put RESEND_API_KEY --name sticker-wall-admin       optional: e-mail alerts when the site goes down (resend.com)
+ //   npx wrangler secret put ALERT_EMAIL --name sticker-wall-admin          optional: the address the alerts go to
+ // For a local run the same names go into admin/.dev.vars (not in git), with values made up for the local run only.
+ "name":"sticker-wall-admin", "account_id":"6805575d5705509996e479bb6fa2e8db", "main":"index.js", "compatibility_date":"2026-09-01",
+ // The site check asks the game the way a visitor does, through its public address. Without this flag a worker
+ // cannot reach another worker of the same account at all (error 1042).
+ "compatibility_flags":["global_fetch_strictly_public"],
+ "workers_dev":true, "preview_urls":false,
+ // This worker's own copy of the catalog (names and pictures of stickers). Nothing in the folder is served as it is:
+ // every request goes to the worker first, and it hands out pictures only to the signed-in owner.
+ "assets":{"directory":"../public","binding":"ASSETS","run_worker_first":true},
+ "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"../drizzle"}],
+ // MAIN_URL: the site that is checked. ADMIN_URL: this worker's own address, added to alerts as a link (may be empty).
+ // ALERT_FROM (not set): the sender of the alerts once there is a verified domain at Resend, like "Name <alerts@example.com>".
+ // Without it they come from Resend's own test sender, which delivers only to the address the Resend account is registered on.
+ "vars":{"MAIN_URL":"https://sticker-wall.d-a-shahov1.workers.dev","ADMIN_URL":"https://sticker-wall-admin.d-a-shahov1.workers.dev"},
+ // How often the site is checked. Keep CHECK_EVERY_MIN in admin/health.js the same.
+ "triggers":{"crons":["*/2 * * * *"]}
+}

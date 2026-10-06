@@ -19,12 +19,14 @@ export async function joinAsHuman(siteKey,join){
  box.style.cssText='position:fixed;left:16px;top:78px;z-index:95;display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:#12161df2;color:#cfd6e2;font:12px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0008';
  box.innerHTML='<span>Проверяем, что ты не робот…</span><div></div>';
  document.body.append(box);
+ // The widget is removed through Turnstile before its box goes, or Turnstile warns that it lost it.
+ let api,widget;
  try{
-  const api=await turnstile();
+  api=await turnstile();
   return await new Promise((resolve,reject)=>{
-   api.render(box.lastElementChild,{sitekey:siteKey,appearance:'interaction-only',
+   widget=api.render(box.lastElementChild,{sitekey:siteKey,appearance:'interaction-only',
     callback:token=>join(token).then(resolve,reject),
     'error-callback':()=>reject(Error('Проверка не пройдена. Обнови страницу и попробуй ещё раз.'))});
   });
- }finally{box.remove();}
+ }finally{if(widget)try{api.remove(widget);}catch{}box.remove();}
 }

@@ -10,5 +10,5 @@ test('compact case grid has five desktop columns and progressively fewer on narr
  }
  assert.match(css,/@media \(max-width: 479px\) \{ \.cases-grid \{ grid-template-columns: minmax\(0,1fr\);/);
  assert.match(css,/\.case-card \.primary \{[^}]*font-size: 12px/);
- assert.ok((await readFile('public/index.html','utf8')).includes('/theme.css?v=4'));
+ assert.ok((await readFile('public/index.html','utf8')).includes('/theme.css?v=5'));
 });

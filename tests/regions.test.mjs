@@ -31,7 +31,7 @@ test('the regions migration and its schema mirror exist',async()=>{
 });
 
 const asset=async request=>{const body=await readFile('public'+new URL(request.url).pathname).catch(()=>null);return body?new Response(body):new Response('',{status:404});};
-const ask=(env,player,route,body)=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player},body:body?JSON.stringify(body):undefined}),env);
+const ask=(env,player,route,body)=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined}),env);
 test('every failure answers JSON with a Russian message, never a bare exception',async()=>{
  const lost=()=>{throw new Error('Network connection lost.');},broken={LOCAL_PREVIEW:'true',ASSETS:{fetch:lost},DB:{prepare:lost}};
  for(const route of ['api/catalog','api/state','api/wall','index.html','api/open']){

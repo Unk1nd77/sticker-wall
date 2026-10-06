@@ -17,8 +17,9 @@ for(const p of plan.replacements){
  let s=byId.get(id);
  if(p.existingId&&(!s||s.caseExcluded||s.collectionId!==c.id))throw Error('Existing meme is not eligible in '+c.id);
  if(!s){
+  // Strength and shield are not stored in the catalog: the server sets them from the rarity when it loads the file.
   const r=RARITIES.epic;
-  s={id,name:p.label,url:'/assets/iconic-memes/'+p.file,family:c.family,collectionId:c.id,collectionName:c.name,source:'Meme reference',sourcePageUrl:p.reference,sourceAssetUrl:p.sourceAssetUrl,rarity:'epic',value:Math.round(r.value*c.tier),hp:Math.round(r.value*c.tier),damage:Math.round(r.value*c.tier),shieldHours:r.shieldHours,size:r.size,manualReviewSource:'iconic-meme-replacements-v2',manualReviewDecision:'KEEP',assetSha256:hash};
+  s={id,name:p.label,url:'/assets/iconic-memes/'+p.file,family:c.family,collectionId:c.id,collectionName:c.name,source:'Meme reference',sourcePageUrl:p.reference,sourceAssetUrl:p.sourceAssetUrl,rarity:'epic',size:r.size,manualReviewSource:'iconic-meme-replacements-v2',manualReviewDecision:'KEEP',assetSha256:hash};
   stickers.push(s);byId.set(id,s);added.push(id);
  }
  c.cover=s.url;

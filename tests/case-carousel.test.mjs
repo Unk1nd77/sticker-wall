@@ -14,7 +14,7 @@ test('case carousel cycles through every case with matching price, action and pr
  const position={};
  const root={querySelectorAll:()=>controls};
  const nodes={'#featuredCase':root,'#featuredCaseSlide':slide,'#featuredCasePosition':position};
- const context={$:id=>nodes[id],collections,caseArtwork,shieldTimes:()=>"",num:String,matchMedia:()=>({matches:true}),esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
+ const context={$:id=>nodes[id],collections,caseArtwork,shieldTimes:()=>"",num:String,stickersCount:String,matchMedia:()=>({matches:true}),esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
  runInNewContext(renderer+';renderSidebar();',context);
  for(let i=0;i<collections.length;i++){
   const c=collections[i];
@@ -61,7 +61,7 @@ test('carousel animates in the selected direction, cancels rapid transitions and
  const slide={dataset:{},setAttribute(){},animate,parentElement:{append(){}},cloneNode(){const clone={removed:false,removeAttribute(){},setAttribute(){},classList:{add(){}},animate,remove(){this.removed=true;}};outgoing.push(clone);return clone;}};
  const nodes={'#featuredCase':{querySelectorAll:()=>[]},'#featuredCaseSlide':slide,'#featuredCasePosition':{}};
  let reduced=false;
- const context={$:id=>nodes[id],collections,caseArtwork,shieldTimes:()=>"",num:String,esc:String,matchMedia:()=>({matches:reduced}),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
+ const context={$:id=>nodes[id],collections,caseArtwork,shieldTimes:()=>"",num:String,stickersCount:String,esc:String,matchMedia:()=>({matches:reduced}),RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}]))};
  runInNewContext(renderer+';renderSidebar();shiftFeaturedCase(1);',context);
  assert.equal(animations.length,2);
  assert.equal(animations[0].frames[1].transform,'translateX(-100%)');

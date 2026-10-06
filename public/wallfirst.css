@@ -22,7 +22,6 @@
 @media (min-width:901px){
   body[data-view=wall]{overflow:hidden;--strip:132px;--side:306px}
   body[data-view=wall] main{width:100%;max-width:none;margin:0;padding:0}
-  body[data-view=wall] footer#about{display:none}
   #view-wall{position:fixed;inset:62px 0 0 0;min-height:0;animation:none}
   #view-wall .play-layout{display:block;position:absolute;inset:0}
   #view-wall .wall-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}
@@ -31,9 +30,7 @@
   /* what used to sit on the canvas edges moves clear of the floating panels */
   #view-wall .wall-topline{right:calc(var(--side) + 28px)}
   #view-wall .target-info{left:66px;right:auto;top:64px}
-  #view-wall .coordinates,#view-wall .zoom-readout{bottom:calc(var(--strip) + 26px)}
   #view-wall .placement-tools{bottom:calc(var(--strip) + 26px)}
-  #view-wall .wall-bottom{position:absolute;left:12px;bottom:calc(var(--strip) + 68px);z-index:7;margin:0;min-height:0;max-width:min(520px,calc(100% - var(--side) - 60px));padding:6px 10px;gap:12px;border-radius:8px;background:#12161dde;color:#cfd6e2;font-size:11px;box-shadow:0 4px 14px #0005}
 
   /* case card: same card, about 300px wide */
   #view-wall .sidebar{position:absolute;right:14px;top:14px;z-index:8;width:var(--side);display:flex;flex-direction:column;gap:10px;height:auto;pointer-events:none}
@@ -51,7 +48,8 @@
   #view-wall .featured-case .subheading,#view-wall .featured-case .odds{display:none}
   #view-wall .sidebar .activity-panel{min-height:0;font-size:11px}
   #view-wall .activity-panel h2{font-size:12px}
-  #view-wall .minimap-wrap{right:14px;bottom:calc(var(--strip) + 26px)}
+  /* the map sits bottom-left: the right column belongs to the case card and the activity log, whatever their height */
+  #view-wall .minimap-wrap{left:12px;right:auto;bottom:calc(var(--strip) + 26px)}
 
   /* sticker strip: one row of small tiles along the bottom */
   #view-wall .favorites-panel{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var(--strip);min-height:0;margin:0;padding:9px 12px 10px;box-shadow:0 10px 30px #0007}
@@ -64,7 +62,9 @@
   #view-wall .favorite-card h3,#view-wall .favorite-card p,#view-wall .favorite-meta b{display:none}
   #view-wall .favorite-meta{position:absolute;right:3px;top:3px;margin:0;padding:0;border:0}
   #view-wall .favorite-all{height:82px;margin-top:1px}
-  body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px)}
+  body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px);max-width:min(640px,calc(100vw - 2*var(--side) - 56px))}
+  /* with a sticker in hand the bar of that sticker stands on the same spot: the toast goes above it */
+  body[data-view=wall]:has(#placementTools:not([hidden])) .toast{bottom:calc(var(--strip) + 100px)}
   #view-wall .favorite-meta span{display:block;padding:1px 6px;border-radius:99px;background:#0b111aeb;color:#fff;font-size:10px;font-weight:700}
 }
 @media (min-width:901px) and (max-height:790px){
@@ -97,8 +97,10 @@
 .daily-entry{display:block;width:100%;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-align:inherit;cursor:pointer}
 .daily-entry.ready{color:#58b97a;font-weight:700;text-decoration:underline}.case-card .daily-entry{margin-top:10px;text-align:left}
 @media(max-width:1500px){.save-button b{display:none}.save-button{font-size:15px}}
+/* Header columns. The menu column is never narrower than the menu, or the search would lie over its last item. */
+.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(120px,210px) auto auto}
 /* Narrow header: the avatar goes, the nickname stays, so it can be seen and changed at any width. */
-@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(300px,1fr) minmax(140px,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
+@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(0,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
 @media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto auto}}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto auto}.topbar .mini-profile{grid-column:2;grid-row:1}.topbar .balance{grid-column:3}}
 @media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}
@@ -130,3 +132,56 @@
 .leaders.day div{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08}
 .leaders.day div::before{content:counter(leader);color:#8f9bb0;font-size:12px;text-align:right}
 .leaders .none{color:#8f9bb0;font-size:13px;counter-increment:none}
+
+/* Desktop header, with the columns set above: nothing leaves the window or runs into its neighbour, whatever the
+   nickname and the balance. On a narrower window the menu tightens its gaps, then the search gives way, then the
+   «beta» mark and a part of a long nickname. The last resort is a menu that scrolls. */
+@media(min-width:901px) and (max-width:1350px){.topbar .nav{justify-content:space-between;gap:14px;max-width:470px;min-width:0;overflow-x:auto;scrollbar-width:none}.topbar .nav::-webkit-scrollbar{display:none}.topbar .search{overflow:hidden}}
+@media(min-width:901px) and (max-width:1220px){.topbar .beta{display:none}.nick-button strong{max-width:120px}.nick-form input{width:120px}}
+@media(min-width:901px) and (max-width:1150px){.nick-button strong{max-width:96px}.nick-form input{width:110px}}
+@media(min-width:901px) and (max-width:1000px){.topbar .nav{gap:6px;max-width:445px}.nav-link{font-size:13px}}
+
+/* Phone header: all six menu items fit in one row from 360px up. */
+@media(max-width:480px){.topbar .nav{gap:6px;justify-content:space-between}}
+@media(max-width:380px){.nav-link{font-size:11.5px}}
+
+/* The «×N» of an owned card is painted over the picture, not under it. */
+.copy-count{z-index:2}
+
+/* A toast is as wide as its text, up to the screen; it used to be squeezed into the half right of the centre. */
+.toast{width:max-content;max-width:min(640px,calc(100vw - 24px))}
+
+/* Dialogs. Rules and leaders are long: the head with the close button stays in view while they scroll.
+   The case dialog keeps its buttons in view on a short screen, and its chest takes less of one. */
+.rules-dialog .dialog-head{position:sticky;top:0;z-index:2;background:var(--surface)}
+.case-dialog{max-height:95dvh}
+.case-dialog .dialog-actions{position:sticky;bottom:0;z-index:6;background:var(--surface)}
+@media(max-height:700px){.case-stage{height:112px}.case-stage .case-render{width:150px;height:100px}}
+@media(max-height:640px){.case-stage{height:64px}.case-stage .case-render{width:96px;height:64px}}
+@media(max-width:600px){.rules-dialog .dialog-head{padding:16px 17px 12px}}
+
+/* Narrow screens: the filters wrap two in a row so their labels are whole; the rules table fits without a sideways scroll. */
+@media(max-width:600px){
+  .catalog-filters select{flex:1 1 150px;width:auto;padding:11px 8px}
+  .rules-dialog th{white-space:normal}
+  .rules-dialog th,.rules-dialog td{padding:8px 5px}
+  .rules-dialog td{font-size:12px}
+}
+/* Leaders of the day: a long nickname wraps instead of running into the number. */
+.leaders.day div{grid-template-columns:22px minmax(0,1fr) auto}
+.leaders.day span{display:block;overflow-wrap:anywhere}
+
+/* Touch: fields at 16px (iOS zooms the page into anything smaller) and tap areas of at least 36px.
+   Where a bigger box would move the layout, the area grows invisibly around the control instead. */
+@media(pointer:coarse){
+  .catalog-filters input,.catalog-filters select,.report-dialog select,.nick-form input,.search input{font-size:16px}
+  .nick-button,.daily-entry,.extend-button,.report-button,.case-carousel-heading>button{min-height:36px}
+  .save-button,.balance button,.charge-button{position:relative}
+  .save-button::after{content:"";position:absolute;inset:-8px -9px}
+  .balance button::after{content:"";position:absolute;inset:-7px}
+  .charge-button::after{content:"";position:absolute;inset:-6px 0}
+  .case-carousel-heading .case-carousel-auto{width:36px;height:36px;font-size:12px}
+  .sound-toggle{min-height:36px;padding:0 10px}
+  .collection-card a.source-link{margin-top:4px;line-height:36px}
+  .report-button{margin-top:4px;padding:0}
+}

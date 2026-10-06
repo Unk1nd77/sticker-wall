@@ -409,7 +409,7 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 <section id="tab-wall" hidden>
 <h2>Стикеры на стене</h2>
 <form id="wallForm" method="post"><label for="wallQuery">Что найти</label><div class="row"><input id="wallQuery" type="search" maxlength="120" placeholder="Название или место: 16000 15800" autocomplete="off"><button id="wallGo" class="primary" type="submit">Найти</button></div></form>
-<p class="hint">Напиши название стикера или место на стене — два числа, X и Y. В игре они видны под стеной, когда наводишь на стикер; там же написано, кто его наклеил. Самый близкий к этому месту стикер будет первым в списке.</p>
+<p class="hint">Напиши название стикера или место на стене — два числа, X и Y. Название стикера и ник того, кто его наклеил, видны в игре на карточке стикера, когда наводишь на него. X и Y показывает XP-версия игры (адрес /xp) в строке под стеной. Самый близкий к этому месту стикер будет первым в списке.</p>
 <div id="wallHead" class="bar"></div>
 <div id="wallList" class="list"></div>
 </section>

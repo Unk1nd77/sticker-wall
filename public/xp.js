@@ -25,7 +25,7 @@ const now=()=>Date.now()+serverOffset;
 const owned=()=>Object.values(inventory).reduce((sum,n)=>sum+n,0);
 // Retention: the free daily case (what /api/state says about it) and how many stickers of each case were ever obtained.
 let daily=null,collected={};
-const untilNext=ms=>ms<60000?'меньше минуты':ms<3600000?`${Math.ceil(ms/60000)} мин`:`${Math.floor(ms/3600000)} ч ${Math.floor(ms%3600000/60000)} мин`;
+const untilNext=ms=>{if(ms<60000)return 'меньше минуты';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const progress=c=>`Собрано ${num(Math.min(collected[c.id]||0,c.count))} из ${num(c.count)}`;
 const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 // guarantee: by case price, paid cases left before a legendary and a mythic are certain. club: this player is a member.
@@ -895,7 +895,7 @@ async function boot(){
  }catch(e){
   $('#boot').hidden=true;
   $('#connectionState').textContent='Нет соединения';
-  fail('Не удалось подключиться',e.message+' Обнови страницу, чтобы повторить.');
+  fail('Не удалось подключиться',e.message.replace(/ и попробуй ещё раз\.$/,'.')+' Обнови страницу, чтобы повторить.');
  }
 }
 boot();

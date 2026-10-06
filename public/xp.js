@@ -507,7 +507,10 @@ async function place(w){
    else if(myPlaced===1)balloon('Первый стикер на стене','Теперь его видит весь интернет. Пока действует защита, его не перекрыть.');
   }
   if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=armedStats(s);
-  await loadWall();
+  // The answer already says what changed on the wall here: show it at once, and let the full read catch up behind.
+  if(d.placement){const gone=new Set([d.placement.id,...(d.removed||[])]);placements=[...placements.filter(q=>!gone.has(q.id)),{ownerClub:club,extensions:0,...d.placement}];}
+  else if(d.kind==='attack'){const t=placements.find(q=>q.id===d.targetId);if(t)t.hp=d.hp;}
+  drawSoon();loadWall().then(()=>{if(armed)previewStatus(w);});
   if(armed)previewStatus(w);
   renderClippy();
  }catch(e){

@@ -31,7 +31,9 @@ async function catalog(env,request){
   for(const s of available){const id=canon(s.id);if(!collectionsOf.has(id))collectionsOf.set(id,[]);collectionsOf.get(id).push(s.collectionId);}
   // The free daily case is the cheapest one there is.
   const dailyOf=c=>{const w=Object.entries(c.rarityCounts).reduce((n,[r,k])=>n+(k?DAILY_WEIGHTS[r]:0),0);return Object.fromEntries(Object.entries(c.rarityCounts).filter(([,k])=>k).map(([r])=>[r,+(DAILY_WEIGHTS[r]/w*100).toFixed(4)]));};
-  return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]),dailyOdds:dailyOf(live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]))};
+  return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
+   // The charge draws a common sticker from every case of the lowest price: same strength and shield, more variety.
+   chargePool:live.filter(c=>c.cost===Math.min(...live.map(l=>l.cost))).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common'),daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]),dailyOdds:dailyOf(live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]))};
  }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
@@ -426,7 +428,7 @@ async function handle(request,env,session,ctx){
    return json(await mutate(db,owner,body,cat,async a=>{
     const now=clock(),c=chargeView(a.charge_at,now);
     if(!c.ready)fail('Заряд ещё копится. Следующий стикер — через несколько минут.',409);
-    const pool=cat.byCollection.get(cat.daily.id).filter(s=>s.rarity==='common'),got=[];
+    const pool=cat.chargePool,got=[];
     for(let i=0;i<c.ready;i++){const s=pool[Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*pool.length)];a.inventory[s.id]=(a.inventory[s.id]||0)+1;got.push(s);}
     const left=chargeView(c.from,now);
     return {result:{kind:'charge',stickers:got,charge:{ready:left.ready,max:left.max,every:left.every,nextAt:left.nextAt},serverNow:now},statements:(g,k)=>[db.prepare(`UPDATE accounts SET charge_at=? WHERE id=? AND ${g}`).bind(c.from,owner,k),collect(db,owner,[...new Set(got.map(s=>cat.canon(s.id)))],now,g,[k])]};

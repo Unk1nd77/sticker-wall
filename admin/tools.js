@@ -3,15 +3,17 @@
 // time (the size of a wall region, the limiter's statement, the funnel report), and the catalog files are this
 // worker's own copy, deployed with it. If the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
-import {rateLimit,ipBlock,RATE_KEEP_MS} from '../worker/rate-limit.js';
+import {rateLimit,addressKey} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {signInPage,appPage} from './page.js';
 
 // Placeholders to tune. A key shorter than KEY_MIN counts as no key at all: everything stays closed.
 export const KEY_MIN=24,SESSION_MS=12*3600000,SESSIONS_KEPT=10,BODY_MAX=4000;
-// Sign-in attempts from one network address, right or wrong: [short count, short window, long count, long window].
-export const LOGIN_LIMITS=[5,600000,20,86400000];
+// Sign-in attempts from one network address that did not open anything: [short count, short window, long count, long
+// window]. The long window is an hour, not a day: the owner shares his address with others and mistypes too, and a
+// lock he cannot wait out would keep him away from his own tools.
+export const LOGIN_LIMITS=[5,600000,20,3600000];
 // Where sticker pictures may come from besides this worker's own /assets/. A catalog picture from anywhere else is not shown.
 export const IMAGE_HOSTS=['https://cdn.7tv.app'];
 export const LIMITS={complaints:100,placements:200,near:50,players:20,blocked:100,stickers:50,names:200};
@@ -50,17 +52,21 @@ async function readBody(request){
 }
 const wholeMinutes=ms=>{const n=Math.max(1,Math.ceil(ms/60000));return `${n} ${n%10===1&&n%100!==11?'минуту':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'минуты':'минут'}`;};
 async function signIn(request,env,now,secure){
- // Every attempt is counted before the key is looked at, right or wrong, by one statement: any number of guesses sent
- // at once share the same few tries. The address is kept hashed, like in the game's own limits.
- const address=(await digest('admin:'+ipBlock(request.headers.get('CF-Connecting-IP')))).slice(0,32),wait=await rateLimit(env.DB,'admin-key:'+address,now,1,LOGIN_LIMITS);
+ // Every attempt is counted before the key is looked at, by one statement: any number of guesses sent at once share
+ // the same few tries, and while the tries are spent even the right key is not looked at. What is kept about the
+ // address is a key made from it with ADMIN_KEY (see addressKey), never the address.
+ const counter='admin-key:'+await addressKey('admin:',request.headers.get('CF-Connecting-IP'),env.ADMIN_KEY),wait=await rateLimit(env.DB,counter,now,1,LOGIN_LIMITS);
  if(wait)return json({error:`Слишком много попыток входа. Подожди ${wholeMinutes(wait)} и попробуй снова.`},429,{'Retry-After':String(Math.ceil(wait/1000))});
+ // Counters of attempts whose long window is over hold nothing any more. They go on every attempt that gets this far,
+ // right or wrong (the game sweeps the same table, but only while people play).
+ await env.DB.prepare("DELETE FROM rate_limits WHERE owner>='admin-key:' AND owner<'admin-key;' AND minute_start<?").bind(now-LOGIN_LIMITS[3]).run().catch(e=>log('sign-in sweep',e));
  const body=await readBody(request);
  if(!sameKey(body.key,env.ADMIN_KEY))return json({error:'Ключ не подходит.'},403);
  const token=hex(crypto.getRandomValues(new Uint8Array(32)));
+ // The right key takes nothing from the tries: this address's counter is removed with the sign-in itself.
  await env.DB.batch([env.DB.prepare('INSERT INTO admin_sessions (id,expires_at) VALUES (?,?)').bind(await digest(token),now+SESSION_MS),
   env.DB.prepare('DELETE FROM admin_sessions WHERE expires_at<=? OR id NOT IN (SELECT id FROM admin_sessions ORDER BY expires_at DESC LIMIT ?)').bind(now,SESSIONS_KEPT),
-  // Counters of old sign-in attempts go too (the game sweeps the same table, but only while people play).
-  env.DB.prepare("DELETE FROM rate_limits WHERE owner>='admin-key:' AND owner<'admin-key;' AND minute_start<?").bind(now-RATE_KEEP_MS)]);
+  env.DB.prepare('DELETE FROM rate_limits WHERE owner=?').bind(counter)]);
  return json({ok:true},200,{'Set-Cookie':cookie(secure,token,SESSION_MS/1000)});
 }
 
@@ -104,15 +110,18 @@ const playerView=a=>({id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocke
 async function api(request,env,u,now,post){
  const db=env.DB,route=u.pathname.slice(5),q=name=>(u.searchParams.get(name)||'').trim().slice(0,120);
  if(!post){
-  // Complaints players filed on catalog stickers, by sticker: the most complained about first.
+  // Complaints players filed on catalog stickers, by sticker: the most complained about first, or (order=new) the
+  // ones complained about most recently first, so a flood of complaints on other stickers cannot bury a fresh one.
+  // The order is one of the two written here, never anything from the request.
   if(route==='complaints'){
-   const top=(await db.prepare('SELECT sticker_id AS id,count(*) AS n,max(created_at) AS latest FROM sticker_reports GROUP BY sticker_id ORDER BY n DESC,latest DESC LIMIT ?').bind(LIMITS.complaints).all()).results,ids=JSON.stringify(top.map(r=>r.id));
+   const order=u.searchParams.get('order')==='new'?'new':'count';
+   const top=(await db.prepare(`SELECT sticker_id AS id,count(*) AS n,max(created_at) AS latest FROM sticker_reports GROUP BY sticker_id ORDER BY ${order==='new'?'latest DESC,n DESC':'n DESC,latest DESC'} LIMIT ?`).bind(LIMITS.complaints).all()).results,ids=JSON.stringify(top.map(r=>r.id));
    const [reasons,wall,total,book]=await Promise.all([
     db.prepare('SELECT sticker_id AS id,reason,count(*) AS n FROM sticker_reports WHERE sticker_id IN (SELECT value FROM json_each(?)) GROUP BY sticker_id,reason').bind(ids).all(),
     db.prepare('SELECT sticker_id AS id,count(*) AS n FROM placements WHERE sticker_id IN (SELECT value FROM json_each(?)) GROUP BY sticker_id').bind(ids).all(),
     db.prepare('SELECT count(DISTINCT sticker_id) AS stickers,count(*) AS complaints FROM sticker_reports').first(),stickerBook(env,u.origin)]);
    const onWall=new Map(wall.results.map(r=>[r.id,r.n]));
-   return json({stickers:top.map(r=>({...describe(book,r.id),count:r.n,latest:r.latest,onWall:onWall.get(r.id)||0,reasons:Object.fromEntries(reasons.results.filter(x=>x.id===r.id).map(x=>[String(x.reason).slice(0,40),x.n]))})),totalStickers:total.stickers,totalComplaints:total.complaints,limit:LIMITS.complaints,now});
+   return json({stickers:top.map(r=>({...describe(book,r.id),count:r.n,latest:r.latest,onWall:onWall.get(r.id)||0,reasons:Object.fromEntries(reasons.results.filter(x=>x.id===r.id).map(x=>[String(x.reason).slice(0,40),x.n]))})),totalStickers:total.stickers,totalComplaints:total.complaints,limit:LIMITS.complaints,order,now});
   }
   // Catalog stickers by a piece of their name (or the exact id), with how many of each are on the wall now.
   if(route==='stickers'){

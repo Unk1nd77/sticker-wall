@@ -8,7 +8,7 @@ import {funnelDay,funnelReport} from '../worker/funnel.js';
 // Nicknames and funnel counters on top of region versions and the action limit: the worker's real SQL on a real
 // SQLite with every migration applied, D1's shape (each call yields, a batch is one transaction).
 const asset=async request=>{const body=await readFile('public'+new URL(request.url).pathname).catch(()=>null);return body?new Response(body):new Response('',{status:404});};
-const ask=(env,player,route,body,headers={})=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...headers},body:body?JSON.stringify(body):undefined}),env);
+const ask=(env,player,route,body,headers={})=>worker.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined}),env);
 async function wall(extra={}){
  const {DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');
  for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));

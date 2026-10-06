@@ -34,7 +34,16 @@ export const extendPrice=(rarity,caseCost,done)=>Math.round(caseCost/(RARITIES[r
 // Everyone can look at it; inside, the usual rules apply. The club gives nothing in a fight.
 export const COINS_PER_DOLLAR=1000,CLUB_COINS=100*COINS_PER_DOLLAR;
 export const CLUB_ZONE={x0:14500,y0:11000,x1:17500,y1:14000};
-export const inClubZone=p=>corners(p).some(([x,y])=>x>CLUB_ZONE.x0&&x<CLUB_ZONE.x1&&y>CLUB_ZONE.y0&&y<CLUB_ZONE.y1);
+// A sticker is in the quarter when any part of its turned footprint is: a corner inside is not needed, a side cut by a
+// corner of the quarter is enough. Only touching the border from outside is not being in. Separating-axis test between
+// the footprint and the quarter's rectangle: its own two axes first, then the footprint's two (a rectangle has no more).
+const CLUB_EDGE=1e-6;
+export function inClubZone(p){
+ const c=corners(p),z=CLUB_ZONE,box=[[z.x0,z.y0],[z.x1,z.y0],[z.x1,z.y1],[z.x0,z.y1]],xs=c.map(q=>q[0]),ys=c.map(q=>q[1]);
+ if(Math.max(...xs)<=z.x0+CLUB_EDGE||Math.min(...xs)>=z.x1-CLUB_EDGE||Math.max(...ys)<=z.y0+CLUB_EDGE||Math.min(...ys)>=z.y1-CLUB_EDGE)return false;
+ for(let i=0;i<2;i++){const [px,py]=c[i],[qx,qy]=c[i+1],length=Math.hypot(qx-px,qy-py)||1,project=v=>(v[0]*(qy-py)-v[1]*(qx-px))/length,a=c.map(project),b=box.map(project);if(Math.max(...a)<=Math.min(...b)+CLUB_EDGE||Math.max(...b)<=Math.min(...a)+CLUB_EDGE)return false;}
+ return true;
+}
 // The one-time starter pack: 2 $ of coins (thirteen cheapest cases) and one legendary for certain.
 export const STARTER_COINS=2*COINS_PER_DOLLAR;
 // Shielded stickers one account may have on the wall at once; one placed beyond that gets no shield.

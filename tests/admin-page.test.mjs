@@ -21,7 +21,7 @@ async function wall(){
  return {db,game:{LOCAL_PREVIEW:'true',ASSETS:{fetch:asset},DB},admin:{ADMIN_KEY:KEY,ASSETS:{fetch:asset},DB,MAIN_URL:'https://wall.example'}};
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
-const play=(w,player,route,body)=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player},body:body?JSON.stringify(body):undefined}),w.game);
+const play=(w,player,route,body)=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined}),w.game);
 const stick=async(w,player,x,y,stickerId='legacy-peepo-sad')=>{const r=await play(w,player,'api/place',{requestId:crypto.randomUUID(),stickerId,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
 
 // The stand-in document.
@@ -166,4 +166,33 @@ test('the sign-in form sends the key in the body of a POST and says in words whe
  assert.equal(p.location.reloads,1);assert.equal($('m').textContent,'');assert.equal(w.db.prepare('SELECT count(*) AS n FROM admin_sessions').get().n,1);
  // The server out of reach: said in words too.
  const q=page(signInPage('n'));run(SCRIPTS[0],q,async()=>{throw new TypeError('Failed to fetch');});q.$('k').value='x';q.$('f').fire('submit');await settle();assert.equal(q.$('m').textContent,'Нет связи. Попробуй ещё раз.');
+});
+
+test('the complaints list on the page turns to newest first with one press, and back',{skip:!sqlite},async()=>{
+ const w=await wall(),insert=w.db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?)');
+ // Two old complaints on one sticker, a fresh one on another (whose name is written like markup).
+ insert.run('a:legacy-peepo-sad','legacy-peepo-sad','a','duplicate',1000);insert.run('b:legacy-peepo-sad','legacy-peepo-sad','b','not_meme',2000);insert.run('c:'+ODD,ODD,'c','blank_image',9000);
+ const signed=await admin.fetch(new Request(ORIGIN+'/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:ORIGIN},body:JSON.stringify({key:KEY})}),w.admin),cookie=signed.headers.get('Set-Cookie').split(';')[0];
+ const calls=[],fetch=async(path,init={})=>{calls.push((init.method||'GET')+' '+path);return admin.fetch(new Request(ORIGIN+path,{method:init.method,headers:{...init.headers,Cookie:cookie,...(init.method==='POST'?{Origin:ORIGIN}:{})},body:init.body}),w.admin);};
+ const html=await (await admin.fetch(new Request(ORIGIN+'/',{headers:{Cookie:cookie}}),w.admin)).text(),p=page(html),$=p.$;
+ // The switch is part of the empty frame: two buttons with their words written in the page, the usual order pressed.
+ assert.match(html,/<div class="switch" role="group" aria-label="Порядок списка"><button id="complaintsByCount" type="button" aria-pressed="true">По числу жалоб<\/button><button id="complaintsByNew" type="button" aria-pressed="false">Сначала новые<\/button><\/div>/);
+ run(SCRIPTS[1],p,fetch);await settle();
+ const names=()=>$('complaintsList').children.map(card=>card.all(n=>n.tagName==='H3')[0].textContent),sad=names()[0];
+ assert.equal(names().length,2);assert.match(names()[1],/^Chad<br>/);assert.deepEqual(calls.filter(c=>c.includes('complaints')),['GET /api/complaints']);
+ $('complaintsByNew').click();await settle();
+ assert.equal(calls.at(-1),'GET /api/complaints?order=new');assert.deepEqual(names().map(n=>n===sad),[false,true]);assert.match(names()[0],/^Chad<br>\?<br>\?<em>/);
+ assert.deepEqual([$('complaintsByNew').getAttribute('aria-pressed'),$('complaintsByCount').getAttribute('aria-pressed')],['true','false']);assert.equal($('complaintsByNew').disabled,false);
+ // The chosen order stays while the list is reloaded and complaints are closed.
+ $('complaintsReload').click();await settle();assert.equal(calls.at(-1),'GET /api/complaints?order=new');
+ button($('complaintsList').children[0],'Закрыть жалобы').click();await settle();assert.equal(calls.at(-1),'GET /api/complaints?order=new');assert.deepEqual(names(),[sad]);
+ $('complaintsByCount').click();await settle();
+ assert.equal(calls.at(-1),'GET /api/complaints');assert.deepEqual([$('complaintsByNew').getAttribute('aria-pressed'),$('complaintsByCount').getAttribute('aria-pressed')],['false','true']);
+ // A list too long to show says which part of it is on the page.
+ for(let i=0;i<130;i++)insert.run('flood:'+i,'made-up-'+i,'flood','duplicate',20000+i);
+ $('complaintsByNew').click();await settle();assert.equal(plainNumbers($('complaintsNote').textContent),'Стикеров с жалобами: 131, жалоб всего: 132. Показаны первые 100, с самыми новыми жалобами.');
+ assert.equal(names()[0],'made-up-129');
+ $('complaintsByCount').click();await settle();assert.equal(plainNumbers($('complaintsNote').textContent),'Стикеров с жалобами: 131, жалоб всего: 132. Показаны первые 100, с самым большим числом жалоб.');assert.equal(names()[0],sad);
+ // Only elements made by the page's one helper, text as text.
+ assert.deepEqual([...new Set(p.made.map(n=>n.tagName))].sort(),['ARTICLE','BUTTON','DIV','H3','IMG','P','SPAN','STRONG']);
 });

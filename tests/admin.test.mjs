@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
+import {createHash,createHmac} from 'node:crypto';
 import game from '../worker/index.js';
 import admin from '../admin/index.js';
 import {KEY_MIN,LOGIN_LIMITS,SESSIONS_KEPT,BODY_MAX,IMAGE_HOSTS,LIMITS,NEAR_REACH,removePlacements,stickerBook} from '../admin/tools.js';
@@ -23,7 +24,7 @@ async function wall(extra={}){
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 const id=()=>crypto.randomUUID();
 // The game, as a local preview player.
-const play=(w,player,route,body,headers={})=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...headers},body:body?JSON.stringify(body):undefined}),w.game);
+const play=(w,player,route,body,headers={})=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined}),w.game);
 const stick=async(w,player,x,y,stickerId='legacy-peepo-sad')=>{const r=await play(w,player,'api/place',{requestId:id(),stickerId,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
 // The owner's tools. A body makes it a POST from the tools' own page (own origin, JSON) unless told otherwise.
 const call=(w,route,{body,cookie,ip='203.0.113.9',origin=ORIGIN,type='application/json',method,headers={},base=ORIGIN,env=w.admin}={})=>admin.fetch(new Request(base+route,{method:method||(body!==undefined?'POST':'GET'),headers:{'CF-Connecting-IP':ip,...(body!==undefined&&type?{'Content-Type':type}:{}),...(body!==undefined&&origin?{Origin:origin}:{}),...(cookie?{Cookie:cookie}:{}),...headers},body:body!==undefined?(typeof body==='string'?body:JSON.stringify(body)):undefined}),env);
@@ -146,16 +147,69 @@ test('a wrong key is refused, and guesses from one address run out',{skip:!sqlit
  const late=await call(w,'/login',{body:{key:KEY}});
  assert.equal(late.status,429);assert.ok(Number(late.headers.get('Retry-After'))>0&&Number(late.headers.get('Retry-After'))<=LOGIN_LIMITS[1]/1000);assert.match((await late.json()).error,/Слишком много попыток входа\. Подожди \d+ минут/);
  assert.equal(late.headers.get('Set-Cookie'),null);assert.equal(count(w.db,'admin_sessions'),0);
- // Another address is not affected. What is kept about an address is a hash of it.
+ // Another address is not affected, and once it has signed in nothing is kept about it at all.
  assert.equal((await call(w,'/login',{body:{key:KEY},ip:'203.0.113.10'})).status,200);
  const rows=w.db.prepare("SELECT owner FROM rate_limits WHERE owner LIKE 'admin-key:%'").all();
- assert.equal(rows.length,2+near.length);for(const r of rows)assert.match(r.owner,/^admin-key:[a-f0-9]{32}$/);
+ assert.equal(rows.length,1+near.length);for(const r of rows)assert.match(r.owner,/^admin-key:[a-f0-9]{32}$/);
+ // What is kept about the others is a key made from the address with the owner's key: a plain hash of an address can
+ // be turned back into it by trying them all, this cannot.
+ const kept=ip=>'admin-key:'+createHmac('sha256',KEY).update('admin:'+ip).digest('hex').slice(0,32),plain=ip=>'admin-key:'+createHash('sha256').update('admin:'+ip).digest('hex').slice(0,32);
+ assert.deepEqual(rows.map(r=>r.owner).sort(),['203.0.113.9',...near.map((_,i)=>'198.51.100.'+(100+i))].map(kept).sort());
+ assert.ok(!rows.some(r=>r.owner===plain('203.0.113.9'))&&!rows.some(r=>r.owner===kept('203.0.113.10')));
+ const tools=await readFile('admin/tools.js','utf8');assert.equal(tools.match(/CF-Connecting-IP/g).length,1);assert.match(tools,/addressKey\('admin:',request\.headers\.get\('CF-Connecting-IP'\),env\.ADMIN_KEY\)/);assert.ok(!/ipBlock/.test(tools));
  // Many guesses at once get the same few tries, not one each.
  const burst=await wall(),answers=await Promise.all(Array.from({length:40},(_,i)=>call(burst,'/login',{body:{key:'guess-number-'+i+'-of-many-guesses'},ip:'198.51.100.7'})));
  assert.equal(answers.filter(r=>r.status===403).length,tries);assert.equal(answers.filter(r=>r.status===429).length,40-tries);
  // A body that is not what the form sends is not a way around the count.
  const odd=await wall();for(const body of ['','[]','"'+KEY+'"','{"key":','null'])assert.equal((await call(odd,'/login',{body,ip:'198.51.100.8'})).status,400,body);
  assert.equal((await call(odd,'/login',{body:{key:KEY},ip:'198.51.100.8'})).status,429);
+});
+
+test('the right key takes nothing from the tries and clears the address; a lock ends within the hour; old counters go on any attempt',{skip:!sqlite},async()=>{
+ const w=await wall(),tries=LOGIN_LIMITS[0],home='198.51.100.80',rows=()=>w.db.prepare("SELECT * FROM rate_limits WHERE owner LIKE 'admin-key:%'").all();
+ const right=()=>call(w,'/login',{body:{key:KEY},ip:home}),wrong=i=>call(w,'/login',{body:{key:'not-the-key-'+i},ip:home});
+ // Five tries in ten minutes as before; the long window is an hour, not a day.
+ assert.deepEqual(LOGIN_LIMITS,[5,600000,20,3600000]);
+ // The owner signs in as often as he likes: three times the tries, from one address, and no counter is left.
+ for(let i=0;i<tries*3;i++)assert.equal((await right()).status,200,`sign-in ${i+1}`);
+ assert.equal(rows().length,0);
+ // His own typos, then the right key: the counter is gone, and the next typos start from nothing. Twice over.
+ for(let round=0;round<2;round++){
+  for(let i=1;i<tries;i++)assert.equal((await wrong(i)).status,403);
+  assert.equal(rows().length,1);assert.equal(rows()[0].burst_count,tries-1);
+  assert.equal((await right()).status,200);assert.equal(rows().length,0);
+ }
+ // Somebody at the same address spends the tries. While they are spent the right key is not looked at either, opens
+ // nothing and clears nothing.
+ const sessions=count(w.db,'admin_sessions');
+ for(let i=0;i<tries;i++)assert.equal((await wrong(i)).status,403);
+ const locked=await right();assert.equal(locked.status,429);assert.equal(locked.headers.get('Set-Cookie'),null);assert.equal(count(w.db,'admin_sessions'),sessions);
+ assert.ok(Number(locked.headers.get('Retry-After'))>0&&Number(locked.headers.get('Retry-After'))<=LOGIN_LIMITS[1]/1000);
+ assert.equal(rows()[0].burst_count,tries+1);assert.equal((await right()).status,429);
+ // Ten minutes later the owner is in, and the address is clean again.
+ w.db.prepare("UPDATE rate_limits SET burst_start=burst_start-? WHERE owner LIKE 'admin-key:%'").run(LOGIN_LIMITS[1]);
+ assert.equal((await right()).status,200);assert.equal(rows().length,0);
+ // A flood of guesses: the lock it earns ends within the hour, where it used to last a day.
+ const flood=await Promise.all(Array.from({length:LOGIN_LIMITS[2]+10},(_,i)=>wrong(i)));assert.equal(flood.filter(r=>r.status===403).length,tries);
+ w.db.prepare("UPDATE rate_limits SET burst_start=burst_start-? WHERE owner LIKE 'admin-key:%'").run(LOGIN_LIMITS[1]);
+ const long=await right();assert.equal(long.status,429);
+ assert.ok(Number(long.headers.get('Retry-After'))>LOGIN_LIMITS[1]/1000&&Number(long.headers.get('Retry-After'))<=LOGIN_LIMITS[3]/1000,long.headers.get('Retry-After'));assert.match((await long.json()).error,/Подожди (5\d|60) минут/);
+ // Half an hour in, half an hour is left; when the hour is over the right key opens again.
+ w.db.prepare("UPDATE rate_limits SET burst_start=burst_start-1800000,minute_start=minute_start-1800000 WHERE owner LIKE 'admin-key:%'").run();
+ const half=Number((await right()).headers.get('Retry-After'));assert.ok(half>1700&&half<=1800,String(half));
+ w.db.prepare("UPDATE rate_limits SET burst_start=burst_start-1800000,minute_start=minute_start-1800000 WHERE owner LIKE 'admin-key:%'").run();
+ assert.equal((await right()).status,200);assert.equal(rows().length,0);
+ // Counters whose hour is over go on a failed attempt as well, from any address; those still running stay, and so do
+ // the game's own rows, however old.
+ const put=w.db.prepare('INSERT INTO rate_limits (owner,burst_start,burst_count,minute_start,minute_count) VALUES (?,?,1,?,1)'),now=Date.now();
+ for(const [owner,age] of [['admin-key:'+'0'.repeat(32),LOGIN_LIMITS[3]+60000],['admin-key:'+'1'.repeat(32),3*86400000],['admin-key:'+'2'.repeat(32),LOGIN_LIMITS[3]-60000],['admin-key',3*86400000],['admin-key;x',3*86400000],['some-player',3*86400000],['ip-act:abc',3*86400000],['reports:someone',3*86400000]])put.run(owner,now-age,now-age);
+ assert.equal((await call(w,'/login',{body:{key:'one-more-wrong-guess'},ip:'198.51.100.81'})).status,403);
+ const left=w.db.prepare('SELECT owner FROM rate_limits ORDER BY owner').all().map(r=>r.owner);
+ assert.equal(left.filter(o=>/^admin-key:[a-f0-9]{32}$/.test(o)).length,2);assert.ok(left.includes('admin-key:'+'2'.repeat(32))&&!left.includes('admin-key:'+'0'.repeat(32))&&!left.includes('admin-key:'+'1'.repeat(32)));
+ assert.deepEqual(left.filter(o=>!/^admin-key:[a-f0-9]{32}$/.test(o)),['admin-key','admin-key;x','ip-act:abc','reports:someone','some-player']);
+ // A body the form would never send is a failed attempt too.
+ put.run('admin-key:'+'3'.repeat(32),now-2*LOGIN_LIMITS[3],now-2*LOGIN_LIMITS[3]);
+ assert.equal((await call(w,'/login',{body:'{"key":',ip:'198.51.100.82'})).status,400);assert.ok(!w.db.prepare('SELECT 1 AS yes FROM rate_limits WHERE owner=?').get('admin-key:'+'3'.repeat(32)));
 });
 
 test('signing in gives a cookie only this address can use; the database keeps a hash; signing out ends it',{skip:!sqlite},async()=>{
@@ -241,6 +295,38 @@ test('complaints come grouped by sticker, with its picture and name, and can be 
  const flood=await get(w,cookie,'/api/complaints');assert.equal(flood.stickers.length,LIMITS.complaints);assert.equal(flood.totalStickers,LIMITS.complaints+30);
  // A sticker the catalog does not know is shown by its id, without a picture.
  assert.deepEqual([flood.stickers[0].name,flood.stickers[0].image],[flood.stickers[0].stickerId,'']);
+});
+
+test('the complaints list has a second order, newest first: a flood on other stickers cannot bury a fresh complaint',{skip:!sqlite},async()=>{
+ const w=await wall(),cookie=await signIn(w),insert=w.db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?)'),more=LIMITS.complaints+10;
+ // What the review did: four accounts complain about the same hundred and ten harmless stickers. Then three players
+ // complain about a really bad one, and one more about another.
+ for(let i=0;i<more;i++)for(let a=0;a<4;a++)insert.run(`flood${a}:fine-${i}`,'fine-'+i,'flood'+a,'blank_image',1000+i);
+ for(let a=0;a<3;a++)insert.run(`honest${a}:legacy-peepo-sad`,'legacy-peepo-sad','honest'+a,'not_meme',5000+a);
+ insert.run('solo:legacy-doge-wow','legacy-doge-wow','solo','duplicate',6000);
+ // By the number of complaints, the default: the flood fills the whole list and the bad sticker is not in it.
+ const byCount=await get(w,cookie,'/api/complaints');
+ assert.equal(byCount.order,'count');assert.equal(byCount.stickers.length,LIMITS.complaints);assert.equal(byCount.totalStickers,more+2);assert.equal(byCount.totalComplaints,more*4+4);
+ assert.ok(byCount.stickers.every(s=>s.count===4&&s.stickerId.startsWith('fine-')));
+ // Newest first: it is at the top, with everything the default order tells about a sticker.
+ const byNew=await get(w,cookie,'/api/complaints?order=new');
+ assert.equal(byNew.order,'new');assert.equal(byNew.stickers.length,LIMITS.complaints);assert.equal(byNew.totalStickers,more+2);assert.equal(byNew.totalComplaints,more*4+4);
+ assert.deepEqual(byNew.stickers.slice(0,4).map(s=>[s.stickerId,s.count,s.latest]),[['legacy-doge-wow',1,6000],['legacy-peepo-sad',3,5002],['fine-'+(more-1),4,1000+more-1],['fine-'+(more-2),4,1000+more-2]]);
+ assert.deepEqual(byNew.stickers[1].reasons,{not_meme:3});assert.equal(byNew.stickers[1].image,'/assets/stickers/peepo-6.webp');assert.equal(byNew.stickers[1].onWall,0);
+ // Complained about at the same moment: the one with more complaints first.
+ insert.run('tie:fine-0','fine-0','tie','duplicate',6000);
+ assert.deepEqual((await get(w,cookie,'/api/complaints?order=new')).stickers.slice(0,2).map(s=>[s.stickerId,s.count]),[['fine-0',5],['legacy-doge-wow',1]]);
+ // Anything else in the parameter is the default order: the request never writes the statement.
+ for(const junk of ['','count','NEW','new ','latest DESC','new;DROP TABLE sticker_reports','1']){const d=await get(w,cookie,'/api/complaints?order='+encodeURIComponent(junk));assert.equal(d.order,'count',junk);assert.equal(d.stickers[0].stickerId,'fine-0');}
+ assert.equal(count(w.db,'sticker_reports'),more*4+5);
+ assert.match(await readFile('admin/tools.js','utf8'),/const order=u\.searchParams\.get\('order'\)==='new'\?'new':'count';/);
+ // Through the game itself: rewriting an old complaint does not make it new, so nobody can hold the top of this order.
+ const fresh=await wall(),owner=await signIn(fresh),pause=()=>new Promise(r=>setTimeout(r,5));
+ for(const [player,stickerId] of [['early','legacy-peepo-sad'],['later','legacy-doge-wow']]){await play(fresh,player,'api/state');assert.equal((await play(fresh,player,'api/report',{stickerId,reason:'duplicate'})).status,200);await pause();}
+ const newest=async()=>(await get(fresh,owner,'/api/complaints?order=new')).stickers.map(s=>[s.stickerId,s.reasons]);
+ assert.deepEqual(await newest(),[['legacy-doge-wow',{duplicate:1}],['legacy-peepo-sad',{duplicate:1}]]);
+ assert.equal((await play(fresh,'early','api/report',{stickerId:'legacy-peepo-sad',reason:'not_meme'})).status,200);
+ assert.deepEqual(await newest(),[['legacy-doge-wow',{duplicate:1}],['legacy-peepo-sad',{not_meme:1}]]);
 });
 
 test('removing a catalog sticker from the wall bumps every region that loses one, and the world counter once',{skip:!sqlite},async()=>{
@@ -418,7 +504,7 @@ test('the pages hold no data and their script never writes markup',async()=>{
  const [,app]=SCRIPTS;
  // Every element is made by one helper that puts text in as text; the only attributes it is given are written in the script.
  assert.match(app,/if\(k==='class'\)n\.className=v;else if\(k==='text'\)n\.textContent=v;/);
- assert.ok(!/setAttribute\((?!k,String\(v\)\)|'aria-selected')/.test(app),app.match(/setAttribute\([^)]*\)/g).join(' '));
+ assert.ok(!/setAttribute\((?!k,String\(v\)\)|'aria-selected'|'aria-pressed')/.test(app),app.match(/setAttribute\([^)]*\)/g).join(' '));
  // The key is typed into a password field and sent in the body of a POST; the form can submit nowhere by itself.
  const sign=signInPage('n');assert.match(sign,/<form id="f" method="post"/);assert.match(SCRIPTS[0],/fetch\('\/login',\{method:'POST',headers:\{'Content-Type':'application\/json'\},body:JSON\.stringify\(\{key:key\.value\}\)/);
  assert.ok(!/localStorage|sessionStorage|document\.cookie|location\.(href|search)/.test(SCRIPTS.join('')));

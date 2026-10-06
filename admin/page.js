@@ -40,6 +40,8 @@ label{display:block;font-weight:600;margin-bottom:6px}
 section{padding-top:20px;display:grid;gap:14px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{flex:none}
+.switch{display:flex;flex-wrap:wrap;gap:8px}
+.switch button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .hint,.meta{color:var(--muted);font-size:14px}
 .meta{overflow-wrap:anywhere}
 .error{color:var(--danger)}
@@ -153,18 +155,26 @@ const complaintCard=s=>{
   el('p',{class:'meta',text:s.onWall?'Сейчас на стене: '+num(s.onWall):'Сейчас на стене его нет.'}),
   el('div',{class:'actions'},remove,s.onWall?el('button',{text:'Показать на стене',click:()=>{show('wall');showWall({kind:'sticker',id:s.stickerId});}}):null,close)));
 };
-let complaintsNow=0;
+// The list comes by the number of complaints, or with the most recently complained about first: many complaints on
+// other stickers cannot hide a fresh one from the owner then.
+let complaintsNow=0,complaintsOrder='count';
 const loadComplaints=async()=>{
  const box=$('complaintsList');
  try{
-  const d=await api('/api/complaints');complaintsNow=d.now;
+  const d=await api('/api/complaints'+(complaintsOrder==='new'?'?order=new':''));complaintsNow=d.now;
   $('navCount').textContent=d.totalStickers?num(d.totalStickers):'';$('navCount').hidden=!d.totalStickers;
-  $('complaintsNote').textContent=d.totalStickers?'Стикеров с жалобами: '+num(d.totalStickers)+', жалоб всего: '+num(d.totalComplaints)+'.'+(d.totalStickers>d.stickers.length?' Показаны первые '+num(d.stickers.length)+', с самым большим числом жалоб.':''):'Жалоб нет.';
+  $('complaintsNote').textContent=d.totalStickers?'Стикеров с жалобами: '+num(d.totalStickers)+', жалоб всего: '+num(d.totalComplaints)+'.'+(d.totalStickers>d.stickers.length?' Показаны первые '+num(d.stickers.length)+(d.order==='new'?', с самыми новыми жалобами.':', с самым большим числом жалоб.'):''):'Жалоб нет.';
   $('complaintsAll').hidden=!d.totalStickers;
   fill(box,...d.stickers.map(complaintCard));
  }catch(e){failed(box,e);}
 };
 $('complaintsReload').addEventListener('click',()=>act($('complaintsReload'),loadComplaints));
+const orderButtons={count:$('complaintsByCount'),new:$('complaintsByNew')};
+for(const order of Object.keys(orderButtons))orderButtons[order].addEventListener('click',()=>act(orderButtons[order],async()=>{
+ complaintsOrder=order;
+ for(const k of Object.keys(orderButtons))orderButtons[k].setAttribute('aria-pressed',String(k===order));
+ await loadComplaints();
+}));
 $('complaintsAll').addEventListener('click',async()=>{
  if(!await ask('Закрыть все жалобы сразу? Стикеры останутся на стене и в кейсах, исчезнет только этот список.','Закрыть все'))return;
  await act($('complaintsAll'),async()=>{const d=await api('/api/complaints/dismiss',{all:true,before:complaintsNow});toast('Закрыто жалоб: '+num(d.dismissed));await loadComplaints();});
@@ -341,6 +351,7 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 <section id="tab-complaints" hidden>
 <div class="bar"><h2>Жалобы на стикеры</h2><button id="complaintsReload" class="quiet" type="button">Обновить</button></div>
 <p class="hint">Игроки жалуются на стикеры из каталога. Стикер можно убрать со стены или закрыть жалобы, если всё в порядке. Из кейсов стикер этим не убирается.</p>
+<div class="switch" role="group" aria-label="Порядок списка"><button id="complaintsByCount" type="button" aria-pressed="true">По числу жалоб</button><button id="complaintsByNew" type="button" aria-pressed="false">Сначала новые</button></div>
 <p id="complaintsNote" class="meta">Загружаю…</p>
 <div id="complaintsList" class="list"></div>
 <div><button id="complaintsAll" class="quiet" type="button" hidden>Закрыть все жалобы</button></div>

@@ -8,6 +8,9 @@ export const siteOrigin=env=>{try{const u=new URL(env.MAIN_URL);return ['https:'
 export async function probe(origin,fetcher=fetch){
  try{
   const r=await fetcher(origin+'/api/wall?x=0&y=0&width=100&height=100',{headers:{'Cache-Control':'no-cache'},redirect:'manual',signal:AbortSignal.timeout(TIMEOUT_MS)});
+  // 429 is the game's own ceiling on reads from one address, and this check shares its address with every other
+  // worker on Cloudflare: the server is there and answering, so it is not an outage.
+  if(r.status===429){await r.body?.cancel().catch(()=>{});return {up:true,detail:''};}
   if(r.status!==200){await r.body?.cancel().catch(()=>{});return {up:false,detail:`Сервер ответил ошибкой ${r.status}`};}
   const d=await r.json().catch(()=>null);
   return d&&Array.isArray(d.placements)&&typeof d.serverNow==='number'?{up:true,detail:''}:{up:false,detail:'Сервер ответил, но это не стена'};

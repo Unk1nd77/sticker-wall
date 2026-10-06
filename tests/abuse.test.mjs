@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
+import {createHash,createHmac} from 'node:crypto';
 import worker from '../worker/index.js';
-import {RATE_BURST,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS,ipBlock,firstToday,rateLimit} from '../worker/rate-limit.js';
+import {RATE_BURST,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS,ipBlock,firstToday,rateLimit,addressKey,readLimit,READ_LIMIT,READ_WINDOW_MS,READ_KEYS,REPORTS_PER_DAY} from '../worker/rate-limit.js';
 
 // The production shape: no local preview, players are cookies, addresses come in CF-Connecting-IP. The worker's
 // real SQL on a real SQLite with every migration applied.
@@ -17,8 +18,8 @@ async function wall(extra={}){
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
-// cookie: undefined sends none, otherwise the session token.
-const ask=(w,ip,route,body,cookie)=>worker.fetch(new Request('https://wall.example/'+route,{method:body?'POST':'GET',headers:{'CF-Connecting-IP':ip,...(cookie?{Cookie:'sw_session='+cookie}:{})},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
+// cookie: undefined sends none, otherwise the session token. A body goes as the pages send it: JSON, said to be JSON.
+const ask=(w,ip,route,body,cookie,headers={})=>worker.fetch(new Request('https://wall.example/'+route,{method:body?'POST':'GET',headers:{'CF-Connecting-IP':ip,...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:'sw_session='+cookie}:{}),...headers},body:body?JSON.stringify(body):undefined}),w.env,w.ctx);
 const issued=r=>r.headers.get('Set-Cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1];
 const count=(db,table,where='1')=>db.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${where}`).get().n;
 const visited=db=>db.prepare("SELECT coalesce(sum(count),0) AS n FROM funnel WHERE step='visited'").get().n;
@@ -115,4 +116,223 @@ test('the nickname control is never hidden by a narrow header',async()=>{
  assert.match(wallfirst,/@media\(max-width:1080px\)\{\.topbar\{grid-template-columns:auto 1fr auto auto\}/);
  // On a phone the wordmark gives way, or the header would be wider than the screen.
  assert.match(wallfirst,/@media\(max-width:480px\)\{\.topbar \.brand-name\{display:none\}\}/);
+});
+
+// ---- Before launch: what a security review found, each with the way it was shown.
+
+test('a link followed from another site keeps the player\'s cookie, and a request another site made never gets a new one',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.20',first=await ask(w,ip,'api/state'),cookie=issued(first),me=(await first.json()).owner;
+ // Lax, not Strict: the browser sends it with a link clicked on another site. Still not readable by scripts, https only.
+ assert.match(first.headers.get('Set-Cookie'),/^sw_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000$/);
+ const link={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document','Sec-Fetch-User':'?1'};
+ for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all']){const r=await ask(w,ip,route,null,cookie,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
+ assert.equal((await (await ask(w,ip,'api/state',null,cookie,link)).json()).owner,me);
+ // The same requests without the cookie: a browser still holding one issued as Strict, or a picture, a frame, a form
+ // on somebody's page. The answer offers no cookie, so there is nothing for the browser to put in place of its own.
+ for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all']){const r=await ask(w,ip,route,null,undefined,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
+ for(const headers of [{...link,Origin:'https://evil.example'},{Origin:'https://evil.example'},{Origin:'null'}]){
+  const r=await ask(w,ip,'api/logout',{},undefined,headers);assert.equal(r.status,403);assert.equal(r.headers.get('Set-Cookie'),null,JSON.stringify(headers));
+ }
+ // The site's own page, and an address typed by hand, get their cookie as before; so does a client that says nothing.
+ for(const headers of [{'Sec-Fetch-Site':'same-origin'},{'Sec-Fetch-Site':'none'},{},{Origin:'https://wall.example'}])assert.ok(issued(await ask(w,ip,'api/wall',null,undefined,headers)),JSON.stringify(headers));
+ assert.equal((await (await ask(w,ip,'api/state',null,cookie)).json()).owner,me);
+});
+
+test('every action is a POST with JSON from the site\'s own pages; another origin or a form\'s content type changes nothing',{skip:!sqlite},async()=>{
+ const w=await wall({GOOGLE_CLIENT_ID:'client.apps.googleusercontent.com'}),ip='198.51.100.21',cookie=issued(await ask(w,ip,'api/state'));
+ // Every address the server knows, read from its own source: one added later is checked here without anyone remembering to.
+ const source=await readFile('worker/index.js','utf8'),routes=[...new Set([...source.matchAll(/u\.pathname==='\/(api\/[\w\/-]+)'/g)].map(m=>m[1]))];
+ const reads=['api/catalog','api/state','api/wall'],actions=routes.filter(r=>!reads.includes(r));
+ for(const known of ['api/join','api/nick','api/report','api/open','api/daily','api/charge','api/extend','api/place','api/leaders','api/login/google','api/logout','api/sim-grant'])assert.ok(actions.includes(known),known);
+ const body={requestId:crypto.randomUUID(),nick:'Чужой',stickerId:'legacy-peepo-sad',reason:'duplicate',collectionId:'pepe-1',x:16000,y:16000,placementId:'x',coins:5,token:'t',credential:'a.b.c',everywhere:true};
+ const snapshot=()=>JSON.stringify(['accounts','placements','sticker_reports','actions','rate_limits','session_links','identities','collected'].map(t=>w.db.prepare(`SELECT * FROM ${t}`).all())),before=snapshot();
+ const send=(route,headers,method='POST')=>worker.fetch(new Request('https://wall.example/'+route,{method,headers:{'CF-Connecting-IP':ip,Cookie:'sw_session='+cookie,...headers},body:method==='POST'?JSON.stringify(body):undefined}),w.env,w.ctx);
+ for(const route of actions){
+  // Another site, with the cookie (as if the browser had sent it) and the right content type: stopped by the origin.
+  for(const origin of ['https://evil.example','https://wall.example.evil.example','http://wall.example','null']){const r=await send(route,{'Content-Type':'application/json',Origin:origin});assert.equal(r.status,403,route+' '+origin);assert.deepEqual(await r.json(),{error:'Недопустимый источник запроса'});}
+  // What a form on another page can send without asking: no JSON content type. Stopped whatever origin it names.
+  for(const type of ['text/plain','text/plain;charset=UTF-8','application/x-www-form-urlencoded','multipart/form-data; boundary=x','application/jsonp','text/json',''])for(const origin of [{},{Origin:'https://wall.example'}]){
+   const r=await send(route,{...(type?{'Content-Type':type}:{}),...origin});assert.equal(r.status,403,route+' '+type);
+  }
+  // A GET to an action is not an action.
+  const got=await send(route+'?nick=Чужой&stickerId=legacy-peepo-sad',{},'GET');assert.equal(got.status,404,route);
+ }
+ assert.equal(snapshot(),before);
+ // The pages' own way still works, with and without a charset.
+ for(const type of ['application/json','application/json; charset=utf-8','Application/JSON'])assert.equal((await send('api/nick',{'Content-Type':type,Origin:'https://wall.example'})).status,200,type);
+ assert.equal(w.db.prepare('SELECT nick FROM accounts').get().nick,'Чужой');
+ for(const file of ['public/app.js','public/xp.js'])assert.match(await readFile(file,'utf8'),/fetch\('\/api\/'\+path,body\?\{method:'POST',headers:\{'Content-Type':'application\/json'\},body:JSON\.stringify\(body\)\}:\{\}\)/,file);
+ assert.match(await readFile('scripts/night-sim.mjs','utf8'),/\.\.\.\(body\?\{'Content-Type':'application\/json'\}:\{\}\)/);
+});
+
+test('every answer of the API says it is JSON and must not be taken for anything else',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.22',cookie=issued(await ask(w,ip,'api/state'));
+ const answers=[await ask(w,ip,'api/catalog'),await ask(w,ip,'api/state'),await ask(w,ip,'api/state',null,cookie),await ask(w,ip,'api/wall'),await ask(w,ip,'api/nothing'),await ask(w,ip,'api/nick',{nick:'x'},cookie),
+  await ask(w,ip,'api/nick',{nick:'Сосед'},cookie),await ask(w,ip,'api/place',place()),await ask(w,ip,'api/nick',{nick:'Сосед'},cookie,{Origin:'https://evil.example'}),
+  await worker.fetch(new Request('https://wall.example/api/nick',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':ip},body:'{"nick":'}),w.env,w.ctx)];
+ assert.deepEqual(answers.map(r=>r.status),[200,200,200,200,404,400,200,401,403,400]);
+ for(const r of answers){assert.equal(r.headers.get('X-Content-Type-Options'),'nosniff',String(r.status));assert.match(r.headers.get('Content-Type'),/^application\/json/);assert.equal(r.headers.get('Cache-Control'),'no-store');
+  // Whether the wall may be shown inside another site's page is the owner's decision: nothing here decides it.
+  assert.equal(r.headers.get('X-Frame-Options'),null);assert.equal(r.headers.get('Content-Security-Policy'),null);}
+});
+
+test('the state counts only the player\'s own stickers: nothing in it reads the whole wall or every account',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.23',first=await ask(w,ip,'api/state'),cookie=issued(first),fresh=await first.json();
+ assert.equal(fresh.mine,0);assert.ok(!('total' in fresh)&&!('participants' in fresh));
+ const other=issued(await ask(w,'198.51.100.24','api/state'));
+ for(const c of [cookie,cookie,other])assert.equal((await ask(w,ip,'api/place',place(),c)).status,200);
+ const sqls=[],prepare=w.env.DB.prepare;w.env.DB.prepare=sql=>{sqls.push(sql);return prepare(sql);};
+ const mine=await (await ask(w,ip,'api/state',null,cookie)).json();assert.equal(mine.mine,2);assert.ok(!('total' in mine)&&!('participants' in mine));
+ const guest=await (await ask(w,ip,'api/state',null,token())).json();assert.equal(guest.mine,0);
+ w.env.DB.prepare=prepare;
+ // Every statement of a state read that touches the wall or the accounts names one owner or one account.
+ const wide=sqls.filter(s=>/\b(FROM|JOIN) (placements|accounts)\b(?! WHERE (owner|id)=\?)/.test(s));assert.deepEqual(wide,[]);
+ assert.ok(sqls.some(s=>s==='SELECT count(*) AS mine FROM placements WHERE owner=?'));
+ assert.match(w.db.prepare('EXPLAIN QUERY PLAN SELECT count(*) AS mine FROM placements WHERE owner=?').all('x').map(r=>r.detail).join(' '),/SEARCH placements USING (COVERING )?INDEX/);
+ // Nobody read the two numbers that are gone: neither page, nor the bots, nor the owner's tools.
+ for(const file of ['public/app.js','public/xp.js','scripts/night-sim.mjs','scripts/load-test.mjs','admin/tools.js','admin/page.js','admin/health.js'])assert.ok(!/participants/.test(await readFile(file,'utf8')),file);
+});
+
+test('reads from one address have a ceiling kept in memory: counted without the database, and gone a minute later',()=>{
+ const T=1_800_000_000_000,counts=new Map();
+ // A page reads the wall about nine times a minute; the ceiling leaves room for dozens of them behind one address.
+ assert.ok(READ_LIMIT>=600&&READ_LIMIT/9>=60);assert.equal(READ_WINDOW_MS,60000);
+ for(let i=0;i<READ_LIMIT;i++)assert.equal(readLimit('a',T+i,counts),0,`read ${i+1}`);
+ assert.equal(readLimit('a',T+20000,counts),40000);assert.equal(readLimit('a',T+READ_WINDOW_MS-1,counts),1);
+ // A neighbour is not affected; the window ends and the address reads again; a clock that jumped back locks nobody.
+ assert.equal(readLimit('b',T+20000,counts),0);
+ assert.equal(readLimit('a',T+READ_WINDOW_MS,counts),0);
+ for(let i=0;i<READ_LIMIT+5;i++)readLimit('c',T+70000,counts);assert.ok(readLimit('c',T+70000,counts)>0);assert.equal(readLimit('c',T-86_400_000,counts),0);
+ // Memory is bounded however many addresses come: finished windows go first, and at the cap the oldest one of all.
+ const many=new Map();for(let i=0;i<READ_KEYS*3;i++){readLimit('k'+i,T+i,many);assert.ok(many.size<=READ_KEYS);}
+ assert.equal(many.size,READ_KEYS);assert.ok(!many.has('k0')&&many.has('k'+(READ_KEYS*3-1)));
+ const idle=new Map();for(let i=0;i<500;i++)readLimit('k'+i,T+i,idle);readLimit('late',T+READ_WINDOW_MS+499,idle);assert.deepEqual([...idle.keys()],['late']);
+ // An address pushed out by the crowd simply starts a new count: the limit is a soft one.
+ assert.equal(readLimit('k0',T+READ_KEYS*3,many),0);
+});
+
+test('a flood of wall and state reads from one address is refused before the database is asked, and nobody else notices',{skip:!sqlite},async()=>{
+ const w=await wall({TURNSTILE_SECRET:'secret',TURNSTILE_SITE_KEY:'site'}),ip='198.51.100.25',quiet='api/wall?x=100&y=100&width=100&height=100';
+ let statements=0;const prepare=w.env.DB.prepare;w.env.DB.prepare=sql=>{statements++;return prepare(sql);};
+ const codes=[];for(let i=0;i<READ_LIMIT;i++)codes.push((await ask(w,ip,i%10?quiet:'api/state')).status);
+ assert.ok(codes.every(c=>c===200));
+ const used=statements;assert.ok(used>=READ_LIMIT);
+ for(const route of [quiet,'api/state','api/wall','api/state']){
+  const r=await ask(w,ip,route);assert.equal(r.status,429,route);assert.equal(r.headers.get('X-Content-Type-Options'),'nosniff');
+  const wait=Number(r.headers.get('Retry-After'));assert.ok(wait>=1&&wait<=READ_WINDOW_MS/1000);assert.deepEqual(await r.json(),{error:'Слишком много запросов с этого адреса. Попробуй через минуту.'});
+ }
+ assert.equal(statements,used,'a refused read costs no statement');assert.equal(count(w.db,'rate_limits',"owner NOT LIKE 'visit:%'"),0);
+ // The rest of an IPv6 /64 is the same address; another address, the catalog and the pages' other requests are not touched.
+ assert.equal((await ask(w,'198.51.100.26',quiet)).status,200);assert.equal((await ask(w,ip,'api/catalog')).status,200);assert.equal((await ask(w,ip,'api/place',place())).status,401);
+ for(let i=0;i<READ_LIMIT;i++)await ask(w,'2001:db8:7:7::'+(i%500+1).toString(16),quiet);
+ assert.equal((await ask(w,'2001:db8:7:7:ffff::1',quiet)).status,429);assert.equal((await ask(w,'2001:db8:7:8::1',quiet)).status,200);
+ w.env.DB.prepare=prepare;
+ // Local preview picks the player by a header and has no addresses: bots and the load test read as much as they like.
+ const local=await wall({LOCAL_PREVIEW:'true'});
+ for(let i=0;i<READ_LIMIT+20;i++){const r=await worker.fetch(new Request('http://127.0.0.1/'+(i%10?quiet:'api/state'),{headers:{'x-preview-user':'reader'}}),local.env,local.ctx);if(r.status!==200)assert.fail('local read '+i+' answered '+r.status);}
+});
+
+test('both pages take a refused read quietly: the wall keeps what it shows and asks again on the next refresh',async()=>{
+ const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8');
+ // The background refresh of the wall: a failure of any kind goes to the small status line, never to a toast or a dialog.
+ assert.match(app,/async function loadWall\(\)\{const serial=\+\+wallSerial;try\{[\s\S]*?\}catch\(e\)\{\$\('#connectionState'\)\.textContent='Нет соединения';\$\('#connectionState'\)\.style\.color='#ce6161';\$\('#connectionState'\)\.hidden=false;\}\}/);
+ assert.match(xp,/async function loadWall\(\)\{\n const serial=\+\+wallSerial;\n try\{[\s\S]*?\n \}catch\{\$\('#connectionState'\)\.textContent='Нет соединения';\}\n\}/);
+ // It runs on a timer whatever the last answer was, and a good answer puts the status line back.
+ assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden&&!gesture&&!busy\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);assert.match(app,/\$\('#connectionState'\)\.hidden=true;/);
+ assert.match(xp,/setInterval\(\(\)=>\{if\(!document\.hidden&&!wins\.get\('wall'\)\.hidden&&!gesture&&!busy\)loadWall\(\);\},7000\)/);assert.match(xp,/\$\('#connectionState'\)\.textContent='Стена онлайн';/);
+ // Every repeated state read drops its failure.
+ const repeated=src=>[...src.matchAll(/(refreshState\(\)|api\('state'\)\.then\(acceptAccount\))(\.catch\(\(\)=>\{\}\))?/g)];
+ for(const [name,src] of [['app',app],['xp',xp]]){const calls=repeated(src).filter(m=>!/async function refreshState/.test(src.slice(m.index-15,m.index+14)));assert.ok(calls.length>=3,name);for(const m of calls)assert.ok(m[2]||/await refreshState\(\)\.catch/.test(src.slice(m.index-6,m.index+40)),name+': '+src.slice(m.index-40,m.index+60));}
+});
+
+test('a request body is read only as far as its limit, whatever the request says about its length',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.27',cookie=issued(await ask(w,ip,'api/state')),nick=()=>w.db.prepare('SELECT nick FROM accounts').get().nick,was=nick();
+ // A body that arrives in pieces and names no length: pulled counts the pieces the server asked for.
+ const pieces=(list)=>{let pulled=0;return {pulled:()=>pulled,body:new ReadableStream({pull(c){if(pulled>=list.length){c.close();return;}c.enqueue(list[pulled++]);}})};};
+ const send=(stream,headers={})=>worker.fetch(new Request('https://wall.example/api/nick',{method:'POST',duplex:'half',headers:{'CF-Connecting-IP':ip,'Content-Type':'application/json',Cookie:'sw_session='+cookie,...headers},body:stream.body}),w.env,w.ctx);
+ const spaces=n=>new Uint8Array(n).fill(0x20),flood=pieces(Array.from({length:5000},()=>spaces(4096)));   // 20 MB
+ const refused=await send(flood);assert.equal(refused.status,413);assert.deepEqual(await refused.json(),{error:'Слишком большой запрос'});
+ assert.ok(flood.pulled()<=6,'stopped after '+flood.pulled()+' pieces of 5000');assert.equal(nick(),was);
+ // One piece bigger than the whole limit: the first is the last.
+ const lump=pieces(Array.from({length:64},()=>spaces(1<<20)));assert.equal((await send(lump)).status,413);assert.ok(lump.pulled()<=2,String(lump.pulled()));
+ // A length honestly named is refused before the body is touched; a length that lies low is not believed.
+ const told=pieces(Array.from({length:5000},()=>spaces(4096)));assert.equal((await send(told,{'Content-Length':String(5000*4096)})).status,413);assert.ok(told.pulled()<=1);
+ const liar=pieces(Array.from({length:5000},()=>spaces(4096)));assert.equal((await send(liar,{'Content-Length':'20'})).status,413);assert.ok(liar.pulled()<=6);
+ // A body of ordinary size still arrives whole when it comes in pieces, letters cut in half included.
+ const bytes=new TextEncoder().encode(JSON.stringify({nick:'Кусочек_1'})),small=pieces(Array.from(bytes,b=>Uint8Array.of(b)));
+ assert.equal((await send(small)).status,200);assert.equal(nick(),'Кусочек_1');
+ // The limit itself: 16 000 bytes pass, one more does not.
+ const padded=n=>{const json='{"nick":"Ровно_16000","pad":""}',fill=n-new TextEncoder().encode(json).length;return new TextEncoder().encode(json.replace('""}','"'+'x'.repeat(fill)+'"}'));};
+ assert.equal(padded(16000).length,16000);assert.equal((await send(pieces([padded(16000)]))).status,200);assert.equal(nick(),'Ровно_16000');
+ assert.equal((await send(pieces([padded(16001)]))).status,413);assert.equal((await send(pieces([padded(8000),padded(8001)]))).status,413);
+});
+
+test('complaints from one account stop at the daily limit; changing one\'s own complaint is not a new one',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.28',first=await ask(w,ip,'api/state'),cookie=issued(first),me=(await first.json()).owner,other=issued(await ask(w,'198.51.100.29','api/state'));
+ const catalog=JSON.parse(await readFile('public/catalog.json','utf8')).filter(s=>!s.visualIdentity).map(s=>s.id);
+ // The action limit counts real seconds; a patient script simply waits, and so does this test by forgetting those counters.
+ const rested=()=>w.db.exec("DELETE FROM rate_limits WHERE owner NOT LIKE 'reports:%'");
+ const report=(i,reason='duplicate',c=cookie,from=ip)=>ask(w,from,'api/report',{stickerId:catalog[i],reason},c);
+ assert.equal(REPORTS_PER_DAY,30);
+ for(let i=0;i<REPORTS_PER_DAY;i++){if(i%15===0)rested();assert.equal((await report(i)).status,200,`complaint ${i+1}`);}
+ rested();const late=await report(REPORTS_PER_DAY);
+ assert.equal(late.status,429);assert.deepEqual(await late.json(),{error:'Дневной предел жалоб с одного аккаунта: 30. Остальные можно отправить завтра.'});
+ assert.equal((await report(REPORTS_PER_DAY+1,'not_meme')).status,429);assert.equal(count(w.db,'sticker_reports'),REPORTS_PER_DAY);
+ // One row per account and sticker, as before: a changed mind rewrites it, past the limit too, and counts for nothing.
+ // It stays as old as it was: rewriting complaints does not bring them to the top of the owner's newest-first list.
+ const filed=w.db.prepare('SELECT created_at AS t FROM sticker_reports WHERE sticker_id=?').get(catalog[3]).t;w.db.prepare('UPDATE sticker_reports SET created_at=? WHERE sticker_id=?').run(filed-5000,catalog[3]);
+ assert.equal((await report(3,'blank_image')).status,200);assert.equal((await report(3,'not_meme')).status,200);
+ assert.equal(count(w.db,'sticker_reports'),REPORTS_PER_DAY);assert.deepEqual({...w.db.prepare('SELECT reason,created_at AS t FROM sticker_reports WHERE sticker_id=?').get(catalog[3])},{reason:'not_meme',t:filed-5000});
+ assert.equal(w.db.prepare("SELECT minute_count AS n FROM rate_limits WHERE owner='reports:'||?").get(me).n,REPORTS_PER_DAY);
+ // The limit is per account: a neighbour files theirs, on the very same stickers too.
+ assert.equal((await report(0,'duplicate',other,'198.51.100.29')).status,200);assert.equal((await report(REPORTS_PER_DAY,'duplicate',other,'198.51.100.29')).status,200);
+ // A bad request is refused as before and counts for nothing.
+ rested();assert.equal((await ask(w,ip,'api/report',{stickerId:'no-such-sticker',reason:'duplicate'},cookie)).status,400);assert.equal((await ask(w,ip,'api/report',{stickerId:catalog[0],reason:'because'},cookie)).status,400);
+ // The next UTC day the account complains again.
+ w.db.prepare("UPDATE rate_limits SET minute_start=minute_start-86400000 WHERE owner LIKE 'reports:%'").run();
+ assert.equal((await report(REPORTS_PER_DAY)).status,200);assert.equal(w.db.prepare("SELECT minute_count AS n FROM rate_limits WHERE owner='reports:'||?").get(me).n,1);
+});
+
+test('complaints sent all at once cannot get past the daily limit together',{skip:!sqlite},async()=>{
+ const w=await wall(),ip='198.51.100.30',cookie=issued(await ask(w,ip,'api/state')),catalog=JSON.parse(await readFile('public/catalog.json','utf8')).filter(s=>!s.visualIdentity).map(s=>s.id);
+ const report=i=>ask(w,ip,'api/report',{stickerId:catalog[i],reason:'duplicate'},cookie),left=5;
+ for(let i=0;i<REPORTS_PER_DAY-left;i++){if(i%15===0)w.db.exec("DELETE FROM rate_limits WHERE owner NOT LIKE 'reports:%'");assert.equal((await report(i)).status,200);}
+ w.db.exec("DELETE FROM rate_limits WHERE owner NOT LIKE 'reports:%'");
+ // Fewer than the action limit lets through at once, more than the complaints left for today. Each request is held at
+ // its early look at today's count until all of them have looked, so every one of them sees room for itself.
+ const burst=RATE_BURST-4;assert.ok(burst>left+2);
+ let looked=0,open;const all=new Promise(r=>{open=r;}),prepare=w.env.DB.prepare;setTimeout(open,3000).unref();
+ w.env.DB.prepare=sql=>{const made=prepare(sql);return /^SELECT minute_count AS n FROM rate_limits/.test(sql)?{bind:(...args)=>({first:async()=>{const seen=await made.bind(...args).first();if(++looked===burst)open();await all;return seen;}})}:made;};
+ const answers=await Promise.all(Array.from({length:burst},(_,i)=>report(REPORTS_PER_DAY-left+i)));
+ w.env.DB.prepare=prepare;assert.equal(looked,burst,'every request looked before any of them was stored');
+ assert.deepEqual(answers.map(r=>r.status).sort(),[...Array(left).fill(200),...Array(burst-left).fill(429)]);
+ for(const r of answers)if(r.status===429)assert.match((await r.json()).error,/^Дневной предел жалоб/);
+ assert.equal(count(w.db,'sticker_reports'),REPORTS_PER_DAY);
+ // The ones that got in are the ones that were told so.
+ assert.equal((await report(REPORTS_PER_DAY+burst)).status,429);
+});
+
+test('what is kept about an address cannot be turned back into it: with the site\'s secret the key is an HMAC',{skip:!sqlite},async()=>{
+ const ip='203.0.113.77',plain=createHash('sha256').update('ip:'+ip).digest('hex').slice(0,32),keyed=secret=>createHmac('sha256',secret).update('ip:'+ip).digest('hex').slice(0,32);
+ // Without a secret (local runs, these tests) the key is the plain hash it always was: anyone can make it from an address.
+ assert.equal(await addressKey('ip:',ip),plain);assert.equal(await addressKey('ip:',ip,''),plain);
+ // With one it is made with the secret, the same every time, different for another secret, another address, another use.
+ assert.equal(await addressKey('ip:',ip,'secret-one'),keyed('secret-one'));assert.notEqual(keyed('secret-one'),plain);assert.notEqual(await addressKey('ip:',ip,'secret-two'),keyed('secret-one'));
+ assert.notEqual(await addressKey('ip:','203.0.113.78','secret-one'),keyed('secret-one'));assert.notEqual(await addressKey('admin:',ip,'secret-one'),keyed('secret-one'));
+ assert.equal(await addressKey('ip:','2001:db8:1:2:aaaa::1','secret-one'),await addressKey('ip:','2001:0db8:0001:0002::9','secret-one'));
+ // The server as production runs it (the human check on): every row it keeps for an address carries the keyed form.
+ globalThis.fetch=async()=>Response.json({success:true});
+ for(const [secret,expected] of [['secret-one',keyed('secret-one')],[undefined,plain]]){
+  const w=await wall(secret?{TURNSTILE_SECRET:secret,TURNSTILE_SITE_KEY:'site'}:{}),cookie=issued(await ask(w,ip,'api/state'));
+  if(secret)assert.equal((await ask(w,ip,'api/join',{token:'t'},cookie)).status,200);
+  assert.equal((await ask(w,ip,'api/nick',{nick:'Адрес'},cookie)).status,200);assert.equal((await ask(w,ip,'api/daily',{requestId:crypto.randomUUID()},cookie)).status,200);
+  await Promise.all(w.pending);
+  const rows=w.db.prepare("SELECT owner FROM rate_limits WHERE owner LIKE 'ip-%' OR owner LIKE 'visit:%' ORDER BY owner").all().map(r=>r.owner);
+  assert.deepEqual(rows,['ip-act:','ip-daily:','ip-new:','visit:'].map(p=>p+expected),String(secret));
+  if(secret)for(const t of w.db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all())for(const row of w.db.prepare(`SELECT * FROM ${t.name}`).all())assert.ok(!JSON.stringify(row).includes(plain)&&!JSON.stringify(row).includes(ip),t.name);
+ }
+ // One place makes the key: the server has no hashing of addresses of its own left.
+ const source=await readFile('worker/index.js','utf8');
+ assert.match(source,/const clientKey=\(request,env\)=>addressKey\('ip:',request\.headers\.get\('CF-Connecting-IP'\),env\.TURNSTILE_SECRET\);/);
+ assert.equal(source.match(/CF-Connecting-IP/g).length,2);assert.equal(source.match(/clientKey\(/g).length,1);assert.ok(!/ipBlock/.test(source));
 });

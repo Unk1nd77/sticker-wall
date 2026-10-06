@@ -254,8 +254,10 @@ async function place(p){
    }
   }
   if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;
-  await loadWall();
-  updateStats();
+  // The answer already says what changed on the wall here: show it at once, and let the full read catch up behind.
+  if(d.placement){const gone=new Set([d.placement.id,...(d.removed||[])]);placements=[...placements.filter(q=>!gone.has(q.id)),{ownerClub:club,extensions:0,...d.placement}];placementsVersion++;}
+  else if(d.kind==='attack'){const t=placements.find(q=>q.id===d.targetId);if(t){t.hp=d.hp;placementsVersion++;}}
+  updateStats();showTarget();loadWall();
  }catch(e){toast(e.message);}
  finally{busy=false;drawSoon();}
 }

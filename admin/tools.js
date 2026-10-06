@@ -5,7 +5,7 @@
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
 import {rateLimit,ipBlock,RATE_KEEP_MS} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
-import {healthTick,healthView,sendAlert,alertChannel} from './health.js';
+import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {signInPage,appPage} from './page.js';
 
 // Placeholders to tune. A key shorter than KEY_MIN counts as no key at all: everything stays closed.
@@ -178,9 +178,10 @@ async function api(request,env,u,now,post){
   return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),removed:sweep?done[1].results[0].n:0});
  }
  if(route==='health/check'){await healthTick(env);return json(await healthView(env,Date.now()));}
+ // A trial alert goes the same way as a real one. If it does not go, the page is told why in words.
  if(route==='alert-test'){
-  if(!alertChannel(env))return json({sent:false,error:'Оповещения не подключены: не заданы TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.'});
-  return json(await sendAlert(env,'Проверка: оповещения СтикерСтены работают.').then(()=>({sent:true}),e=>({sent:false,error:`Telegram не принял сообщение${e?.status?` (ответ ${e.status})`:''}. Проверь токен бота и номер чата, и что боту написали первым.`})));
+  if(!alertChannel(env))return json({sent:false,error:alertProblem(env)});
+  return json(await sendAlert(env,TEST_SUBJECT,TEST_TEXT).then(()=>({sent:true}),e=>({sent:false,error:alertProblem(env,e)})));
  }
  return json({error:'Не найдено'},404);
 }

@@ -58,7 +58,7 @@ test('the tools are a worker of their own: same database, own address, own sched
  const {CHECK_EVERY_MIN}=await import('../admin/health.js');assert.deepEqual(own.triggers.crons,[`*/${CHECK_EVERY_MIN} * * * *`]);
  assert.match(own.vars.MAIN_URL,/^https:\/\//);
  // No secret is written in the configuration, and the local one is kept out of git.
- assert.ok(!Object.keys(own.vars).some(k=>/KEY|TOKEN|CHAT/.test(k)));assert.match(await readFile('.gitignore','utf8'),/^\.dev\.vars$/m);
+ assert.ok(!Object.keys(own.vars).some(k=>/KEY|TOKEN|SECRET|EMAIL/.test(k)));assert.match(await readFile('.gitignore','utf8'),/^\.dev\.vars$/m);
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
@@ -91,7 +91,7 @@ test('someone without the key sees a bare sign-in form and nothing else',{skip:!
  const front=await call(w,'/'),page=await front.text();
  assert.equal(front.status,200);assert.match(page,/<input id="k" name="password" type="password"/);
  // Not a word about what is behind the form, and nothing to fetch: no address of the API, no name of the game.
- assert.ok(!/стикер|стен|жалоб|игрок|владел|sticker|wall|admin|\/api\/|telegram/i.test(page),page.match(/стикер|стен|жалоб|игрок|владел|sticker|wall|admin|\/api\/|telegram/i)?.[0]);
+ assert.ok(!/стикер|стен|жалоб|игрок|владел|sticker|wall|admin|\/api\/|resend|почт/i.test(page),page.match(/стикер|стен|жалоб|игрок|владел|sticker|wall|admin|\/api\/|resend|почт/i)?.[0]);
  assert.ok(page.length<8000);
  // Every address of the API answers the same, whether there is such a route or not; so does every way of asking.
  const answers=[];

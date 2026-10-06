@@ -296,14 +296,14 @@ const renderHealth=d=>{
   known&&!d.up&&d.detail?el('p',{text:'Что видно: '+d.detail+'.'}):null,
   d.site?el('p',{class:'meta',text:'Проверяется адрес '+d.site+' раз в '+d.every+' мин.'+(known?' Последняя проверка: '+when(d.checkedAt)+'.':' Первая проверка придёт по расписанию, или нажми «Проверить сейчас».')}):el('p',{class:'meta',text:'Не задан адрес сайта (MAIN_URL).'}),
   d.stale?el('p',{class:'warn',text:'Проверки по расписанию перестали приходить. Состояние выше могло устареть.'}):null,
-  el('p',{class:d.alerts?'meta':'warn',text:d.alerts?'Оповещения подключены (Telegram): сообщение придёт, когда сайт упадёт и когда поднимется.':'Оповещения не подключены: о сбое можно узнать только на этой странице.'}));
+  el('p',{class:d.alerts?'meta':'warn',text:d.alerts?'Оповещения подключены (почта): письмо придёт, когда сайт упадёт и когда поднимется.':'Оповещения не подключены: о сбое можно узнать только на этой странице.'}));
  fill($('outages'),...(d.outages.length?d.outages.map(o=>el('article',{class:'card'},el('div',{class:'body'},
   el('h3',{text:when(o.from)+(o.to?' — '+when(o.to)+' · '+lasted(o.to-o.from):' — ещё не отвечает')}),
   el('p',{class:'meta',text:o.detail||'Причина не записана'})))):[el('p',{class:'hint',text:'Сбоев не было.'})]));
 };
 const loadHealth=async()=>{try{renderHealth(await api('/api/health'));}catch(e){$('sitePill').className='pill';$('sitePill').textContent='Нет данных о сайте';if(tab==='site')failed($('siteState'),e);}};
 $('siteCheck').addEventListener('click',()=>act($('siteCheck'),async()=>{renderHealth(await api('/api/health/check',{}));toast('Проверка сделана.');}));
-$('alertTest').addEventListener('click',()=>act($('alertTest'),async()=>{const d=await api('/api/alert-test',{});toast(d.sent?'Пробное оповещение отправлено. Проверь Telegram.':d.error,!d.sent);}));
+$('alertTest').addEventListener('click',()=>act($('alertTest'),async()=>{const d=await api('/api/alert-test',{});toast(d.sent?'Пробное письмо отправлено. Проверь почту — и папку «Спам» тоже.':d.error,!d.sent);}));
 $('sitePill').addEventListener('click',()=>show('site'));
 
 // Tabs.

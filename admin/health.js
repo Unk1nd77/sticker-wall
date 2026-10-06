@@ -13,18 +13,32 @@ export async function probe(origin,fetcher=fetch){
   return d&&Array.isArray(d.placements)&&typeof d.serverNow==='number'?{up:true,detail:''}:{up:false,detail:'Сервер ответил, но это не стена'};
  }catch(e){return {up:false,detail:['TimeoutError','AbortError'].includes(e?.name)?`Сервер не ответил за ${TIMEOUT_MS/1000} секунд`:'Не удалось соединиться с сервером'};}
 }
-// The one place that knows where an alert goes. Today: a Telegram bot (secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID).
-// Without them nothing is sent and nothing fails. Another channel replaces these two functions and nothing else.
+// The one place that knows where an alert goes. Today: an e-mail through Resend (secrets RESEND_API_KEY and ALERT_EMAIL,
+// the address the alert goes to). Without them nothing is sent and nothing fails. Another channel replaces the four
+// names below and nothing else.
+// Without a domain of one's own Resend sends only from this address, and only to the address its account is
+// registered on, so ALERT_EMAIL has to be that one. With a verified domain the sender is set in the ALERT_FROM var.
+export const ALERT_SENDER='StickerWall <onboarding@resend.dev>';
+export const alertChannel=env=>env.RESEND_API_KEY&&env.ALERT_EMAIL?'email':'';
 // Returns true when the message was handed over, false when there is no channel; throws when the channel refused it.
-export const alertChannel=env=>env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID?'telegram':'';
-export async function sendAlert(env,text,fetcher=fetch){
+export async function sendAlert(env,subject,text,fetcher=fetch){
  if(!alertChannel(env))return false;
- // The address holds the bot's token: whatever goes wrong, the error that leaves this function never carries it.
- const r=await fetcher(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:env.TELEGRAM_CHAT_ID,text,disable_web_page_preview:true}),signal:AbortSignal.timeout(TIMEOUT_MS)}).catch(()=>null);
- await r?.body?.cancel().catch(()=>{});
- if(!r?.ok)throw Object.assign(Error('The alert was not delivered'),{status:r?.status||0});
- return true;
+ // The key travels in a header, and nothing of the request or of the answer's text goes into the error: only the
+ // status and whether Resend says the refusal is about the key. (Resend turns away requests without a User-Agent.)
+ const r=await fetcher('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','User-Agent':'sticker-wall-admin/1.0'},body:JSON.stringify({from:env.ALERT_FROM||ALERT_SENDER,to:[env.ALERT_EMAIL],subject,text}),signal:AbortSignal.timeout(TIMEOUT_MS)}).catch(()=>null);
+ if(r?.ok){await r.body?.cancel().catch(()=>{});return true;}
+ const refusal=r?await r.json().catch(()=>null):null;
+ throw Object.assign(Error('The alert was not delivered'),{status:r?.status||0,reason:/api_key/.test(String(refusal?.name||''))?'key':''});
 }
+// Why an alert did not go out, in words for the owner's page: from those two things alone.
+export const alertProblem=(env,e)=>!alertChannel(env)?'Оповещения не подключены: не заданы RESEND_API_KEY и ALERT_EMAIL.'
+ :!e?.status?'Не удалось связаться с почтовым сервисом Resend. Попробуй ещё раз чуть позже.'
+ :e.status===401||e.reason==='key'?'Resend не принял ключ. Проверь RESEND_API_KEY.'
+ :e.status===429?'Resend не принял письмо: исчерпан лимит писем. Попробуй позже.'
+ :e.status===403?'Resend не принял письмо. Без своего домена он шлёт письма только на тот адрес, на который заведён аккаунт Resend: ALERT_EMAIL должен быть им.'
+ :e.status===422||e.status===400?'Resend не принял письмо: проверь адрес в ALERT_EMAIL (и ALERT_FROM, если он задан).'
+ :`Resend не принял письмо (ответ ${e.status}). Попробуй ещё раз чуть позже.`;
+export const DOWN_SUBJECT='СтикерСтена не отвечает',UP_SUBJECT='СтикерСтена снова работает',TEST_SUBJECT='СтикерСтена: проверка оповещений',TEST_TEXT='Проверка: оповещения СтикерСтены работают.';
 const minutes=ms=>{const m=Math.max(1,Math.round(ms/60000));return m<120?`${m} мин.`:`${Math.round(m/60)} ч.`;};
 const link=env=>{try{return ' '+new URL(env.ADMIN_URL).origin;}catch{return '';}};
 const downText=(env,detail,more='')=>`СтикерСтена не отвечает. ${detail||'Причина неизвестна'}.${more}${link(env)}`;
@@ -51,21 +65,21 @@ export async function healthTick(env,{fetcher=fetch,sleep=ms=>new Promise(r=>set
   if(spoken!==null){
    const said=spoken;spoken=null;
    await db.prepare('UPDATE site_health SET notified=up WHERE id=1').run();
-   if(said===0&&up===1)await sendAlert(env,upText(env,0),fetcher).catch(()=>{});
+   if(said===0&&up===1)await sendAlert(env,UP_SUBJECT,upText(env,0),fetcher).catch(()=>{});
   }
   // Of any number of checks that see the same change, one takes the announcement: the statement that finds it not yet
   // made and marks it made. If the message then does not go out, the mark is put back and the next check tries again.
   const due=await db.prepare('UPDATE site_health SET notified=up WHERE id=1 AND notified<>up RETURNING up,since,detail').first();
   if(due){
    const last=due.up?await db.prepare('SELECT started_at,ended_at FROM site_outages WHERE ended_at>0 ORDER BY started_at DESC LIMIT 1').first():null;
-   await sendAlert(env,due.up?upText(env,last?last.ended_at-last.started_at:0):downText(env,due.detail),fetcher).catch(()=>db.prepare('UPDATE site_health SET notified=? WHERE id=1 AND up=? AND notified=?').bind(1-due.up,due.up,due.up).run());
+   await sendAlert(env,due.up?UP_SUBJECT:DOWN_SUBJECT,due.up?upText(env,last?last.ended_at-last.started_at:0):downText(env,due.detail),fetcher).catch(()=>db.prepare('UPDATE site_health SET notified=? WHERE id=1 AND up=? AND notified=?').bind(1-due.up,due.up,due.up).run());
   }
   return {up:!!up,detail:seen.detail,stored:true,announced:!!due};
  }catch(e){
   // No database: the state cannot be remembered, and a site without its database is down as well. The owner still has
   // to hear about it. This instance remembers what it said last; a new instance may say it once more.
   const said=spoken;
-  if(up!==(said??1)){spoken=up;await sendAlert(env,up?upText(env,0):downText(env,seen.detail,' База данных недоступна, состояние не записано.'),fetcher).catch(()=>{spoken=said;});}
+  if(up!==(said??1)){spoken=up;await sendAlert(env,up?UP_SUBJECT:DOWN_SUBJECT,up?upText(env,0):downText(env,seen.detail,' База данных недоступна, состояние не записано.'),fetcher).catch(()=>{spoken=said;});}
   return {up:!!up,detail:seen.detail,stored:false,announced:spoken!==said};
  }
 }

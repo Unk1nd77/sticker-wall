@@ -31,18 +31,31 @@ export async function addressKey(label,ip,secret){
 // never lower. Placeholders to tune: the count, and how many addresses one instance remembers.
 export const READ_LIMIT=1200,READ_WINDOW_MS=60000,READ_KEYS=10000;
 const reads=new Map();
-// Counts one read. Returns 0 when it may go on, otherwise the milliseconds until this address's window ends.
-// A key is put in when its window begins, so the map keeps them oldest first: windows that are over are dropped from
-// the front, and when READ_KEYS addresses are remembered the oldest one gives its place to a new one.
-export function readLimit(key,now,counts=reads){
+// Counts one request of a key in a map of its own kind. Returns 0 when it may go on, otherwise the milliseconds until
+// this key's window ends. A key is put in when its window begins, so the map keeps them oldest first: windows that are
+// over are dropped from the front, and when READ_KEYS keys are remembered the oldest one gives its place to a new one.
+export function memoryLimit(counts,key,now,limit){
  let entry=counts.get(key);
  if(!entry||now-entry.start>=READ_WINDOW_MS||now<entry.start){
   counts.delete(key);
   for(const [old,seen] of counts){if(now-seen.start<READ_WINDOW_MS&&now>=seen.start&&counts.size<READ_KEYS)break;counts.delete(old);}
   counts.set(key,entry={start:now,count:0});
  }
- return ++entry.count>READ_LIMIT?entry.start+READ_WINDOW_MS-now:0;
+ return ++entry.count>limit?entry.start+READ_WINDOW_MS-now:0;
 }
+// Counts one read.
+export const readLimit=(key,now,counts=reads)=>memoryLimit(counts,key,now,READ_LIMIT);
+// Sign-in and sign-out are the two actions a request reaches without an account, with any cookie it made up, and the
+// database's counter of the address is written on every one of them, a refused one too. On the free plan the database
+// takes a limited number of row writes a day, and a script could spend them in minutes. So the same ceiling in memory
+// stands in front of that counter: past SIGN_LIMIT such requests a minute from one address nothing is asked of the
+// database at all. A person signs in or out a few times an hour; 60 a minute is a school or an office behind one
+// address all doing it at once. The counter in the database stays the limit that all instances share.
+export const SIGN_LIMIT=60;
+const signs=new Map();
+export const signLimit=(key,now,counts=signs)=>memoryLimit(counts,key,now,SIGN_LIMIT);
+// For tests: the minute is over for everyone.
+export const forgetSigns=()=>signs.clear();
 // One row per key (an account, or an address with a prefix), two fixed windows in it. The single statement counts the request and returns the
 // counters, so simultaneous requests cannot all read the same "still under the limit" value. A request over
 // the limit is counted too: flooding does not get through sooner. A window start a whole window or more in the future

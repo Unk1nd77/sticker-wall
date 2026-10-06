@@ -59,7 +59,7 @@ test('the owner\'s page end to end: complaints, the wall, a player, the steps, t
  for(const [player,nick] of [['ann','Аня_Стена'],['bob','Боб_2']]){await play(w,player,'api/state');await play(w,player,'api/nick',{nick});}
  await stick(w,'ann',9000,9000);await stick(w,'bob',12000,9000);const smile=await stick(w,'bob',20000,20000,'legacy-peepo-smile');
  for(const [player,stickerId,reason] of [['ann','legacy-peepo-sad','duplicate'],['bob','legacy-peepo-sad','not_meme'],['ann',ODD,'blank_image']])assert.equal((await play(w,player,'api/report',{stickerId,reason})).status,200);
- await healthTick(w.admin,{fetcher:async()=>Response.json({placements:[],serverNow:1}),sleep:async()=>{},now:()=>Date.now()-60000});
+ await healthTick(w.admin,{fetcher:async()=>Response.json({ok:true,serverNow:1}),sleep:async()=>{},now:()=>Date.now()-60000});
  const signed=await admin.fetch(new Request(ORIGIN+'/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:ORIGIN},body:JSON.stringify({key:KEY})}),w.admin),cookie=signed.headers.get('Set-Cookie').split(';')[0];
  // The page's own requests, as a browser would send them: same origin, with the cookie.
  const calls=[],fetch=async(path,init={})=>{calls.push((init.method||'GET')+' '+path);assert.equal(init.credentials,'same-origin');assert.equal(init.cache,'no-store');return admin.fetch(new Request(ORIGIN+path,{method:init.method,headers:{...init.headers,Cookie:cookie,...(init.method==='POST'?{Origin:ORIGIN}:{})},body:init.body}),w.admin);};
@@ -84,6 +84,8 @@ test('the owner\'s page end to end: complaints, the wall, a player, the steps, t
  // Removing asks first. "Отмена" changes nothing; a yes removes the stickers from the wall and the list shows it.
  button(sad,'Убрать со стены (2)').click();await settle();
  assert.equal($('confirm').open,true);assert.match($('confirmText').textContent,/^Убрать со стены все стикеры «.+» \(2 шт\.\)\? Вернуть их будет нельзя\.$/);assert.equal($('confirmYes').textContent,'Убрать со стены');
+ // (The box for one more choice belongs to blocking: here it is not shown and not ticked.)
+ assert.deepEqual([$('confirmOptionRow').hidden,$('confirmOption').checked],[true,false]);
  $('confirmNo').click();await settle();assert.equal($('confirm').open,false);assert.equal(w.db.prepare('SELECT count(*) AS n FROM placements').get().n,3);assert.ok(!calls.some(c=>c.startsWith('POST')));
  button(cards()[0],'Убрать со стены (2)').click();await settle();$('confirmYes').click();await settle();
  assert.deepEqual(w.db.prepare('SELECT id FROM placements').all().map(r=>r.id),[smile.id]);assert.equal($('toast').textContent,'Убрано со стены: 2');assert.equal($('toast').hidden,false);assert.equal($('toast').className,'toast');
@@ -112,7 +114,10 @@ test('the owner\'s page end to end: complaints, the wall, a player, the steps, t
 
  // Blocking asks first, then the game refuses the player; unblocking lets them back.
  button(player(),'Заблокировать').click();await settle();
- assert.equal($('confirmText').textContent,'Заблокировать игрока Боб_2? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.');$('confirmYes').click();await settle();
+ assert.equal($('confirmText').textContent,'Заблокировать игрока Боб_2? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.');
+ // The same question offers to close the complaints this account filed, ticked from the start.
+ assert.deepEqual([$('confirmOptionRow').hidden,$('confirmOptionText').textContent,$('confirmOption').checked],[false,'Убрать жалобы этого аккаунта',true]);
+ $('confirmYes').click();await settle();
  assert.ok(w.db.prepare("SELECT blocked FROM accounts WHERE id='bob'").get().blocked>0);assert.equal($('toast').textContent,'Игрок Боб_2 заблокирован.');
  assert.match(player().textContent,/^Боб_2заблокирован/);assert.match(player().textContent,/Заблокирован \d+ .*РазблокироватьУбрать его стикеры \(1\)Его стикеры на стене$/);
  assert.equal((await play(w,'bob','api/nick',{nick:'Боб_3'})).status,403);
@@ -195,4 +200,94 @@ test('the complaints list on the page turns to newest first with one press, and 
  $('complaintsByCount').click();await settle();assert.equal(plainNumbers($('complaintsNote').textContent),'Стикеров с жалобами: 131, жалоб всего: 132. Показаны первые 100, с самым большим числом жалоб.');assert.equal(names()[0],sad);
  // Only elements made by the page's one helper, text as text.
  assert.deepEqual([...new Set(p.made.map(n=>n.tagName))].sort(),['ARTICLE','BUTTON','DIV','H3','IMG','P','SPAN','STRONG']);
+});
+
+test('on the page: more complaints with one press, who complained with another, and a flooding account blocked from there together with its complaints',{skip:!sqlite},async()=>{
+ const w=await wall(),insert=w.db.prepare('INSERT INTO sticker_reports (id,sticker_id,owner,reason,created_at) VALUES (?,?,?,?,?)'),SLY='sly-account-0123456789abcdef';
+ for(const [player,nick] of [['ann','Аня_Стена'],['spam','Спамер_1']]){await play(w,player,'api/state');await play(w,player,'api/nick',{nick});}
+ // An account whose nickname is written like markup (the game would not take such a nickname; the page must not care).
+ w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick) VALUES (?,0,'{}','<b>Хитрый</b>')").run(SLY);
+ // Two accounts complain about 230 harmless stickers. The one real complaint is older: by either order it is the last of 231.
+ for(let i=0;i<230;i++){const id='fine-'+String(i).padStart(3,'0');insert.run('spam:'+id,id,'spam','blank_image',1000+i);insert.run(SLY+':'+id,id,SLY,'duplicate',999+i);}
+ insert.run('ann:legacy-peepo-sad','legacy-peepo-sad','ann','not_meme',500);insert.run('spam:legacy-peepo-sad','legacy-peepo-sad','spam','blank_image',400);
+ const signed=await admin.fetch(new Request(ORIGIN+'/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:ORIGIN},body:JSON.stringify({key:KEY})}),w.admin),cookie=signed.headers.get('Set-Cookie').split(';')[0];
+ const calls=[],sent=[],fetch=async(path,init={})=>{calls.push((init.method||'GET')+' '+path);if(init.body)sent.push([path,JSON.parse(init.body)]);assert.equal(init.credentials,'same-origin');return admin.fetch(new Request(ORIGIN+path,{method:init.method,headers:{...init.headers,Cookie:cookie,...(init.method==='POST'?{Origin:ORIGIN}:{})},body:init.body}),w.admin);};
+ const html=await (await admin.fetch(new Request(ORIGIN+'/',{headers:{Cookie:cookie}}),w.admin)).text(),p=page(html),$=p.$;
+ // The button for more and the box in the question are parts of the empty frame, with their words written in the page.
+ assert.match(html,/<div id="complaintsList" class="list"><\/div>\n<div><button id="complaintsMore" type="button" hidden>Показать ещё<\/button><\/div>/);
+ assert.match(html,/<dialog id="confirm"><p id="confirmText"><\/p><label id="confirmOptionRow" class="check" hidden><input id="confirmOption" type="checkbox"><span id="confirmOptionText"><\/span><\/label>/);
+ run(SCRIPTS[1],p,fetch);await settle();
+ const cards=()=>$('complaintsList').children,names=()=>cards().map(card=>card.all(n=>n.tagName==='H3')[0].textContent),note=()=>plainNumbers($('complaintsNote').textContent);
+ const complaints=()=>calls.filter(c=>c.startsWith('GET /api/complaints')&&!c.includes('/accounts'));
+ const sadName=(await (await admin.fetch(new Request(ORIGIN+'/api/complaints/accounts?sticker=legacy-peepo-sad',{headers:{Cookie:cookie}}),w.admin)).json()).sticker.name;
+
+ // The first hundred, and a way to the rest. The real complaint is not among them.
+ assert.equal(cards().length,100);assert.equal(note(),'Стикеров с жалобами: 231, жалоб всего: 462. Показаны первые 100, с самым большим числом жалоб.');
+ assert.equal($('complaintsMore').hidden,false);assert.ok(!names().includes(sadName));assert.deepEqual(complaints(),['GET /api/complaints']);
+ // One press: the next hundred under the first, asked for from where the first ended. Another: the rest, and the button goes.
+ $('complaintsMore').click();await settle();
+ assert.equal(cards().length,200);assert.equal(note(),'Стикеров с жалобами: 231, жалоб всего: 462. Показаны первые 200, с самым большим числом жалоб.');assert.equal($('complaintsMore').hidden,false);assert.equal($('complaintsMore').disabled,false);
+ assert.match(complaints().at(-1),/^GET \/api\/complaints\?after=%5B2%2C1130%2C%22fine-130%22%5D$/);
+ $('complaintsMore').click();await settle();
+ assert.equal(cards().length,231);assert.equal(note(),'Стикеров с жалобами: 231, жалоб всего: 462.');assert.equal($('complaintsMore').hidden,true);
+ assert.equal(new Set(names()).size,231);assert.equal(names().at(-1),sadName);assert.equal(names()[0],'fine-229');assert.equal(complaints().length,3);
+ // Loading the list anew brings back as many pages as were on screen, one after another.
+ $('complaintsReload').click();await settle();
+ assert.equal(cards().length,231);assert.deepEqual(complaints().slice(-3).map(c=>c.replace(/after=.*/,'after')),['GET /api/complaints','GET /api/complaints?after','GET /api/complaints?after']);assert.equal(complaints().length,6);assert.equal($('complaintsMore').hidden,true);
+ // Another order starts from its first page; more of it is asked for in that order.
+ $('complaintsByNew').click();await settle();
+ assert.equal(cards().length,100);assert.equal(complaints().at(-1),'GET /api/complaints?order=new');assert.equal(note(),'Стикеров с жалобами: 231, жалоб всего: 462. Показаны первые 100, с самыми новыми жалобами.');assert.equal($('complaintsMore').hidden,false);
+ $('complaintsMore').click();await settle();assert.equal(cards().length,200);assert.match(complaints().at(-1),/^GET \/api\/complaints\?order=new&after=%5B/);
+ $('complaintsByCount').click();await settle();assert.equal(cards().length,100);assert.equal(complaints().at(-1),'GET /api/complaints');
+ $('complaintsMore').click();await settle();$('complaintsMore').click();await settle();assert.equal(cards().length,231);
+
+ // Who complained about the real one: the accounts, newest complaint first, with what they said and how much they file.
+ const sad=()=>cards().at(-1),who=card=>card.all(n=>n.className==='who')[0],rows=card=>who(card).all(n=>n.className==='who-row');
+ assert.equal(who(sad()).hidden,true);assert.equal(rows(sad()).length,0);
+ button(sad(),'Кто жаловался').click();await settle();
+ assert.equal(calls.at(-1),'GET /api/complaints/accounts?sticker=legacy-peepo-sad');assert.equal(who(sad()).hidden,false);assert.equal(rows(sad()).length,2);
+ assert.match(plainNumbers(who(sad()).textContent),/^Кто жаловался:Аня_Стена · номер annНе мем · .+ · всего жалоб от этого игрока: 1ЗаблокироватьСпамер_1 · номер spamПустая или битая картинка · .+ · всего жалоб от этого игрока: 231Заблокировать$/);
+ // On a flooded sticker: the same account with its count again, and a nickname written like markup shown as the text it is.
+ button(cards()[0],'Кто жаловался').click();await settle();
+ assert.equal(calls.at(-1),'GET /api/complaints/accounts?sticker=fine-229');
+ assert.deepEqual(rows(cards()[0]).map(r=>plainNumbers(r.textContent).replace(/ · \d+ \S+,? \d\d:\d\d · /,' · ')),['Спамер_1 · номер spamПустая или битая картинка · всего жалоб от этого игрока: 231Заблокировать','<b>Хитрый</b> · номер sly-account-…Повтор · всего жалоб от этого игрока: 230Заблокировать']);
+ assert.deepEqual(rows(cards()[0])[1].all(n=>n.tagName==='CODE').map(n=>n.textContent),['sly-account-…']);
+ // The second press on the button closes the list.
+ button(cards()[0],'Кто жаловался').click();await settle();assert.equal(who(cards()[0]).hidden,true);assert.equal(rows(cards()[0]).length,0);
+ button(sad(),'Кто жаловался').click();await settle();button(sad(),'Кто жаловался').click();await settle();assert.equal(rows(sad()).length,2);
+
+ // Blocking from there asks first, with the box about the account's complaints ticked. "Отмена" changes nothing.
+ button(rows(sad())[1],'Заблокировать').click();await settle();
+ assert.equal($('confirm').open,true);assert.equal($('confirmText').textContent,'Заблокировать игрока Спамер_1? Он сможет смотреть стену, но не сможет клеить, открывать кейсы и менять ник.');
+ assert.deepEqual([$('confirmOptionRow').hidden,$('confirmOptionText').textContent,$('confirmOption').checked,$('confirmYes').textContent],[false,'Убрать жалобы этого аккаунта',true,'Заблокировать']);
+ $('confirmNo').click();await settle();assert.deepEqual(sent,[]);assert.equal(w.db.prepare("SELECT blocked FROM accounts WHERE id='spam'").get().blocked,0);
+ // A yes: the account is blocked and its 231 complaints leave the queue with it, in one request.
+ button(rows(sad())[1],'Заблокировать').click();await settle();$('confirmYes').click();await settle();
+ assert.deepEqual(sent,[['/api/block',{account:'spam',blocked:true,removeStickers:false,removeComplaints:true}]]);
+ assert.ok(w.db.prepare("SELECT blocked FROM accounts WHERE id='spam'").get().blocked>0);assert.equal(w.db.prepare("SELECT count(*) AS n FROM sticker_reports WHERE owner='spam'").get().n,0);
+ assert.equal(plainNumbers($('toast').textContent),'Игрок Спамер_1 заблокирован. Закрыто его жалоб: 231.');assert.equal($('toast').className,'toast');
+ // The list is read anew with as many pages as before, and the same sticker's list of accounts is open again: one left.
+ assert.equal(cards().length,231);assert.equal(note(),'Стикеров с жалобами: 231, жалоб всего: 231.');assert.equal(names().at(-1),sadName);
+ assert.equal(who(sad()).hidden,false);assert.equal(rows(sad()).length,1);assert.match(who(sad()).textContent,/^Кто жаловался:Аня_Стена · номер ann/);
+ // With the box unticked the account is blocked and its complaints stay; it is then shown as blocked, with nothing to press.
+ button(cards()[0],'Кто жаловался').click();await settle();assert.equal(rows(cards()[0]).length,1);
+ button(rows(cards()[0])[0],'Заблокировать').click();await settle();assert.equal($('confirmOption').checked,true);$('confirmOption').checked=false;$('confirmYes').click();await settle();
+ assert.deepEqual(sent.at(-1),['/api/block',{account:SLY,blocked:true,removeStickers:false,removeComplaints:false}]);assert.equal($('toast').textContent,'Игрок <b>Хитрый</b> заблокирован.');
+ assert.ok(w.db.prepare('SELECT blocked FROM accounts WHERE id=?').get(SLY).blocked>0);assert.equal(w.db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE owner=?').get(SLY).n,230);
+ assert.equal(cards().length,231);assert.match(plainNumbers(rows(cards()[0])[0].textContent),/^<b>Хитрый<\/b> · номер sly-account-…заблокированПовтор · .+ · всего жалоб от этого игрока: 230$/);
+ assert.equal(rows(cards()[0])[0].all(n=>n.tagName==='BUTTON'&&n.textContent==='Заблокировать').length,0);
+ // The nickname leads to the player, found by the whole id: blocking there asks the same question with the same box.
+ rows(cards()[0])[0].all(n=>n.tagName==='BUTTON'&&n.className==='link')[0].click();await settle();
+ assert.equal($('tab-players').hidden,false);assert.equal($('playersQuery').value,SLY);assert.equal($('playersList').children.length,1);assert.equal(calls.at(-1),'GET /api/players?q='+SLY);
+ $('playersQuery').value='ann';$('playersForm').fire('submit');await settle();
+ button($('playersList').children[0],'Заблокировать').click();await settle();assert.deepEqual([$('confirmOptionRow').hidden,$('confirmOption').checked],[false,true]);$('confirmYes').click();await settle();
+ assert.deepEqual(sent.at(-1),['/api/block',{account:'ann',blocked:true,removeStickers:false,removeComplaints:true}]);assert.equal($('toast').textContent,'Игрок Аня_Стена заблокирован. Закрыто его жалоб: 1.');
+ // Her complaint is gone from the queue behind the other tab too: the badge on its name counts one sticker fewer.
+ assert.equal($('navCount').textContent,'230');assert.equal(w.db.prepare("SELECT count(*) AS n FROM sticker_reports WHERE sticker_id='legacy-peepo-sad'").get().n,0);
+ // Unblocking asks nothing and closes nothing.
+ button($('playersList').children[0],'Разблокировать').click();await settle();assert.equal($('confirm').open,false);assert.deepEqual(sent.at(-1),['/api/block',{account:'ann',blocked:false,removeStickers:false,removeComplaints:false}]);
+ // Every piece of the page was made by its one helper, text as text; every request was one of the tools' own.
+ assert.deepEqual([...new Set(p.made.map(n=>n.tagName))].sort(),['ARTICLE','BUTTON','CODE','DIV','H3','IMG','P','SPAN','STRONG']);
+ assert.ok(!p.made.some(n=>n.children.includes('null')||n.children.includes('undefined')));
+ for(const c of calls)assert.match(c,/^(GET \/api\/(complaints(\?(order=new)?&?(after=%5B[\w%.-]+%5D)?|\/accounts\?sticker=[\w-]+)?|players\?q=[\w-]+|health)|POST \/api\/block)$/,c);
 });

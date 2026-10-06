@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash,createHmac} from 'node:crypto';
 import worker from '../worker/index.js';
-import {RATE_BURST,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS,ipBlock,firstToday,rateLimit,addressKey,readLimit,READ_LIMIT,READ_WINDOW_MS,READ_KEYS,REPORTS_PER_DAY} from '../worker/rate-limit.js';
+import {RATE_BURST,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS,ipBlock,firstToday,rateLimit,addressKey,readLimit,memoryLimit,signLimit,forgetSigns,READ_LIMIT,READ_WINDOW_MS,READ_KEYS,SIGN_LIMIT,REPORTS_PER_DAY} from '../worker/rate-limit.js';
 
 // The production shape: no local preview, players are cookies, addresses come in CF-Connecting-IP. The worker's
 // real SQL on a real SQLite with every migration applied.
@@ -14,6 +14,8 @@ async function wall(extra={}){
  const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){return db.prepare(sql).get(...args)??null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return db.prepare(sql).run(...args);}});
  const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
  const pending=[];
+ // A new wall is a new minute for the sign-in ceiling the server keeps in memory.
+ forgetSigns();
  return {db,pending,ctx:{waitUntil:p=>pending.push(p)},env:{ASSETS:{fetch:asset},DB,...extra}};
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
@@ -142,7 +144,7 @@ test('every action is a POST with JSON from the site\'s own pages; another origi
  const w=await wall({GOOGLE_CLIENT_ID:'client.apps.googleusercontent.com'}),ip='198.51.100.21',cookie=issued(await ask(w,ip,'api/state'));
  // Every address the server knows, read from its own source: one added later is checked here without anyone remembering to.
  const source=await readFile('worker/index.js','utf8'),routes=[...new Set([...source.matchAll(/u\.pathname==='\/(api\/[\w\/-]+)'/g)].map(m=>m[1]))];
- const reads=['api/catalog','api/state','api/wall'],actions=routes.filter(r=>!reads.includes(r));
+ const reads=['api/catalog','api/alive','api/state','api/wall'],actions=routes.filter(r=>!reads.includes(r));
  for(const known of ['api/join','api/nick','api/report','api/open','api/daily','api/charge','api/extend','api/place','api/leaders','api/login/google','api/logout','api/sim-grant'])assert.ok(actions.includes(known),known);
  const body={requestId:crypto.randomUUID(),nick:'Чужой',stickerId:'legacy-peepo-sad',reason:'duplicate',collectionId:'pepe-1',x:16000,y:16000,placementId:'x',coins:5,token:'t',credential:'a.b.c',everywhere:true};
  const snapshot=()=>JSON.stringify(['accounts','placements','sticker_reports','actions','rate_limits','session_links','identities','collected'].map(t=>w.db.prepare(`SELECT * FROM ${t}`).all())),before=snapshot();
@@ -335,4 +337,73 @@ test('what is kept about an address cannot be turned back into it: with the site
  const source=await readFile('worker/index.js','utf8');
  assert.match(source,/const clientKey=\(request,env\)=>addressKey\('ip:',request\.headers\.get\('CF-Connecting-IP'\),env\.TURNSTILE_SECRET\);/);
  assert.equal(source.match(/CF-Connecting-IP/g).length,2);assert.equal(source.match(/clientKey\(/g).length,1);assert.ok(!/ipBlock/.test(source));
+});
+
+// ---- After the re-check of those fixes: what it left to do.
+
+test('the site says it is alive from its catalog and one row of the database: no player, no cookie, nothing written, and before every limit',{skip:!sqlite},async()=>{
+ const w=await wall({TURNSTILE_SECRET:'secret',TURNSTILE_SITE_KEY:'site',GOOGLE_CLIENT_ID:'client.apps.googleusercontent.com'}),ip='198.51.100.31',quiet='api/wall?x=100&y=100&width=100&height=100';
+ const sqls=[],prepare=w.env.DB.prepare;w.env.DB.prepare=sql=>{sqls.push(sql);return prepare(sql);};
+ const started=Date.now(),first=await ask(w,ip,'api/alive'),said=await first.json();
+ assert.equal(first.status,200);assert.deepEqual(Object.keys(said),['ok','serverNow']);assert.equal(said.ok,true);assert.ok(said.serverNow>=started&&said.serverNow<=Date.now());
+ // The usual headers of an answer. No cookie is offered, whoever asks: with one or without, the site's own page or not.
+ const asked=[first,await ask(w,ip,'api/alive',null,token()),await ask(w,ip,'api/alive',null,undefined,{'Sec-Fetch-Site':'same-origin'}),await ask(w,ip,'api/alive?x=1',null,undefined,{'Sec-Fetch-Site':'cross-site',Origin:'https://evil.example'})];
+ for(const r of asked){assert.equal(r.status,200);assert.equal(r.headers.get('Set-Cookie'),null);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.equal(r.headers.get('X-Content-Type-Options'),'nosniff');assert.match(r.headers.get('Content-Type'),/^application\/json/);}
+ // Each answer cost one read of one row by its key. Nothing was written, nobody was created or counted.
+ assert.deepEqual(sqls,Array(asked.length).fill('SELECT revision FROM world WHERE id=1'));
+ assert.match(w.db.prepare('EXPLAIN QUERY PLAN SELECT revision FROM world WHERE id=1').all().map(r=>r.detail).join(' '),/SEARCH world USING INTEGER PRIMARY KEY/);
+ await Promise.all(w.pending);assert.equal(w.pending.length,0);
+ for(const table of ['accounts','rate_limits','funnel','session_links','actions','world'])assert.equal(count(w.db,table),0,table);
+ // It is a GET and nothing else.
+ sqls.length=0;
+ for(const r of [await ask(w,ip,'api/alive',{}),await ask(w,ip,'api/alive',{},token(),{Origin:'https://wall.example'}),await worker.fetch(new Request('https://wall.example/api/alive',{method:'DELETE',headers:{'CF-Connecting-IP':ip}}),w.env,w.ctx)]){
+  assert.equal(r.status,404);assert.deepEqual(await r.json(),{error:'Не найдено'});assert.equal(r.headers.get('Set-Cookie'),null);
+ }
+ assert.deepEqual(sqls,[]);w.env.DB.prepare=prepare;
+ // The address has read the wall as often as it may this minute. The answer is still yes: the owner's check comes from
+ // an address it shares with every other worker on Cloudflare, and must not be told "too many requests".
+ for(let i=0;i<READ_LIMIT;i++)await ask(w,ip,quiet);
+ assert.equal((await ask(w,ip,quiet)).status,429);assert.equal((await ask(w,ip,'api/state')).status,429);
+ for(let i=0;i<5;i++)assert.deepEqual(Object.keys(await (await ask(w,ip,'api/alive')).json()),['ok','serverNow']);
+ // Asking it often takes nothing from what the address may read either.
+ for(let i=0;i<READ_LIMIT+50;i++)if((await ask(w,'198.51.100.32','api/alive')).status!==200)assert.fail('answer '+i);
+ assert.equal((await ask(w,'198.51.100.32',quiet)).status,200);
+ // The database does not answer: the usual error for it, also from the address whose reads are spent. Never a yes,
+ // and never the refusal of the read ceiling that used to stand in front.
+ const DB=w.env.DB,gone={prepare(){throw new Error('D1_ERROR: database is unavailable');},batch:async()=>{throw new Error('D1_ERROR: database is unavailable');}};
+ for(const from of [ip,'198.51.100.33']){
+  w.env.DB=gone;const down=await ask(w,from,'api/alive');
+  assert.equal(down.status,503);assert.deepEqual(await down.json(),{error:'Не удалось сохранить действие. Проверь соединение и повтори.'});assert.equal(down.headers.get('Set-Cookie'),null);assert.equal(down.headers.get('X-Content-Type-Options'),'nosniff');
+  w.env.DB=undefined;const unbound=await ask(w,from,'api/alive');assert.equal(unbound.status,503);assert.deepEqual(await unbound.json(),{error:'Стена временно недоступна. Попробуй чуть позже.'});
+ }
+ // A database that answers but has not got its tables is not alive either.
+ w.env.DB=DB;w.db.exec('ALTER TABLE world RENAME TO world_gone');assert.equal((await ask(w,ip,'api/alive')).status,503);
+ w.db.exec('ALTER TABLE world_gone RENAME TO world');assert.equal((await ask(w,ip,'api/alive')).status,200);
+ // The catalog does not load (a new instance of the server: this one has read its catalog long ago): not alive.
+ const {default:fresh}=await import('../worker/index.js?alive'),alive=env=>fresh.fetch(new Request('https://wall.example/api/alive',{headers:{'CF-Connecting-IP':ip}}),env,w.ctx);
+ const broken=await alive({...w.env,ASSETS:{fetch:async()=>new Response('',{status:404})}});
+ assert.equal(broken.status,503);assert.deepEqual(await broken.json(),{error:'Не удалось сохранить действие. Проверь соединение и повтори.'});
+ assert.equal((await alive(w.env)).status,200);
+ // Local preview answers the same.
+ const local=await wall({LOCAL_PREVIEW:'true'}),there=await worker.fetch(new Request('http://127.0.0.1/api/alive',{headers:{'x-preview-user':'someone'}}),local.env,local.ctx);
+ assert.equal(there.status,200);assert.equal((await there.json()).ok,true);assert.equal(count(local.db,'accounts'),0);
+});
+
+test('sign-in and sign-out have a ceiling in memory of their own, far below the one for reads',()=>{
+ const T=1_800_000_000_000,counts=new Map();
+ // Many players may share one address, so not below sixty a minute; a person sends a handful of these an hour.
+ assert.ok(SIGN_LIMIT>=60&&SIGN_LIMIT<=READ_LIMIT/10);
+ for(let i=0;i<SIGN_LIMIT;i++)assert.equal(signLimit('a',T+i,counts),0,`request ${i+1}`);
+ assert.equal(signLimit('a',T+20000,counts),40000);assert.equal(signLimit('a',T+READ_WINDOW_MS-1,counts),1);
+ // A neighbour is not affected, the window ends, a clock that jumped back locks nobody: the reads' own mechanism.
+ assert.equal(signLimit('b',T+20000,counts),0);assert.equal(signLimit('a',T+READ_WINDOW_MS,counts),0);
+ for(let i=0;i<SIGN_LIMIT+5;i++)signLimit('c',T+70000,counts);assert.ok(signLimit('c',T+70000,counts)>0);assert.equal(signLimit('c',T-86_400_000,counts),0);
+ const many=new Map();for(let i=0;i<READ_KEYS+500;i++){signLimit('k'+i,T+i,many);assert.ok(many.size<=READ_KEYS);}
+ // The two are counted apart: reading the wall takes nothing from signing in, and the other way round.
+ const key='apart-'+T;for(let i=0;i<SIGN_LIMIT;i++)assert.equal(signLimit(key,T),0);assert.ok(signLimit(key,T)>0);assert.equal(readLimit(key,T),0);
+ for(let i=0;i<READ_LIMIT+1;i++)readLimit(key+'-reader',T);assert.ok(readLimit(key+'-reader',T)>0);assert.equal(signLimit(key+'-reader',T),0);
+ // What tests use to let a minute pass.
+ forgetSigns();assert.equal(signLimit(key,T),0);
+ // One mechanism for every such ceiling: the limit is whatever its user names.
+ const few=new Map();assert.deepEqual([1,2,3,4].map(()=>memoryLimit(few,'x',T,3)),[0,0,0,READ_WINDOW_MS]);
 });

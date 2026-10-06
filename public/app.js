@@ -228,7 +228,7 @@ async function place(p){
   let status;
   if(d.kind==='shield'){
    selected=d.target.id;
-   status=`Щит ещё ${timeLeft(d.target.shieldUntil-now())}. Стикер сохранён.`;
+   status=`Щит ещё ${timeLeft(Math.max(1,d.target.shieldUntil-now()))}. Стикер сохранён.`;
    toast(status);
    fx.push({...p,text:'ЩИТ',color:'#a76bf0',start:performance.now()});
   }else if(d.kind==='attack'){

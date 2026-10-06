@@ -394,7 +394,7 @@ async function handle(request,env,session,ctx){
     const now=clock(),p=await db.prepare('SELECT * FROM placements WHERE id=?').bind(target.id).first();
     if(!p||!(p.hp>0)||!(p.shield_until>now))fail('Щит уже закончился — продлить можно, только пока он действует.',409);
     const price=extendPrice(sticker.rarity,sticker.caseCost,p.extensions||0);
-    if(a.balance<price)fail(`Продление стоит ${price} монет — не хватает.`);
+    if(a.balance<price)fail(`Продление стоит ◎ ${price} — монет не хватает.`);
     a.balance-=price;const until=p.shield_until+sticker.shieldHours*3600000;
     return {result:{kind:'extend',placementId:p.id,shieldUntil:until,extensions:(p.extensions||0)+1,price,nextPrice:extendPrice(sticker.rarity,sticker.caseCost,(p.extensions||0)+1),serverNow:now},touched:[regionOf(p.x,p.y)],statements:(g,k)=>[db.prepare(`UPDATE placements SET shield_until=?,extensions=? WHERE id=? AND extensions=? AND ${g}`).bind(until,(p.extensions||0)+1,p.id,p.extensions||0,k)]};
    },[regionOf(target.x,target.y)]));

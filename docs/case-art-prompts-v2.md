@@ -9,7 +9,7 @@ Original RGBA PNGs: `artwork-sources/case-art-v2/` (local, not in Git; until the
 
 ## Anchor prompt · Pepe
 
-Reference: `public/sticker-wall-reference.png` (style reference only). `transparent_background: true`.
+Reference: `artwork-sources/sticker-wall-reference.png` (style reference only). `transparent_background: true`.
 
 Use case: stylized-concept. Asset: a premium game loot-case illustration for an actual website, one isolated object, transparent background. The input is ONLY a STYLE reference: use the beautifully rendered purple chest in the upper-right website panel as the quality/material/perspective reference; do not render any webpage, UI, lettering or other content from the input. Create an original chunky futuristic collectible chest with emerald green accent rails, black gunmetal armor, rounded machined metal corners, heavy polished clasps, subtle beveled surfaces and convincing three-dimensional depth, as a high-budget game item product render. A small raised enamel Pepe frog face medallion on the broad front panel identifies the meme family. Front three-quarter view, front face broad, right side visible, a little lid visible, similar to that reference chest. Rich controlled emerald emissive edges, specular metallic highlights, studio illumination, realistic ambient occlusion, tactile premium materials, sharp recognizable silhouette. Exactly one CLOSED chest, entire chest visible and centered, fills most of a landscape 3:2 composition with only 5% transparent margin; no floor, no scenery, no floating accessories, no text, no numbers, no branding, no watermark. It must look like a polished rendered 3D game asset, NOT a vector illustration, NOT flat geometry, NOT a cheap cardboard box.
 

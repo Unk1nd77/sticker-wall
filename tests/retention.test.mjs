@@ -172,7 +172,10 @@ test('the charge: a free common every ten minutes, six at most, taken all at onc
  // A new account starts full.
  assert.equal(before.charge.ready,CHARGE_MAX);assert.equal(before.charge.nextAt,0);
  const requestId=id(),got=await get(w,me,'api/charge',{requestId});
- assert.equal(got.kind,'charge');assert.equal(got.stickers.length,CHARGE_MAX);assert.ok(got.stickers.every(s=>s.rarity==='common'&&s.collectionId===cheapest.id));
+ assert.equal(got.kind,'charge');assert.equal(got.stickers.length,CHARGE_MAX);const lowest=new Set(cases.filter(c=>c.cost===cheapest.cost).map(c=>c.id));assert.ok(lowest.size>1);assert.ok(got.stickers.every(s=>s.rarity==='common'&&lowest.has(s.collectionId)));
+ // Any case of the lowest price can give it, not only the first: forty-eight more draws never all come from one case.
+ const seen=new Set(got.stickers.map(s=>s.collectionId));for(let i=0;i<8;i++)for(const s of (await get(w,'charge-more-'+i,'api/charge',{requestId:id()})).stickers){assert.ok(s.rarity==='common'&&lowest.has(s.collectionId));seen.add(s.collectionId);}
+ assert.ok(seen.size>1);
  assert.equal(copies(got.inventory),copies(before.inventory)+CHARGE_MAX);assert.equal(got.balance,before.balance);assert.equal(got.charge.ready,0);
  // The same request again is the same answer; a new one has nothing to take yet.
  assert.deepEqual((await get(w,me,'api/charge',{requestId})).stickers.map(s=>s.id),got.stickers.map(s=>s.id));

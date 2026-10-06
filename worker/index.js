@@ -306,6 +306,9 @@ async function handle(request,env,session,ctx){
   if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
   // Before anything is read or spent: an action over the limit changes nothing but its own counter.
   await limited(owner);
+  // An account the owner has blocked (accounts.blocked, set by the owner's tools in admin/) still reads the wall, its
+  // state and the lists, but cannot act. A database not migrated yet has no such column and blocks nobody.
+  if(a.blocked&&u.pathname!=='/api/leaders')fail('Этот аккаунт заблокирован за нарушение правил. Смотреть стену можно, клеить и открывать кейсы — нельзя.',403);
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
    // The account version moves like on any other account write: a placement of this player decided meanwhile is

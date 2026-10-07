@@ -22,7 +22,10 @@ async function wall(){
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 const play=(w,player,route,body)=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined}),w.game);
-const stick=async(w,player,x,y,stickerId='legacy-peepo-sad')=>{const r=await play(w,player,'api/place',{requestId:crypto.randomUUID(),stickerId,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
+// The page is shown known pictures (two players pasting the same one, its name, its image). The free kit is different
+// for every player and has none of them for certain, so the picture is put into the player's hands before it is pasted.
+const hand=(w,player,stickerId)=>{const inventory=JSON.parse(w.db.prepare('SELECT inventory FROM accounts WHERE id=?').get(player).inventory);inventory[stickerId]=(inventory[stickerId]||0)+1;w.db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
+const stick=async(w,player,x,y,stickerId='legacy-peepo-sad')=>{await play(w,player,'api/state');hand(w,player,stickerId);const r=await play(w,player,'api/place',{requestId:crypto.randomUUID(),stickerId,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
 
 // The stand-in document.
 class Node{

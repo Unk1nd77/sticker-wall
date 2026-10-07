@@ -102,7 +102,7 @@ test('the club quarter: a sticker is in it when any part of its footprint is, ho
  // The plain cases.
  assert.equal(inClubZone(at(sad,16000,12500)),true);assert.equal(inClubZone(at(sad,16000,12500,33)),true);assert.equal(inClubZone(at(sad,3000,3000,33)),false);assert.equal(inClubZone(at(sad,Z.x0-20,12500)),true);
  // What the old rule let through: a turned sticker lying over a corner of the quarter with all four of its own corners
- // outside, a third of it inside. The review's best finds for a starter sticker and for a mythic.
+ // outside, a third of it inside. The review's best finds for a sticker of the first free kit and for a mythic.
  const common=catalog.find(s=>s.id==='7tv:01GAFPT5TR00093AHD0CWB4A5B');
  for(const p of [at(sad,14510,11010,135),at(common,14510,11010,-45),at(mythic,14530,11030,135)]){
   assert.equal(cornerInside(p),false);assert.ok(inside(p)>.3*p.w*p.h,String(inside(p)/(p.w*p.h)));assert.equal(inClubZone(p),true,JSON.stringify(p));

@@ -27,7 +27,13 @@ const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 const id=()=>crypto.randomUUID();
 // The game, as a local preview player.
 const play=(w,player,route,body,headers={})=>game.fetch(new Request('http://127.0.0.1/'+route,{method:body?'POST':'GET',headers:{'x-preview-user':player,...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined}),w.game);
-const stick=async(w,player,x,y,stickerId='legacy-peepo-sad')=>{const r=await play(w,player,'api/place',{requestId:id(),stickerId,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
+// The free kit is different for every player, one copy of each sticker. A sticker pasted without a name is one the
+// player holds, whichever it is. A test about one known picture (several players pasting the same one, its name, its
+// image) names it, and that picture is put into the player's hands first: no kit has it for certain.
+const holds=async(w,player)=>{const {inventory}=await (await play(w,player,'api/state')).json();return Object.keys(inventory).filter(id=>inventory[id]>0);};
+const hand=(w,player,stickerId)=>{const inventory=JSON.parse(w.db.prepare('SELECT inventory FROM accounts WHERE id=?').get(player).inventory);inventory[stickerId]=(inventory[stickerId]||0)+1;w.db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
+const stick=async(w,player,x,y,stickerId)=>{const [own]=await holds(w,player);if(stickerId)hand(w,player,stickerId);const r=await play(w,player,'api/place',{requestId:id(),stickerId:stickerId||own,x,y});assert.equal(r.status,200,await r.clone().text());return (await r.json()).placement;};
+const SAD='legacy-peepo-sad';
 // The owner's tools. A body makes it a POST from the tools' own page (own origin, JSON) unless told otherwise.
 const call=(w,route,{body,cookie,ip='203.0.113.9',origin=ORIGIN,type='application/json',method,headers={},base=ORIGIN,env=w.admin}={})=>admin.fetch(new Request(base+route,{method:method||(body!==undefined?'POST':'GET'),headers:{'CF-Connecting-IP':ip,...(body!==undefined&&type?{'Content-Type':type}:{}),...(body!==undefined&&origin?{Origin:origin}:{}),...(cookie?{Cookie:cookie}:{}),...headers},body:body!==undefined?(typeof body==='string'?body:JSON.stringify(body)):undefined}),env);
 const signIn=async(w,ip='203.0.113.9')=>{const r=await call(w,'/login',{body:{key:KEY},ip});assert.equal(r.status,200,await r.clone().text());return r.headers.get('Set-Cookie').split(';')[0];};
@@ -285,7 +291,7 @@ test('complaints come grouped by sticker, with its picture and name, and can be 
  }
  // The same player changing their mind is still one complaint.
  await play(w,'p3','api/report',{stickerId:'legacy-peepo-sad',reason:'blank_image'});
- await stick(w,'p1',9000,9000);await stick(w,'p2',12000,9000);
+ await stick(w,'p1',9000,9000,SAD);await stick(w,'p2',12000,9000,SAD);
  const list=await get(w,cookie,'/api/complaints');
  assert.equal(list.totalStickers,3);assert.equal(list.totalComplaints,6);
  assert.deepEqual(list.stickers.map(s=>[s.stickerId,s.count,s.onWall]),[['legacy-peepo-sad',3,2],['legacy-doge-wow',2,0],[ODD,1,0]]);
@@ -348,7 +354,7 @@ test('the complaints list has a second order, newest first: a flood on other sti
 test('removing a catalog sticker from the wall bumps every region that loses one, and the world counter once',{skip:!sqlite},async()=>{
  const w=await wall(),cookie=await signIn(w);
  // Three of the complained-about sticker (two of them in one region), and two others that must stay.
- const a=await stick(w,'ann',9100,9100),b=await stick(w,'ann',9700,9600),c=await stick(w,'bob',20500,3500),keep1=await stick(w,'bob',9400,9400+400,'legacy-peepo-smile'),keep2=await stick(w,'cat',27000,27000,'legacy-peepo-tired');
+ const a=await stick(w,'ann',9100,9100,SAD),b=await stick(w,'ann',9700,9600,SAD),c=await stick(w,'bob',20500,3500,SAD),keep1=await stick(w,'bob',9400,9400+400,'legacy-peepo-smile'),keep2=await stick(w,'cat',27000,27000,'legacy-peepo-tired');
  assert.equal(regionOf(a.x,a.y),regionOf(b.x,b.y));assert.equal(regionOf(a.x,a.y),regionOf(keep1.x,keep1.y));
  const before={world:world(w.db),regions:regions(w.db)},seen=await (await play(w,'dan','api/wall?x=9400&y=9400')).json();
  assert.equal(before.world,5);assert.equal(seen.revision,5);assert.equal(seen.placements.length,3);
@@ -387,8 +393,8 @@ test('the regions bumped are the game\'s own regions, to the very edges of the w
 });
 
 test('a sticker being placed against one that is removed meanwhile is decided again from the wall as it now is',{skip:!sqlite},async()=>{
- const w=await wall();await play(w,'attacker','api/state');
- const target=await stick(w,'owner-of-it',9000,9000);w.db.prepare('UPDATE placements SET shield_until=0 WHERE id=?').run(target.id);
+ const w=await wall();await play(w,'attacker','api/state');hand(w,'attacker','legacy-peepo-smile');
+ const target=await stick(w,'owner-of-it',9000,9000,SAD);w.db.prepare('UPDATE placements SET shield_until=0 WHERE id=?').run(target.id);
  // The owner's removal lands after the game has read the wall and decided, just before it commits.
  const batch=w.DB.batch;let removed=null;
  w.DB.batch=async list=>{if(removed===null&&list.some(s=>/INSERT OR IGNORE INTO actions/.test(s.sql))){removed=0;removed=await removePlacements({prepare:w.DB.prepare,batch},'sticker_id','legacy-peepo-sad');}return batch(list);};
@@ -404,7 +410,7 @@ test('a sticker being placed against one that is removed meanwhile is decided ag
 test('finding a sticker on the wall: by place, by name, by player, by its id — and from there its owner',{skip:!sqlite},async()=>{
  const w=await wall(),cookie=await signIn(w);
  await play(w,'ann','api/state');await play(w,'ann','api/nick',{nick:'Аня_Стена'});await play(w,'bob','api/state');await play(w,'bob','api/nick',{nick:'bob_the_2nd'});
- const a=await stick(w,'ann',9000,9000),b=await stick(w,'bob',9000+NEAR_REACH-10,9000,'legacy-peepo-smile'),far=await stick(w,'bob',9000+NEAR_REACH+200,9000,'legacy-peepo-tired');
+ const a=await stick(w,'ann',9000,9000,SAD),b=await stick(w,'bob',9000+NEAR_REACH-10,9000,'legacy-peepo-smile'),far=await stick(w,'bob',9000+NEAR_REACH+200,9000,'legacy-peepo-tired');
  // What the game shows under the pointer is X, Y and the nickname. The place leads to the sticker and its owner.
  const near=await get(w,cookie,'/api/placements?x=9004&y=8997');
  assert.deepEqual(near.placements.map(p=>p.id),[a.id,b.id]);
@@ -444,11 +450,11 @@ test('blocking a player: the game refuses every action with a plain message, rea
  const w=await wall(),cookie=await signIn(w),me='troublemaker';
  await play(w,me,'api/state');await play(w,me,'api/nick',{nick:'Вредина'});
  const mine=await stick(w,me,9000,9000),other=await stick(w,me,20000,20000,'legacy-peepo-smile');await stick(w,'bystander',25000,25000);
- const cases=(await (await play(w,me,'api/catalog')).json()).collections.sort((x,y)=>x.cost-y.cost);
+ const cases=(await (await play(w,me,'api/catalog')).json()).collections.sort((x,y)=>x.cost-y.cost),[spare]=await holds(w,me);
  const blocked=await post(w,cookie,'/api/block',{account:me,blocked:true});
  assert.equal(blocked.removed,0);assert.equal(blocked.player.id,me);assert.ok(blocked.player.blocked>Date.now()-5000);assert.equal(blocked.player.onWall,2);
  const before={account:{...w.db.prepare('SELECT balance,inventory,nick,charge_at,daily_day,revision FROM accounts WHERE id=?').get(me)},placements:count(w.db,'placements'),reports:count(w.db,'sticker_reports')};
- for(const [route,body] of [['api/place',{requestId:id(),stickerId:'legacy-peepo-sad',x:5000,y:5000}],['api/open',{requestId:id(),collectionId:cases[0].id}],['api/charge',{requestId:id()}],['api/daily',{requestId:id()}],['api/extend',{requestId:id(),placementId:mine.id}],['api/nick',{nick:'Невинный'}],['api/report',{stickerId:'legacy-peepo-sad',reason:'duplicate'}]]){
+ for(const [route,body] of [['api/place',{requestId:id(),stickerId:spare,x:5000,y:5000}],['api/open',{requestId:id(),collectionId:cases[0].id}],['api/charge',{requestId:id()}],['api/daily',{requestId:id()}],['api/extend',{requestId:id(),placementId:mine.id}],['api/nick',{nick:'Невинный'}],['api/report',{stickerId:'legacy-peepo-sad',reason:'duplicate'}]]){
   const r=await play(w,me,route,body);assert.equal(r.status,403,route);
   assert.deepEqual(await r.json(),{error:'Этот аккаунт заблокирован за нарушение правил. Смотреть стену можно, клеить и открывать кейсы — нельзя.'},route);
  }

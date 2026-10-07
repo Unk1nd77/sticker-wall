@@ -31,9 +31,13 @@ async function catalog(env,request){
   for(const s of available){const id=canon(s.id);if(!collectionsOf.has(id))collectionsOf.set(id,[]);collectionsOf.get(id).push(s.collectionId);}
   // The free daily case is the cheapest one there is.
   const dailyOf=c=>{const w=Object.entries(c.rarityCounts).reduce((n,[r,k])=>n+(k?DAILY_WEIGHTS[r]:0),0);return Object.fromEntries(Object.entries(c.rarityCounts).filter(([,k])=>k).map(([r])=>[r,+(DAILY_WEIGHTS[r]/w*100).toFixed(4)]));};
+  // Commons by the price of their case, lowest price first: all of one step are equal in strength and in shield.
+  const steps=[...new Set(live.map(c=>c.cost))].sort((a,b)=>a-b),commonsAt=cost=>live.filter(c=>c.cost===cost).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common');
   return {stickers,available,collections:live,byId,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
    // The charge draws a common sticker from every case of the lowest price: same strength and shield, more variety.
-   chargePool:live.filter(c=>c.cost===Math.min(...live.map(l=>l.cost))).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common'),daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]),dailyOdds:dailyOf(live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]))};
+   // The free kit of a new player (see freeKit) is drawn from the same commons and from those of the next price.
+   // An alias of another picture is left out of the kit: in the inventory it would fold into the picture it stands for.
+   chargePool:commonsAt(steps[0]),kitPools:steps.slice(0,2).map(cost=>commonsAt(cost).filter(s=>canon(s.id)===s.id)),daily:live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]),dailyOdds:dailyOf(live.reduce((least,c)=>c.cost<least.cost?c:least,live[0]))};
  }).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
@@ -76,7 +80,7 @@ async function readBody(request){
 // Addresses already counted as visitors today, remembered by this instance so that repeats cost no database write.
 const visitors=new Set();
 const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,rarity:cat.wallById.get(p.sticker_id)?.rarity||'common',owner:p.owner,ownerNick:p.owner_nick||'',ownerClub:(p.owner_purchased||0)>=CLUB_COINS,extensions:p.extensions||0,x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
-const STARTER_COPIES=3,ACTION_LOG_HOURS=24,START_BALANCE=500;
+const ACTION_LOG_HOURS=24,START_BALANCE=500;
 // Placeholder to tune: the most browsers kept signed in to one saved account; one more signs the oldest out.
 const SESSIONS_PER_ACCOUNT=20;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
@@ -137,6 +141,20 @@ async function verifyHuman(env,token,request){
  const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:form}).then(r=>r.json()).catch(()=>({}));
  if(!check.success)fail('Проверка не пройдена. Обнови страницу и попробуй ещё раз.',403);
 }
+// The free kit of a new player: fifteen different commons, one copy of each, three from the cases of the lowest price
+// and twelve from the cases of the next (with one price only, all fifteen from it). In a fight that is what the
+// first kit was, five pictures three times each; but with it every new player brought the same five to the wall.
+// Which fifteen is decided by the account id alone, not by chance. Two first requests of one new account can arrive
+// together: one creates the account, and both record their kit as obtained (see account). Kits drawn at random
+// would differ, and the record would hold stickers the player never had; a kit drawn from the id is the same in both.
+// Two bytes of the id's digest point at each sticker (thirty-two bytes: enough for sixteen); one already in the kit
+// gives way to the next in its list.
+const KIT_SPLIT=[3,12];
+async function freeKit(cat,id){
+ const roll=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('free-kit:'+id))),kit={},[low=[],next=[]]=cat.kitPools;let at=0;
+ for(const [pool,n] of next.length?[[low,KIT_SPLIT[0]],[next,KIT_SPLIT[1]]]:[[low,KIT_SPLIT[0]+KIT_SPLIT[1]]])for(let left=Math.min(n,pool.length);left>0;left--,at+=2){let i=(roll[at]<<8|roll[at+1])%pool.length;while(kit[pool[i].id])i=(i+1)%pool.length;kit[pool[i].id]=1;}
+ return kit;
+}
 // seen: local preview has no cookies, so there a session counts as visited together with its account.
 // client: the address key when the request may create an account, which is then limited per address.
 async function account(db,id,cat,seen,client){
@@ -144,7 +162,7 @@ async function account(db,id,cat,seen,client){
  // A small taste, commons only: enough to try the wall, not enough to skip the cases.
  if(!a){
   if(client){const wait=await rateLimit(db,'ip-new:'+client,clock(),clockScale,IP_ACCOUNT_LIMITS);if(wait)fail('С этого адреса пришло слишком много новых игроков. Попробуй позже.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
-  const kit={};const starter=cat.stickers.filter(s=>s.id.startsWith('legacy-')&&s.rarity==='common');for(const s of starter)kit[s.id]=STARTER_COPIES;
+  const kit=await freeKit(cat,id);
   const day=funnelDay(clock());
   await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day,collection_seeded) VALUES (?,?,?,0,0,?,?,1)').bind(id,START_BALANCE,JSON.stringify(kit),freshNick(),day),collect(db,id,[...new Set(Object.keys(kit).map(cat.canon))],clock()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
    [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);

@@ -59,12 +59,17 @@ async function wall(extra={}){
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
 const id=()=>crypto.randomUUID();
+// The free kit is different for every player, one copy of each sticker: what this player holds, read from its state.
+const heldBy=async(env,player)=>{const r=await ask(env,player,'api/state');assert.equal(r.status,200);const {inventory}=await r.json();return Object.keys(inventory).filter(id=>inventory[id]>0);};
+// A test about one picture (several players meeting with the same footprint, or several copies in one hand) puts that
+// picture into the player's hands itself: no kit has it for certain, and none has two of anything.
+const hand=(db,player,stickerId,copies)=>{const inventory=JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get(player).inventory);inventory[stickerId]=copies;db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
 test('placements far apart never make each other retry; a case opening ignores the wall entirely',{skip:!sqlite},async()=>{
- const {db,env}=await wall(),players=Array.from({length:64},(_,i)=>'far-'+i);
- for(const p of players)assert.equal((await ask(env,p,'api/state')).status,200);
+ const {db,env}=await wall(),players=Array.from({length:64},(_,i)=>'far-'+i),own=[];
+ for(const p of players)own.push((await heldBy(env,p))[0]);
  const cases=(await (await ask(env,players[0],'api/catalog')).json()).collections.sort((a,b)=>a.cost-b.cost);
  // Sixty-four placements 4000 apart (clear of the club quarter), and sixty-four other players open a case at the same time.
- const answers=await Promise.all(players.flatMap((p,i)=>[ask(env,p+'-opener','api/open',{requestId:id(),collectionId:cases[0].id}),ask(env,p,'api/place',{requestId:id(),stickerId:'legacy-peepo-sad',x:(i%8)*4000+2000,y:Math.floor(i/8)*4000+1000})]));
+ const answers=await Promise.all(players.flatMap((p,i)=>[ask(env,p+'-opener','api/open',{requestId:id(),collectionId:cases[0].id}),ask(env,p,'api/place',{requestId:id(),stickerId:own[i],x:(i%8)*4000+2000,y:Math.floor(i/8)*4000+1000})]));
  for(const r of answers)assert.equal(r.status,200,await r.clone().text());
  const placed=(await Promise.all(answers.filter((_,i)=>i%2).map(r=>r.json()))).map(d=>d.placement);
  assert.equal(db.prepare('SELECT count(*) AS n FROM regions WHERE revision=1').get().n,64);assert.equal(db.prepare('SELECT count(*) AS n FROM regions').get().n,64);
@@ -78,7 +83,7 @@ test('placements far apart never make each other retry; a case opening ignores t
 });
 test('forty players on one spot: the wall is what one-by-one application gives, nobody pays twice',{skip:!sqlite},async()=>{
  const {db,env}=await wall({DISABLE_SHIELDS:'true'}),players=Array.from({length:40},(_,i)=>'spot-'+i),stickerId='legacy-peepo-sad';
- for(const p of players)await ask(env,p,'api/state');
+ for(const p of players){await ask(env,p,'api/state');hand(db,p,stickerId,3);}
  // On a region corner, so four regions are guarded at once.
  const answers=await Promise.all(players.map(p=>ask(env,p,'api/place',{requestId:id(),stickerId,x:4000,y:6000})));
  const done=[];for(const r of answers){assert.ok([200,409].includes(r.status));const d=await r.json();if(r.status===200)done.push(d);else assert.match(d.error,/[а-я]/);}
@@ -96,19 +101,19 @@ test('forty players on one spot: the wall is what one-by-one application gives, 
  assert.equal(db.prepare('SELECT count(*) AS n FROM actions WHERE applied=0').get().n,0);assert.equal(db.prepare('SELECT count(*) AS n FROM actions').get().n,done.length);
 });
 test('a repeated requestId is applied once and answers the same; nothing is spent that is not owned',{skip:!sqlite},async()=>{
- const {db,env}=await wall(),stickerId='legacy-peepo-sad';await ask(env,'twice','api/state');
+ const {db,env}=await wall(),[stickerId]=await heldBy(env,'twice');
  const place={requestId:id(),stickerId,x:9000,y:9000};
  const same=await Promise.all([...Array.from({length:8},()=>ask(env,'twice','api/place',place))].map(async r=>[(await r).status,await (await r).json()]));
  same.push(await ask(env,'twice','api/place',place).then(async r=>[r.status,await r.json()]));
  const ok=same.filter(([status])=>status===200);assert.ok(ok.length>=2);assert.ok(same.every(([status])=>status===200||status===409));
  for(const [,d] of ok)assert.deepEqual(d,ok[0][1]);
  assert.equal(db.prepare('SELECT count(*) AS n FROM placements').get().n,1);assert.equal(db.prepare('SELECT layer FROM placements').get().layer,ok[0][1].placement.layer);
- assert.equal(JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('twice').inventory)[stickerId],2);
- // Three copies, twelve simultaneous placements in twelve different regions: at most three go through.
- await ask(env,'greedy','api/state');
- const many=await Promise.all(Array.from({length:12},(_,i)=>ask(env,'greedy','api/place',{requestId:id(),stickerId,x:1000+i*2000,y:21000})));
- const through=many.filter(r=>r.status===200).length,kit=JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('greedy').inventory);
- assert.ok(through>=1&&through<=3);assert.equal(kit[stickerId],3-through);assert.equal(db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get('greedy').n,through);
+ assert.equal(JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('twice').inventory)[stickerId],0);
+ // Three copies of one sticker of the kit, twelve simultaneous placements in twelve different regions: at most three go through.
+ const [spent]=await heldBy(env,'greedy');hand(db,'greedy',spent,3);
+ const many=await Promise.all(Array.from({length:12},(_,i)=>ask(env,'greedy','api/place',{requestId:id(),stickerId:spent,x:1000+i*2000,y:21000})));
+ const through=many.filter(r=>r.status===200).length,left=JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('greedy').inventory);
+ assert.ok(through>=1&&through<=3);assert.equal(left[spent],3-through);assert.equal(db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get('greedy').n,through);
  // Coins: the same opening sent ten times is charged once.
  const cases=(await (await ask(env,'twice','api/catalog')).json()).collections.sort((a,b)=>a.cost-b.cost),opening={requestId:id(),collectionId:cases[0].id};
  const before=db.prepare('SELECT balance FROM accounts WHERE id=?').get('twice').balance;
@@ -118,7 +123,7 @@ test('a repeated requestId is applied once and answers the same; nothing is spen
 });
 test('a sticker beaten by its edge stays on the wall until it is covered completely',{skip:!sqlite},async()=>{
  const {db,env}=await wall({DISABLE_SHIELDS:'true'}),stickerId='legacy-peepo-sad';
- for(const p of ['edge-a','edge-b','edge-c'])await ask(env,p,'api/state');
+ for(const p of ['edge-a','edge-b','edge-c']){await ask(env,p,'api/state');hand(db,p,stickerId,2);}
  const first=await (await ask(env,'edge-a','api/place',{requestId:id(),stickerId,x:12000,y:12000})).json();
  // The same sticker touching it by a strip: both lose all HP, the first one is still drawn.
  const hit=await (await ask(env,'edge-b','api/place',{requestId:id(),stickerId,x:12060,y:12000})).json();

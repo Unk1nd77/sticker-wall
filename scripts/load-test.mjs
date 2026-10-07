@@ -28,10 +28,11 @@ async function call(player,route,body){
  return {status,data,text,ms:performance.now()-t};
 }
 // Accounts are created on first contact; do it calmly beforehand so the burst measures the action alone.
+// The free kit is different for every player, one copy of each sticker: each pastes the first sticker of its own.
 async function players(n,tag){
  const ids=Array.from({length:n},(_,i)=>`load-${RUN}-${tag}-${i}`),states=[];
  for(let i=0;i<n;i+=20)states.push(...await Promise.all(ids.slice(i,i+20).map(async id=>{const r=await call(id,'state');assert.equal(r.status,200,r.text);return r.data;})));
- return ids.map((id,i)=>({id,before:states[i]}));
+ return ids.map((id,i)=>({id,before:states[i],stickerId:states[i].stickers[0].id}));
 }
 function summary(name,results){
  const ms=results.map(r=>r.ms).sort((a,b)=>a-b),statuses={},kinds={};
@@ -45,10 +46,10 @@ function summary(name,results){
 }
 const wallAt=async(x,y)=>{const r=await call('load-'+RUN+'-viewer','wall?x='+x+'&y='+y+'&width=200&height=200');assert.equal(r.status,200,r.text);return r.data.placements;};
 // Every account must hold exactly what it had minus what the server said it took; nothing may go below zero.
-async function audit(list,results,stickerId,spent){
+async function audit(list,results,spent){
  let problems=0;const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
  for(let i=0;i<list.length;i++){
-  const after=(await call(list[i].id,'state')).data,before=list[i].before,r=results[i];
+  const after=(await call(list[i].id,'state')).data,before=list[i].before,r=results[i],stickerId=list[i].stickerId;
   const took=spent(r),had=before.inventory[stickerId]||0,has=after.inventory[stickerId]||0;
   if(stickerId&&had-has!==took)bad(`${list[i].id}: было ${had}, стало ${has}, а сервер ответил ${r.status} ${r.data?.kind||r.data?.error}`);
   if(after.balance<0||Object.values(after.inventory).some(n=>n<0))bad(`${list[i].id}: ушёл в минус`);
@@ -59,17 +60,18 @@ async function audit(list,results,stickerId,spent){
 const committed=r=>r.status===200&&['place','attack','conquer'].includes(r.data.kind);
 
 async function spread(n){
- const list=await players(n,'spread'),stickerId=list[0].before.stickers[0].id;
- const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
+ const list=await players(n,'spread');
+ const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
  const s=summary(`Разные места (${n} игроков)`,results);
- return s.nonJson+await audit(list,results,stickerId,r=>committed(r)?1:0);
+ return s.nonJson+await audit(list,results,r=>committed(r)?1:0);
 }
 async function spot(n){
+ // Every sticker of a kit is a common: the same HP whoever pastes. The model below replays the footprint of the first.
  const list=await players(n,'spot'),sticker=list[0].before.stickers[0];
  let x,y;do{x=1000+Math.round(Math.random()*(WORLD_SIZE-2000));y=1000+Math.round(Math.random()*(WORLD_SIZE-2000));}while((await wallAt(x,y)).length);
- const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:sticker.id,x,y,rotation:0})));
- const s=summary(`Одна точка ${x},${y} (${n} игроков, стикер ${sticker.id}, HP ${sticker.hp})`,results);
- let problems=s.nonJson+await audit(list,results,sticker.id,r=>committed(r)?1:0);const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
+ const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x,y,rotation:0})));
+ const s=summary(`Одна точка ${x},${y} (${n} игроков, у каждого свой обычный стикер, HP ${sticker.hp})`,results);
+ let problems=s.nonJson+await audit(list,results,r=>committed(r)?1:0);const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
  // What the server says happened: every sticker it placed, minus every sticker it reported destroyed, must be exactly what is on the wall.
  const done=results.filter(committed).map(r=>r.data),placed=new Map(done.filter(d=>d.placement).map(d=>[d.placement.id,d.placement])),hp=new Map([...placed].map(([id,p])=>[id,p.hp])),killed=[];
  for(const d of done.filter(d=>d.kind==='attack')){if(!placed.has(d.targetId))bad('удар по стикеру, которого никто не клеил: '+d.targetId);hp.set(d.targetId,Math.min(hp.get(d.targetId)??Infinity,d.hp));if(d.destroyed)killed.push(d.targetId);}
@@ -105,7 +107,7 @@ async function open(n){
 }
 // One requestId sent ten times at once and once more later: applied once, the same answer every time.
 async function idem(){
- const [p,q]=await players(2,'idem'),stickerId=p.before.stickers[0].id,cat=(await call(p.id,'catalog')).data,c=cat.collections.sort((a,b)=>a.cost-b.cost)[0];let problems=0;const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
+ const [p,q]=await players(2,'idem'),stickerId=p.stickerId,cat=(await call(p.id,'catalog')).data,c=cat.collections.sort((a,b)=>a.cost-b.cost)[0];let problems=0;const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
  const place={requestId:crypto.randomUUID(),stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0};
  const a=[...await Promise.all(Array.from({length:10},()=>call(p.id,'place',place))),await call(p.id,'place',place)].filter(r=>r.status!==409);
  if(!a.length||a.some(r=>r.status!==200||r.data.kind!=='place'||r.data.placement.id!==a[0].data.placement.id||r.data.placement.layer!==a[0].data.placement.layer))bad('повтор наклейки дал разные ответы: '+JSON.stringify(a.map(r=>[r.status,r.data?.placement?.id])));
@@ -115,10 +117,10 @@ async function idem(){
  const b=[...await Promise.all(Array.from({length:10},()=>call(q.id,'open',opening))),await call(q.id,'open',opening)].filter(r=>r.status!==409);
  if(!b.length||b.some(r=>r.status!==200||r.data.sticker.id!==b[0].data.sticker.id))bad('повтор открытия дал разные ответы');
  const paid=q.before.balance-(await call(q.id,'state')).data.balance;if(paid!==c.cost)bad(`кейс за ${c.cost} списан на ${paid}`);
- // Spending more than there is: 3 copies, 12 simultaneous placements of that sticker by one player.
- const [r]=await players(1,'spend'),copies=r.before.inventory[stickerId];
- const many=await Promise.all(Array.from({length:copies*4},()=>call(r.id,'place',{requestId:crypto.randomUUID(),stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
- const ok=many.filter(committed).length,left=(await call(r.id,'state')).data.inventory[stickerId]||0;
+ // Spending more than there is: four times as many simultaneous placements of one sticker as the player has copies of it.
+ const [r]=await players(1,'spend'),copies=r.before.inventory[r.stickerId];
+ const many=await Promise.all(Array.from({length:copies*4},()=>call(r.id,'place',{requestId:crypto.randomUUID(),stickerId:r.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
+ const ok=many.filter(committed).length,left=(await call(r.id,'state')).data.inventory[r.stickerId]||0;
  if(ok>copies||left!==copies-ok||left<0)bad(`из ${copies} копий наклеено ${ok}, осталось ${left}`);
  console.log(`Повторы и перерасход: наклейка x11 с одним requestId — ${a.length} одинаковых ответов; кейс x11 — списано ${paid}; ${copies*4} наклеек при ${copies} копиях — прошло ${ok}, осталось ${left} — ${problems?'ОШИБКА':'верно'}`);
  return problems;

@@ -25,7 +25,10 @@ const ask=(w,ip,route,body,cookie,headers={})=>worker.fetch(new Request('https:/
 const issued=r=>r.headers.get('Set-Cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1];
 const count=(db,table,where='1')=>db.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${where}`).get().n;
 const visited=db=>db.prepare("SELECT coalesce(sum(count),0) AS n FROM funnel WHERE step='visited'").get().n;
-const place=()=>({requestId:crypto.randomUUID(),stickerId:'legacy-peepo-sad',x:16000+Math.random()*4000,y:16000+Math.random()*4000});
+// The free kit is different for every player, one copy of each sticker: what a state answer holds. A placement that
+// has to pass names one of those; one refused before the inventory is looked at names any sticker of the catalog.
+const held=state=>Object.keys(state.inventory).filter(id=>state.inventory[id]>0);
+const place=(stickerId='legacy-peepo-sad')=>({requestId:crypto.randomUUID(),stickerId,x:16000+Math.random()*4000,y:16000+Math.random()*4000});
 
 test('an address is IPv4 as it is and IPv6 by its /64',()=>{
  assert.equal(ipBlock('203.0.113.7'),'203.0.113.7');assert.equal(ipBlock(null),'');
@@ -48,7 +51,7 @@ test('a request that brings no cookie cannot act and leaves no account behind',{
 test('the ordinary way still works: the state read gives the cookie and the account, then actions pass',{skip:!sqlite},async()=>{
  const w=await wall(),first=await ask(w,'198.51.100.2','api/state'),cookie=issued(first),state=await first.json();
  assert.ok(cookie);assert.equal(state.balance,500);assert.ok(state.nick);
- const placed=await ask(w,'198.51.100.2','api/place',place(),cookie);assert.equal(placed.status,200);assert.equal((await placed.json()).kind,'place');
+ const placed=await ask(w,'198.51.100.2','api/place',place(held(state)[0]),cookie);assert.equal(placed.status,200);assert.equal((await placed.json()).kind,'place');
  assert.equal((await ask(w,'198.51.100.2','api/nick',{nick:'Сосед'},cookie)).status,200);
  // Join without the gate creates the account too, as before.
  const joined=await ask(w,'198.51.100.2','api/join',{});assert.equal(joined.status,200);assert.ok(issued(joined));
@@ -64,7 +67,7 @@ test('one address cannot mint accounts without end; another address is not affec
  assert.equal(count(w.db,'accounts'),limit);
  // The wall can still be looked at, a player of that address who already has an account plays on, and so does a neighbour.
  assert.equal((await ask(w,'198.51.100.3','api/wall')).status,200);
- const cookie=issued(answers[0]);assert.equal((await ask(w,'198.51.100.3','api/state',null,cookie)).status,200);assert.equal((await ask(w,'198.51.100.3','api/place',place(),cookie)).status,200);
+ const cookie=issued(answers[0]),back=await ask(w,'198.51.100.3','api/state',null,cookie);assert.equal(back.status,200);assert.equal((await ask(w,'198.51.100.3','api/place',place(held(await back.json())[0]),cookie)).status,200);
  assert.equal((await ask(w,'198.51.100.4','api/state')).status,200);
  // IPv6: the rest of a /64 is the same client.
  const v6=[];for(let i=0;i<limit+3;i++)v6.push((await ask(w,'2001:db8:5:6::'+(i+1).toString(16),'api/state')).status);
@@ -75,13 +78,13 @@ test('changing accounts does not lift the action limit: an address gets its own 
  const w=await wall(),burst=IP_ACTION_LIMITS[0],each=RATE_BURST-2,players=Math.ceil(burst/each)+1;
  assert.ok(players<=IP_ACCOUNT_LIMITS[0]);
  const cookies=[];for(let i=0;i<players;i++)cookies.push(issued(await ask(w,'198.51.100.5','api/state')));
- const other=issued(await ask(w,'198.51.100.6','api/state'));
+ const neighbour=await ask(w,'198.51.100.6','api/state'),other=issued(neighbour),[theirs]=held(await neighbour.json());
  // Every account stays under its own limit; together they are over the address limit.
  const answers=await Promise.all(cookies.flatMap(c=>Array.from({length:each},()=>ask(w,'198.51.100.5','api/nick',{nick:'Толпа'},c))));
  assert.ok(answers.length>burst);
  assert.equal(answers.filter(r=>r.status===200).length,burst);assert.equal(answers.filter(r=>r.status===429).length,answers.length-burst);
  assert.equal(count(w.db,'accounts',"nick='Толпа'"),players-1,'the last account never got through');
- assert.equal((await ask(w,'198.51.100.6','api/place',place(),other)).status,200);
+ assert.equal((await ask(w,'198.51.100.6','api/place',place(theirs),other)).status,200);
 });
 
 for(const gate of [false,true])test(`cookie-less state reads from one address count as one visitor a day (${gate?'gated':'open'})`,{skip:!sqlite},async()=>{
@@ -181,8 +184,8 @@ test('every answer of the API says it is JSON and must not be taken for anything
 test('the state counts only the player\'s own stickers: nothing in it reads the whole wall or every account',{skip:!sqlite},async()=>{
  const w=await wall(),ip='198.51.100.23',first=await ask(w,ip,'api/state'),cookie=issued(first),fresh=await first.json();
  assert.equal(fresh.mine,0);assert.ok(!('total' in fresh)&&!('participants' in fresh));
- const other=issued(await ask(w,'198.51.100.24','api/state'));
- for(const c of [cookie,cookie,other])assert.equal((await ask(w,ip,'api/place',place(),c)).status,200);
+ const second=await ask(w,'198.51.100.24','api/state'),other=issued(second),[one,two]=held(fresh),[theirs]=held(await second.json());
+ for(const [c,stickerId] of [[cookie,one],[cookie,two],[other,theirs]])assert.equal((await ask(w,ip,'api/place',place(stickerId),c)).status,200);
  const sqls=[],prepare=w.env.DB.prepare;w.env.DB.prepare=sql=>{sqls.push(sql);return prepare(sql);};
  const mine=await (await ask(w,ip,'api/state',null,cookie)).json();assert.equal(mine.mine,2);assert.ok(!('total' in mine)&&!('participants' in mine));
  const guest=await (await ask(w,ip,'api/state',null,token())).json();assert.equal(guest.mine,0);

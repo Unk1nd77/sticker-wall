@@ -39,6 +39,9 @@ const state=async(w,b)=>(await ask(w,b.cookie,'api/state')).json();
 const login=async(w,b,credential,more={})=>{const r=await ask(w,b.cookie,'api/login/google',{credential,...more});return {status:r.status,...await r.json()};};
 const count=(db,table,where='1')=>db.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${where}`).get().n;
 const place=(stickerId='legacy-peepo-sad')=>({requestId:crypto.randomUUID(),stickerId,x:16000+Math.random()*4000,y:16000+Math.random()*4000});
+// The free kit is different for every player: a placement that has to pass names a sticker the browser's own account
+// was given (the one it had when it first came). One refused before the inventory is looked at names any sticker.
+const ownPlace=b=>place(Object.keys(b.state.inventory)[0]);
 
 test('without GOOGLE_CLIENT_ID the sign-in does not exist',{skip:!sqlite},async()=>{
  const w=await wall({}),b=await browser(w);
@@ -92,7 +95,7 @@ test('the same subject from a second browser reaches the first account and its i
 
 test('a guest with progress is asked first, and signing out returns the original guest',{skip:!sqlite},async()=>{
  const w=await wall(),first=await browser(w);await login(w,first,await idToken('sub-3'));
- for(const [what,act] of [['a sticker on the wall',b=>ask(w,b.cookie,'api/place',place())],['a changed nickname',b=>ask(w,b.cookie,'api/nick',{nick:'Гость_свой'})],['coins spent',async b=>ask(w,b.cookie,'api/open',{requestId:crypto.randomUUID(),collectionId:(await (await ask(w,null,'api/catalog')).json()).collections[0].id})]]){
+ for(const [what,act] of [['a sticker on the wall',b=>ask(w,b.cookie,'api/place',ownPlace(b))],['a changed nickname',b=>ask(w,b.cookie,'api/nick',{nick:'Гость_свой'})],['coins spent',async b=>ask(w,b.cookie,'api/open',{requestId:crypto.randomUUID(),collectionId:(await (await ask(w,null,'api/catalog')).json()).collections[0].id})]]){
   const b=await browser(w);assert.equal((await act(b)).status,200,what);
   const mine=await state(w,b),token=await idToken('sub-3'),asked=await login(w,b,token);
   assert.equal(asked.status,200,what);assert.equal(asked.confirm,true,what);assert.equal(asked.guest.nick,mine.nick);assert.equal(asked.guest.placed,mine.mine||0);assert.equal(asked.guest.spent,500-mine.balance);
@@ -114,7 +117,7 @@ test('a guest with progress is asked first, and signing out returns the original
 
 const cookieOf=r=>r.headers.get('Set-Cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1];
 test('the browser a saved account was made in can sign out: it becomes a new guest and its old cookie opens nothing',{skip:!sqlite},async()=>{
- const w=await wall(),b=await browser(w);await ask(w,b.cookie,'api/nick',{nick:'Хозяин_1'});await ask(w,b.cookie,'api/place',place());
+ const w=await wall(),b=await browser(w);await ask(w,b.cookie,'api/nick',{nick:'Хозяин_1'});assert.equal((await ask(w,b.cookie,'api/place',ownPlace(b))).status,200);
  await login(w,b,await idToken('sub-origin'));const saved=await state(w,b);assert.equal(saved.linked,true);assert.equal(saved.signedIn,false);
  const out=await ask(w,b.cookie,'api/logout',{}),fresh=cookieOf(out);assert.equal(out.status,200);assert.ok(fresh&&fresh!==b.cookie,'a new cookie is issued');
  // The next person at this computer: a guest with nothing of the saved account.
@@ -291,7 +294,7 @@ test('every token Google did not issue for this site is refused',{skip:!sqlite},
 
 test('a session cannot be aimed at an account, and the wall tells nothing that would help',{skip:!sqlite},async()=>{
  const w=await wall(),victim=await browser(w),thief=await browser(w);
- await login(w,victim,await idToken('sub-5'));await ask(w,victim.cookie,'api/place',place());
+ await login(w,victim,await idToken('sub-5'));assert.equal((await ask(w,victim.cookie,'api/place',ownPlace(victim))).status,200);
  const seen=await (await ask(w,thief.cookie,'api/wall?x=18000&y=18000&width=32000&height=32000')).text();
  assert.ok(seen.includes(victim.state.owner));assert.ok(!seen.includes('sub-5'));assert.ok(!seen.includes(victim.cookie));
  // The account id read from the wall, used as a cookie, is just another new guest.
@@ -319,7 +322,7 @@ test('with the human check on, a new device signs in without an account of its o
  const second=await browser(w);assert.equal(second.state.guest,true);assert.equal(second.state.googleClientId,CLIENT);
  const fresh=await login(w,second,await idToken('sub-nobody'));assert.equal(fresh.status,401);assert.match(fresh.error,/не робот/);
  const d=await login(w,second,await idToken('sub-6'));assert.equal(d.owner,first.state.owner);assert.equal(count(w.db,'accounts'),1);
- assert.equal((await ask(w,second.cookie,'api/place',place())).status,200);
+ assert.equal((await ask(w,second.cookie,'api/place',ownPlace(first))).status,200);
 });
 
 test('a guest is reminded only on a later day than the account was made',{skip:!sqlite},async()=>{

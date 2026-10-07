@@ -29,7 +29,12 @@ const funnel=db=>Object.fromEntries(db.prepare('SELECT step,sum(count) AS n FROM
 const copies=inventory=>Object.values(inventory).reduce((sum,n)=>sum+n,0),total=counts=>Object.values(counts).reduce((sum,n)=>sum+n,0);
 const row=(db,player)=>db.prepare('SELECT * FROM accounts WHERE id=?').get(player);
 const catalog=JSON.parse(await readFile('public/catalog.json','utf8')),cases=JSON.parse(await readFile('public/collections.json','utf8'));
-const cheapest=[...cases].sort((a,b)=>a.cost-b.cost)[0],KIT='legacy-peepo-sad',kitHp=RARITIES.common.hp;
+const cheapest=[...cases].sort((a,b)=>a.cost-b.cost)[0],kitHp=RARITIES.common.hp;
+// The free kit is different for every player, one copy of each sticker: what a state holds, and of that the stickers
+// from the cases of the lowest price (the kit has three). SAD is a common of such a case known by name, wide and with
+// nothing cut off its footprint: a test that needs that shape, or several copies in one hand, gives it to the player.
+const held=state=>Object.keys(state.inventory).filter(id=>state.inventory[id]>0),SAD='legacy-peepo-sad';
+const lowest=state=>held(state).filter(id=>cases.find(c=>c.id===catalog.find(s=>s.id===id).collectionId).cost===cheapest.cost);
 // Strength is set by rarity, whatever the catalog file stores.
 const rare={...catalog.find(s=>s.rarity==='rare'&&!s.caseExcluded&&!s.visualIdentity),hp:RARITIES.rare.hp};
 const give=(db,player,sticker,n=1)=>{const inventory=JSON.parse(row(db,player).inventory);inventory[sticker]=(inventory[sticker]||0)+n;db.prepare('UPDATE accounts SET inventory=? WHERE id=?').run(JSON.stringify(inventory),player);};
@@ -118,11 +123,11 @@ test('without sign-in one address gets a few daily cases a day, however many gue
 
 test('destroying another player\'s sticker pays; one\'s own does not; a replay pays once; the daily cap holds',{skip:!sqlite},async()=>{
  const w=await wall(),victim='bounty-victim',hunter='bounty-hunter',pay=bountyFor(0);
- await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
- assert.deepEqual((await get(w,hunter,'api/state')).bounty,{today:0,cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL});give(w.db,hunter,KIT,5);
- const at=(x,y,stickerId=KIT)=>({requestId:id(),stickerId,x,y});
+ const [prey,next]=held(await get(w,victim,'api/state')),start=(await get(w,hunter,'api/state')).balance;
+ assert.deepEqual((await get(w,hunter,'api/state')).bounty,{today:0,cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL});give(w.db,hunter,SAD,5);
+ const at=(x,y,stickerId=SAD)=>({requestId:id(),stickerId,x,y});
  // An equal sticker takes the last HP: both burn, the attacker is paid.
- assert.equal((await get(w,victim,'api/place',at(5000,5000))).kind,'place');
+ assert.equal((await get(w,victim,'api/place',at(5000,5000,prey))).kind,'place');
  const hit=at(5000,5000),kill=await get(w,hunter,'api/place',hit);
  assert.equal(kill.kind,'attack');assert.equal(kill.destroyed,true);assert.equal(kill.bounty,pay);assert.equal(kill.bountyToday,pay);assert.equal(kill.bountyCap,BOUNTY_DAILY_CAP);assert.equal(kill.balance,start+pay);
  // The very same request again: the stored answer, and no second payment.
@@ -132,7 +137,7 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
  give(w.db,victim,rare.id);assert.equal((await get(w,victim,'api/place',at(9000,9000,rare.id))).kind,'place');
  const chip=await get(w,hunter,'api/place',at(9000,9000));assert.equal(chip.kind,'attack');assert.equal(chip.destroyed,false);assert.ok(!('bounty' in chip));assert.equal(chip.balance,start+pay);
  // Conquering pays too: a full-strength sticker falls, so the blow removed all of its HP.
- give(w.db,hunter,rare.id);assert.equal((await get(w,victim,'api/place',at(13000,13000))).kind,'place');
+ give(w.db,hunter,rare.id);assert.equal((await get(w,victim,'api/place',at(13000,13000,next))).kind,'place');
  const won=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(won.kind,'conquer');assert.equal(won.bounty,pay);assert.equal(won.balance,start+2*pay);
  // One's own sticker: destroyed just the same, nothing earned.
  assert.equal((await get(w,hunter,'api/place',at(17000,17000))).kind,'place');
@@ -153,10 +158,10 @@ test('destroying another player\'s sticker pays; one\'s own does not; a replay p
 
 test('any destroyed sticker pays the same, and the day\'s scores count what was destroyed and placed',{skip:!sqlite},async()=>{
  const w=await wall(),mule='remnant-mule',hunter='remnant-hunter',at=(x,y,stickerId)=>({requestId:id(),stickerId,x,y});
- await get(w,mule,'api/state');const start=(await get(w,hunter,'api/state')).balance;give(w.db,mule,rare.id,3);give(w.db,hunter,rare.id,2);
+ await get(w,mule,'api/state');const fresh=await get(w,hunter,'api/state'),start=fresh.balance,[one,two]=held(fresh);give(w.db,mule,rare.id,3);give(w.db,hunter,rare.id,2);
  // A rare worn down to one HP and a full-strength rare pay alike.
  const worn=await get(w,mule,'api/place',at(5000,5000,rare.id));w.db.prepare('UPDATE placements SET hp=1 WHERE id=?').run(worn.placement.id);
- const kill=await get(w,hunter,'api/place',at(5000,5000,KIT));assert.equal(kill.kind,'conquer');assert.equal(kill.bounty,BOUNTY_PER_KILL);
+ const kill=await get(w,hunter,'api/place',at(5000,5000,one));assert.equal(kill.kind,'conquer');assert.equal(kill.bounty,BOUNTY_PER_KILL);
  assert.equal((await get(w,mule,'api/place',at(13000,13000,rare.id))).kind,'place');
  const full=await get(w,hunter,'api/place',at(13000,13000,rare.id));assert.equal(full.destroyed,true);assert.equal(full.bounty,BOUNTY_PER_KILL);
  assert.equal(row(w.db,hunter).balance,start+BOUNTY_PER_KILL*2);
@@ -164,7 +169,7 @@ test('any destroyed sticker pays the same, and the day\'s scores count what was 
  const h=row(w.db,hunter),m=row(w.db,mule);assert.deepEqual([h.kills_today,h.placed_today,m.kills_today,m.placed_today],[2,1,0,2]);
  const top=await get(w,mule,'api/leaders',{});assert.equal(top.today.killers.length,1);assert.equal(top.today.killers[0].n,2);assert.deepEqual(top.today.pasters.map(p=>p.n),[2,1]);
  // A new day starts the scores again.
- later(w);await get(w,hunter,'api/place',at(20000,20000,KIT));assert.deepEqual([row(w.db,hunter).kills_today,row(w.db,hunter).placed_today],[0,1]);
+ later(w);await get(w,hunter,'api/place',at(20000,20000,two));assert.deepEqual([row(w.db,hunter).kills_today,row(w.db,hunter).placed_today],[0,1]);
 });
 
 test('the charge: a free common every ten minutes, six at most, taken all at once',{skip:!sqlite},async()=>{
@@ -193,13 +198,13 @@ test('a database still waiting for the newest migrations keeps the wall and the 
  const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){return db.prepare(sql).get(...args)??null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return db.prepare(sql).run(...args);}});
  const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
  const w={db,ctx:{waitUntil(){}},env:{LOCAL_PREVIEW:'true',DISABLE_SHIELDS:'true',ASSETS:{fetch:asset},DB}},me='before-migration',log=console.error;
- db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,700,?,'Старик_2000','2026-01-01')").run(me,JSON.stringify({[KIT]:2}));db.prepare('INSERT INTO world (id,revision) VALUES (1,0)').run();
+ db.prepare("INSERT INTO accounts (id,balance,inventory,nick,created_day) VALUES (?,700,?,'Старик_2000','2026-01-01')").run(me,JSON.stringify({[SAD]:2}));db.prepare('INSERT INTO world (id,revision) VALUES (1,0)').run();
  console.error=()=>{};
  try{
-  const state=await get(w,me,'api/state');assert.equal(state.status,200);assert.equal(state.balance,700);assert.equal(state.inventory[KIT],2);assert.deepEqual(state.collected,{});
+  const state=await get(w,me,'api/state');assert.equal(state.status,200);assert.equal(state.balance,700);assert.equal(state.inventory[SAD],2);assert.deepEqual(state.collected,{});
   assert.equal((await get(w,me,'api/wall?x=5000&y=5000')).status,200);
   // Playing goes on: a sticker is placed and seen on the wall.
-  const put=await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:5000,y:5000});assert.equal(put.status,200);assert.equal(put.kind,'place');
+  const put=await get(w,me,'api/place',{requestId:id(),stickerId:SAD,x:5000,y:5000});assert.equal(put.status,200);assert.equal(put.kind,'place');
   assert.equal((await get(w,me,'api/wall?x=5000&y=5000')).placements.length,1);
   // Once the migrations arrive the account is seeded on its next read, as if nothing had happened.
   for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')&&f>='0008').sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
@@ -212,17 +217,17 @@ test('a database still waiting for the newest migrations keeps the wall and the 
 
 test('eight copies of one killing request pay once',{skip:!sqlite},async()=>{
  const w=await wall(),victim='twin-victim',hunter='twin-hunter';
- await get(w,victim,'api/state');const start=(await get(w,hunter,'api/state')).balance;
- await get(w,victim,'api/place',{requestId:id(),stickerId:KIT,x:7000,y:7000});
- const requestId=id(),twins=await Promise.all(Array.from({length:8},()=>get(w,hunter,'api/place',{requestId,stickerId:KIT,x:7000,y:7000})));
+ const [theirs]=held(await get(w,victim,'api/state')),fresh=await get(w,hunter,'api/state'),start=fresh.balance,[mine]=held(fresh);
+ assert.equal((await get(w,victim,'api/place',{requestId:id(),stickerId:theirs,x:7000,y:7000})).kind,'place');
+ const requestId=id(),twins=await Promise.all(Array.from({length:8},()=>get(w,hunter,'api/place',{requestId,stickerId:mine,x:7000,y:7000})));
  for(const t of twins){assert.equal(t.kind,'attack',JSON.stringify(t));assert.equal(t.bounty,bountyFor(0));}
  assert.equal(row(w.db,hunter).balance,start+bountyFor(0));assert.equal(row(w.db,hunter).bounty_earned,bountyFor(0));
 });
 
 test('collection progress: counted once per sticker ever obtained, kept after the last copy is used',{skip:!sqlite},async()=>{
  const w=await wall(),me='collector',first=await get(w,me,'api/state');
- // The starter kit is recorded with the account.
- const kit=Object.keys(first.inventory),expected={};for(const s of kit){const c=catalog.find(x=>x.id===s).collectionId;expected[c]=(expected[c]||0)+1;}
+ // The free kit is recorded with the account.
+ const kit=held(first),expected={};for(const s of kit){const c=catalog.find(x=>x.id===s).collectionId;expected[c]=(expected[c]||0)+1;}
  assert.deepEqual(first.collected,expected);assert.equal(w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n,kit.length);assert.equal(row(w.db,me).collection_seeded,1);
  // A new sticker moves the count, a duplicate does not: the server says which it was.
  let counts=first.collected,seen=0;
@@ -233,9 +238,10 @@ test('collection progress: counted once per sticker ever obtained, kept after th
  }
  assert.ok(seen>0);
  const total1=total((await get(w,me,'api/state')).collected);assert.equal(w.db.prepare('SELECT count(*) AS n FROM collected WHERE account=?').get(me).n>=kit.length+seen,true);
- // Using every copy keeps the record.
- for(let i=0;i<3;i++)assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:4000+i*2000,y:4000})).kind,'place');
- const used=await get(w,me,'api/state');assert.ok(!(used.inventory[KIT]>0));assert.equal(total(used.collected),total1);
+ // Using every copy keeps the record (the kit gave one; the cases above may have added to it).
+ const [gone]=kit,had=(await get(w,me,'api/state')).inventory[gone];assert.ok(had>=1);
+ for(let i=0;i<had;i++)assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:gone,x:4000+i*2000,y:4000})).kind,'place');
+ const used=await get(w,me,'api/state');assert.equal(used.inventory[gone],0);assert.equal(total(used.collected),total1);
  // The daily case records its sticker as well.
  const daily=await get(w,me,'api/daily',{requestId:id()}),after=await get(w,me,'api/state');
  assert.equal(total(after.collected)>total1,daily.fresh);assert.ok(w.db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').get(me,daily.sticker.visualIdentity||daily.sticker.id));
@@ -291,8 +297,8 @@ test('the guarantee: the 150th case without a legendary gives one, the 1000th wi
 
 test('extending a shield: only one\'s own, only while it is on, each time twice the price',{skip:!sqlite},async()=>{
  const {extendPrice,shieldHoursFor}=await import('../public/rules.js');
- const w=await wall({DISABLE_SHIELDS:''}),me='extend-one',other='extend-two';await get(w,me,'api/state');await get(w,other,'api/state');
- const placed=(await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:5000,y:5000})).placement,first=extendPrice('common',cheapest.cost,0),second=extendPrice('common',cheapest.cost,1);assert.ok(second>=first*2-1&&second<=first*2+1);
+ const w=await wall({DISABLE_SHIELDS:''}),me='extend-one',other='extend-two',[cheap]=lowest(await get(w,me,'api/state'));await get(w,other,'api/state');
+ const placed=(await get(w,me,'api/place',{requestId:id(),stickerId:cheap,x:5000,y:5000})).placement,first=extendPrice('common',cheapest.cost,0),second=extendPrice('common',cheapest.cost,1);assert.ok(second>=first*2-1&&second<=first*2+1);
  assert.equal(first,Math.round(cheapest.cost/.7*.1));assert.equal(extendPrice('common',cheapest.cost,3),Math.round(cheapest.cost/.7*.1*8));
  assert.equal((await get(w,other,'api/extend',{requestId:id(),placementId:placed.id})).status,403);
  const before=row(w.db,me).balance,once=await get(w,me,'api/extend',{requestId:id(),placementId:placed.id});
@@ -308,22 +314,24 @@ test('extending a shield: only one\'s own, only while it is on, each time twice 
 
 test('the club: coins bought open it at 100 $, its quarter is closed to everyone else, the starter pack is sold once',{skip:!sqlite},async()=>{
  const {CLUB_COINS,CLUB_ZONE,STARTER_COINS}=await import('../public/rules.js');
- const w=await wall({SIM_GRANT:'true'}),me='club-one',guest='club-guest';const start=(await get(w,me,'api/state')).balance;await get(w,guest,'api/state');
+ const w=await wall({SIM_GRANT:'true'}),me='club-one',guest='club-guest';const start=(await get(w,me,'api/state')).balance,[theirs]=held(await get(w,guest,'api/state'));
+ // The strip below needs a sticker known to reach more than 20 px to its right.
+ give(w.db,me,SAD,3);
  const spot={x:(CLUB_ZONE.x0+CLUB_ZONE.x1)/2,y:(CLUB_ZONE.y0+CLUB_ZONE.y1)/2};
  // The starter pack: its coins and a legendary, once.
  const pack=await get(w,me,'api/sim-grant',{starter:true});assert.equal(pack.balance,start+STARTER_COINS);assert.equal(pack.sticker.rarity,'legendary');assert.equal(pack.inventory[pack.sticker.id],1);assert.equal(pack.club,false);
  assert.equal((await get(w,me,'api/sim-grant',{starter:true})).status,409);
  let state=await get(w,me,'api/state');assert.equal(state.starterTaken,true);assert.equal(state.club,false);assert.equal(state.purchased,STARTER_COINS);
  // Outside the club the quarter is closed and nothing is spent; a strip of a sticker reaching in counts too.
- const refused=await get(w,me,'api/place',{requestId:id(),stickerId:KIT,...spot});assert.equal(refused.status,403);assert.match(refused.error,/клуба/);
- assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,x:CLUB_ZONE.x0-20,y:spot.y})).status,403);
- assert.equal((await get(w,me,'api/state')).inventory[KIT],3);
+ const refused=await get(w,me,'api/place',{requestId:id(),stickerId:SAD,...spot});assert.equal(refused.status,403);assert.match(refused.error,/клуба/);
+ assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:SAD,x:CLUB_ZONE.x0-20,y:spot.y})).status,403);
+ assert.equal((await get(w,me,'api/state')).inventory[SAD],3);
  // The rest of the 100 $ opens it: the member pastes there, the mark shows on the wall and in the list of the longest-standing.
  const paid=await get(w,me,'api/sim-grant',{coins:CLUB_COINS-STARTER_COINS});assert.equal(paid.club,true);
  state=await get(w,me,'api/state');assert.equal(state.club,true);
- assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:KIT,...spot})).kind,'place');
- assert.equal((await get(w,guest,'api/place',{requestId:id(),stickerId:KIT,x:spot.x+300,y:spot.y})).status,403);
- await get(w,guest,'api/place',{requestId:id(),stickerId:KIT,x:3000,y:3000});
+ assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:SAD,...spot})).kind,'place');
+ assert.equal((await get(w,guest,'api/place',{requestId:id(),stickerId:theirs,x:spot.x+300,y:spot.y})).status,403);
+ assert.equal((await get(w,guest,'api/place',{requestId:id(),stickerId:theirs,x:3000,y:3000})).kind,'place');
  const seen=await get(w,guest,`api/wall?x=${spot.x}&y=${spot.y}`);assert.equal(seen.placements[0].ownerClub,true);
  const top=await get(w,guest,'api/leaders',{});assert.equal(top.leaders.length,2);assert.equal(top.leaders[0].club,true);assert.equal(top.leaders[1].club,false);assert.ok(top.leaders[0].hours>=top.leaders[1].hours);
  // Without the switch the route does not exist, and it never exists outside local preview.
@@ -333,9 +341,9 @@ test('the club: coins bought open it at 100 $, its quarter is closed to everyone
 test('the border of the club quarter: a turned sticker reaching over it is refused, one just outside is placed',{skip:!sqlite},async()=>{
  const {CLUB_COINS,CLUB_ZONE:Z,corners,footprintSize}=await import('../public/rules.js');
  const w=await wall({SIM_GRANT:'true'}),guest='border-guest',member='border-member';await get(w,guest,'api/state');await get(w,member,'api/state');
- const mythic=catalog.find(s=>s.rarity==='mythic'&&!s.caseExcluded),common=catalog.find(s=>s.id==='7tv:01GAFPT5TR00093AHD0CWB4A5B'),sad=catalog.find(s=>s.id===KIT);
+ const mythic=catalog.find(s=>s.rarity==='mythic'&&!s.caseExcluded),common=catalog.find(s=>s.id==='7tv:01GAFPT5TR00093AHD0CWB4A5B'),sad=catalog.find(s=>s.id===SAD);
  assert.equal(mythic.id,'7tv:01EZPG1FN80001SNAW00ADK2DY');assert.ok(!mythic.visualIdentity&&!common.visualIdentity&&!common.caseExcluded);
- for(const player of [guest,member]){give(w.db,player,KIT,200);give(w.db,player,mythic.id,20);give(w.db,player,common.id,10);}
+ for(const player of [guest,member]){give(w.db,player,SAD,200);give(w.db,player,mythic.id,20);give(w.db,player,common.id,10);}
  const put=(player,sticker,x,y,rotation)=>get(w,player,'api/place',{requestId:id(),stickerId:sticker.id,x,y,rotation});
  const held=player=>copies((JSON.parse(row(w.db,player).inventory)));
  // The places the review found: over a corner of the quarter, every corner of the sticker outside, a third of it inside.

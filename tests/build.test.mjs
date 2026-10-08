@@ -231,8 +231,10 @@ test('publishing builds first and takes dist; the local site and the owner\'s to
  // The build, then the migrations, then the code with dist as its folder. A failed build stops the chain before the database is touched.
  assert.equal(scripts.deploy,'node scripts/build.mjs && wrangler d1 migrations apply sticker-wall --remote && wrangler deploy --assets ./dist');
  assert.equal(scripts.build,'node scripts/build.mjs');
- assert.equal(scripts.dev,'wrangler dev --port 4173');
- assert.equal(scripts['dev:dist'],'node scripts/build.mjs && wrangler dev --assets ./dist --port 4185');
+ // With a route in the configuration `wrangler dev` would tell the worker it runs on the domain, and the local preview
+ // mode (it asks for localhost) would switch off without a word: both local commands name localhost themselves.
+ assert.equal(scripts.dev,'wrangler dev --port 4173 --local-upstream localhost:4173 --upstream-protocol http');
+ assert.equal(scripts['dev:dist'],'node scripts/build.mjs && wrangler dev --assets ./dist --port 4185 --local-upstream localhost:4185 --upstream-protocol http');
  assert.ok(!/dist|build/.test(scripts['deploy:admin']));assert.ok(!/dist|build/.test(scripts['admin:dev']));
  // --assets replaces only the folder: the binding and "the worker answers /api first" come from the configuration,
  // which goes on naming public/, so `wrangler dev` and the launch configurations serve the sources as before.

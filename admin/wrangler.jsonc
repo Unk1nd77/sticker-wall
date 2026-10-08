@@ -11,6 +11,8 @@
  // The site check asks the game the way a visitor does, through its public address. Without this flag a worker
  // cannot reach another worker of the same account at all (error 1042).
  "compatibility_flags":["global_fetch_strictly_public"],
+ // The error log, as in the game: only what the code writes, no record of each request.
+ "observability":{"logs":{"enabled":true,"invocation_logs":false}},
  "workers_dev":true, "preview_urls":false,
  // This worker's own copy of the catalog (names and pictures of stickers). Nothing in the folder is served as it is:
  // every request goes to the worker first, and it hands out pictures only to the signed-in owner.

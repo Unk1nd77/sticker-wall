@@ -16,7 +16,8 @@
 4. Раздел **Clients** (в старой консоли **Credentials**) → **Create client** / **Create credentials → OAuth client ID**:
    - Application type: **Web application**; Name: `sticker-wall web`;
    - **Authorized JavaScript origins** — добавить три строки, без косой черты в конце:
-     - `https://sticker-wall.d-a-shahov1.workers.dev`
+     - `https://memesticker.win`
+     - `https://sticker-wall.d-a-shahov1.workers.dev` (первый адрес, пока он открыт)
      - `http://localhost`
      - `http://localhost:4173`
    - **Authorized redirect URIs** — оставить пустым;

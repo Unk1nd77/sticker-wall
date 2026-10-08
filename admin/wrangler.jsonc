@@ -13,6 +13,8 @@
  "compatibility_flags":["global_fetch_strictly_public"],
  // The error log, as in the game: only what the code writes, no record of each request.
  "observability":{"logs":{"enabled":true,"invocation_logs":false}},
+ // Its own address on the game's domain; the workers.dev address stays as the spare door for the day the domain is in trouble.
+ "routes":[{"pattern":"admin.memesticker.win","custom_domain":true}],
  "workers_dev":true, "preview_urls":false,
  // This worker's own copy of the catalog (names and pictures of stickers). Nothing in the folder is served as it is:
  // every request goes to the worker first, and it hands out pictures only to the signed-in owner.
@@ -21,7 +23,7 @@
  // MAIN_URL: the site that is checked. ADMIN_URL: this worker's own address, added to alerts as a link (may be empty).
  // ALERT_FROM (not set): the sender of the alerts once there is a verified domain at Resend, like "Name <alerts@example.com>".
  // Without it they come from Resend's own test sender, which delivers only to the address the Resend account is registered on.
- "vars":{"MAIN_URL":"https://sticker-wall.d-a-shahov1.workers.dev","ADMIN_URL":"https://sticker-wall-admin.d-a-shahov1.workers.dev"},
+ "vars":{"MAIN_URL":"https://memesticker.win","ADMIN_URL":"https://admin.memesticker.win"},
  // How often the site is checked. Keep CHECK_EVERY_MIN in admin/health.js the same.
  "triggers":{"crons":["*/2 * * * *"]}
 }

@@ -5,6 +5,11 @@
  // The error log: only the lines the code itself writes (console.error) are kept, for a few days, to be read in the
  // Cloudflare dashboard. Invocation logs stay off: they would record every request with the visitor's address.
  "observability":{"logs":{"enabled":true,"invocation_logs":false}},
+ // The game's own address. Cloudflare makes the DNS record and the certificate for it by itself.
+ "routes":[{"pattern":"memesticker.win","custom_domain":true}],
+ // The first address stays open next to the new one until the owner says to close it: with a route in this file
+ // wrangler would otherwise switch workers.dev off by itself.
+ "workers_dev":true, "preview_urls":false,
  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
  "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
 }

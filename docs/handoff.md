@@ -6,8 +6,9 @@
 
 - Репозиторий: `/Users/dmitriy/Downloads/StickerWall`, GitHub `Unk1nd77/sticker-wall` (remote называется `github`).
 - Ветка `wall-first-economy`. Других веток не заводить. PR № 1 и № 2 в `main` слиты; следующая порция — новым PR из той же ветки.
-- Игра: https://sticker-wall.d-a-shahov1.workers.dev (Worker `sticker-wall`, база D1 `sticker-wall`).
-- Инструменты владельца: https://sticker-wall-admin.d-a-shahov1.workers.dev (Worker `sticker-wall-admin`, та же база, код в `admin/`).
+- Игра: https://memesticker.win (Worker `sticker-wall`, база D1 `sticker-wall`). Домен куплен 8 октября 2026 в Cloudflare. Первый адрес https://sticker-wall.d-a-shahov1.workers.dev пока открыт рядом; закрыть его (`"workers_dev":false` в `wrangler.jsonc`) — по слову владельца. Прогресс гостя привязан к адресу: на двух адресах у игрока два разных аккаунта.
+- Инструменты владельца: https://admin.memesticker.win (Worker `sticker-wall-admin`, та же база, код в `admin/`). Запасной вход, если с доменом беда: https://sticker-wall-admin.d-a-shahov1.workers.dev.
+- Если в `wrangler.jsonc` есть `routes`, а `workers_dev` не указан, wrangler сам выключает адрес workers.dev при выкатке. Указывать явно.
 - Сервер `worker/index.js`, правила `public/rules.js`, основной клиент `public/app.js`, XP-версия `public/xp.*` на `/xp`.
 - Экономика: `docs/economy.md`. Роадмап: `docs/roadmap.md`. Заполнение стены (на будущее): `docs/wall-capacity.md`.
 - Прогоны ботов: `scripts/night-sim.mjs`, отчёты в `sim-report/` (в git не входят).

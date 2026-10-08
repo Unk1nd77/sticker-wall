@@ -1,6 +1,6 @@
 # СтикерСтена
 
-Сайт и API работают в Cloudflare Worker `sticker-wall`, данные — в отдельной D1 `sticker-wall`. Публичный адрес: https://sticker-wall.d-a-shahov1.workers.dev/
+Сайт и API работают в Cloudflare Worker `sticker-wall`, данные — в отдельной D1 `sticker-wall`. Публичный адрес: https://memesticker.win/
 
 Локально: `npm install`, `npm run db:local`, `npm run dev`. Проверки: `npm test`. Публикация: `npm run deploy` — сначала применяет миграции к удалённой D1, потом выкатывает воркер. Порядок важен: новый воркер на базе без свежих миграций не открывает кейсы и не создаёт новых игроков, а старый воркер на базе с новыми миграциями работает как прежде. Поэтому голый `npx wrangler deploy` не запускать, пока не прошёл `npx wrangler d1 migrations apply sticker-wall --remote`.
 

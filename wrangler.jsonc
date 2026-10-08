@@ -2,6 +2,9 @@
  "name":"sticker-wall", "account_id":"6805575d5705509996e479bb6fa2e8db", "main":"worker/index.js", "compatibility_date":"2026-09-01",
  // Running the worker next to the database (Smart or targeted placement) was tried on 7 October 2026 and measured
  // slower: the hop to the far data centre cost about 160 ms and each database request still took about 50 ms.
+ // The error log: only the lines the code itself writes (console.error) are kept, for a few days, to be read in the
+ // Cloudflare dashboard. Invocation logs stay off: they would record every request with the visitor's address.
+ "observability":{"logs":{"enabled":true,"invocation_logs":false}},
  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
  "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
 }

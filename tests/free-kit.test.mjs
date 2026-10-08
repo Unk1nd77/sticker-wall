@@ -145,3 +145,16 @@ test('fifteen different stickers even when there is little to draw from, and onl
  // Fifty-two kits are possible; forty players do not all get one.
  assert.ok(kits.size>10,String(kits.size));
 });
+
+test('a new player starts with the game\'s 500 coins unless the owner set another number for a test period',{skip:!sqlite},async()=>{
+ // No variable, or one that is not a sensible number: the game's own figure.
+ for(const [n,extra] of [[1,{}],[2,{START_BALANCE:''}],[3,{START_BALANCE:'abc'}],[4,{START_BALANCE:'-5'}],[5,{START_BALANCE:'0'}],[6,{START_BALANCE:'12.5'}],[7,{START_BALANCE:'99999999999'}]]){
+  const w=await wall(extra);assert.equal((await get(w,'plain-'+n,'api/state')).balance,500,JSON.stringify(extra));assert.equal(row(w.db,'plain-'+n).balance,500);
+ }
+ // The variable set: that many coins for an account created now; the kit is the same fifteen stickers.
+ const rich=await wall({START_BALANCE:'50000'}),state=await get(rich,'tester','api/state');
+ assert.equal(state.balance,50000);assert.equal(row(rich.db,'tester').balance,50000);assert.equal(Object.keys(state.inventory).length,15);
+ // The variable taken away again (the same database, a worker without it): the account keeps what it got, a new one gets 500.
+ const back={...rich,env:{...rich.env,START_BALANCE:undefined}};
+ assert.equal((await get(back,'tester','api/state')).balance,50000);assert.equal((await get(back,'later','api/state')).balance,500);
+});

@@ -10,6 +10,9 @@
  // The first address stays open next to the new one until the owner says to close it: with a route in this file
  // wrangler would otherwise switch workers.dev off by itself.
  "workers_dev":true, "preview_urls":false,
+ // TEST PERIOD ONLY (the owner's decision of 8 October 2026): a new player starts with 50 000 coins instead of 500,
+ // so that testers can open many cases. REMOVE THIS LINE before the game is opened to the public.
+ "vars":{"START_BALANCE":"50000"},
  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
  "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
 }

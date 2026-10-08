@@ -81,6 +81,10 @@ async function readBody(request){
 const visitors=new Set();
 const mapPlacement=(p,cat)=>({...footprintSize(cat.wallById.get(p.sticker_id),p.size),id:p.id,stickerId:p.sticker_id,rarity:cat.wallById.get(p.sticker_id)?.rarity||'common',owner:p.owner,ownerNick:p.owner_nick||'',ownerClub:(p.owner_purchased||0)>=CLUB_COINS,extensions:p.extensions||0,x:p.x,y:p.y,size:p.size,rotation:p.rotation,hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at,layer:p.layer});
 const ACTION_LOG_HOURS=24,START_BALANCE=500;
+// What a new account starts with. START_BALANCE is the game's number. For a test period the owner can give new
+// players more through the variable START_BALANCE in wrangler.jsonc; without the variable the game's number stands.
+let startBalance=START_BALANCE;
+const setStart=env=>{const n=Number(env.START_BALANCE);startBalance=Number.isInteger(n)&&n>0&&n<=1e7?n:START_BALANCE;};
 // Placeholder to tune: the most browsers kept signed in to one saved account; one more signs the oldest out.
 const SESSIONS_PER_ACCOUNT=20;
 const freshNick=()=>generateNick(()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);
@@ -164,7 +168,7 @@ async function account(db,id,cat,seen,client){
   if(client){const wait=await rateLimit(db,'ip-new:'+client,clock(),clockScale,IP_ACCOUNT_LIMITS);if(wait)fail('С этого адреса пришло слишком много новых игроков. Попробуй позже.',429,{'Retry-After':String(Math.ceil(wait/1000))});}
   const kit=await freeKit(cat,id);
   const day=funnelDay(clock());
-  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day,collection_seeded) VALUES (?,?,?,0,0,?,?,1)').bind(id,START_BALANCE,JSON.stringify(kit),freshNick(),day),collect(db,id,[...new Set(Object.keys(kit).map(cat.canon))],clock()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
+  await counted(db,[db.prepare('INSERT OR IGNORE INTO accounts (id,balance,inventory,revision,migrated,nick,created_day,collection_seeded) VALUES (?,?,?,0,0,?,?,1)').bind(id,startBalance,JSON.stringify(kit),freshNick(),day),collect(db,id,[...new Set(Object.keys(kit).map(cat.canon))],clock()),db.prepare('INSERT OR IGNORE INTO world (id,revision) VALUES (1,0)')],
    [...(seen?[funnelBump(db,day,'visited','EXISTS (SELECT 1 FROM accounts WHERE id=? AND funnel&1=0)',[id])]:[]),...funnelMark(db,id,'verified',day)]);
   a=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
  }return {...a,inventory:canonicalInventory(JSON.parse(a.inventory),cat.byId)};
@@ -182,7 +186,7 @@ async function signView(db,google,a,self){
 // Something a guest would be sorry to leave behind: stickers on the wall, coins spent, a nickname of their own.
 async function guestProgress(db,a){
  const placed=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').bind(a.id).first()).n;
- return placed>0||a.balance!==START_BALANCE||a.funnel&FUNNEL_STEPS.nick_changed?{nick:a.nick,placed,spent:Math.max(0,START_BALANCE-a.balance)}:null;
+ return placed>0||a.balance!==startBalance||a.funnel&FUNNEL_STEPS.nick_changed?{nick:a.nick,placed,spent:Math.max(0,startBalance-a.balance)}:null;
 }
 function accountView(a,cat){return {nick:a.nick,balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
 // The next draw layer, taken from the one world-wide counter inside the committing batch itself.
@@ -519,7 +523,7 @@ async function handle(request,env,session,ctx){
 // clients read every answer as JSON. This covers what runs outside handle()'s own try (session, static files, cookie).
 export default {async fetch(request,env,ctx){
  try{
-  setClock(env);
+  setClock(env);setStart(env);
   if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
   // The catalog and the check that the site is alive have no player behind them: no session, no cookie.
   if(['/api/catalog','/api/alive'].includes(new URL(request.url).pathname))return await handle(request,env,null,ctx);

@@ -57,7 +57,7 @@ const chargeRule=()=>`Раз в ${num(charge.every/60000)} мин копится
 // What the player reads when the request itself failed. No network is a TypeError, as fetch throws it: action() retries on that.
 // Every request has a time limit, for the answer and its body together: a read 10 seconds, anything sent 15. One that
 // ran out of time is a lost connection like any other.
-const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.',READ_LIMIT=10000,SEND_LIMIT=15000;
+const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',UNSURE='Связь пропала, и неизвестно, выполнилось ли действие. Проверь монеты и стикеры, прежде чем повторять.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.',READ_LIMIT=10000,SEND_LIMIT=15000;
 async function api(path,body){
  let r,data;
  const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),body?SEND_LIMIT:READ_LIMIT);
@@ -71,12 +71,15 @@ async function api(path,body){
 }
 // One retry on a dropped connection; the requestId makes the repeat safe. A request out of time may have reached the
 // server all the same: the repeat carries the same id, and the server answers that id once.
+// The title of a failure dialog: after an answer lost twice nobody knows whether the action happened.
+const failTitle=(e,title)=>e?.message===UNSURE?'Нет ответа от сервера':title;
 async function action(path,body){
  const payload={...body,requestId:crypto.randomUUID()};
  try{return await api(path,payload);}catch(e){
   if(!(e instanceof TypeError))throw e;
   await sleep(400);
-  try{return await api(path,payload);}catch(again){if(again instanceof TypeError)accountStale=true;throw again;}
+  // Lost twice: the action may or may not have happened, and the message must not claim either.
+  try{return await api(path,payload);}catch(again){if(again instanceof TypeError){accountStale=true;throw new TypeError(UNSURE);}throw again;}
  }
 }
 function learn(list){for(const s of list||[])if(s)stickers.set(s.id,s);}
@@ -262,7 +265,7 @@ async function takeCharge(){
   balloon('Заряд получен',`+${num(n)} шт. в инвентаре. Щёлкни, чтобы выбрать стикер.`,()=>openWin('stickers'));
  }catch(e){
   // The server's clock decides: ask it how much there really is.
-  fail('Заряд не получен',e.message);
+  fail(failTitle(e,'Заряд не получен'),e.message);
   await api('state').then(acceptAccount).catch(()=>{});
  }finally{chargeBusy=false;renderCharge();}
 }
@@ -537,7 +540,7 @@ async function place(w){
   // The server's own refusal of the quarter (403) is shown the same way: there is nothing to retry there.
   if(e.status===403&&inClubZone(spot))refused(w,e.message);
   // A refusal spends nothing. After a lost connection that is not known: the request may have reached the server.
-  else{fail('Не удалось наклеить',e instanceof TypeError?e.message:e.message+' Стикер не списан.');if(armed)status('Не получилось. Попробуй ещё раз.');}
+  else{fail(failTitle(e,'Не удалось наклеить'),e instanceof TypeError?e.message:e.message+' Стикер не списан.');if(armed)status('Не получилось. Попробуй ещё раз.');}
  }
  finally{busy=false;drawSoon();}
 }
@@ -594,7 +597,7 @@ $('#propsExtend').onclick=async()=>{
   if(s)say('Ты',`продлил защиту <b>${esc(s.name)}</b> за ◎ ${num(d.price)}`,s);
  }catch(e){
   // Refused: the coins or the shield are not what this page thought. Ask the server for both.
-  fail('Защита не продлена',extendRefusal(e));loadWall();
+  fail(failTitle(e,'Защита не продлена'),extendRefusal(e));loadWall();
   await api('state').then(acceptAccount).catch(()=>{});
  }finally{propsBusy=false;renderProps();}
 };
@@ -654,7 +657,7 @@ $('#caseOpen').onclick=async()=>{
   if(save.clientId&&!save.linked&&worthSaving(lastDrop.rarity)&&hintDue('drop'))setTimeout(()=>balloon('Не потеряй стикер','Сохрани прогресс через Google. Щёлкни здесь.',()=>openWin('save')),7500);
  }catch(e){
   wizard='pick';renderWizard();
-  fail('Кейс не открылся',e.message);
+  fail(failTitle(e,'Кейс не открылся'),e.message);
   api('state').then(acceptAccount).catch(()=>{});
  }
 };

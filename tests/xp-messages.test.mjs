@@ -35,7 +35,8 @@ test('xp: a request that failed reaches the player in plain words, and an action
  assert.equal(r.error.message,offline);assert.ok(r.error instanceof TypeError);
 
  r=await run([new TypeError('Failed to fetch'),new TypeError('Load failed')],()=>context.action('place',{stickerId:'s'}));
- assert.equal(r.error.message,offline);
+ // Lost twice: the action may have happened on the server, and the message says that nobody knows.
+ assert.equal(r.error.message,'Связь пропала, и неизвестно, выполнилось ли действие. Проверь монеты и стикеры, прежде чем повторять.');assert.ok(r.error instanceof TypeError);
  assert.deepEqual(calls.map(c=>c.url),['/api/place','/api/place']);
  assert.ok(calls[0].id&&calls[0].id===calls[1].id,'The retry carries the same request id, so the server answers it once');
 

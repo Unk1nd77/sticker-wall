@@ -48,7 +48,7 @@ export async function joinAsHuman(siteKey,join,{pauses=RETRY_PAUSES,tokenLife=TO
   failures=0;
   return await new Promise((resolve,reject)=>{
    // busy: a join request or a pause is on its way, and whatever Turnstile reports meanwhile waits for it.
-   let token='',issued=0,sent='',busy=false,refused=0;
+   let token='',issued=0,sent='',busy=false,refused=0,renewed=0;
    const renew=()=>{busy=false;api.reset(widget);};
    const send=()=>{
     busy=true;
@@ -58,7 +58,7 @@ export async function joinAsHuman(siteKey,join,{pauses=RETRY_PAUSES,tokenLife=TO
      // and created the account; then the server answers the repeat without checking the token a second time.
      if(e instanceof TypeError){await pause('Нет связи с сервером. Пробую ещё раз…');return Date.now()-issued<tokenLife?send():renew();}
      // A refusal of a token sent twice may only mean that the lost request spent it: ask once more with a new one.
-     if(repeat)return renew();
+     if(repeat&&++renewed<=2)return renew();
      reject(e);
     }).catch(reject);
    };

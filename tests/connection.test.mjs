@@ -71,10 +71,10 @@ for(const [name,src,to] of pages){
   calls[1].resolve(reply(200,'{"kind":"place","balance":351}'));
   assert.equal((await r).data.balance,351);
   assert.ok(!context.accountStale,'Answered on the repeat: the answer itself says what the account is now');
-  // When the repeat runs out of time too, the player is told, and nothing is sent a third time.
+  // When the repeat runs out of time too, the player is told that nobody knows whether it happened, and nothing is sent a third time.
   r=outcome(context.action('open',{collectionId:'pepe-1'}));await settle();
   await expire();await expire();
-  r=await r;assert.equal(r.error.message,OFFLINE);
+  r=await r;assert.equal(r.error.message,'Связь пропала, и неизвестно, выполнилось ли действие. Проверь монеты и стикеры, прежде чем повторять.');assert.ok(r.error instanceof TypeError);
   assert.equal(calls.length,4);assert.equal(calls[2].id,calls[3].id);assert.notEqual(calls[2].id,calls[0].id,'A new action has a new id');
   assert.ok(timers.every(t=>!t.on));
   // Nobody here knows now whether the case was opened: the account is to be read again when the connection is back.
@@ -225,7 +225,10 @@ test('xp: the status bar says «Нет соединения» after a failed rea
  // A full state is the one answer that counts this player's stickers on the wall: it is the account as the server has it.
  assert.match(xp,/ if\(d\.mine!==undefined\)\{myPlaced=d\.mine\|\|0;accountStale=false;\}/);
  // And after a lost connection the page does not claim that the sticker was kept: it cannot know.
- assert.match(xp,/fail\('Не удалось наклеить',e instanceof TypeError\?e\.message:e\.message\+' Стикер не списан\.'\)/);
+ assert.match(xp,/fail\(failTitle\(e,'Не удалось наклеить'\),e instanceof TypeError\?e\.message:e\.message\+' Стикер не списан\.'\)/);
+ // After an answer lost twice no dialog of XP says that the action did not happen: the title turns neutral.
+ for(const title of ['Заряд не получен','Защита не продлена','Кейс не открылся','Не удалось наклеить'])assert.ok(xp.includes("fail(failTitle(e,'"+title+"'),"),title);
+ assert.match(xp,/const failTitle=\(e,title\)=>e\?\.message===UNSURE\?'Нет ответа от сервера':title;/);
  assert.match(xp,/&&!busy&&!wallLoading\)loadWall\(\);\},7000\)/);
  assert.ok(!/fail\(|balloon\(/.test(xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))));
 });

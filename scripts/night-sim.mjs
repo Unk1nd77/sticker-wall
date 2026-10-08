@@ -45,7 +45,7 @@ async function startServer(){
  await writeFile(vars,`LOCAL_PREVIEW=true\nTIME_SCALE=${SCALE}\nTIME_ANCHOR=${Date.now()}\nSIM_GRANT=true\n`);
  execFileSync('npx',['wrangler','d1','migrations','apply','sticker-wall','--local','--persist-to',STATE],{cwd:ROOT,stdio:'pipe',env:{...process.env,CI:'true'}});
  serverLog=createWriteStream(path.join(OUT,'server.log'));
- server=spawn('npx',['wrangler','dev','--port',String(PORT),'--persist-to',STATE,'--env-file',vars],{cwd:ROOT,env:{...process.env,CI:'true'},detached:true});
+ server=spawn('npx',['wrangler','dev','--port',String(PORT),'--local-upstream','127.0.0.1:'+PORT,'--upstream-protocol','http','--persist-to',STATE,'--env-file',vars],{cwd:ROOT,env:{...process.env,CI:'true'},detached:true});
  server.stdout.pipe(serverLog);server.stderr.pipe(serverLog);
  for(let i=0;i<180;i++){try{if((await fetch(BASE+'/api/catalog')).ok)return;}catch{}await sleep(1000);}
  stopServer();

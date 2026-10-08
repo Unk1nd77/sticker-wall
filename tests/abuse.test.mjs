@@ -166,7 +166,8 @@ test('every action is a POST with JSON from the site\'s own pages; another origi
  // The pages' own way still works, with and without a charset.
  for(const type of ['application/json','application/json; charset=utf-8','Application/JSON'])assert.equal((await send('api/nick',{'Content-Type':type,Origin:'https://wall.example'})).status,200,type);
  assert.equal(w.db.prepare('SELECT nick FROM accounts').get().nick,'Чужой');
- for(const file of ['public/app.js','public/xp.js'])assert.match(await readFile(file,'utf8'),/fetch\('\/api\/'\+path,body\?\{method:'POST',headers:\{'Content-Type':'application\/json'\},body:JSON\.stringify\(body\)\}:\{\}\)/,file);
+ // The same call in both clients; since the time limit on every request it also carries the signal that ends it.
+ for(const file of ['public/app.js','public/xp.js'])assert.match(await readFile(file,'utf8'),/fetch\('\/api\/'\+path,\{\.\.\.\(body\?\{method:'POST',headers:\{'Content-Type':'application\/json'\},body:JSON\.stringify\(body\)\}:\{\}\),signal:stop\.signal\}\)/,file);
  assert.match(await readFile('scripts/night-sim.mjs','utf8'),/\.\.\.\(body\?\{'Content-Type':'application\/json'\}:\{\}\)/);
 });
 
@@ -240,11 +241,13 @@ test('a flood of wall and state reads from one address is refused before the dat
 test('both pages take a refused read quietly: the wall keeps what it shows and asks again on the next refresh',async()=>{
  const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8');
  // The background refresh of the wall: a failure of any kind goes to the small status line, never to a toast or a dialog.
- assert.match(app,/async function loadWall\(\)\{const serial=\+\+wallSerial;try\{[\s\S]*?\}catch\(e\)\{\$\('#connectionState'\)\.textContent='Нет соединения';\$\('#connectionState'\)\.style\.color='#ce6161';\$\('#connectionState'\)\.hidden=false;\}\}/);
- assert.match(xp,/async function loadWall\(\)\{\n const serial=\+\+wallSerial;\n try\{[\s\S]*?\n \}catch\{\$\('#connectionState'\)\.textContent='Нет соединения';\}\n\}/);
+ // (A failure of a read that a later read has already outrun changes nothing; reads on their way are counted.)
+ assert.match(app,/async function loadWall\(\)\{const serial=\+\+wallSerial;wallLoading\+\+;try\{[\s\S]*?\}catch\(e\)\{if\(serial<wallGood\)return;\$\('#connectionState'\)\.textContent='Нет соединения';\$\('#connectionState'\)\.style\.color='#ce6161';\$\('#connectionState'\)\.hidden=false;\}finally\{wallLoading--;\}\}/);
+ assert.match(xp,/async function loadWall\(\)\{\n const serial=\+\+wallSerial;wallLoading\+\+;\n try\{[\s\S]*?\n \}catch\{if\(serial>=wallGood\)\$\('#connectionState'\)\.textContent='Нет соединения';\}\n finally\{wallLoading--;\}\n\}/);
  // It runs on a timer whatever the last answer was, and a good answer puts the status line back.
- assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden&&!gesture&&!busy\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);assert.match(app,/\$\('#connectionState'\)\.hidden=true;/);
- assert.match(xp,/setInterval\(\(\)=>\{if\(!document\.hidden&&!wins\.get\('wall'\)\.hidden&&!gesture&&!busy\)loadWall\(\);\},7000\)/);assert.match(xp,/\$\('#connectionState'\)\.textContent='Стена онлайн';/);
+ // (Not on top of a read that is still on its way: with a time limit of 10 seconds a read can outlast the 7 of the timer.)
+ assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden&&!gesture&&!busy&&!wallLoading\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);assert.match(app,/\$\('#connectionState'\)\.hidden=true;/);
+ assert.match(xp,/setInterval\(\(\)=>\{if\(!document\.hidden&&!wins\.get\('wall'\)\.hidden&&!gesture&&!busy&&!wallLoading\)loadWall\(\);\},7000\)/);assert.match(xp,/\$\('#connectionState'\)\.textContent='Стена онлайн';/);
  // Every repeated state read drops its failure.
  const repeated=src=>[...src.matchAll(/(refreshState\(\)|api\('state'\)\.then\(acceptAccount\))(\.catch\(\(\)=>\{\}\))?/g)];
  for(const [name,src] of [['app',app],['xp',xp]]){const calls=repeated(src).filter(m=>!/async function refreshState/.test(src.slice(m.index-15,m.index+14)));assert.ok(calls.length>=3,name);for(const m of calls)assert.ok(m[2]||/await refreshState\(\)\.catch/.test(src.slice(m.index-6,m.index+40)),name+': '+src.slice(m.index-40,m.index+60));}

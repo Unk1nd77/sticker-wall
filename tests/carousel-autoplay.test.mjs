@@ -34,7 +34,8 @@ test('autoplay advances in order, resets one timer and pauses/resumes without a 
 test('UI pauses autoplay for interaction, dialogs, hidden tabs and offscreen cases',async()=>{
  const app=await readFile('public/app.js','utf8');
  for(const guard of ['featuredUserPaused','featuredHovered','!featuredCaseVisible',"activeTab!=='wall'",'document.hidden',"document.querySelector('dialog[open]')",'focus-visible'])assert.ok(app.includes(guard));
- assert.match(app,/advance:\(\)=>shiftFeaturedCase\(1\)/);
+ // Autoplay still moves one case forward; since the pictures are fetched one slide ahead it first makes sure the next has arrived.
+ assert.match(app,/advance:autoAdvance,/);assert.match(app,/function autoAdvance\(\)\{[^\n]*shiftFeaturedCase\(1\);\}/);
  assert.match(app,/pointerleave/);
  assert.match(app,/carouselDialogObserver/);
  assert.match(app,/prefers-reduced-motion/);

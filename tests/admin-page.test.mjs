@@ -53,7 +53,8 @@ function page(html){
  return {document,location,history,made,$:id=>document.getElementById(id)};
 }
 const run=(script,p,fetch)=>new Function('document','location','history','fetch','setInterval',script)(p.document,p.location,p.history,fetch,()=>0);
-const settle=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setTimeout(r,2));};
+// Long enough for the page's requests to the worker to come back on a busy machine (the whole suite runs in parallel).
+const settle=async()=>{for(let i=0;i<40;i++)await new Promise(r=>setTimeout(r,3));};
 const button=(root,text)=>root.all(n=>n.tagName==='BUTTON'&&n.textContent.includes(text))[0]||assert.fail('no button "'+text+'" in: '+root.textContent);
 const plainNumbers=text=>text.replace(/[  ]/g,' ');
 

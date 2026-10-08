@@ -524,7 +524,9 @@ async function handle(request,env,session,ctx){
 export default {async fetch(request,env,ctx){
  try{
   setClock(env);setStart(env);
-  if(!new URL(request.url).pathname.startsWith('/api/'))return await env.ASSETS.fetch(request);
+  // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
+  // would otherwise keep the 404 in a browser after the picture has been added.
+  if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}
   // The catalog and the check that the site is alive have no player behind them: no session, no cookie.
   if(['/api/catalog','/api/alive'].includes(new URL(request.url).pathname))return await handle(request,env,null,ctx);
   const session=await userSession(request,env);const response=await handle(request,env,session,ctx);

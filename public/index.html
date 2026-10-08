@@ -13,6 +13,13 @@
   <link rel="stylesheet" href="/theme.css?v=5">
   <link rel="stylesheet" href="/wallfirst.css?v=19">
   <link rel="stylesheet" href="/rarity.css?v=4">
+  <!-- The two connection notices are styled here, in the page itself: they must show when no other file has arrived. -->
+  <style>
+  .net-notice{position:fixed;z-index:96;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:max-content;max-width:min(460px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 20px;border-radius:12px;background:#18191b;border:1px solid #e0a23c;color:#edeef0;font:600 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .net-notice[hidden]{display:none}
+  .net-notice button{font:inherit;min-height:40px;padding:0 18px;border:0;border-radius:8px;background:#3e63dd;color:#fff;cursor:pointer}
+  .net-notice button:disabled{opacity:.5;cursor:default}
+  </style>
 </head>
 <body data-view="wall">
 <header class="topbar">
@@ -42,5 +49,50 @@
 <dialog class="rules-dialog leaders-dialog" id="leadersDialog"><div class="dialog-head"><div><span class="eyebrow">ТАБЛИЦА СТЕНЫ</span><h2>Лидеры</h2></div><button class="dialog-close" id="leadersClose" aria-label="Закрыть">×</button></div><div class="rules-content"><h3 class="leaders-title">Сегодня добили больше всех</h3><ol class="leaders day" id="killersList"></ol><h3 class="leaders-title">Сегодня наклеили больше всех</h3><ol class="leaders day" id="pastersList"></ol><h3 class="leaders-title">Дольше всех на стене</h3><ol class="leaders" id="leadersList"></ol></div></dialog>
 <dialog class="rules-dialog report-dialog" id="reportDialog"><form id="reportForm"><div class="dialog-head"><div><span class="eyebrow">ПРОВЕРКА КАТАЛОГА</span><h2>Пожаловаться на стикер</h2></div><button type="button" class="dialog-close" id="reportClose" aria-label="Закрыть">×</button></div><div class="rules-content"><p id="reportName"></p><label for="reportReason">Что не так?</label><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select><p>Жалоба попадёт в очередь ручной проверки. Стикер не исчезнет автоматически.</p><button id="reportSubmit" class="primary" type="submit">Отправить</button></div></form></dialog>
 <dialog class="rules-dialog save-dialog" id="saveDialog"><div class="dialog-head"><div><span class="eyebrow">ТВОЙ ПРОГРЕСС</span><h2>Сохранить прогресс</h2></div><button class="dialog-close" id="saveClose" aria-label="Закрыть">×</button></div><div class="rules-content save-panel" id="savePanel"></div></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="/app.js?v=24"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="net-notice" id="startupNotice" role="status" hidden><span id="startupText">Нет связи с сервером. Пробую ещё раз…</span><button id="startupRetry" type="button">Повторить сейчас</button></div>
+<script data-load-fallback>
+// The game script may never arrive: on a bad connection this page comes and the requests after it are lost.
+// This small script has no dependencies and says so. The contract with the game script, which a build step must keep:
+//   1. the game's module script element carries the attribute data-game (its file name does not matter);
+//   2. the game script sets window.gameStarted=true once it has run, with every module it imports;
+//   3. this script stays inline in the page and stands before the game script.
+// A notice shows when that element reports a loading error, or when the flag is still unset 12 seconds after this
+// line ran (a request that hangs never reports anything, and it holds back the page's load event too).
+// «Повторить» reloads the page. By itself the page is reloaded twice per tab at most (counted in sessionStorage,
+// cleared once the game has started; never without sessionStorage), after a pause of 5 and then 15 seconds, and only
+// once the server has answered a small request for this page: a reload into no connection would put the browser's
+// error page in place of this one. While nothing answers, it asks again every 30 seconds.
+(function(){
+ var KEY='sw-load-retries',AUTO=2,WATCH=12000,PAUSES=[5000,15000,30000];
+ var box=null,timer=null,poll=null,probes=0,tries=0,counted=true;
+ try{tries=Number(sessionStorage.getItem(KEY))||0;sessionStorage.setItem(KEY,String(tries));}catch(e){counted=false;}
+ probes=tries;
+ function started(){return window.gameStarted===true;}
+ function forget(){try{sessionStorage.removeItem(KEY);}catch(e){}}
+ function settle(){clearTimeout(timer);clearInterval(poll);if(box)box.remove();box=null;forget();}
+ function reload(){if(started())return settle();try{sessionStorage.setItem(KEY,String(tries+1));}catch(e){}location.reload();}
+ function later(){timer=setTimeout(probe,PAUSES[Math.min(probes++,PAUSES.length-1)]);}
+ function probe(){
+  if(started())return settle();
+  if(!window.fetch||!window.AbortController)return reload();
+  var stop=new AbortController(),limit=setTimeout(function(){stop.abort();},8000);
+  fetch(location.pathname+location.search,{method:'HEAD',cache:'no-store',signal:stop.signal}).then(function(r){clearTimeout(limit);if(r.ok)reload();else later();},function(){clearTimeout(limit);later();});
+ }
+ function show(){
+  if(box||started())return;
+  var auto=counted&&tries<AUTO,text=document.createElement('span'),button=document.createElement('button');
+  box=document.createElement('div');box.className='net-notice';box.id='loadNotice';box.setAttribute('role','alert');
+  text.textContent=auto?'Игра не загрузилась: нет связи. Пробую ещё раз…':'Игра не загрузилась: нет связи. Проверь интернет и нажми «Повторить».';
+  button.type='button';button.textContent='Повторить';button.onclick=function(){location.reload();};
+  box.appendChild(text);box.appendChild(button);(document.getElementById('boot')||document.body).appendChild(box);
+  // A slow connection may still bring the game: then the notice goes and nothing is reloaded.
+  poll=setInterval(function(){if(started())settle();},500);
+  if(auto)later();
+ }
+ window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.hasAttribute('data-game')||t.type==='module'))show();},true);
+ setTimeout(function(){if(started())forget();else show();},WATCH);
+})();
+</script>
+<script type="module" src="/app.js?v=25" data-game></script>
 </body></html>

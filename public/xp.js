@@ -1,6 +1,7 @@
 import {WORLD_SIZE,RARITIES,GUARANTEE,CLUB_ZONE,inClubZone,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
-import {caseArtwork} from './case-art.js?v=3';
+import {caseArtwork} from './case-art.js?v=4';
 import {joinAsHuman} from './join.js';
+import {createRetry} from './retry.js';
 import {savePanel,hintDue,worthSaving} from './save.js';
 
 const $=s=>document.querySelector(s);
@@ -41,6 +42,8 @@ const CLUB_MARK=' <mark class="club" title="Участник клуба">★ к�
 // The charge: free common stickers that arrive on a timer. The server says how many wait and when the next comes;
 // between answers the count is carried forward by the clock.
 let charge=null,chargeBusy=false;
+// Set when an action was lost twice: nobody here knows whether it happened, so the account is read again with the wall's next good read.
+let accountStale=false;
 const chargeReady=()=>!charge?0:Math.min(charge.max,charge.ready+(charge.nextAt&&now()>=charge.nextAt?1+Math.floor((now()-charge.nextAt)/charge.every):0));
 // Milliseconds to the next sticker of the charge; 0 when it is full.
 function chargeNext(){
@@ -52,28 +55,39 @@ const countdown=ms=>`${Math.floor(ms/60000)}:${String(Math.floor(ms%60000/1000))
 const chargeRule=()=>`Раз в ${num(charge.every/60000)} мин копится один бесплатный обычный стикер, до ${num(charge.max)} шт.`;
 
 // What the player reads when the request itself failed. No network is a TypeError, as fetch throws it: action() retries on that.
-const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.';
+// Every request has a time limit, for the answer and its body together: a read 10 seconds, anything sent 15. One that
+// ran out of time is a lost connection like any other.
+const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.',READ_LIMIT=10000,SEND_LIMIT=15000;
 async function api(path,body){
  let r,data;
- try{r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});}catch{throw new TypeError(OFFLINE);}
- // An answer cut off on the way is the network again; one that is not JSON is somebody's error page instead of the server.
- try{data=await r.json();}catch(e){throw e instanceof TypeError?new TypeError(OFFLINE):Error(NO_ANSWER);}
+ const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),body?SEND_LIMIT:READ_LIMIT);
+ try{
+  try{r=await fetch('/api/'+path,{...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),signal:stop.signal});}catch{throw new TypeError(OFFLINE);}
+  // An answer cut off on the way (or out of time) is the network again; one that is not JSON is somebody's error page instead of the server.
+  try{data=await r.json();}catch(e){throw e instanceof TypeError||stop.signal.aborted?new TypeError(OFFLINE):Error(NO_ANSWER);}
+ }finally{clearTimeout(limit);}
  if(!r.ok)throw Object.assign(Error(data?.error||'Не удалось загрузить данные'),{status:r.status});
  return data;
 }
-// One retry on a dropped connection; the requestId makes the repeat safe.
+// One retry on a dropped connection; the requestId makes the repeat safe. A request out of time may have reached the
+// server all the same: the repeat carries the same id, and the server answers that id once.
 async function action(path,body){
  const payload={...body,requestId:crypto.randomUUID()};
- try{return await api(path,payload);}catch(e){if(e instanceof TypeError){await sleep(400);return api(path,payload);}throw e;}
+ try{return await api(path,payload);}catch(e){
+  if(!(e instanceof TypeError))throw e;
+  await sleep(400);
+  try{return await api(path,payload);}catch(again){if(again instanceof TypeError)accountStale=true;throw again;}
+ }
 }
 function learn(list){for(const s of list||[])if(s)stickers.set(s.id,s);}
 function acceptAccount(d){
  if(d.balance!==undefined)balance=d.balance;
- if(d.inventory)inventory=d.inventory;
+ // A sticker in hand that the account no longer has (spent by a request whose answer was lost) is put down.
+ if(d.inventory){inventory=d.inventory;if(armed&&!(inventory[armed]>0))disarm();}
  if(d.owner)owner=d.owner;
  if(d.nick!==undefined){nick=d.nick;renderNick();}
  for(const pane of savePanes)pane.update(d);
- if(d.mine!==undefined)myPlaced=d.mine||0;
+ if(d.mine!==undefined){myPlaced=d.mine||0;accountStale=false;}
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
  if(d.daily)daily=d.daily;
  // A browser left without an account (signed out, not joined yet) has no charge, no counts and no club.
@@ -256,7 +270,7 @@ async function takeCharge(){
 /* ---------- the wall ---------- */
 const canvas=$('#wallCanvas'),ctx=canvas.getContext('2d'),images=new Map(),fx=[];
 let placements=[],camera={x:16000,y:16000,zoom:1},viewWidth=800,viewHeight=600,pointer=null,hover=null;
-let armed=null,rotation=0,busy=false,renderFrame,wallTimer,wallSerial=0,seenPlacements=null,spotlight=null;
+let armed=null,rotation=0,busy=false,renderFrame,wallTimer,wallSerial=0,wallGood=0,wallLoading=0,seenPlacements=null,spotlight=null;
 function image(s){
  if(!s)return null;
  if(!images.has(s.id)){const im=new Image();im.decoding='async';im.src=s.url;im.onload=drawSoon;im.onerror=()=>{im.failed=true;drawSoon();};images.set(s.id,im);}
@@ -356,18 +370,24 @@ function draw(){
  }
  if(fx.length)drawSoon();
 }
+// The status bar follows the last answer: a failed or timed-out read says «Нет соединения» unless a read started later
+// has already come back, and any read that comes back says «Стена онлайн». wallLoading: reads on their way, so the
+// timer does not pile a new one on a read that is still waiting (a slow answer would otherwise always be the outdated one).
 async function loadWall(){
- const serial=++wallSerial;
+ const serial=++wallSerial;wallLoading++;
  try{
   const view={x:Math.round(camera.x),y:Math.round(camera.y),w:Math.ceil(viewWidth/camera.zoom),h:Math.ceil(viewHeight/camera.zoom)};
   const d=await api(`wall?x=${view.x}&y=${view.y}&width=${view.w}&height=${view.h}`);
+  wallGood=Math.max(wallGood,serial);
+  $('#connectionState').textContent='Стена онлайн';
+  if(accountStale)api('state').then(acceptAccount).catch(()=>{});
   if(serial!==wallSerial)return;
   placements=d.placements;learn(d.stickers);serverOffset=d.serverNow-Date.now();
-  $('#connectionState').textContent='Стена онлайн';
   announce();syncProps(view);drawSoon();
   // A sticker found through the leaders is in the middle of the view now: its tip opens as if the pointer were on it.
   if(spotlight){const id=spotlight;spotlight=null;if(!armed&&placements.some(p=>p.id===id)){hover=id;pointer={x:viewWidth/2,y:viewHeight/2};showTip();}}
- }catch{$('#connectionState').textContent='Нет соединения';}
+ }catch{if(serial>=wallGood)$('#connectionState').textContent='Нет соединения';}
+ finally{wallLoading--;}
 }
 function queueWall(){if(!owner)return;clearTimeout(wallTimer);wallTimer=setTimeout(loadWall,150);}
 // The feed is the wall's own history: who stuck what, newest last.
@@ -516,7 +536,8 @@ async function place(w){
  }catch(e){
   // The server's own refusal of the quarter (403) is shown the same way: there is nothing to retry there.
   if(e.status===403&&inClubZone(spot))refused(w,e.message);
-  else{fail('Не удалось наклеить',e.message+' Стикер не списан.');if(armed)status('Не получилось. Попробуй ещё раз.');}
+  // A refusal spends nothing. After a lost connection that is not known: the request may have reached the server.
+  else{fail('Не удалось наклеить',e instanceof TypeError?e.message:e.message+' Стикер не списан.');if(armed)status('Не получилось. Попробуй ещё раз.');}
  }
  finally{busy=false;drawSoon();}
 }
@@ -732,10 +753,11 @@ for(const id of ['catalogSearch','catalogCollection','catalogRarity'])$('#'+id).
 onOpen.catalog=()=>{renderCatalogPane();if(!catalogLoaded)loadCatalog();};
 function browseCollection(id){$('#catalogCollection').value=id;$('#catalogSearch').value='';$('#catalogRarity').value='';catalogPage=0;catalogLoaded=true;openWin('catalog');loadCatalog();}
 
+// The pictures of the list are fetched as they come near the screen, not all 27 at once.
 function renderCases(){
  const q=$('#caseSearch').value.toLowerCase(),family=$('#caseFamily').value;
  const list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));
- $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${freeNow(c)?' · сегодня бесплатно':''}</small><small class="pity" title="${guaranteeText(c)}. ${GUARANTEE_HINT}">${guaranteeLines(c).lines.map(l=>l[0].toUpperCase()+l.slice(1)).join('<br>')}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
+ $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c,true)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${freeNow(c)?' · сегодня бесплатно':''}</small><small class="pity" title="${guaranteeText(c)}. ${GUARANTEE_HINT}">${guaranteeLines(c).lines.map(l=>l[0].toUpperCase()+l.slice(1)).join('<br>')}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
  $('#casesStatus').textContent=`${num(list.length)} ${plural(list.length,'кейс','кейса','кейсов')} · на счету ◎ ${num(balance)}`;
 }
 $('#caseSearch').oninput=renderCases;$('#caseFamily').onchange=renderCases;
@@ -873,36 +895,42 @@ function enterDesktop(){
 $('#loginUser').onclick=()=>{$('#loginInfo').textContent='Загрузка личных параметров…';setTimeout(enterDesktop,800);};
 $('#logOff').onclick=()=>{$('#startMenu').hidden=true;$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;savePanes[1].show();};
 const loginInfo=()=>`${num(owned())} ${plural(owned(),'стикер','стикера','стикеров')} · ◎ ${num(balance)}`;
-async function boot(){
- initWindows();
- focusWin('wall');
- status(IDLE_STATUS);
- const started=Date.now();
+// Start-up does not give up. The first two answers (the catalog and this player's state) are asked for until both come:
+// after a failure or a request out of time the boot screen says so in plain words, and the next try follows by itself
+// after a growing pause (2, 4, 8, 15 seconds, then every 30), or at once on «Повторить сейчас», when the browser reports
+// the connection back, or when the tab is looked at again. Then the note goes and the system starts, once and without a reload.
+const bootBegan=Date.now();
+async function start([cat,state]){
+ $('#startupNotice').hidden=true;
  let returning=false;
  try{returning=!!sessionStorage.getItem('xp-in');}catch{}
- try{
-  const [cat,state]=await Promise.all([api('catalog'),api('state')]);
-  collections=cat.collections;cheapestCase=cat.cheapestCase||0;dailyOdds=cat.dailyOdds||null;
-  learn(cat.stickers);learn(collections.flatMap(c=>c.preview));
-  const options=collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);
-  for(const id of ['catalogRarity','inventoryRarity'])$('#'+id).insertAdjacentHTML('beforeend',Object.keys(RARITIES).map(k=>`<option value="${k}">${RARITY_NAME[k]}</option>`).join(''));
-  $('#caseFamily').insertAdjacentHTML('beforeend',[...new Map(collections.map(c=>[c.family,c.familyName]))].map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join(''));
-  acceptAccount(state);saveReminder=!!state.saveHint;
-  if(state.guest)joinAsHuman(state.siteKey,token=>api('join',{token})).then(d=>{acceptAccount(d);$('#loginInfo').textContent=loginInfo();balloon('Добро пожаловать',`На счету ◎ ${num(balance)} и стартовый набор стикеров.`);}).catch(e=>fail('Аккаунт не создан',e.message));
-  renderRules();
-  $('#loginAvatar').src=$('#startAvatar').src=avatar();
-  $('#loginInfo').textContent=loginInfo();
-  if(returning){$('#boot').hidden=true;enterDesktop();}
-  else{await sleep(Math.max(0,1300-(Date.now()-started)));$('#login').hidden=false;$('#boot').hidden=true;savePanes[1].show();}
- }catch(e){
-  $('#boot').hidden=true;
-  $('#connectionState').textContent='Нет соединения';
-  fail('Не удалось подключиться',e.message.replace(/ и попробуй ещё раз\.$/,'.')+' Обнови страницу, чтобы повторить.');
- }
+ collections=cat.collections;cheapestCase=cat.cheapestCase||0;dailyOdds=cat.dailyOdds||null;
+ learn(cat.stickers);learn(collections.flatMap(c=>c.preview));
+ const options=collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+ for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);
+ for(const id of ['catalogRarity','inventoryRarity'])$('#'+id).insertAdjacentHTML('beforeend',Object.keys(RARITIES).map(k=>`<option value="${k}">${RARITY_NAME[k]}</option>`).join(''));
+ $('#caseFamily').insertAdjacentHTML('beforeend',[...new Map(collections.map(c=>[c.family,c.familyName]))].map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join(''));
+ acceptAccount(state);saveReminder=!!state.saveHint;
+ if(state.guest)joinAsHuman(state.siteKey,token=>api('join',{token})).then(d=>{acceptAccount(d);$('#loginInfo').textContent=loginInfo();balloon('Добро пожаловать',`На счету ◎ ${num(balance)} и стартовый набор стикеров.`);}).catch(e=>fail('Аккаунт не создан',e.message));
+ renderRules();
+ $('#loginAvatar').src=$('#startAvatar').src=avatar();
+ $('#loginInfo').textContent=loginInfo();
+ if(returning){$('#boot').hidden=true;enterDesktop();}
+ else{await sleep(Math.max(0,1300-(Date.now()-bootBegan)));$('#login').hidden=false;$('#boot').hidden=true;savePanes[1].show();}
 }
-boot();
+const startup=createRetry({attempt:()=>Promise.all([api('catalog'),api('state')]),done:start,
+ trying:()=>{$('#startupRetry').disabled=true;},
+ waiting:e=>{$('#startupText').textContent=(e instanceof TypeError?'Нет связи с сервером.':'Сервер сейчас не отвечает.')+' Пробую ещё раз…';$('#startupRetry').disabled=false;$('#startupNotice').hidden=false;$('#connectionState').textContent='Нет соединения';}});
+$('#startupRetry').onclick=()=>startup.run();
+window.addEventListener('online',()=>startup.run());
+initWindows();
+focusWin('wall');
+status(IDLE_STATUS);
+// The page's own fallback (xp.html) waits for this flag: the game script and every module it imports have arrived
+// and run, and from here on the game itself says when there is no connection. Set once, never cleared.
+window.gameStarted=true;
+startup.run();
 // The countdown to the next free case; when it runs out, ask the server (its clock decides, not this one).
 setInterval(()=>{if(document.hidden||!daily||wizard==='opening')return;if(!daily.available&&!daily.needsSignIn&&daily.nextAt&&now()>=daily.nextAt)api('state').then(acceptAccount).catch(()=>{});else renderWizard();},30000);
-setInterval(()=>{if(!document.hidden&&!wins.get('wall').hidden&&!gesture&&!busy)loadWall();},7000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&owner){loadWall();api('state').then(acceptAccount).catch(()=>{});}});
+setInterval(()=>{if(!document.hidden&&!wins.get('wall').hidden&&!gesture&&!busy&&!wallLoading)loadWall();},7000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;startup.run();if(owner){loadWall();api('state').then(acceptAccount).catch(()=>{});}});

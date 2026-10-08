@@ -27,7 +27,8 @@ test('all 27 cases map to their own approved hero and available artwork',async()
   else assert.equal(a.url,`/assets/cases/${c.family}-premium-v2.webp`,'Pending images retain previous art, not another meme');
  }
  const app=await readFile('public/app.js','utf8');
- assert.ok(app.includes('class="case-art">${caseArtwork(c)}'));
+ // The grid of all 27 is the one place where the pictures are lazy: the home page must not fetch them.
+ assert.ok(app.includes('class="case-art">${caseArtwork(c,true)}'));
  assert.ok(app.includes('class="case-render" aria-hidden="true">${caseArtwork(c)}'));
  assert.ok(app.includes("$('#caseStage .case-render').innerHTML=caseArtwork(c)"));
 });

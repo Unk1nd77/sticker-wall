@@ -17,7 +17,7 @@ test('a request that failed reaches the player in plain words, and an action is 
  const fetch=async(url,options)=>{calls.push({url,id:options.body&&JSON.parse(options.body).requestId});const answer=answers.shift();if(answer instanceof Error)throw answer;return answer;};
  const reply=(status,body)=>({ok:status<400,json:async()=>JSON.parse(body)});
  let ids=0;
- const context={fetch,sleep:async()=>{},crypto:{randomUUID:()=>`id-${++ids}`},TypeError,Error};
+ const context={fetch,sleep:async()=>{},crypto:{randomUUID:()=>`id-${++ids}`},TypeError,Error,AbortController,setTimeout,clearTimeout};
  runInNewContext(app.slice(app.indexOf('const OFFLINE='),app.indexOf('function remember('))+';this.api=api;this.action=action;',context);
  const run=async(list,call)=>{answers=list;calls=[];try{return {data:await call()};}catch(error){return {error};}};
  const offline='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',silent='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.';

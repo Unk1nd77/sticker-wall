@@ -6,10 +6,18 @@
 <meta name="robots" content="noindex">
 <title>СтикерСтена xp</title>
 <link rel="stylesheet" href="/xp.css?v=12">
+<!-- The two connection notices are styled here, in the page itself: they must show when no other file has arrived. -->
+<style>
+.net-notice{box-sizing:border-box;max-width:min(360px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;font:13px/1.4 Tahoma,Verdana,sans-serif;text-align:center}
+.net-notice[hidden]{display:none}
+.net-notice button{font:inherit;color:#000;min-height:28px;padding:3px 14px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);cursor:pointer}
+.net-notice button:disabled{color:#aca899;border-color:#c9c7ba;cursor:default}
+@media(pointer:coarse){.net-notice button{min-height:40px;padding:6px 20px}}
+</style>
 </head>
 <body>
 
-<div id="boot" class="boot"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><div class="boot-bar"></div></div>
+<div id="boot" class="boot"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><div class="boot-bar"></div><div class="net-notice" id="startupNotice" role="status" hidden><span id="startupText">Нет связи с сервером. Пробую ещё раз…</span><button id="startupRetry" type="button">Повторить сейчас</button></div></div>
 <div id="login" class="login" hidden>
   <div class="login-left"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><p>Чтобы начать, щёлкните своё имя</p><h2>с возвращением.</h2></div>
   <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" alt=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button><div class="login-save" id="loginSave" hidden><div class="save-panel" id="loginSavePanel"></div></div></div>
@@ -134,6 +142,49 @@
   <div class="tray"><button data-charge id="chargeButton" class="charge" hidden><i class="battery" id="chargeMeter"></i><b id="chargeValue"></b></button><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
 </footer>
 
-<script type="module" src="/xp.js"></script>
+<script data-load-fallback>
+// The game script may never arrive: on a bad connection this page comes and the requests after it are lost.
+// This small script has no dependencies and says so. The contract with the game script, which a build step must keep:
+//   1. the game's module script element carries the attribute data-game (its file name does not matter);
+//   2. the game script sets window.gameStarted=true once it has run, with every module it imports;
+//   3. this script stays inline in the page and stands before the game script.
+// A notice shows when that element reports a loading error, or when the flag is still unset 12 seconds after this
+// line ran (a request that hangs never reports anything, and it holds back the page's load event too).
+// «Повторить» reloads the page. By itself the page is reloaded twice per tab at most (counted in sessionStorage,
+// cleared once the game has started; never without sessionStorage), after a pause of 5 and then 15 seconds, and only
+// once the server has answered a small request for this page: a reload into no connection would put the browser's
+// error page in place of this one. While nothing answers, it asks again every 30 seconds.
+(function(){
+ var KEY='sw-load-retries',AUTO=2,WATCH=12000,PAUSES=[5000,15000,30000];
+ var box=null,timer=null,poll=null,probes=0,tries=0,counted=true;
+ try{tries=Number(sessionStorage.getItem(KEY))||0;sessionStorage.setItem(KEY,String(tries));}catch(e){counted=false;}
+ probes=tries;
+ function started(){return window.gameStarted===true;}
+ function forget(){try{sessionStorage.removeItem(KEY);}catch(e){}}
+ function settle(){clearTimeout(timer);clearInterval(poll);if(box)box.remove();box=null;forget();}
+ function reload(){if(started())return settle();try{sessionStorage.setItem(KEY,String(tries+1));}catch(e){}location.reload();}
+ function later(){timer=setTimeout(probe,PAUSES[Math.min(probes++,PAUSES.length-1)]);}
+ function probe(){
+  if(started())return settle();
+  if(!window.fetch||!window.AbortController)return reload();
+  var stop=new AbortController(),limit=setTimeout(function(){stop.abort();},8000);
+  fetch(location.pathname+location.search,{method:'HEAD',cache:'no-store',signal:stop.signal}).then(function(r){clearTimeout(limit);if(r.ok)reload();else later();},function(){clearTimeout(limit);later();});
+ }
+ function show(){
+  if(box||started())return;
+  var auto=counted&&tries<AUTO,text=document.createElement('span'),button=document.createElement('button');
+  box=document.createElement('div');box.className='net-notice';box.id='loadNotice';box.setAttribute('role','alert');
+  text.textContent=auto?'Игра не загрузилась: нет связи. Пробую ещё раз…':'Игра не загрузилась: нет связи. Проверь интернет и нажми «Повторить».';
+  button.type='button';button.textContent='Повторить';button.onclick=function(){location.reload();};
+  box.appendChild(text);box.appendChild(button);(document.getElementById('boot')||document.body).appendChild(box);
+  // A slow connection may still bring the game: then the notice goes and nothing is reloaded.
+  poll=setInterval(function(){if(started())settle();},500);
+  if(auto)later();
+ }
+ window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.hasAttribute('data-game')||t.type==='module'))show();},true);
+ setTimeout(function(){if(started())forget();else show();},WATCH);
+})();
+</script>
+<script type="module" src="/xp.js" data-game></script>
 </body>
 </html>

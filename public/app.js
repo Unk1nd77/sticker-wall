@@ -139,7 +139,9 @@ function image(s){if(!s)return null;let im=images.get(s.id);if(!im||im.failed&&p
 function pictureWatch(){const t=performance.now(),seen=new Set();let failed=0,slow=0;for(const p of placements){if(seen.has(p.stickerId))continue;seen.add(p.stickerId);const im=images.get(p.stickerId);if(!im)continue;if(im.failed){failed++;if(t>=im.retryAt)image(stickers.get(p.stickerId));}else if(!im.complete){if(im.tries)failed++;else if(t-im.since>PICTURE_SLOW)slow++;}}const sign=$('#picturesState');sign.hidden=!failed&&!slow;if(failed||slow)sign.textContent=failed?'Не все картинки загрузились. Пробую ещё раз…':'Картинки стикеров загружаются…';}
 window.addEventListener('online',()=>{for(const im of images.values())if(im.failed)im.retryAt=0;});
 function drawSoon(){if(!renderFrame)renderFrame=requestAnimationFrame(()=>{renderFrame=null;draw();});}
-function resize(){const r=canvas.getBoundingClientRect();if(!r.width)return;viewWidth=r.width;viewHeight=r.height;const dpr=Math.min(2,window.devicePixelRatio||1);if(dpr!==bakedDpr){bakedDpr=dpr;resetTiles();}canvas.width=Math.round(viewWidth*dpr);canvas.height=Math.round(viewHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';drawSoon();}
+// Setting the size of a canvas wipes it, and the browser paints once before the next animation frame: so the wall is
+// drawn again here, at once, not a frame later. A new pixel ratio means new tiles; what the old ones show is kept first.
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);if(dpr!==bakedDpr){keepPicture();bakedDpr=dpr;resetTiles();}viewWidth=r.width;viewHeight=r.height;canvas.width=Math.round(viewWidth*dpr);canvas.height=Math.round(viewHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';draw();}
 new ResizeObserver(()=>{resize();queueWall();}).observe($('#wallViewport'));
 const screen=p=>({x:(p.x-camera.x)*camera.zoom+viewWidth/2,y:(p.y-camera.y)*camera.zoom+viewHeight/2});
 const world=(x,y)=>({x:(x-viewWidth/2)/camera.zoom+camera.x,y:(y-viewHeight/2)/camera.zoom+camera.y});
@@ -151,8 +153,12 @@ function footprint(p,color,fill=false){ctx.beginPath();corners(p).forEach(([x,y]
 // A frame costs a handful of drawImage calls however many stickers sit under the cursor; a tile is
 // repainted only when the stickers on it change. Painting is spread over frames so a dense tile
 // never freezes the page, and the previous picture of the tile stays up until the new one is done.
-const TILE=512,TILE_CAP=28,BAKE_MS=9,tiles=new Map(),bakeQueue=[];
-let bakedZoom=1,bakedDpr=1,zoomTimer,stale=null,loadedRect=null,placementsVersion=0,imagesEpoch=0,imagesTimer,ensureStamp='';
+// Tiles are sharp at one zoom only, so a new zoom means new tiles, and until they are painted the wall is never bare.
+// kept: what the old tiles showed, frozen into one canvas the size of the screen and stretched to where that piece of
+// wall is now. memo: a small picture of the whole wall that every finished tile is stamped into, so a place seen before
+// comes back soft at once. UNSEEN: the quiet colour of a place nobody has loaded yet, not the white of an empty wall.
+const TILE=512,TILE_CAP=28,BAKE_MS=9,MEMO=2048,UNSEEN='#f4f6f9',tiles=new Map(),bakeQueue=[];
+let bakedZoom=1,bakedDpr=1,zoomTimer,kept=null,keptCanvas=null,memo=null,loadedRect=null,placementsVersion=0,imagesEpoch=0,imagesTimer,ensureStamp='';
 function imageArrived(){clearTimeout(imagesTimer);imagesTimer=setTimeout(()=>{imagesEpoch++;drawSoon();},250);}
 function visibleTiles(){const span=TILE/bakedZoom,a=world(0,0),b=world(viewWidth,viewHeight);return {span,x0:Math.floor(a.x/span),y0:Math.floor(a.y/span),x1:Math.floor(b.x/span),y1:Math.floor(b.y/span)};}
 function resetTiles(){tiles.clear();sprites.clear();bakeQueue.length=0;ensureStamp='';}
@@ -187,23 +193,46 @@ function paintSticker(t,p){
  t.restore();
  return loaded;
 }
+// The piece of a tile for which the stickers of the last read are complete, in the tile's own pixels: [x0,y0,x1,y1],
+// or null when there is none. The read is a rectangle of wall, whatever zoom it was asked at. A hundredth of a pixel
+// is forgiven at its edges: tile edges do not survive float rounding at odd zooms. Where the read reaches the edge
+// of the world, nothing lies beyond it to wait for.
+function loadedPart(wx,wy){
+ const r=loadedRect,k=bakedDpr*bakedZoom,S=Math.round(TILE*bakedDpr);if(!r)return null;
+ const x0=r.x0<=0?0:Math.max(0,Math.ceil((r.x0-wx)*k-.01)),y0=r.y0<=0?0:Math.max(0,Math.ceil((r.y0-wy)*k-.01));
+ const x1=r.x1>=WORLD_SIZE?S:Math.min(S,Math.floor((r.x1-wx)*k+.01)),y1=r.y1>=WORLD_SIZE?S:Math.min(S,Math.floor((r.y1-wy)*k+.01));
+ return x1>x0&&y1>y0?[x0,y0,x1,y1]:null;
+}
+// Whether the last read covers everything in view: then a new zoom needs no read, the stickers are already here.
+function viewLoaded(){const r=loadedRect,a=world(0,0),b=world(viewWidth,viewHeight);return !!r&&(r.x0<=0||r.x0<=a.x)&&(r.y0<=0||r.y0<=a.y)&&(r.x1>=WORLD_SIZE||r.x1>=b.x)&&(r.y1>=WORLD_SIZE||r.y1>=b.y);}
+// A finished tile is stamped into memo: the whole wall at MEMO pixels a side, all that is left of a place once its tiles are gone.
+function memoTile(tile,wx,wy,span){
+ if(!memo){const c=document.createElement('canvas');c.width=c.height=MEMO;memo=c.getContext('2d');memo.imageSmoothingQuality='medium';}
+ // On whole memo pixels: stamps side by side then leave no half-covered seam between them.
+ const q=MEMO/WORLD_SIZE,x=Math.floor(wx*q),y=Math.floor(wy*q);memo.drawImage(tile,x,y,Math.ceil((wx+span)*q)-x,Math.ceil((wy+span)*q)-y);
+}
 function ensureTiles(){
  if(camera.zoom!==bakedZoom)return;
- const v=visibleTiles(),stamp=[placementsVersion,imagesEpoch,bakedZoom,v.x0,v.y0,v.x1,v.y1,loadedRect?.serial].join();
+ const v=visibleTiles(),stamp=[placementsVersion,imagesEpoch,bakedZoom,v.x0,v.y0,v.x1,v.y1,loadedRect?.serial,wallLoading>0].join();
  if(stamp===ensureStamp)return;
  ensureStamp=stamp;
+ const S=Math.round(TILE*bakedDpr);
  for(let ty=v.y0;ty<=v.y1;ty++)for(let tx=v.x0;tx<=v.x1;tx++){
   const wx=tx*v.span,wy=ty*v.span,key=tx+':'+ty;
-  // Only bake where the loaded data is complete; a tile hanging outside it waits for the next fetch.
-  // Compared by tile index: world coordinates of tile edges do not survive float rounding at odd zooms.
-  if(!loadedRect||loadedRect.zoom!==bakedZoom||tx<loadedRect.tx0||ty<loadedRect.ty0||tx>loadedRect.tx1||ty>loadedRect.ty1)continue;
+  // Only bake where the loaded data is complete. A tile that hangs outside it is painted from the stickers already
+  // here and shows only its complete piece (part); the rest of it waits for the next read. While a read is on its
+  // way such a tile is not started: the answer would only have it painted a second time.
+  const got=loadedPart(wx,wy);if(!got)continue;
+  const part=got[2]-got[0]<S||got[3]-got[1]<S?got:null,tile=tiles.get(key),old=tile&&(tile.part||[0,0,S,S]);
+  if(part&&!tile&&wallLoading)continue;
+  // A tile is never traded for one that shows less of the wall.
+  if(old&&part&&old[0]<=part[0]&&old[1]<=part[1]&&old[2]>=part[2]&&old[3]>=part[3]&&old.some((n,i)=>n!==part[i]))continue;
   const list=placements.filter(p=>p.x+p.size>wx&&p.x-p.size<wx+v.span&&p.y+p.size>wy&&p.y-p.size<wy+v.span);
   const sig=list.length+':'+list.reduce((sum,p)=>sum+p.layer,0);
-  const tile=tiles.get(key);
-  if(tile&&tile.sig===sig&&(!tile.pending||tile.epoch===imagesEpoch))continue;
+  if(tile&&tile.sig===sig&&(!tile.pending||tile.epoch===imagesEpoch)){if(tile.part&&!part)memoTile(tile.canvas,wx,wy,v.span);tile.part=part;continue;}
   const queued=bakeQueue.findIndex(job=>job.key===key);
-  if(queued>=0){if(bakeQueue[queued].sig===sig&&bakeQueue[queued].epoch===imagesEpoch)continue;bakeQueue.splice(queued,1);}
-  bakeQueue.push({key,wx,wy,span:v.span,list,sig,epoch:imagesEpoch,i:-1,pending:false,canvas:null,t:null});
+  if(queued>=0){if(bakeQueue[queued].sig===sig&&bakeQueue[queued].epoch===imagesEpoch){bakeQueue[queued].part=part;continue;}bakeQueue.splice(queued,1);}
+  bakeQueue.push({key,wx,wy,span:v.span,list,sig,part,epoch:imagesEpoch,i:-1,pending:false,canvas:null,t:null});
  }
  if(tiles.size>TILE_CAP)for(const key of tiles.keys()){const [tx,ty]=key.split(':').map(Number);if(tx<v.x0||tx>v.x1||ty<v.y0||ty>v.y1)tiles.delete(key);if(tiles.size<=TILE_CAP)break;}
 }
@@ -219,31 +248,57 @@ function bakeTiles(){
   }
   while(job.i<job.list.length){if(!paintSticker(job.t,job.list[job.i++]))job.pending=true;if(performance.now()>deadline)break;}
   if(job.i<job.list.length)break;
-  tiles.set(job.key,{canvas:job.canvas,sig:job.sig,pending:job.pending,epoch:job.epoch});
+  tiles.set(job.key,{canvas:job.canvas,sig:job.sig,pending:job.pending,epoch:job.epoch,part:job.part});
+  if(!job.part)memoTile(job.canvas,job.wx,job.wy,job.span);
   bakeQueue.shift();
   if(performance.now()>deadline)break;
  }
  if(bakeQueue.length)drawSoon();
 }
-function drawTiles(){
- const v=visibleTiles(),side=v.span*camera.zoom,snap=camera.zoom===bakedZoom;
- ctx.imageSmoothingQuality='low';
- // Right after a zoom the previous zoom's tiles stay underneath, stretched, until the new ones are painted.
- if(stale){
-  if(loadedRect&&!bakeQueue.length)stale=null;
-  else{const span=TILE/stale.zoom,size=span*camera.zoom+.5;for(const [key,tile] of stale.tiles){const [tx,ty]=key.split(':').map(Number),at=screen({x:tx*span,y:ty*span});if(at.x<viewWidth&&at.y<viewHeight&&at.x+size>0&&at.y+size>0)ctx.drawImage(tile.canvas,at.x,at.y,size,size);}}
- }
- ctx.imageSmoothingEnabled=!snap;ctx.imageSmoothingQuality='low';
+// Paints the whole wall, background included. bare: only the kept picture and the tiles, on whatever is in the
+// canvas (keepPicture asks for that).
+function drawTiles(bare){
+ const v=visibleTiles(),side=v.span*camera.zoom,snap=camera.zoom===bakedZoom,S=Math.round(TILE*bakedDpr),k=bakedDpr*bakedZoom,a=world(0,0),b=world(viewWidth,viewHeight),shown=[];
+ // sharp: every tile in view is here, at its own zoom, and shows all of its piece that is in view. Then the tiles
+ // are the whole picture, as at rest: nothing is drawn under them and the kept picture has done its work.
+ let sharp=snap;
  for(let ty=v.y0;ty<=v.y1;ty++)for(let tx=v.x0;tx<=v.x1;tx++){
-  const tile=tiles.get(tx+':'+ty);if(!tile)continue;
-  const at=screen({x:tx*v.span,y:ty*v.span});
-  if(snap)ctx.drawImage(tile.canvas,Math.round(at.x*bakedDpr)/bakedDpr,Math.round(at.y*bakedDpr)/bakedDpr,TILE,TILE);
+  const tile=tiles.get(tx+':'+ty),wx=tx*v.span,wy=ty*v.span,p=tile?.part;if(!tile){sharp=false;continue;}
+  if(p&&(p[0]>Math.max(0,(a.x-wx)*k)+.5||p[1]>Math.max(0,(a.y-wy)*k)+.5||p[2]<Math.min(S,(b.x-wx)*k)-.5||p[3]<Math.min(S,(b.y-wy)*k)-.5))sharp=false;
+  shown.push(tile,wx,wy);
+ }
+ ctx.imageSmoothingQuality='low';
+ if(sharp){
+  if(kept){kept=null;keptCanvas.width=keptCanvas.height=0;}
+  if(!bare){ctx.fillStyle='#fff';ctx.fillRect(0,0,viewWidth,viewHeight);}
+ }else{
+  // Under the tiles, while they are not the whole picture yet. First what needs no read: the colour beyond the edge of
+  // the world, and UNSEEN inside it. Then the remembered wall, soft, and over it the kept picture.
+  const x0=Math.max(0,a.x),y0=Math.max(0,a.y),x1=Math.min(WORLD_SIZE,b.x),y1=Math.min(WORLD_SIZE,b.y),q=MEMO/WORLD_SIZE,at=screen({x:x0,y:y0}),w=(x1-x0)*camera.zoom,h=(y1-y0)*camera.zoom;
+  if(!bare){ctx.fillStyle='#e8ecf1';ctx.fillRect(0,0,viewWidth,viewHeight);ctx.fillStyle=UNSEEN;ctx.fillRect(at.x,at.y,w,h);if(memo&&w>0&&h>0)ctx.drawImage(memo.canvas,x0*q,y0*q,(x1-x0)*q,(y1-y0)*q,at.x,at.y,w,h);}
+  if(kept){const at=screen(kept),f=camera.zoom/kept.zoom;ctx.drawImage(keptCanvas,at.x,at.y,kept.w*f,kept.h*f);}
+ }
+ ctx.imageSmoothingEnabled=!snap;
+ for(let i=0;i<shown.length;i+=3){
+  const tile=shown[i],p=tile.part,at=screen({x:shown[i+1],y:shown[i+2]}),f=(snap?TILE:side)/S,pad=snap?0:.5;
+  if(snap){at.x=Math.round(at.x*bakedDpr)/bakedDpr;at.y=Math.round(at.y*bakedDpr)/bakedDpr;}
+  if(p)ctx.drawImage(tile.canvas,p[0],p[1],p[2]-p[0],p[3]-p[1],at.x+p[0]*f,at.y+p[1]*f,(p[2]-p[0])*f+pad,(p[3]-p[1])*f+pad);
+  else if(snap)ctx.drawImage(tile.canvas,at.x,at.y,TILE,TILE);
   else ctx.drawImage(tile.canvas,at.x,at.y,side+.5,side+.5);
  }
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
 }
+// Called just before the tiles are thrown away (a new zoom, a new pixel ratio): what they show now, at the camera as it
+// is now, is frozen into one canvas the size of the screen. An earlier kept picture is drawn under them first, so zoom
+// steps that come faster than tiles get painted add to the picture and never take from it; and with no tile painted
+// since, the earlier picture simply stays. The wall canvas itself is the scratch: the caller draws it again at once.
+function keepPicture(){
+ if(!tiles.size||!canvas.width||!canvas.height)return;
+ ctx.clearRect(0,0,viewWidth,viewHeight);drawTiles(true);
+ const c=keptCanvas||(keptCanvas=document.createElement('canvas'));c.width=canvas.width;c.height=canvas.height;c.getContext('2d').drawImage(canvas,0,0);
+ kept={...world(0,0),zoom:camera.zoom,w:viewWidth,h:viewHeight};
+}
 function draw(){
- ctx.fillStyle='#fff';ctx.fillRect(0,0,viewWidth,viewHeight);
  ensureTiles();bakeTiles();drawTiles();
  {const a=screen({x:CLUB_ZONE.x0,y:CLUB_ZONE.y0}),b=screen({x:CLUB_ZONE.x1,y:CLUB_ZONE.y1});if(b.x>0&&b.y>0&&a.x<viewWidth&&a.y<viewHeight){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle='#c9a227';ctx.lineWidth=2;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.setLineDash([]);ctx.fillStyle='#a8861c';ctx.font='600 13px system-ui';ctx.textAlign='left';ctx.fillText(club?'Квартал клуба':'Квартал клуба · клеят только участники',a.x+10,a.y+20);ctx.restore();}}
  // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose shield
@@ -258,7 +313,10 @@ function drawMap(){mctx.clearRect(0,0,160,120);mctx.fillStyle='#f8f9fc';mctx.fil
 // pile a new one on a read that is still waiting (a slow answer would otherwise always be the outdated one).
 async function loadWall(){const serial=++wallSerial;wallLoading++;try{const v=visibleTiles(),rect={x0:v.x0*v.span,y0:v.y0*v.span,x1:(v.x1+1)*v.span,y1:(v.y1+1)*v.span,tx0:v.x0,ty0:v.y0,tx1:v.x1,ty1:v.y1,zoom:bakedZoom,serial};const d=await api(`wall?x=${Math.round((rect.x0+rect.x1)/2)}&y=${Math.round((rect.y0+rect.y1)/2)}&width=${Math.ceil(rect.x1-rect.x0)}&height=${Math.ceil(rect.y1-rect.y0)}`);wallGood=Math.max(wallGood,serial);$('#connectionState').hidden=true;if(accountStale)refreshState().catch(()=>{});if(serial!==wallSerial)return;placements=d.placements;placementsVersion++;loadedRect=rect;remember(d.stickers);serverOffset=d.serverNow-Date.now();drawSoon();showTarget();}catch(e){if(serial<wallGood)return;$('#connectionState').textContent='Нет соединения';$('#connectionState').style.color='#ce6161';$('#connectionState').hidden=false;}finally{wallLoading--;}}
 function queueWall(){if(!owner)return;clearTimeout(wallTimer);wallTimer=setTimeout(loadWall,150);}
-function zoomTo(z,anchor={x:viewWidth/2,y:viewHeight/2}){const before=world(anchor.x,anchor.y);camera.zoom=Math.max(.025,Math.min(3,z));const after=world(anchor.x,anchor.y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;clampCamera();clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{if(bakedZoom!==camera.zoom){stale={zoom:bakedZoom,tiles:new Map(tiles)};bakedZoom=camera.zoom;loadedRect=null;resetTiles();loadWall();}drawSoon();},160);drawSoon();queueWall();}
+// The tiles are made again 160 ms after the last zoom step, not at every step. What the old tiles show is kept first;
+// the server is asked only when the view reaches beyond the last read (zooming in, the stickers are already here),
+// and a read that was only queued a moment before is taken over by this one.
+function zoomTo(z,anchor={x:viewWidth/2,y:viewHeight/2}){const before=world(anchor.x,anchor.y);camera.zoom=Math.max(.025,Math.min(3,z));const after=world(anchor.x,anchor.y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;clampCamera();clearTimeout(zoomTimer);clearTimeout(wallTimer);zoomTimer=setTimeout(()=>{if(bakedZoom!==camera.zoom){keepPicture();bakedZoom=camera.zoom;resetTiles();}if(!viewLoaded())loadWall();draw();},160);drawSoon();}
 $('#zoomIn').onclick=()=>zoomTo(camera.zoom*1.4);$('#zoomOut').onclick=()=>zoomTo(camera.zoom/1.4);$('#homeView').onclick=()=>{camera={x:16000,y:16000,zoom:1};zoomTo(1);};$('#fullscreen').onclick=()=>{try{(wholeScreen()?document.exitFullscreen():$('#wallViewport').requestFullscreen()).catch(()=>toast('Полный экран недоступен'));}catch{toast('Полный экран недоступен');}};
 // On the whole screen there is the wall alone, without the strip of stickers. When the hand is empty a button stands
 // where the bar of the sticker in hand would be: it leaves the whole screen, back to the strip. A browser that cannot

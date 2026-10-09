@@ -286,3 +286,25 @@ body.modal-open{overflow:hidden}
   #view-wall .placement-tools{gap:6px;padding:6px 8px}
   #view-wall .placement-tools img{display:none}
 }
+/* Over the catalog's title. With one collection on screen the way back to all of them is a button and looks like one:
+   a bordered pill in the action colour, tall enough for a finger. With the whole catalog it is the plain label, on a
+   line of the same height, so the title does not jump when one gives way to the other. */
+.catalog-all{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--control-line,#43484e);border-radius:999px;background:var(--surface-2,#212225);color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.catalog-all:hover{background:var(--surface-hover,#272a2d);border-color:var(--accent-text,#9eb1ff);color:#fff}
+#catalogEyebrow{display:inline-flex;align-items:center;min-height:36px}
+/* The way to the other version of the game is the last entry of the menu row, an ordinary link. On a wide header a
+   thin line sets it apart from the game's own pages. The row was full with six entries, so it gives way for the
+   seventh in the order the header already follows: tighter gaps and a narrower search first; and where the row still
+   has no room for the whole name (the one-row header up to 1000px, a phone held upright) the entry reads «XP», with
+   the whole name left to its label and hint. Only the rows that scrolled before (a phone on its side) scroll now.
+   Below 340px the menu's letters are 10px: that is the width of the smallest phones only. */
+@media(min-width:1151px){.topbar .nav .nav-other::before{content:"";width:1px;height:14px;margin-right:12px;background:var(--control-line,#43484e)}}
+@media(min-width:1351px) and (max-width:1440px){.topbar .nav{gap:16px}}
+@media(min-width:901px) and (max-width:1350px){.topbar .nav{max-width:520px}}
+@media(min-width:1001px) and (max-width:1150px){.topbar .nav{gap:6px}}
+@media(min-width:901px) and (max-width:1000px){.topbar .nav{max-width:445px}}
+@media(min-width:901px) and (max-width:1000px),(max-width:480px){.nav-other span{display:none}}
+@media(min-width:481px) and (max-width:540px){.topbar .nav{gap:12px}}
+@media(max-width:380px){.topbar .nav{gap:5px}}
+@media(max-width:359px){.topbar .nav{gap:3px}}
+@media(max-width:339px){.nav-link{font-size:10px}}

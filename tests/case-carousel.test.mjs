@@ -109,7 +109,7 @@ test('the home page fetches only the pictures it is about to show: the slide\'s 
 
  // The page of all cases draws nothing until it is opened, and its pictures are lazy; so are the xp list's.
  assert.match(app,/function renderCases\(\)\{if\(activeTab!=='cases'\)return;/);
- assert.match(app,/function setTab\(name\)\{activeTab=name;[^\n]*if\(name==='cases'\)renderCases\(\);/);
+ assert.match(app,/function showTab\(name,fill=true\)\{activeTab=name;[^\n]*if\(name==='cases'\)renderCases\(\);/);
  assert.ok(app.includes('class="case-art">${caseArtwork(c,true)}'));
  assert.ok(xp.includes('title="${esc(c.name)}">${caseArtwork(c,true)}<span>'));
  assert.ok(xp.includes('<div class="case-pic">${caseArtwork(c)}</div>'),'The xp wizard shows one case at a time: its picture is fetched at once');

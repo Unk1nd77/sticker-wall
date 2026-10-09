@@ -362,7 +362,7 @@ test('a browser that keeps no cookies is told so once, instead of «Готово
 test('leaders opened by a guest show one plain line, not a refusal under empty headings',async()=>{
  const nodes={},$=id=>nodes[id]??={innerHTML:'',open:false,showModal(){this.open=true;},classList:{list:new Set(),add(c){this.list.add(c);},remove(c){this.list.delete(c);}}};
  const asked=[];let answer;
- const context={$,esc:String,num:String,remember(){},standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
+ const context={$,showDialog:d=>{if(!d.open)d.showModal();},esc:String,num:String,remember(){},standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
  runInNewContext("let guest=true,cookieless=false,joinFailed=false;"+piece('async function showLeaders(){',"$('#chargeButton').onclick")+";this.showLeaders=showLeaders;this.be=(g,c)=>{guest=g;cookieless=!!c;};",context);
  await context.showLeaders();
  assert.equal($('#leadersDialog').open,true);assert.deepEqual(asked,[],'Nothing is asked that the server would refuse');

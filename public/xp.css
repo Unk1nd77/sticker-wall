@@ -43,9 +43,11 @@ img{display:block}
 /* desktop */
 .desktop{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden}
 .icons{position:absolute;left:8px;top:10px;display:flex;flex-direction:column;gap:14px;width:84px}
-.icons button{background:none;border:0;color:#fff;font-size:12px;line-height:1.2;text-shadow:1px 1px 2px #000;padding:2px}
+.icons button,.icons a{background:none;border:0;color:#fff;font-size:12px;line-height:1.2;text-shadow:1px 1px 2px #000;padding:2px}
+/* An icon that is a link: the way to the other version of the game. It looks and stands like the others. */
+.icons a{display:block;text-align:center;text-decoration:none;cursor:pointer}
 .icons i{display:block;font:normal 34px/1.15 sans-serif;filter:drop-shadow(1px 2px 2px #0006)}
-.icons button:hover span,.icons button:focus-visible span{background:var(--sel);outline:1px dotted #fff}
+.icons button:hover span,.icons button:focus-visible span,.icons a:hover span,.icons a:focus-visible span{background:var(--sel);outline:1px dotted #fff}
 
 /* windows */
 .win{position:absolute;display:flex;flex-direction:column;min-width:240px;min-height:120px;background:var(--face);border:3px solid var(--frame);border-top:0;border-radius:9px 9px 3px 3px;box-shadow:0 14px 40px #0006}
@@ -314,7 +316,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
   body{overflow:auto}
   .desktop{position:static;overflow:visible;padding:8px 8px calc(var(--bar) + 12px)}
   .icons{position:static;flex-direction:row;width:auto;gap:4px;overflow-x:auto;margin-bottom:8px}
-  .icons button{flex:none;width:76px}
+  .icons button,.icons a{flex:none;width:76px}
   .win,.dialog{position:relative;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;transform:none;margin-bottom:10px;z-index:auto!important}
   .win.max{position:fixed;inset:0 0 var(--bar) 0!important;z-index:20!important;margin:0}
   #w-wall .canvas-wrap{height:62vh;flex:none}

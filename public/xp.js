@@ -321,23 +321,24 @@ function renderCharge(){
  b.classList.toggle('ready',n>0);b.disabled=chargeBusy;
  $('#chargeMeter').innerHTML=Array.from({length:charge.max},(_,i)=>`<span${i<n?' class="on"':''}></span>`).join('');
  $('#chargeValue').textContent=n>0?num(n):left;
- b.title=`${n>0?`Заряд: ${num(n)} из ${num(charge.max)}. Щёлкни, чтобы забрать.`:`Заряд копится: бесплатный стикер через ${left}.`} ${chargeRule()}`;
- $('#chargeItemText').textContent=n>0?`Забрать заряд: ${num(n)} шт.`:`Заряд: стикер через ${left}`;
+ b.title=`${n>0?`Бесплатные стикеры: ${num(n)} из ${num(charge.max)}. Щёлкни, чтобы забрать.`:`Бесплатный стикер через ${left}.`} ${chargeRule()}`;
+ // The Start menu has one line for it: with «через» the line broke in two and left the time alone on the second.
+ $('#chargeItemText').textContent=n>0?`Забрать стикеры: ${num(n)} шт.`:`Бесплатный стикер: ${left}`;
 }
 setInterval(renderCharge,1000);
 async function takeCharge(){
  if(!charge||chargeBusy)return;
- if(!chargeReady())return balloon('Заряд копится',`Бесплатный стикер через ${countdown(chargeNext())}. ${chargeRule()}`);
+ if(!chargeReady())return balloon('Стикеры копятся',`Бесплатный стикер через ${countdown(chargeNext())}. ${chargeRule()}`);
  chargeBusy=true;renderCharge();
  try{
   const d=await action('charge',{});
   acceptAccount(d);
   const n=d.stickers.length;
-  say('Ты',`забрал заряд: <b>+${num(n)} шт.</b>`,d.stickers[0]);
-  balloon('Заряд получен',`+${num(n)} шт. в инвентаре. Щёлкни, чтобы выбрать стикер.`,()=>openWin('stickers'));
+  say('Ты',`забрал бесплатные стикеры: <b>+${num(n)} шт.</b>`,d.stickers[0]);
+  balloon('Стикеры получены',`+${num(n)} шт. в инвентаре. Щёлкни, чтобы выбрать стикер.`,()=>openWin('stickers'));
  }catch(e){
   // The server's clock decides: ask it how much there really is.
-  fail(failTitle(e,'Заряд не получен'),e.message);
+  fail(failTitle(e,'Стикеры не получены'),e.message);
   await refreshState().catch(()=>{});
  }finally{chargeBusy=false;renderCharge();}
 }
@@ -1018,7 +1019,7 @@ function enterDesktop(){
  if(joining)return;
  if(owned()===0)balloon('Добро пожаловать',`На счету ◎ ${num(balance)}. Открой кейс, чтобы получить первый стикер.`,()=>openWin('case'));
  else if(saveReminder&&!save.linked&&hintDue('return'))balloon('С возвращением','Сохрани прогресс через Google, чтобы не потерять стикеры. Щёлкни здесь.',()=>openWin('save'));
- else if(chargeReady()>0)balloon('Заряд готов',`Накопилось: ${num(chargeReady())} ${plural(chargeReady(),'бесплатный стикер','бесплатных стикера','бесплатных стикеров')}. Щёлкни здесь, чтобы забрать.`,takeCharge);
+ else if(chargeReady()>0)balloon('Стикеры готовы',`Накопилось: ${num(chargeReady())} ${plural(chargeReady(),'бесплатный стикер','бесплатных стикера','бесплатных стикеров')}. Щёлкни здесь, чтобы забрать.`,takeCharge);
 }
 $('#loginUser').onclick=()=>{$('#loginInfo').textContent='Загрузка личных параметров…';setTimeout(enterDesktop,800);};
 $('#logOff').onclick=()=>{showStart(false);$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;savePanes[1].show();};

@@ -65,3 +65,24 @@ test('xp: a refused extension speaks of «защита», the word this client u
  assert.equal(refusal('Стена только что изменилась. Попробуй ещё раз.',409),'Стена только что изменилась. Попробуй ещё раз.');
  assert.ok(!/[^а-яё]щит/i.test(xp.replace(/\/\/.*$/gm,'').replace(/\/щит\/i/,'')),'No «щит» in what this client shows');
 });
+
+test('xp: the stickers that come by the clock are called free stickers; nothing a player reads says «заряд»',async()=>{
+ // The Start menu line and the battery's tooltip, with stickers waiting and with none.
+ const el=()=>({hidden:false,disabled:false,title:'',textContent:'',innerHTML:'',classList:{toggle(){}}}),els={};
+ const context={$:id=>els[id]??=el(),num:String,Math,String,Array,setInterval(){},now:()=>1000};
+ runInNewContext("let charge=null,chargeBusy=false;"+between('const chargeReady=','// What the player reads when the request itself failed.')+between('let chargeShown=','async function takeCharge(){')+';this.set=c=>{charge=c;renderCharge();};',context);
+ context.set({ready:3,max:6,every:600000,nextAt:601000});
+ assert.equal(els['#chargeItemText'].textContent,'Забрать стикеры: 3 шт.');
+ assert.equal(els['#chargeButton'].title,'Бесплатные стикеры: 3 из 6. Щёлкни, чтобы забрать. Раз в 10 мин копится один бесплатный обычный стикер, до 6 шт.');
+ context.set({ready:0,max:6,every:600000,nextAt:601000});
+ // In the menu the waiting line is short enough for one line of the menu (28 characters with «через» were not).
+ assert.equal(els['#chargeItemText'].textContent,'Бесплатный стикер: 10:00');
+ assert.equal(els['#chargeButton'].title,'Бесплатный стикер через 10:00. Раз в 10 мин копится один бесплатный обычный стикер, до 6 шт.');
+ // The balloons and the line in the feed.
+ for(const said of ["balloon('Стикеры готовы',","balloon('Стикеры копятся',","balloon('Стикеры получены',","fail(failTitle(e,'Стикеры не получены'),","say('Ты',`забрал бесплатные стикеры: <b>+${num(n)} шт.</b>`"])assert.ok(xp.includes(said),said);
+ // Outside the text of the rules (which has its own wording) the word is nowhere in this client, nor on the privacy page.
+ const rules=xp.indexOf('function renderRules(){'),end=xp.indexOf('\n}\n',rules);
+ assert.ok(rules>0&&end>rules,'the rules are still drawn by renderRules');
+ assert.ok(!/заряд/i.test(xp.slice(0,rules)+xp.slice(end)),'xp.js');
+ for(const file of ['public/xp.html','public/privacy.html'])assert.ok(!/заряд/i.test(await readFile(file,'utf8')),file);
+});

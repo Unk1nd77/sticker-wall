@@ -26,7 +26,7 @@ let guarantee={},club=false,cheapestCase=0,dailyOdds=null;
 // its refusal replaced the message of the first one's success).
 let charge=null,chargeBusy=false;
 const chargeReady=()=>!charge?0:Math.min(charge.max,charge.ready+(charge.nextAt&&now()>=charge.nextAt?1+Math.floor((now()-charge.nextAt)/charge.every):0));
-function renderCharge(){const b=$('#chargeButton');if(!b)return;b.hidden=!charge;if(!charge)return;const n=chargeReady(),left=charge.nextAt?Math.max(0,charge.nextAt-now()):0;b.classList.toggle('ready',n>0);b.disabled=n===0||chargeBusy;b.textContent=n>0?`Забрать заряд: ${n} шт.`:`Бесплатный стикер через ${Math.floor(left/60000)}:${String(Math.floor(left%60000/1000)).padStart(2,'0')}`;b.title='Каждые 10 минут копится один бесплатный обычный стикер, до 6 штук.';}
+function renderCharge(){const b=$('#chargeButton');if(!b)return;b.hidden=!charge;if(!charge)return;const n=chargeReady(),left=charge.nextAt?Math.max(0,charge.nextAt-now()):0;b.classList.toggle('ready',n>0);b.disabled=n===0||chargeBusy;b.textContent=n>0?`Забрать стикеры: ${n} шт.`:`Бесплатный стикер через ${Math.floor(left/60000)}:${String(Math.floor(left%60000/1000)).padStart(2,'0')}`;b.title='Каждые 10 минут копится один бесплатный обычный стикер, до 6 штук.';}
 setInterval(renderCharge,1000);
 const shieldTimes=c=>`щит ×${(c.cost/(cheapestCase||c.cost)).toFixed(1).replace('.',',')}`;
 const guaranteeText=c=>{const g=guarantee[c.cost]||GUARANTEE;return `Гарантия · до легендарного: ${num(g.legendary)} · до мифического: ${num(g.mythic)}`;};
@@ -73,7 +73,7 @@ function remember(list){for(const s of list||[])if(s)stickers.set(s.id,s);}
 // The account on the page is what the newest answer says. The answers do not carry the account's version, so the page
 // keeps the order itself: every request whose answer describes the account takes a number when it starts, and the
 // answer of a request that started before the one already shown changes nothing (a slow «наклеить» coming back after
-// a quick «забрать заряд» used to take the charged stickers off the page, and nothing put them back). The order of the
+// a quick «забрать стикеры» used to take the charged stickers off the page, and nothing put them back). The order of the
 // starts is not always the order the server worked in, so whenever two such requests were on their way at the same
 // time the account is read once more after the last of them has ended; if that read is lost, the wall's next good
 // read asks again (accountStale). Nothing here asks on a timer.
@@ -362,7 +362,7 @@ const standing=h=>h<1?'меньше часа':h<48?`${Math.floor(h)} ч`:`${Math
 // read, the read failed, or the server does not know this browser yet (the «не робот» step is still going; when it is
 // done the lists are read by themselves).
 async function showLeaders(){const box=$('#leadersDialog'),plain=text=>{box.classList.add('plain');$('#killersList').innerHTML=$('#pastersList').innerHTML='';$('#leadersList').innerHTML=`<li class="none">${esc(text)}</li>`;};showDialog(box);if(guest)return plain(cookieless||joinFailed?guestNote():'Лидеры появятся через секунду — сразу после проверки «не робот».');plain('Загрузка…');try{const d=await api('leaders',{});remember(d.stickers);box.classList.remove('plain');const day=(list,none)=>list.map(l=>`<li><div><span>${esc(l.nick||'Игрок')}${l.club?' ★ клуб':''}</span><b>${num(l.n)}</b></div></li>`).join('')||`<li class="none">${none}</li>`;$('#killersList').innerHTML=day(d.today.killers,'Сегодня ещё никто никого не добил.');$('#pastersList').innerHTML=day(d.today.pasters,'Сегодня ещё никто не клеил.');$('#leadersList').innerHTML=d.leaders.map(l=>{const s=stickers.get(l.stickerId);return `<li><button type="button" data-jump="${l.x},${l.y}"><img src="${esc(s?.url||'')}" alt=""><span><strong>${esc(s?.name||'Стикер')}</strong><small>${esc(l.nick||'Игрок')}${l.club?' ★ клуб':''}${l.shielded?' · под щитом':''}</small></span><b>${standing(l.hours)}</b></button></li>`;}).join('')||'<li>На стене пока пусто.</li>';}catch(e){plain(e.message);}}
-$('#chargeButton').onclick=async()=>{if(chargeBusy)return;chargeBusy=true;renderCharge();try{const d=await asked(action('charge',{}));toast(`Заряд: +${d.stickers.length} шт. в инвентаре.`);eventLog(`Заряд: получено стикеров — ${d.stickers.length}`);refreshState().catch(()=>{});}catch(e){toast(e.message);await refreshState().catch(()=>{});}finally{chargeBusy=false;renderCharge();}};
+$('#chargeButton').onclick=async()=>{if(chargeBusy)return;chargeBusy=true;renderCharge();try{const d=await asked(action('charge',{}));toast(`Бесплатные стикеры: +${d.stickers.length} шт. в инвентаре.`);eventLog(`Бесплатные стикеры: получено ${d.stickers.length} шт.`);refreshState().catch(()=>{});}catch(e){toast(e.message);await refreshState().catch(()=>{});}finally{chargeBusy=false;renderCharge();}};
 $('#headerLeaders').onclick=showLeaders;$('#leadersClose').onclick=()=>$('#leadersDialog').close();
 $('#leadersList').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const [x,y]=b.dataset.jump.split(',').map(Number);$('#leadersDialog').close();setTab('wall');camera={x,y,zoom:1};zoomTo(1);});
 function showRules(){showDialog($('#rulesDialog'));}$('#headerRules').onclick=showRules;$('#rulesClose').onclick=()=>$('#rulesDialog').close();$('#rulesTable').innerHTML=Object.values(RARITIES).map(r=>`<tr><td style="color:${r.color}">${r.label}</td><td>${num(r.weight)}%</td><td>${num(r.hp)}</td><td>${hours(r.shieldHours)}</td><td>${hours(Math.round(r.shieldHours*579/149*10)/10)}</td></tr>`).join('');
@@ -434,10 +434,68 @@ function renderFavorites(){
  }).join(''):'<div class="empty-favorites">Пока нет стикеров для наклейки. <button class="text-button" data-tab="cases">Выбрать кейс →</button></div>';
  strip.scrollLeft=scrollLeft;
 }
-$('#featuredStickers').addEventListener('wheel',e=>{const strip=e.currentTarget;if(strip.scrollWidth<=strip.clientWidth||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;e.preventDefault();stripWheel+=e.deltaY;if(Math.abs(stripWheel)<50)return;const card=strip.querySelector('.favorite-card');strip.scrollBy({left:Math.sign(stripWheel)*((card?.offsetWidth||82)+STRIP_GAP),behavior:'smooth'});stripWheel=0;},{passive:false});
+$('#featuredStickers').addEventListener('wheel',stripWheelTurn,{passive:false});
+// The wheel turns the strip a card at a time. Over an arrow, which lies on the strip but is not inside it, a sideways
+// swipe is counted too: there the browser would scroll nothing by itself and may take the swipe for «back».
+function stripWheelTurn(e){stripAim=null;const strip=$('#featuredStickers'),sideways=Math.abs(e.deltaX)>=Math.abs(e.deltaY);if(strip.scrollWidth<=strip.clientWidth||sideways&&e.currentTarget===strip)return;e.preventDefault();stripWheel+=sideways?e.deltaX:e.deltaY;if(Math.abs(stripWheel)<50)return;const card=strip.querySelector('.favorite-card');strip.scrollBy({left:Math.sign(stripWheel)*((card?.offsetWidth||82)+STRIP_GAP),behavior:'smooth'});stripWheel=0;}
 // Whole tiles only: pick how many fit and let CSS stretch them to fill the row exactly.
 const STRIP_GAP=8,STRIP_TILE=82;let stripWheel=0;
-new ResizeObserver(([entry])=>{const width=entry.contentRect.width;if(width)entry.target.style.setProperty('--fit',Math.max(1,Math.floor((width+STRIP_GAP)/(STRIP_TILE+STRIP_GAP))));}).observe($('#featuredStickers'));
+new ResizeObserver(([entry])=>{const width=entry.contentRect.width;if(width)entry.target.style.setProperty('--fit',Math.max(1,Math.floor((width+STRIP_GAP)/(STRIP_TILE+STRIP_GAP))));stripArrows();}).observe($('#featuredStickers'));
+// The strip's arrows: the strip shows no scrollbar, and without them nothing said that it holds more than is in sight.
+// One is shown while a card is out of sight that way, none when the strip is empty or all of it fits. They are set
+// again whenever that may have changed: the strip was scrolled (by an arrow, a finger, the wheel), drawn again (seen
+// by an observer: renderFavorites knows nothing of the arrows), or got another size (the observer above).
+// A press turns the strip so that the first card not wholly in sight on that side becomes the first whole one on the
+// other, standing clear of the arrow there (the strip's scroll-padding in wallfirst.css); every card is seen whole at
+// some stop. Presses in a row add up (stripAim: where the turn under way is going).
+// STRIP_LINGER: an arrow that is needed no more fades at once, but for that long after its last press it stays and
+// takes presses: at the end of the strip the next click of a series fell on the card under the arrow and took that
+// sticker in hand. When an arrow goes, the keyboard's place goes to the strip, which the arrow keys scroll.
+const STRIP_LINGER=1200,stripArrow=[...document.querySelectorAll('[data-strip-turn]')],stripPressed=new Map();let stripAim=null,stripSettle,stripFrame,stripLate;
+function stripArrows(){
+ const strip=$('#featuredStickers'),cards=strip.querySelectorAll('.favorite-card'),box=strip.getBoundingClientRect();
+ const out={'-1':cards.length?box.left-cards[0].getBoundingClientRect().left:0,'1':cards.length?cards[cards.length-1].getBoundingClientRect().right-box.right:0};
+ for(const b of stripArrow){
+  if(out[b.dataset.stripTurn]>2){if(b.hidden||b.classList.contains('spent')){b.hidden=false;b.classList.remove('spent');}continue;}
+  if(b.hidden)continue;
+  const wait=(stripPressed.get(b)??-STRIP_LINGER)+STRIP_LINGER-performance.now();
+  if(wait>0){b.classList.add('spent');clearTimeout(stripLate);stripLate=setTimeout(stripArrows,wait);continue;}
+  const focused=document.activeElement===b;b.hidden=true;b.classList.remove('spent');if(focused)strip.focus({preventScroll:true});
+ }
+}
+function stripTurn(b){
+ stripPressed.set(b,performance.now());
+ const strip=$('#featuredStickers'),cards=strip.querySelectorAll('.favorite-card'),way=Number(b.dataset.stripTurn);
+ if(b.classList.contains('spent')||!cards.length)return stripArrows();
+ const first=cards[0].getBoundingClientRect(),origin=first.left-strip.getBoundingClientRect().left+strip.scrollLeft,pitch=cards[1]?cards[1].getBoundingClientRect().left-first.left:first.width,gap=pitch-first.width;
+ const from=stripAim??strip.scrollLeft,max=strip.scrollWidth-strip.clientWidth,clear=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0,room=strip.clientWidth-b.offsetWidth;
+ const card=way>0?Math.floor((from+room-origin+gap+.5)/pitch):Math.ceil((from+b.offsetWidth-origin-.5)/pitch)-Math.floor((room-clear+gap+.5)/pitch);
+ let to=card<=0?0:Math.min(origin+card*pitch-clear,max);
+ if((to-from)*way<1)to=Math.max(0,Math.min(max,from+way*pitch));
+ stripAim=to;strip.scrollTo({left:to,behavior:stripGlide()});stripSettled();
+}
+// The turn is over when the strip stops at the place it was sent to, or, in a browser that does not say when a scroll
+// has ended, a second after it last moved; the next press then starts from where the strip stands.
+function stripSettled(){clearTimeout(stripSettle);stripSettle=setTimeout(()=>{stripAim=null;},1000);}
+$('#featuredStickers').addEventListener('scrollend',e=>{const strip=e.currentTarget;if(stripAim!==null&&Math.abs(strip.scrollLeft-Math.min(stripAim,strip.scrollWidth-strip.clientWidth))<=4)stripAim=null;});
+const stripGlide=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+// A press on an arrow is taken here, on its way down to whatever was pressed, and goes no further: not to a card and
+// not to the page's own handler of clicks. Under a finger the arrows let touches through (pointer-events in
+// wallfirst.css), so that a swipe which starts on one still drags the strip; the tap then arrives as a click on the
+// card under the arrow, and it is the arrow's by where it fell. A card pressed from the keyboard is the card's.
+const stripArrowAt=e=>e.target.closest('[data-strip-turn]')||stripArrow.find(b=>{if(b.hidden)return false;const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+$('#featuredStickers').parentElement.addEventListener('click',e=>{const b=e.detail?stripArrowAt(e):e.target.closest('[data-strip-turn]');if(!b)return;e.preventDefault();e.stopPropagation();stripTurn(b);},true);
+// A press anywhere else on the strip, and the wheel, end the turn under way: the strip is the player's hand's again.
+$('#featuredStickers').parentElement.addEventListener('pointerdown',e=>{if(!stripArrowAt(e))stripAim=null;});
+for(const b of stripArrow)b.addEventListener('wheel',stripWheelTurn,{passive:false});
+$('#featuredStickers').addEventListener('scroll',()=>{stripSettled();cancelAnimationFrame(stripFrame);stripFrame=requestAnimationFrame(stripArrows);},{passive:true});
+// Every answer about the account draws the strip again, and that stops a turn half-way: the first click into the
+// window fell on an arrow, the account was read again, and the strip stood where the answer had caught it. A turn
+// under way is sent on to its place again, two frames later: until the new cards are laid out the browser stops any glide.
+new MutationObserver(()=>{stripArrows();if(stripAim===null)return;stripSettled();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(stripAim!==null)$('#featuredStickers').scrollTo({left:stripAim,behavior:stripGlide()});}));}).observe($('#featuredStickers'),{childList:true});
+// A card reached by the keyboard must be seen. The browser brings a hidden one into sight by itself, but one that is
+// cut by the edge of the strip or lies under an arrow it leaves there: such a card is made the first whole one.
+$('#featuredStickers').addEventListener('focusin',e=>{const strip=e.currentTarget,c=e.target.closest('.favorite-card');if(!c||!c.matches(':focus-visible'))return;const box=strip.getBoundingClientRect(),r=c.getBoundingClientRect(),clear=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0;if(r.left>=box.left+(c.previousElementSibling?clear:0)-1&&r.right<=box.right-(c.nextElementSibling?clear:0)+1)return;strip.scrollTo({left:strip.scrollLeft+r.left-box.left-clear,behavior:stripGlide()});});
 function beep(freq=600,duration=.018,volume=.025){if(!sound)return;try{audioContext??=new AudioContext();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);osc.start();osc.stop(audioContext.currentTime+duration);}catch{}}
 $('#soundToggle').onclick=()=>{sound=!sound;$('#soundToggle').textContent=sound?'Звук вкл.':'Звук выкл.';$('#soundToggle').setAttribute('aria-pressed',String(sound));$('#soundToggle').setAttribute('aria-label',sound?'Выключить звук открытия':'Включить звук открытия');if(sound)beep();};
 function reelItem(s,i){const r=RARITIES[s.rarity];return `<article class="reel-item" data-index="${i}" style="--rarity-color:${r.color}"><small>${r.label}</small><img src="${esc(s.url)}" alt="${esc(s.name)}"><span>${esc(s.name)}</span></article>`;}

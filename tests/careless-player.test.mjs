@@ -164,7 +164,7 @@ function account(){
 test('account answers are shown in the order their requests started: a slow answer does not wipe a newer one off the page',async()=>{
  const a=account(),c=a.context;
  c.acceptAccount({balance:500,inventory:{pepe:1,doge:3},owner:'me'});
- // «Наклеить» starts, its answer is slow; «Забрать заряд» starts after it and is answered first.
+ // «Наклеить» starts, its answer is slow; «Забрать стикеры» starts after it and is answered first.
  const place=held(),charge=held();
  const placed=c.asked(place.promise),charged=c.asked(charge.promise);
  charge.resolve({balance:500,inventory:{pepe:0,doge:3,free:6}});await charged;
@@ -461,7 +461,7 @@ test('the charge is asked for once: its button stays off until the answer, whate
  runInNewContext(piece('let charge=null,chargeBusy=false;','const shieldTimes=')+piece("$('#chargeButton').onclick=async()=>{","$('#headerLeaders').onclick")
   +";this.take=d=>{if(d.charge)charge=d.charge;};this.set=c=>{charge=c;renderCharge();};this.tick=renderCharge;this.press=()=>$('#chargeButton').onclick();",context);
  context.set({ready:6,max:6,every:600000,nextAt:0});
- assert.equal(button.disabled,false);assert.equal(button.textContent,'Забрать заряд: 6 шт.');
+ assert.equal(button.disabled,false);assert.equal(button.textContent,'Забрать стикеры: 6 шт.');
  // Pressed: off at once, and the once-a-second redraw does not switch it back on while the request is on its way.
  const first=context.press();
  assert.equal(button.disabled,true);
@@ -470,7 +470,7 @@ test('the charge is asked for once: its button stays off until the answer, whate
  // A second tap gets through no button and sends nothing.
  await context.press();assert.equal(sent.length,1);
  sent[0].resolve({stickers:[1,2,3,4,5,6],charge:{ready:0,max:6,every:600000,nextAt:601000}});await first;
- assert.deepEqual(toasts,['Заряд: +6 шт. в инвентаре.'],'The success message is not replaced by a refusal of a second request');
+ assert.deepEqual(toasts,['Бесплатные стикеры: +6 шт. в инвентаре.'],'The success message is not replaced by a refusal of a second request');
  assert.equal(button.disabled,true,'Nothing to take now');assert.match(button.textContent,/^Бесплатный стикер через 10:00$/);
  // A lost request: the button comes back.
  context.set({ready:2,max:6,every:600000,nextAt:0});
@@ -567,4 +567,190 @@ test('long names wrap, a dialog keeps its scroll to itself, and a phone on its s
  assert.match(html,/id="picturesState" hidden/);assert.match(html,/id="fullscreenLeave"[^>]* hidden>/);
  // The narrowest phones keep all six menu items; a window narrower than 320px does not scroll sideways.
  assert.match(css,/@media\(max-width:359px\)\{\.topbar \.nav\{gap:4px\}\.nav-link\{font-size:10\.5px\}\}\n@media\(max-width:319px\)\{body\{min-width:0\}\.nick-button strong\{max-width:56px\}\.topbar \.balance\{gap:5px;padding:0 6px 0 8px\}\}/);
+});
+
+// ---- the strip of stickers and its arrows ----------------------------------------------------------------------
+// The arrows' own code, run on a strip that only knows its numbers: n cards of the given width in a row, the first one
+// `pad` from the start, a window `width` wide. scrollTo arrives at once. now, the timers and the frames are moved by hand.
+function strip({n=37,card=87.5,gap=8,width=1138,pad=0,clear=34,arrow=26,calm=false}={}){
+ let now=5000,focused=null;const timers=new Map(),on={},scrolls=[];let ids=0,frames=[];
+ // A frame: what was asked for before it runs now; what those ask for waits for the next one.
+ const frame=()=>{const run=frames;frames=[];for(const fn of run)fn();};
+ const classes=()=>{const set=new Set();return {add:c=>set.add(c),remove:c=>set.delete(c),contains:c=>set.has(c)};};
+ const button=way=>({dataset:{stripTurn:String(way)},hidden:true,offsetWidth:arrow,classList:classes(),listeners:{},addEventListener(type,fn){this.listeners[type]=fn;},
+  closest(){return this;},getBoundingClientRect(){const left=way<0?25:25+width-arrow;return {left,right:left+arrow,top:700,bottom:782};}});
+ const previous=button(-1),next=button(1),cards=[];
+ const grid={scrollLeft:0,clientWidth:width,get scrollWidth(){return Math.max(width,2*pad+cards.length*card+(cards.length-1)*gap);},
+  getBoundingClientRect:()=>({left:25,right:25+width}),querySelectorAll:()=>cards,addEventListener:(type,fn)=>{on[type]=fn;},focus(){focused=grid;},closest:()=>null,
+  parentElement:{addEventListener:(type,fn,down)=>{on['strip '+type]=fn;on[type+' on the way down']=down;}},
+  scrollTo({left,behavior}){scrolls.push({left,behavior});grid.scrollLeft=left;}};
+ const fill=count=>{cards.length=0;for(let i=0;i<count;i++)cards.push({closest:()=>null,getBoundingClientRect:()=>{const left=25+pad+i*(card+gap)-grid.scrollLeft;return {left,right:left+card,width:card};}});grid.scrollLeft=Math.max(0,Math.min(grid.scrollLeft,grid.scrollWidth-width));};
+ // A click as the strip's own box gets it on the way down: on what, where, and by a pointer (detail 1) or the keyboard (0).
+ const click=(target,x,detail=1)=>{const e={target,detail,clientX:x,clientY:740,taken:false,preventDefault(){},stopPropagation(){this.taken=true;}};on['strip click'](e);return e.taken;};
+ fill(n);
+ const document={querySelectorAll:()=>[previous,next],get activeElement(){return focused;}};
+ const context={$:()=>grid,document,performance:{now:()=>now},Map,Math,Number,parseFloat,
+  setTimeout:(fn,ms)=>{timers.set(++ids,{fn,at:now+ms});return ids;},clearTimeout:id=>timers.delete(id),requestAnimationFrame:fn=>{frames.push(fn);return 0;},cancelAnimationFrame(){},
+  getComputedStyle:()=>({scrollPaddingLeft:clear+'px'}),matchMedia:()=>({matches:calm}),MutationObserver:class{constructor(fn){on.drawn=fn;}observe(){}}};
+ runInNewContext('let stripWheel=0;const STRIP_GAP=8;'+piece('function stripWheelTurn(e){','// Whole tiles only')+piece('const STRIP_LINGER=','function beep(')+';this.arrows=stripArrows;this.linger=STRIP_LINGER;this.wheelTurn=stripWheelTurn;',context);
+ // What the player sees of the arrows (one that has faded is not seen), and the cards that stand whole between them.
+ const shows=()=>({previous:!previous.hidden&&!previous.classList.contains('spent'),next:!next.hidden&&!next.classList.contains('spent')});
+ const whole=()=>{const lo=25+(shows().previous?arrow:0),hi=25+width-(shows().next?arrow:0);return cards.map((c,i)=>{const r=c.getBoundingClientRect();return r.left>=lo-.01&&r.right<=hi+.01?i:-1;}).filter(i=>i>=0);};
+ return {grid,previous,next,cards,scrolls,context,fill,whole,shows,max:()=>grid.scrollWidth-width,
+  on,click,press:b=>click(b,b.getBoundingClientRect().left+arrow/2),
+  // A press that only begins (a card is pressed, a finger is put down to drag), and a turn of the wheel over the strip.
+  down:(target,x)=>on['strip pointerdown']({target,clientX:x,clientY:740}),wheel:()=>context.wheelTurn({currentTarget:grid,deltaX:0,deltaY:10,preventDefault(){}}),focus:b=>{focused=b;},focused:()=>focused,
+  // A finger: the arrows let touches through, so the click is on the card that lies at that place.
+  tap:x=>click(cards.find(c=>{const r=c.getBoundingClientRect();return x>=r.left&&x<=r.right;})||grid,x),
+  // Time passes: the timers that are due run in their order.
+  pass(ms){const end=now+ms;for(;;){const due=[...timers].filter(([,t])=>t.at<=end).sort((a,b)=>a[1].at-b[1].at)[0];if(!due)break;timers.delete(due[0]);now=due[1].at;due[1].fn();}now=end;},
+  frame,scrolled(left){grid.scrollLeft=left;on.scroll();frame();},ended(){on.scrollend({currentTarget:grid});},drawn(count){fill(count);on.drawn();}};
+}
+
+test('the strip shows an arrow only while a card is out of sight that way, and none when it is empty or fits',()=>{
+ const s=strip();s.context.arrows();
+ assert.deepEqual(s.shows(),{previous:false,next:true},'at the start');
+ s.scrolled(400);assert.deepEqual(s.shows(),{previous:true,next:true},'scrolled by a finger or the wheel');
+ s.scrolled(s.max());s.pass(0);assert.deepEqual(s.shows(),{previous:true,next:false},'at the end');
+ s.scrolled(0);assert.deepEqual(s.shows(),{previous:false,next:true},'back at the start');
+ // Drawn again with what fits, and with nothing: no arrows. Drawn again with more than fits: the right one is back.
+ s.drawn(12);assert.deepEqual(s.shows(),{previous:false,next:false},'twelve cards in a row for twelve');
+ s.drawn(13);assert.deepEqual(s.shows(),{previous:false,next:true},'one more than fits');
+ s.drawn(0);assert.deepEqual(s.shows(),{previous:false,next:false},'an empty strip');
+ // The stacked layout: the strip has 3px at each end and the browser's own snapping stops it 3px in. That is still the start.
+ const phone=strip({card:104,width:237,pad:3,clear:40,arrow:32});phone.scrolled(3);
+ assert.deepEqual(phone.shows(),{previous:false,next:true});
+ phone.scrolled(phone.max());phone.pass(0);assert.deepEqual(phone.shows(),{previous:true,next:false});
+});
+
+test('a press on an arrow turns the strip by what is in sight, onto a card standing clear of the left arrow',()=>{
+ const s=strip(),pitch=95.5;s.context.arrows();
+ // Twelve tiles in sight, the twelfth under the right arrow: it becomes the first whole one.
+ s.press(s.next);assert.deepEqual(s.scrolls.at(-1),{left:11*pitch-34,behavior:'smooth'});
+ // A second press while the first turn is still under way adds to it, wherever the strip is at that moment.
+ s.grid.scrollLeft=300;s.press(s.next);assert.equal(s.scrolls.at(-1).left,22*pitch-34);
+ // The turn is over once the strip has stood still: the next press starts from where it stands. The end is the end.
+ s.scrolled(22*pitch-34);s.pass(200);s.press(s.next);assert.equal(s.scrolls.at(-1).left,s.max());
+ s.scrolled(s.max());s.pass(2000);assert.deepEqual(s.shows(),{previous:true,next:false});
+ // Back: the card that lay under the left arrow becomes the last whole one before the right arrow.
+ s.press(s.previous);assert.equal(s.scrolls.at(-1).left,15*pitch-34);
+ s.scrolled(15*pitch-34);s.pass(200);assert.deepEqual(s.whole(),[15,16,17,18,19,20,21,22,23,24,25]);
+ s.press(s.previous);s.scrolled(s.scrolls.at(-1).left);s.pass(200);s.press(s.previous);assert.equal(s.scrolls.at(-1).left,0);
+ // The strip is drawn again while it turns (an answer about the account came): that stops it where it is. Two frames
+ // later (sooner the browser would stop it again) it is sent on to the same place.
+ const drawn=strip();drawn.context.arrows();drawn.press(drawn.next);drawn.grid.scrollLeft=250;drawn.drawn(37);
+ assert.equal(drawn.scrolls.length,1);drawn.frame();assert.equal(drawn.scrolls.length,1);drawn.frame();
+ assert.equal(drawn.scrolls.length,2);assert.deepEqual(drawn.scrolls[1],drawn.scrolls[0]);
+ // It has arrived and the browser says so: the turn is over. Drawn again while it stands, the strip is left alone.
+ drawn.scrolled(drawn.scrolls[1].left);drawn.ended();drawn.drawn(38);drawn.frame();drawn.frame();assert.equal(drawn.scrolls.length,2);
+ // A scroll that ended short of the place (the redraw cut it) does not end the turn; a browser that never says that
+ // a scroll has ended forgets the turn a second after the strip last moved.
+ const cut=strip();cut.context.arrows();cut.press(cut.next);cut.grid.scrollLeft=250;cut.ended();cut.drawn(37);cut.frame();cut.frame();assert.equal(cut.scrolls.length,2);
+ cut.scrolled(cut.scrolls[1].left);cut.pass(999);cut.drawn(37);cut.frame();cut.frame();assert.equal(cut.scrolls.length,3);
+ cut.pass(1001);cut.drawn(37);cut.frame();cut.frame();assert.equal(cut.scrolls.length,3);
+ // A card pressed, a finger put down or the wheel turned during the turn: the strip is the hand's again, and a
+ // strip drawn again after that stays where it is. A press that begins on an arrow is the next press of the series.
+ for(const act of [t=>t.down(t.cards[3],25+300),t=>t.wheel()]){const t=strip();t.context.arrows();t.press(t.next);t.grid.scrollLeft=250;act(t);const n=t.scrolls.length;t.drawn(37);t.frame();t.frame();t.pass(2000);assert.equal(t.scrolls.length,n);}
+ const again=strip();again.context.arrows();again.press(again.next);again.grid.scrollLeft=250;again.down(again.next,25+1138-13);again.press(again.next);assert.equal(again.scrolls.at(-1).left,22*pitch-34);
+ // «Reduce motion»: the strip is put there in one step.
+ const calm=strip({calm:true});calm.context.arrows();calm.press(calm.next);assert.equal(calm.scrolls.at(-1).behavior,'auto');
+ // Whatever the window, going right and then left shows every card whole and clear of the arrows at some stop.
+ for(const shape of [{},{width:882,card:90.9},{width:572,card:88.7,clear:40,arrow:32},{width:328,card:104,clear:40,arrow:32},{width:750,card:120,gap:10,pad:3},{width:237,card:104,pad:3,clear:40,arrow:32},{width:402,card:104,pad:3,clear:40,arrow:32},{n:13},{n:14,width:1618}]){
+  for(const way of ['next','previous']){
+   const t=strip(shape),seen=new Set();if(way==='previous')t.grid.scrollLeft=t.max();t.context.arrows();t.pass(0);
+   for(let i=0;i<200;i++){for(const c of t.whole())seen.add(c);if(!t.shows()[way])break;const from=t.grid.scrollLeft;t.press(t[way]);t.scrolled(t.scrolls.at(-1).left);t.pass(200);assert.notEqual(t.grid.scrollLeft,from,'every press moves the strip');}
+   assert.equal(t.grid.scrollLeft,way==='next'?t.max():0,JSON.stringify(shape)+' '+way+' reaches the end');
+   assert.equal(seen.size,t.cards.length,JSON.stringify(shape)+' '+way+': every card was whole at some stop');
+  }
+ }
+});
+
+test('an arrow that is needed no more after its own press takes the presses that follow instead of the card under it',()=>{
+ const s=strip();s.grid.scrollLeft=s.max()-200;s.context.arrows();
+ s.focus(s.next);s.press(s.next);s.scrolled(s.max());
+ // At the end, just pressed: it fades but is still there, and a press on it scrolls nothing.
+ assert.equal(s.next.hidden,false);assert.equal(s.next.classList.contains('spent'),true);
+ const turns=s.scrolls.length;
+ for(let i=0;i<5;i++){s.pass(400);s.press(s.next);assert.equal(s.next.hidden,false,'press '+i+' of a series still lands on the arrow');}
+ assert.equal(s.scrolls.length,turns);
+ // Left alone for the time of STRIP_LINGER it goes, and the keyboard's place goes to the strip.
+ s.pass(s.context.linger-1);assert.equal(s.next.hidden,false);
+ s.pass(2);assert.equal(s.next.hidden,true);assert.equal(s.next.classList.contains('spent'),false);assert.equal(s.focused(),s.grid);
+ // Needed again within that time (the player went back): it is an arrow again at once.
+ s.scrolled(s.max()-200);s.press(s.next);s.scrolled(s.max());assert.equal(s.next.classList.contains('spent'),true);
+ s.scrolled(s.max()-300);assert.deepEqual(s.shows(),{previous:true,next:true});
+ // An arrow that nobody pressed goes at once: the strip was drawn again with fewer cards.
+ const t=strip({n:13});t.context.arrows();assert.equal(t.next.hidden,false);t.drawn(12);assert.equal(t.next.hidden,true);
+});
+
+test('a tap on an arrow is the arrow\'s by where it fell, though a finger\'s touches go through it to the strip',()=>{
+ // The arrows let touches through (pointer-events:none under a finger), so that a swipe begun on one drags the strip.
+ // The tap that follows is a click on the card under the arrow: it is taken on its way down and never reaches the card.
+ const s=strip({card:104,width:237,pad:3,clear:40,arrow:32});s.context.arrows();
+ assert.equal(s.on['click on the way down'],true,'the click is met on its way down, before the card and the page hear of it');
+ assert.equal(s.tap(25+237-16),true,'a tap on the right arrow is taken');assert.equal(s.scrolls.length,1);
+ s.scrolled(s.scrolls.at(-1).left);s.pass(200);
+ // A tap on the open part of a card is the card's: it is let through untouched.
+ assert.equal(s.tap(25+100),false);assert.equal(s.scrolls.length,1);
+ // The left arrow shows now: a tap there is taken too. Where no arrow shows, the tap is the card's.
+ assert.equal(s.tap(25+16),true);assert.equal(s.scrolls.length,2);
+ s.scrolled(0);s.pass(3000);assert.equal(s.previous.hidden,true);assert.equal(s.tap(25+16),false,'no arrow at the start: the first card takes its own tap');
+ // At the end the faded arrow still takes taps for a moment, and scrolls nothing; then the last card takes them.
+ s.scrolled(s.max()-50);s.pass(3000);assert.equal(s.tap(25+237-16),true);s.scrolled(s.max());
+ const turns=s.scrolls.length;assert.equal(s.tap(25+237-16),true,'the tap after the last turn lands on the faded arrow');assert.equal(s.scrolls.length,turns);
+ s.pass(s.context.linger+1);assert.equal(s.tap(25+237-16),false,'a moment later the place is the last card\'s again');
+ // Enter on a card that has the keyboard is that card's, wherever the browser says the click was.
+ s.scrolled(200);s.pass(3000);assert.equal(s.click(s.cards[2],25+237-16,0),false);
+});
+
+test('a card reached by the keyboard is made whole in sight; one pressed with a mouse or a finger is left where it is',()=>{
+ const s=strip(),pitch=95.5;s.context.arrows();
+ // The card takes the keyboard (by Tab: the browser marks it :focus-visible) or is merely pressed.
+ const focus=(i,keyboard=true)=>s.on.focusin({currentTarget:s.grid,target:{closest:()=>({matches:()=>keyboard,previousElementSibling:s.cards[i-1]||null,nextElementSibling:s.cards[i+1]||null,getBoundingClientRect:s.cards[i].getBoundingClientRect})}});
+ focus(3);assert.equal(s.scrolls.length,0,'whole in sight: nothing moves');
+ // The twelfth lies under the right arrow, and the browser leaves a card that is partly in sight where it is.
+ focus(11);assert.deepEqual(s.scrolls.at(-1),{left:11*pitch-34,behavior:'smooth'});
+ // Shift+Tab from there: the one before it is under the left arrow.
+ s.scrolled(11*pitch-34);focus(10);assert.equal(s.scrolls.at(-1).left,10*pitch-34);
+ const turns=s.scrolls.length;focus(25,false);assert.equal(s.scrolls.length,turns,'a pressed card is not moved from under the press');
+ // At either end of the strip there is no arrow on that side: the first and the last card stand as they are.
+ s.scrolled(0);focus(0);s.scrolled(s.max());focus(36);assert.equal(s.scrolls.length,turns);
+});
+
+test('the arrows lie over the strip, outside everything a click can take a sticker with, and are named',()=>{
+ const row=/<div class="favorite-row">([\s\S]*?)<\/section>/.exec(html)[1];
+ assert.match(row,/^<div class="favorite-strip"><button class="strip-arrow previous" type="button" data-strip-turn="-1" aria-controls="featuredStickers" aria-label="Предыдущие стикеры" title="Предыдущие стикеры" hidden>‹<\/button><button class="strip-arrow next" type="button" data-strip-turn="1" aria-controls="featuredStickers" aria-label="Следующие стикеры" title="Следующие стикеры" hidden>›<\/button><div class="favorite-grid" id="featuredStickers" tabindex="0"[^>]*><\/div><\/div><button class="favorite-all" data-tab="collection"/);
+ // The page acts on a click by the data- attribute of what was clicked or of what it stands in. The arrows carry none
+ // of those and stand in nothing that does, so a press on one takes no sticker in hand, opens no page and no case.
+ const acted=[...app.matchAll(/closest\('\[(data-[a-z-]+)\]'\)/g)].map(m=>m[1]).filter(name=>name!=='data-strip-turn');
+ for(const name of ['data-arm','data-tab','data-case','data-browse'])assert.ok(acted.includes(name),name);
+ const arrows=/<div class="favorite-strip">(<button[\s\S]*?)<div class="favorite-grid"/.exec(html)[1],around=html.slice(html.indexOf('<section class="panel favorites-panel"'),html.indexOf('<div class="favorite-strip">'));
+ for(const name of acted){assert.ok(!arrows.includes(name+'='),name+' on an arrow');assert.ok(!/<(section|div)[^>]*data-(arm|tab|case|browse|daily|report)/.test(around),'the panel itself is no button');}
+ // Their own code only scrolls: it was run above with nothing but the strip in reach (no armSticker, no place, no setTab).
+ // A press is taken on its way down and goes no further, so the page's own handler of clicks never hears of it.
+ const own=piece('const STRIP_LINGER=','function beep(');
+ assert.match(own,/\$\('#featuredStickers'\)\.parentElement\.addEventListener\('click',e=>\{[^\n]*if\(!b\)return;e\.preventDefault\(\);e\.stopPropagation\(\);stripTurn\(b\);\},true\);/);
+ for(const name of ['armSticker','place(','setTab','action(','api('])assert.ok(!own.includes(name),name);
+ // They are drawn again by themselves whenever the strip is: renderFavorites does not have to know them.
+ assert.match(own,/new MutationObserver\(\(\)=>\{stripArrows\(\);if\(stripAim===null\)return;[^\n]*\}\)\.observe\(\$\('#featuredStickers'\),\{childList:true\}\);/);
+ assert.match(app,/setProperty\('--fit',[^;]*;stripArrows\(\);\}\)\.observe\(\$\('#featuredStickers'\)\);/);
+ // They lie over the ends of the strip and take no room in the row: nothing moves when one shows or goes.
+ assert.match(css,/#view-wall \.favorite-strip\{--arrow:26px;position:relative;display:flex;flex:1;min-width:0;min-height:0\}/);
+ assert.match(css,/#view-wall \.strip-arrow\{position:absolute;z-index:2;top:3px;bottom:8px;width:var\(--arrow\);/);
+ assert.match(css,/#view-wall \.strip-arrow\.previous\{left:0\}\n#view-wall \.strip-arrow\.next\{right:0\}/);
+ // The look of «Все»: the same border, corners, ground and colour; as tall as a card in each layout.
+ const all=/#view-wall \.favorite-all\{[^}]*\}/.exec(css)[0],one=/#view-wall \.strip-arrow\{[^}]*\}/.exec(css)[0]+/#view-wall \.strip-arrow::before\{[^}]*\}/.exec(css)[0];
+ for(const same of ['border:1px solid #364157','border-radius:10px','background:#161b24','color:var(--accent-text,#b8c4ff)'])assert.ok(all.includes(same)&&one.includes(same),same);
+ // That face is drawn inside the button; the button's own box is a patch of the panel's colour, 3px wider all round,
+ // so the card under it ends in a clean gap and shows at no rounded corner.
+ assert.match(one,/border:0;background:var\(--surface,#18191b\);box-shadow:0 0 0 3px var\(--surface,#18191b\);/);assert.match(one,/::before\{content:"";position:absolute;z-index:-1;inset:0;/);
+ assert.match(css,/#view-wall \.favorite-all:hover\{color:#fff;border-color:#5b6b8c\}/);assert.match(css,/#view-wall \.strip-arrow:hover\{color:#fff\}\n#view-wall \.strip-arrow:hover::before\{border-color:#5b6b8c\}/);
+ assert.match(css,/#view-wall \.favorite-all\{height:82px;margin-top:1px\}\n  #view-wall \.strip-arrow\{top:1px;bottom:auto;height:82px\}/);
+ assert.match(css,/#view-wall \.favorite-card,#view-wall \.favorite-all,#view-wall \.strip-arrow\{height:60px\}/);
+ // The strip stops one gap clear of the left arrow; a finger gets a wider arrow.
+ assert.match(css,/#view-wall \.favorite-strip \.favorite-grid\{scroll-padding-inline:calc\(var\(--arrow\) \+ 8px\)\}/);
+ assert.match(css,/@media\(pointer:coarse\)\{#view-wall \.favorite-strip\{--arrow:32px\}#view-wall \.strip-arrow\{pointer-events:none\}\}/);
+ // The whole-screen wall is the wall's own box: the strip and its arrows are not in it.
+ const wallBox=html.slice(html.indexOf('<div id="wallViewport"'),html.indexOf('<aside class="sidebar">'));
+ assert.ok(!wallBox.includes('strip-arrow')&&!wallBox.includes('featuredStickers'));
 });

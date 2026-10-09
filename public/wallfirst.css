@@ -9,6 +9,27 @@
 #view-wall .favorite-row .favorite-grid{flex:1;min-width:0}
 #view-wall .favorite-all{flex:none;width:82px;border:1px solid #364157;border-radius:10px;background:#161b24;color:var(--accent-text,#b8c4ff);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #view-wall .favorite-all:hover{color:#fff;border-color:#5b6b8c}
+/* The strip has no scrollbar, so two arrows say that there is more and turn it. They lie over its two ends, in the
+   look of «Все», as tall as a card: no card moves when one shows or goes, and the card under one keeps most of
+   itself to be pressed. The script shows an arrow only while a card is out of sight that way. One that is needed no
+   more right after its own press fades at once but takes presses a moment longer (.spent): the next click of a
+   quick series must not land on the card under it and take that sticker in hand.
+   The button's own box is a plain patch of the panel's colour, a little wider than itself (the shadow), so the card
+   under it ends in a clean gap; the rounded face is drawn inside it (::before, under the chevron).
+   The strip stops with a card's edge one gap clear of the left arrow (scroll-padding), so the first card in sight is
+   whole and the one before it is wholly under the arrow.
+   Under a finger an arrow is wider and lets touches through to the strip: a swipe that starts on it drags the strip
+   as anywhere else, and the script takes a tap by the place where it fell. */
+#view-wall .favorite-strip{--arrow:26px;position:relative;display:flex;flex:1;min-width:0;min-height:0}
+#view-wall .favorite-strip .favorite-grid{scroll-padding-inline:calc(var(--arrow) + 8px)}
+#view-wall .strip-arrow{position:absolute;z-index:2;top:3px;bottom:8px;width:var(--arrow);padding:0 0 3px;border:0;background:var(--surface,#18191b);box-shadow:0 0 0 3px var(--surface,#18191b);color:var(--accent-text,#b8c4ff);font:inherit;font-weight:700;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;transition:opacity .15s}
+#view-wall .strip-arrow::before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid #364157;border-radius:10px;background:#161b24}
+#view-wall .strip-arrow.previous{left:0}
+#view-wall .strip-arrow.next{right:0}
+#view-wall .strip-arrow:hover{color:#fff}
+#view-wall .strip-arrow:hover::before{border-color:#5b6b8c}
+#view-wall .strip-arrow.spent{opacity:0;cursor:default}
+@media(pointer:coarse){#view-wall .favorite-strip{--arrow:32px}#view-wall .strip-arrow{pointer-events:none}}
 
 /* carousel arrows: bare chevrons inside the card, same click area as before */
 /* centred on the whole card, not on the carousel inside it */
@@ -60,13 +81,14 @@
   #view-wall .favorites-panel{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var(--strip);min-height:0;margin:0;padding:9px 12px 10px;box-shadow:0 10px 30px #0007}
   #view-wall .favorites-panel .panel-heading{margin:0 0 7px;font-size:11px}
   #view-wall .favorites-panel h2{font-size:12px;margin:0}
-  #view-wall .favorite-grid{grid-auto-columns:calc((100% - (var(--fit,12) - 1)*8px)/var(--fit,12));gap:8px;padding:1px 0;scroll-snap-type:x mandatory;scroll-padding:0}
+  #view-wall .favorite-grid{grid-auto-columns:calc((100% - (var(--fit,12) - 1)*8px)/var(--fit,12));gap:8px;padding:1px 0;scroll-snap-type:x mandatory}
   #view-wall .favorite-card{scroll-snap-align:start}
   #view-wall .favorite-card{position:relative;height:82px;padding:5px;border-bottom:3px solid var(--rarity-color)}
   #view-wall .favorite-art{height:100%}
   #view-wall .favorite-card h3,#view-wall .favorite-card p,#view-wall .favorite-meta b{display:none}
   #view-wall .favorite-meta{position:absolute;right:3px;top:3px;margin:0;padding:0;border:0}
   #view-wall .favorite-all{height:82px;margin-top:1px}
+  #view-wall .strip-arrow{top:1px;bottom:auto;height:82px}
   body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px);max-width:min(640px,calc(100vw - 2*var(--side) - 56px))}
   /* with a sticker in hand the bar of that sticker stands on the same spot: the toast goes above it */
   body[data-view=wall]:has(#placementTools:not([hidden])) .toast{bottom:calc(var(--strip) + 100px)}
@@ -242,7 +264,7 @@ body.modal-open{overflow:hidden}
   #view-wall .favorites-panel .panel-heading{flex:none;margin:0;align-items:center}
   #view-wall .favorites-panel h2{display:none}
   #view-wall .charge-button{max-width:116px;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
-  #view-wall .favorite-card,#view-wall .favorite-all{height:60px}
+  #view-wall .favorite-card,#view-wall .favorite-all,#view-wall .strip-arrow{height:60px}
   #view-wall .favorite-all{width:58px;margin-top:1px}
   #view-wall .sidebar{top:10px;right:10px;max-height:calc(100% - var(--strip) - 34px)}
   #view-wall .sidebar .activity-panel{display:none}

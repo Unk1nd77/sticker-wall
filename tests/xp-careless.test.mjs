@@ -243,7 +243,7 @@ test('xp: the account is read again after a refusal and when the page is looked 
  assert.match(paste,/\n \}catch\(e\)\{[\s\S]*?\n  refreshState\(\)\.catch\(\(\)=>\{\}\);loadWall\(\);\n \}\n finally\{busy=false;drawSoon\(\);\}/);
  assert.match(xp,/ if\(d\.inventory\)\{inventory=d\.inventory;if\(armed&&!\(inventory\[armed\]>0\)\)disarm\(\);else if\(armed\)\$\('#armedStats'\)\.textContent=armedStats\(stickers\.get\(armed\)\);\}/);
  // Every other refusal does the same: a case, the charge, an extension, a nick.
- for(const title of ['Кейс не открылся','Заряд не получен','Защита не продлена','Ник не изменён']){const at=xp.indexOf(title);assert.ok(at>0&&/refreshState\(\)\.catch\(\(\)=>\{\}\)/.test(xp.slice(at,at+160)),title);}
+ for(const title of ['Кейс не открылся','Стикеры не получены','Защита не продлена','Ник не изменён']){const at=xp.indexOf(title);assert.ok(at>0&&/refreshState\(\)\.catch\(\(\)=>\{\}\)/.test(xp.slice(at,at+160)),title);}
  // The page is looked at again: the tab comes back, or the window is clicked into.
  assert.match(xp,/document\.addEventListener\('visibilitychange',\(\)=>\{if\(document\.hidden\)return;startup\.run\(\);if\(owner\)\{loadWall\(\);refreshState\(true\)\.catch\(\(\)=>\{\}\);\}\}\);/);
  assert.match(xp,/window\.addEventListener\('focus',\(\)=>\{if\(!owner\|\|document\.hidden\)return;refreshState\(true\)\.catch\(\(\)=>\{\}\);/);

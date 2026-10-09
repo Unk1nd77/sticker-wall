@@ -41,3 +41,15 @@ test('a request that failed reaches the player in plain words, and an action is 
  r=await run([reply(400,'{"error":"Недостаточно монет"}')],()=>context.action('open',{collectionId:'pepe-1'}));
  assert.equal(r.error.message,'Недостаточно монет');assert.equal(calls.length,1);
 });
+
+test('the stickers that come by the clock are called free stickers; nothing a player reads says «заряд»',async()=>{
+ const app=await readFile('public/app.js','utf8'),html=await readFile('public/index.html','utf8');
+ // The button, the message and the line in the activity log.
+ assert.ok(app.includes('`Забрать стикеры: ${n} шт.`'));
+ assert.ok(app.includes('toast(`Бесплатные стикеры: +${d.stickers.length} шт. в инвентаре.`);eventLog(`Бесплатные стикеры: получено ${d.stickers.length} шт.`);'));
+ // The word is nowhere in the script, and in the page only inside the rules dialog, which has its own wording.
+ assert.ok(!/заряд/i.test(app),'app.js');
+ const rules=/<dialog class="rules-dialog" id="rulesDialog">[\s\S]*?<\/dialog>/.exec(html);
+ assert.ok(rules,'the page still has the rules dialog');
+ assert.ok(!/заряд/i.test(html.replace(rules[0],'')),'index.html');
+});

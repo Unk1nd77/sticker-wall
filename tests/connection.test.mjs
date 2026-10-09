@@ -227,7 +227,7 @@ test('xp: the status bar says «Нет соединения» after a failed rea
  // And after a lost connection the page does not claim that the sticker was kept: it cannot know.
  assert.match(xp,/fail\(failTitle\(e,'Не удалось наклеить'\),e instanceof TypeError\?e\.message:e\.message\+' Стикер не списан\.'\)/);
  // After an answer lost twice no dialog of XP says that the action did not happen: the title turns neutral.
- for(const title of ['Заряд не получен','Защита не продлена','Кейс не открылся','Не удалось наклеить'])assert.ok(xp.includes("fail(failTitle(e,'"+title+"'),"),title);
+ for(const title of ['Стикеры не получены','Защита не продлена','Кейс не открылся','Не удалось наклеить'])assert.ok(xp.includes("fail(failTitle(e,'"+title+"'),"),title);
  assert.match(xp,/const failTitle=\(e,title\)=>e\?\.message===UNSURE\?'Нет ответа от сервера':title;/);
  assert.match(xp,/&&!busy&&!wallLoading\)loadWall\(\);\},7000\)/);
  assert.ok(!/fail\(|balloon\(/.test(xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))));

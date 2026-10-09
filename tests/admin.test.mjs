@@ -685,14 +685,14 @@ test('blocking an account can close the complaints it filed, in the same transac
  const batches=[],batch=w.DB.batch;w.DB.batch=list=>{batches.push(list.map(s=>s.sql));return batch(list);};
  const done=await post(w,cookie,'/api/block',{account:'spam',blocked:true,removeComplaints:true});
  assert.equal(done.complaints,41);assert.equal(done.removed,0);assert.ok(done.player.blocked>0);assert.equal(done.player.onWall,1);
- assert.equal(batches.length,1);assert.deepEqual(batches[0].map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET blocked=CASE','SELECT count(*) AS n','DELETE FROM sticker_reports WHERE']);
+ assert.equal(batches.length,1);assert.deepEqual(batches[0].map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET blocked=CASE','SELECT count(*) AS n','DELETE FROM sticker_reports WHERE','UPDATE accounts SET avatar=0','DELETE FROM avatars WHERE']);
  // Only that account's: not a neighbour's on the same sticker, not those of an account whose name begins the same.
  assert.deepEqual(left(),{ann:1,spam2:40,spammer:1});assert.equal(count(w.db,'placements'),3);
  // The owner's list shows it at once: the flooded stickers are down to one complaint each.
  const list=await get(w,cookie,'/api/complaints');assert.equal(list.totalComplaints,42);assert.ok(list.stickers.filter(s=>s.stickerId.startsWith('fine-')).every(s=>s.count===1));
  // Together with taking the stickers off the wall: all three in one batch, each number said for what it counts.
  batches.length=0;const both=await post(w,cookie,'/api/block',{account:'spam2',blocked:true,removeStickers:true,removeComplaints:true});
- assert.deepEqual([both.complaints,both.removed,both.player.onWall],[40,1,0]);assert.equal(batches.length,1);assert.equal(batches[0].length,7);
+ assert.deepEqual([both.complaints,both.removed,both.player.onWall],[40,1,0]);assert.equal(batches.length,1);assert.equal(batches[0].length,9);assert.deepEqual(batches[0].slice(-2).map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET avatar=0','DELETE FROM avatars WHERE'],'The avatar goes last, so the counts before it keep their places');
  assert.deepEqual(left(),{ann:1,spammer:1});assert.deepEqual(w.db.prepare('SELECT owner FROM placements ORDER BY owner').all().map(r=>r.owner),['ann','spam']);
  // Blocked again with the box ticked: nothing left to close, the first date kept.
  const once=await post(w,cookie,'/api/block',{account:'spam2',blocked:true,removeComplaints:true});assert.deepEqual([once.complaints,once.player.blocked],[0,both.player.blocked]);

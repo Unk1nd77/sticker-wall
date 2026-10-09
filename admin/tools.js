@@ -236,12 +236,15 @@ async function api(request,env,u,now,post){
  // Blocking is one flag on the account, read by the game's server before every action. Taking the player's stickers
  // off the wall in the same step is the same transaction: there is no moment with one done and the other not.
  // So is closing the complaints the account filed (removeComplaints): one that flooded the queue leaves it at once.
+ // And so is taking off the avatar: a player blocked for a picture must not go on showing it next to their nick in
+ // the leaders and on stickers left up. The two statements come last, so the counts above keep their places.
  if(route==='block'){
   const id=body.account;if(typeof id!=='string'||!ACCOUNT_ID.test(id)||typeof body.blocked!=='boolean')fail('Игрок не найден.');
   if(!await db.prepare('SELECT 1 AS yes FROM accounts WHERE id=?').bind(id).first())fail('Игрок не найден.');
   const sweep=body.blocked&&body.removeStickers===true,quiet=body.blocked&&body.removeComplaints===true;
   const done=await db.batch([db.prepare('UPDATE accounts SET blocked=CASE WHEN ?=0 THEN 0 WHEN blocked>0 THEN blocked ELSE ? END WHERE id=?').bind(body.blocked?1:0,now,id),
-   ...(quiet?[db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE owner=?').bind(id),db.prepare('DELETE FROM sticker_reports WHERE owner=?').bind(id)]:[]),...(sweep?removal(db,'owner',id):[])]);
+   ...(quiet?[db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE owner=?').bind(id),db.prepare('DELETE FROM sticker_reports WHERE owner=?').bind(id)]:[]),...(sweep?removal(db,'owner',id):[]),
+   ...(body.blocked?[db.prepare('UPDATE accounts SET avatar=0 WHERE id=?').bind(id),db.prepare('DELETE FROM avatars WHERE account=?').bind(id)]:[])]);
   return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),removed:sweep?done[quiet?3:1].results[0].n:0,complaints:quiet?done[1].results[0].n:0});
  }
  // Taking a player's avatar off: the account shows the cat again and the picture is deleted, in one transaction, so

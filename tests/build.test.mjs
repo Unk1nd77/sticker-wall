@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdir,mkdtemp,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,readdir,rm,stat,symlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {build as esbuild} from 'esbuild';
@@ -243,6 +243,9 @@ test('the build stops, and leaves no folder behind, when a page is not what it e
  await refuses({'_headers':'/*\n  X-Test: 1\n'},/_headers exists/);
  const inside=await site();await assert.rejects(build({...inside,to:path.join(inside.from,'dist')}),/must lie apart/);
  const same=await site();await assert.rejects(build({...same,to:same.from}),/must lie apart/);assert.ok(await there(path.join(same.from,'page.html')));
+ // Sources reached through a link: nothing is built and nothing of the sources is removed (it happened once, in a scratch copy).
+ const real=await site(),link=real.from+'-link';await symlink(real.from,link);
+ await assert.rejects(build({...real,from:link}),/are a link to a folder/);assert.ok(await there(path.join(real.from,'page.html')));assert.ok(!await stat(real.to).then(()=>true,()=>false));
 });
 
 test('publishing builds first and takes dist; the local site and the owner\'s tools still serve the sources',async()=>{

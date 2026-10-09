@@ -435,3 +435,17 @@ test('the owner\'s tools show a player\'s avatar and take it off: the cat is bac
  const who=(await (await call(w,'/api/complaints/accounts?sticker=legacy-peepo-sad',{cookie})).json()).accounts;
  assert.equal(who.length,1);assert.equal(who[0].avatar,1);
 });
+
+test('blocking a player takes their avatar off in the same step: a picture that earned a block is not shown on',{skip:!sqlite},async()=>{
+ const w=await wall();await newcomer(w,'rude',AVATAR_PRICE*2);await newcomer(w,'calm',AVATAR_PRICE*2);
+ await get(w,'rude','api/avatar',{requestId:id(),pixels:picture(1)});await get(w,'calm','api/avatar',{requestId:id(),pixels:picture(3)});
+ const cookie=await signIn(w);
+ assert.equal((await call(w,'/api/avatar?id=rude&v=1',{cookie})).status,200);
+ const r=await call(w,'/api/block',{body:{account:'rude',blocked:true},cookie}),done=await r.json();
+ assert.equal(r.status,200);assert.ok(!('avatar' in done.player),'The cat is back');assert.equal(done.player.avatarBought,true,'What was paid stays paid');
+ assert.equal(kept(w.db,'rude'),null,'The picture is deleted');assert.equal((await call(w,'/api/avatar?id=rude&v=1',{cookie})).status,404);
+ // Nobody else's picture is touched, and taking the block off does not bring the picture back.
+ assert.equal(kept(w.db,'calm').pixels,picture(3));
+ await call(w,'/api/block',{body:{account:'rude',blocked:false},cookie});assert.equal(kept(w.db,'rude'),null);
+ assert.equal((await call(w,'/api/block',{body:{account:'calm',blocked:false},cookie})).status,200);assert.equal(kept(w.db,'calm').pixels,picture(3),'Unblocking takes nothing off');
+});

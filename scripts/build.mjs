@@ -21,7 +21,7 @@
 import {build as bundle} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {constants,realpathSync} from 'node:fs';
-import {cp,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
+import {cp,lstat,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
@@ -142,6 +142,8 @@ export function headersFile(fingerprinted,pictures){
 export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'dist'),pages=PAGES,serverFiles=SERVER_FILES,notPublished=NOT_PUBLISHED}={}){
  from=path.resolve(from);to=path.resolve(to);
  if(to===from||from.startsWith(to+path.sep)||to.startsWith(from+path.sep))fail(`the output folder ${to} must lie apart from the sources ${from}`);
+ // A link is copied as a link, and the files folded into the bundles would then be removed through it: from the sources.
+ if((await lstat(from)).isSymbolicLink())fail(`the sources ${from} are a link to a folder; the build needs the folder itself`);
  // The rules for the headers live in this file. A _headers among the sources would also reach `wrangler dev` and
  // the owner's tools, which serve public/ as it is.
  if(await exists(path.join(from,'_headers')))fail('public/_headers exists: the build writes dist/_headers itself, put the rule into scripts/build.mjs');

@@ -66,6 +66,8 @@ export function savePanel(box,{api,changed,state}){
    waiting.add(take);
    gsi(s.clientId).then(id=>{if(slot.isConnected)id.renderButton(slot,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',locale:'ru'});}).catch(e=>{if(slot.isConnected)slot.textContent=e.message;});
   }
+  // What the site keeps about a player is written on its own page; it opens beside the game, not in place of it.
+  const privacy=add('a','save-note save-privacy','Приватность');privacy.href='/privacy';privacy.target='_blank';privacy.rel='noopener';
   if(busy)add('p','save-text save-busy','Секунду…');
   if(error)add('p','save-text save-error',error);
  }

@@ -77,3 +77,22 @@ test('both clients carry the entry, the panel and the two reminders, and the pag
  // The panel builds its text with textContent only: a nickname from the server never becomes markup.
  assert.ok(!/innerHTML/.test(await readFile('public/save.js','utf8')));
 });
+
+test('the panel carries a small plain link to the privacy page, in every state it has',async()=>{
+ const box=new El('div'),pane=savePanel(box,{api:async()=>({}),changed:async d=>{if(d)pane.update(d);}});
+ // Sign-in is not offered: nothing is drawn, the link included.
+ pane.update({linked:false,signedIn:false});pane.show();await settle();assert.equal(box.find('save-privacy'),null);
+ for(const state of [{linked:false,signedIn:false},{linked:true,signedIn:true},{linked:true,signedIn:false}]){
+  pane.update({googleClientId:'cid',...state});pane.show();await settle();
+  const links=box.kids.filter(k=>k.className.split(' ').includes('save-privacy'));
+  assert.equal(links.length,1,JSON.stringify(state));
+  const [link]=links;
+  assert.equal(link.tag,'a');assert.equal(link.textContent,'Приватность');assert.equal(link.href,'/privacy');
+  // It opens beside the game, not in place of it, and the page it opens learns nothing of the one it came from.
+  assert.equal(link.target,'_blank');assert.equal(link.rel,'noopener');
+  // It wears the class of the panel's small note, which both clients already style: the panel keeps its look.
+  assert.ok(link.className.split(' ').includes('save-note'));
+ }
+ for(const file of ['public/wallfirst.css','public/xp.css'])assert.match(await readFile(file,'utf8'),/\.save-panel \.save-note\{/,file);
+ assert.match(await readFile('public/privacy.html','utf8'),/<h1>Приватность<\/h1>/);
+});

@@ -24,7 +24,8 @@ export function hintDue(kind){
 }
 // Draws the panel into `box` and keeps it in step with the account. api(path,body) is the client's own call;
 // changed(account,how) runs after a sign-in ('in') or a sign-out ('out'); state(s) reports what the entry button should show.
-export function savePanel(box,{api,changed,state}){
+// close(), when the panel sits in a window of its own, shuts that window: a saved account is then offered «Готово».
+export function savePanel(box,{api,changed,state,close}){
  let s={clientId:'',linked:false,signedIn:false},pending=null,busy=false,error='';
  const add=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.append(el);return el;};
  const button=(cls,text,press)=>{const el=add('button',cls,text);el.type='button';el.disabled=busy;el.onclick=press;return el;};
@@ -53,6 +54,8 @@ export function savePanel(box,{api,changed,state}){
    row.append(button('save-go','Перейти к сохранённому',()=>signIn(pending.credential,true)),button('save-stay','Остаться здесь',()=>{pending=null;error='';draw();}));
   }else if(s.linked){
    add('p','save-text save-done','✓ Прогресс сохранён. Войди через Google на другом устройстве — стикеры, монеты и ник будут там же.');
+   // The way out that most players want comes first: without it the window offered two ways to leave the account and none to just go on playing.
+   if(close)add('div','save-actions','').append(button('save-close','Готово',close));
    // Any browser of a saved account can leave it: one that signed in returns to its own guest, the one the account
    // was made in becomes a new guest. "Everywhere" also signs out every other browser, for a device left behind.
    const out=everywhere=>run(async()=>{await api('logout',everywhere?{everywhere:true}:{});await changed(null,'out');});

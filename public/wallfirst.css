@@ -89,7 +89,8 @@
 .save-panel .save-google{min-height:44px;color-scheme:light}.save-panel .save-error{color:#ff8f8f}.save-panel .save-done{color:#58b97a}
 .save-panel .save-actions{display:flex;flex-wrap:wrap;gap:8px}
 .save-panel button{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.save-panel .save-go{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.save-panel .save-go,.save-panel .save-close{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.save-panel .save-close{min-width:120px}
 .save-inline{border:0;background:none;padding:0;color:#ad6eff;font:inherit;text-decoration:underline;cursor:pointer}
 .toast.action.show{pointer-events:auto;cursor:pointer}
 /* Retention: collection progress and the free daily case on the case cards. */

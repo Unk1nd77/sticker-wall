@@ -60,6 +60,19 @@ test('the panel offers Google only when shown, asks before leaving a guest behin
  assert.equal(scripts,1);assert.equal(gis.inits.length,1);
 });
 
+test('a saved account in a window of its own is offered «Готово» before the two ways out; a panel without a window is not',async()=>{
+ const box=new El('div');let closed=0;
+ const pane=savePanel(box,{api:async()=>({}),changed:async()=>{},close:()=>closed++});
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});await settle();assert.ok(!box.find('save-close'));
+ pane.update({googleClientId:'cid',linked:true,signedIn:true});await settle();
+ // The stand-in page keeps a button both where it was made and in the row it was moved to, hence the Set.
+ const order=new Set();(function walk(el){for(const k of el.kids){if(k.tag==='button')order.add(k.className);walk(k);}})(box);
+ assert.deepEqual([...order],['save-close','save-out','save-out-all']);assert.equal(box.find('save-close').textContent,'Готово');
+ box.find('save-close').onclick();assert.equal(closed,1);
+ const bare=new El('div'),inline=savePanel(bare,{api:async()=>({}),changed:async()=>{}});
+ inline.update({googleClientId:'cid',linked:true,signedIn:true});await settle();assert.ok(!bare.find('save-close'));assert.ok(bare.find('save-out'));
+});
+
 test('reminders: rare or better only, once a day per kind, never without storage',()=>{
  assert.deepEqual(['common','rare','epic','legendary','mythic',undefined].map(worthSaving),[false,true,true,true,true,false]);
  assert.equal(hintDue('drop'),true);assert.equal(hintDue('drop'),false);assert.equal(hintDue('return'),true);assert.equal(hintDue('return'),false);

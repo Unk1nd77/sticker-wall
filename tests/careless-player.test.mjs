@@ -488,12 +488,13 @@ test('the open case dialog follows the account: coins that arrive switch its but
  for(const state of ['spinning','won','loading','error']){c.set('spinState',state);c.acceptAccount({balance:1,inventory:{}});}
  assert.deepEqual(a.calls,['armReveal']);
  // The button itself: a guest is told what it waits for, a player sees the price or that coins are short.
- const button={disabled:false,textContent:''};
+ const button={disabled:false,textContent:'',title:''};
  const context={$:()=>button,num:String,freeNow:()=>false,guestNote:()=>'Секунду: проверяем, что ты не робот…'};
  runInNewContext("let guest=true,balance=0,currentCase={id:'pepe-1',cost:149};"+piece('function armReveal(){','// The reel. The strip of stickers')+";this.arm=(g,b)=>{guest=g;balance=b;armReveal();};",context);
- context.arm(true,0);assert.deepEqual({...button},{disabled:true,textContent:'Секунду: проверяем, что ты не робот…'});
- context.arm(false,50000);assert.deepEqual({...button},{disabled:false,textContent:'Открыть за 149 ◎'});
- context.arm(false,100);assert.deepEqual({...button},{disabled:true,textContent:'Недостаточно монет'});
+ context.arm(true,0);assert.deepEqual({...button},{disabled:true,textContent:'Секунду: проверяем, что ты не робот…',title:''});
+ context.arm(false,50000);assert.deepEqual({...button},{disabled:false,textContent:'Открыть за 149 ◎',title:''});
+ // Short of coins it says how many are missing, in words that fit a phone; the sentence is its tooltip.
+ context.arm(false,100);assert.deepEqual({...button},{disabled:true,textContent:'Не хватает 49 ◎',title:'Недостаточно монет: кейс стоит 149 ◎, у тебя 100 ◎'});
  assert.match(app,/if\(spinState==='idle'&&\(guest\|\|!freeNow\(currentCase\)&&balance<currentCase\.cost\)\)return armReveal\(\);/);
 });
 
@@ -758,6 +759,10 @@ test('the case dialog cannot be left while the reel runs, and the reel stops und
  // The numbers above are the sheet's own.
  const px=(text,name)=>Number(new RegExp('(?:^|;)'+name+':(?:0 )?(\\d+)px').exec(text)[1]);
  assert.deepEqual([px(items[0],'width'),px(items[0],'margin')],[desk.item,desk.margin]);assert.deepEqual([px(items[1],'width'),px(items[1],'margin')],[phone.item,phone.margin]);
+ // A low window has the phone's reel whatever its width; its rule is under the same law: one width, one margin on both sides.
+ const low=/@media\(max-height:520px\)\{[^@]*?\n  \.case-dialog \.reel-item\{([^}]*)\}/.exec(sheet)[1];
+ assert.match(low,/(?:^|;)margin:0 \d+px(?:;|$)/);assert.deepEqual([px(low,'width'),px(low,'margin')],[phone.item,phone.margin]);
+ assert.equal([...sheet.matchAll(/\.reel-item\{[^}]*(?:width|margin)[^}]*\}/g)].length,3,'No other rule gives a sticker of the reel a width or a margin');
 });
 
 // ---- the page's styles -------------------------------------------------------------------------------------------

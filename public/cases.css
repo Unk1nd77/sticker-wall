@@ -46,25 +46,61 @@
 .featured-case .case-render[data-case]{cursor:pointer}
 
 /* ---- The dialog -------------------------------------------------------------------------------------------------
-   Under the reel, the odds: they are also the key to the colours of its bars. Over the buttons, next to the balance,
-   the guarantee of this case: it is written here and nowhere else, where a case is about to be opened. */
-.case-dialog{--drop-color:#e7d2ae}
-.case-odds{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;border:0;padding:10px 12px 0;font-size:11px;color:#9aa2ad}
+   Little is written in it. The head: the case's name, the sound switch and the cross; under the name the case's marks
+   (its shield, and how much of it is gathered, which is the way to the whole collection, both as on its card) and, at
+   the right, the balance. Under the reel, three short lines at most: the prize, once there is one; the odds, which
+   are also the key to the colours of the reel; the guarantee, written here and nowhere else. Then the buttons. A
+   notice (a refusal, a lost connection, the reminder to save) is one more line under the reel, only while there is one.
+   What a line used to say in a sentence is the tooltip of the mark that took its place, and is said to a screen reader. */
+.case-dialog{--drop-color:#e7d2ae;--case-accent:#e7d2ae;padding-bottom:8px}
+.case-dialog .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.case-dialog .dialog-head{flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 12px 12px 22px}
+.case-dialog .dialog-head h2{flex:1;min-width:0;margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+.case-tools{flex:none;display:flex;align-items:center;gap:2px}
+.case-dialog .dialog-close{display:grid;place-items:center;width:36px;height:36px;padding:0;line-height:1}
+.case-dialog .sound-toggle{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:8px;background:none;color:#8a93a0;cursor:pointer}
+.case-dialog .sound-toggle:hover{background:#ffffff12;color:#fff}
+.case-dialog .sound-toggle[aria-pressed=true]{color:#ffe9b0}
+.sound-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle .horn{fill:currentColor;stroke-width:1}
+.sound-toggle .waves,.sound-toggle[aria-pressed=true] .mute{display:none}
+.sound-toggle[aria-pressed=true] .waves{display:inline}
+.case-dialog .case-marks{flex:1 0 100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0;margin:0;padding-right:10px}
+.case-marks .text-button{width:auto;margin:0;padding:0;font-size:12px;line-height:1.3;text-align:left;white-space:nowrap}
+.case-marks .text-button::after{content:" →"}
+.case-marks .text-button:hover:enabled{text-decoration:underline}
+/* under a finger the link is 36px high without making its row any higher */
+@media(pointer:coarse){.case-marks .text-button{position:relative}.case-marks .text-button::before{content:"";position:absolute;inset:-10px -6px}}
+.case-dialog .case-wallet{display:inline;margin-left:auto;padding:0;color:#ffcf61;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* the prize: its rarity as a mark, its name, «новый» or how many there are now, the shield and the strength */
+.winner-reveal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:12px 16px 0;animation:none}
+.case-dialog.won .winner-reveal{animation:rewardIn .5s cubic-bezier(.2,.9,.2,1)}
+.prize-name{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.winner-reveal strong{display:inline;min-width:0;max-height:none;margin:0;overflow:visible;font-size:22px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.prize-rarity{flex:none;padding:3px 7px;border:1px solid color-mix(in srgb,var(--drop-color) 55%,transparent);border-radius:5px;background:color-mix(in srgb,var(--drop-color) 15%,transparent);color:var(--drop-color);font-size:9.5px;font-weight:800;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;cursor:help}
+.prize-rarity[data-rarity=common]{color:#b3bccb}
+.prize-rarity[data-rarity=legendary]{color:#ffe08a}
+.prize-rarity[data-rarity=mythic]{border-color:#ff5fba99;background:linear-gradient(90deg,#ff5fba30,#9b8cff30 50%,#5fe1ff26);color:#ffb3de}
+.prize-badge{flex:none;padding:2px 8px;border:1px solid #3a3f47;border-radius:999px;background:#1b1d21;color:#cfd3d9;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;cursor:help}
+.prize-badge.new{border-color:#3fae6d;background:#103a25;color:#bff0d3}
+.prize-marks{display:inline-flex;gap:6px}
+.prize-marks .case-shield:last-child svg{fill:#ff8a94}
+/* «Открыть ещё»: the dialog keeps its shape while the reel runs again. The chest stays away and the line of the last
+   prize keeps its room, unseen, so the reel and the buttons stand where they stood. */
+.case-dialog.again .case-stage{height:0;opacity:0}
+.case-dialog.again.spinning .winner-reveal{visibility:hidden}
+.case-dialog .case-result{min-height:0;padding:10px 20px 0;text-align:center;text-wrap:balance}
+.case-dialog .case-result:empty{padding:0}
+.case-odds{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;border:0;padding:12px 12px 0;font-size:11px;color:#9aa2ad}
 .case-odds span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .case-odds span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--rarity-color)}
 .case-odds b{display:inline;margin:0;font-weight:600;color:#d5d9df}
-.case-dialog .case-result{min-height:0;padding:12px 20px 6px;text-wrap:balance}
-.case-dialog .case-wallet{padding:2px 20px 4px}
-.case-dialog .case-guarantee{margin:0;padding:0 20px 10px;text-align:center;text-wrap:balance}
-.winner-reveal{display:block;padding:14px 20px 0;text-align:center;animation:none}
-.case-dialog.won .winner-reveal{animation:rewardIn .5s cubic-bezier(.2,.9,.2,1)}
-/* «Открыть ещё»: the dialog keeps its shape while the reel runs again. The chest stays away and the lines of the last
-   prize keep their room, unseen, so the reel and the buttons stand where they stood. */
-.case-dialog.again .case-stage{height:0;opacity:0}
-.case-dialog.again.spinning .winner-reveal{visibility:hidden}
-.winner-reveal .eyebrow{display:block;color:var(--drop-color)}
-.winner-reveal strong{display:block;margin:5px 0 6px;font-size:clamp(19px,2.6vw,26px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
-.winner-reveal small{display:block;font-size:12px;color:#a7b4c6}
+.case-dialog .case-guarantee{margin:0;padding:6px 16px 12px;text-align:center;text-wrap:balance}
+/* the buttons: the one that opens, and after a win «Забрать» beside it; words too long for a button wrap inside it */
+.case-dialog .dialog-actions{flex-wrap:nowrap;gap:8px;padding:2px 14px 12px}
+.case-dialog .dialog-actions .dialog-action{flex:0 1 auto;max-width:100%;line-height:20px;white-space:normal}
+.case-dialog:is(.won,.again) #revealButton{min-width:0;padding-inline:22px}
+.case-dialog.again.spinning #revealButton{background:var(--surface-2);border:1px solid var(--control-line)}
 
 /* ---- The reel ---------------------------------------------------------------------------------------------------
    The strip's left end stands under the marker and the script moves the strip by shares of its own length (app.js,
@@ -101,6 +137,7 @@
    turning rays and a sheen for a legendary and a mythic one. */
 .case-dialog.won .reel-track{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .case-dialog.won .reel-item{opacity:.2;transition:opacity .35s,transform .5s cubic-bezier(.2,1.5,.35,1)}
+.case-dialog.won .reel-item.winning span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
 .case-dialog.won .reel-item.winning{z-index:2;opacity:1;transform:translateY(-3px) scale(1.12);border-color:var(--rarity-color);box-shadow:0 0 0 1px var(--rarity-color),0 12px 36px -8px var(--rarity-color)}
 .case-dialog.won .roulette-marker{opacity:0}
 /* the running reel can be tapped (app.js, hurryReel) */
@@ -133,24 +170,52 @@
   .reel-item span{margin-top:7px;font-size:11px}
   .reel-item small{margin-top:3px;font-size:8px}
   .reel-burst{width:320px;height:320px;margin:-160px 0 0 -160px}
-  .case-odds{gap:3px 10px;padding-top:8px;font-size:10.5px}
-  .case-dialog .case-result{min-height:2.7em}
+  .case-dialog .dialog-head{padding:12px 8px 10px 16px}
+  .case-dialog .dialog-head h2{font-size:19px}
+  .winner-reveal strong{font-size:18px}
+  .winner-reveal{gap:6px 10px;padding-top:10px}
 }
-/* A short screen (a small phone, a phone on its side): the dialog gives up what the next press does not need, so that
-   the prize, the balance and the guarantee stay in sight over the buttons, which keep their place at the bottom. First
-   the word over the name goes and the buttons close up; under 600px of height the chest and the key to the colours go
-   too (the bars keep their colours, the stickers their rarity in words) and the reel is lower. */
-@media(max-height:700px){
-  .case-dialog .dialog-head{padding-top:12px;padding-bottom:10px}
-  .case-dialog .dialog-head .eyebrow{display:none}
-  .case-dialog .dialog-actions{gap:8px;padding-top:4px;padding-bottom:10px}
+/* A narrow phone: every line stays one line. The prize's name and rarity are read on its sticker, right over the line
+   (the name takes two lines there if it needs them), and the line keeps the three marks. The odds keep their colours
+   and numbers; a rarity's name is the tooltip and is read out. The buttons share the row. */
+@media(max-width:480px){
+  .winner-reveal{flex-wrap:nowrap}
+  .prize-name .prize-rarity,.prize-name strong{display:none}
+  .case-odds{gap:3px 12px;padding-top:10px}
+  .case-odds b{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+  .case-dialog .case-guarantee{padding-inline:8px;font-size:10.5px}
+  .case-dialog .dialog-actions{padding-inline:12px}
+  .case-dialog .dialog-actions .dialog-action{flex:1 1 auto;padding-inline:10px}
+  .case-dialog:is(.won,.again) #revealButton{flex:0 0 auto;padding-inline:16px}
 }
-@media(max-height:600px){
-  .case-dialog .case-stage,.case-dialog .case-odds{display:none}
-  .case-dialog .roulette-shell{height:150px}
-  .case-dialog .reel-item{height:124px}
+/* The narrowest (320px): the guarantee's first word and the case's shield mark step aside, so that their lines stay one line. */
+@media(max-width:340px){
+  .guarantee-word,#caseShield{display:none}
+  .case-dialog .dialog-head h2{font-size:18px}
+  .case-marks .text-button{font-size:11.5px}
+}
+/* A low window (a phone on its side, a short browser window): the head is one row, the chest goes, the reel is the
+   low one of a phone, and the lines close up, so that the prize, the odds, the guarantee and the buttons are all in
+   sight at once. */
+@media(max-height:520px){
+  .case-dialog .dialog-head{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}
+  .case-dialog .dialog-head h2{flex:0 1 auto;font-size:18px}
+  .case-dialog .case-marks{flex:1 1 auto;order:1;flex-wrap:nowrap}
+  .case-tools{order:2}
+  .case-dialog .case-stage{display:none}
+  .case-dialog .roulette-shell{height:146px}
+  .case-dialog .reel-item{width:108px;height:124px;margin:0 4px;padding:8px 7px 0}
+  .case-dialog .reel-item img{width:88px;height:68px}
+  .case-dialog .reel-item span{margin-top:6px;font-size:11px}
+  .case-dialog .reel-item small{margin-top:3px;font-size:8px}
+  .case-dialog .reel-burst{width:320px;height:320px;margin:-160px 0 0 -160px}
   .case-dialog .winner-reveal{padding-top:8px}
-  .case-dialog .case-result{min-height:0;padding-top:8px}
+  .case-dialog .winner-reveal strong{font-size:18px}
+  .case-dialog.won .reel-item.winning{transform:translateY(-2px) scale(1.07)}
+  .case-odds{padding-top:8px}
+  .case-dialog .case-guarantee{padding:4px 16px 8px}
+  .case-dialog .dialog-actions{padding-bottom:8px}
+  .case-dialog .dialog-actions .dialog-action{padding-top:10px;padding-bottom:10px}
 }
 /* Reduced motion: the prize is simply shown; nothing is lifted, turned or swept. */
 @media(prefers-reduced-motion:reduce){

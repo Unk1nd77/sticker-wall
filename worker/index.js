@@ -494,7 +494,7 @@ async function handle(request,env,session,ctx){
   if(u.pathname==='/api/charge'){
    return json(await mutate(db,owner,body,cat,async a=>{
     const now=clock(),c=chargeView(a.charge_at,now);
-    if(!c.ready)fail('Заряд ещё копится. Следующий стикер — через несколько минут.',409);
+    if(!c.ready)fail('Бесплатный стикер ещё копится. Следующий — через несколько минут.',409);
     const pool=cat.chargePool,got=[];
     for(let i=0;i<c.ready;i++){const s=pool[Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*pool.length)];a.inventory[s.id]=(a.inventory[s.id]||0)+1;got.push(s);}
     const left=chargeView(c.from,now);

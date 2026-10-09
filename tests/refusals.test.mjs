@@ -86,7 +86,7 @@ test('the error log is for faults: a refusal written for the player leaves no li
   await refuse(400,/Недостаточно монет/,me,'api/open',{requestId:id(),collectionId:cheapest.id});
   await refuse(400,/Коллекция не найдена/,me,'api/open',{requestId:id(),collectionId:'no-such-case'});
   assert.equal((await get(w,me,'api/charge',{requestId:id()})).kind,'charge');
-  await refuse(409,/Заряд ещё копится/,me,'api/charge',{requestId:id()});
+  await refuse(409,/Бесплатный стикер ещё копится/,me,'api/charge',{requestId:id()});
   await refuse(400,/Стикер не найден/,me,'api/place',{requestId:id(),stickerId:'no-such-sticker',x:1,y:1});
   await refuse(400,/внутри границ стены/,me,'api/place',{requestId:id(),stickerId:sticker,x:-5,y:1});
   await refuse(403,/только щит своего стикера/,me,'api/extend',{requestId:id(),placementId:theirs.placement.id});

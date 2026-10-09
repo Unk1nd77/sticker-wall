@@ -203,7 +203,7 @@ test('xp: the status bar says «Нет соединения» after a failed rea
  const sign={textContent:'Подключение…'},waiting=[];let stateReads=0;
  const api=path=>path==='state'?(stateReads++,Promise.resolve({mine:0})):new Promise((resolve,reject)=>waiting.push({resolve,reject}));
  const context={$:()=>sign,api,learn(){},announce(){},syncProps(){},drawSoon(){},showTip(){},Math,Date,acceptAccount:()=>context.stale(false)};
- runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,placements=[],serverOffset=0,spotlight=null,armed=null,hover=null,pointer=null,viewWidth=800,viewHeight=600,camera={x:16000,y:16000,zoom:1};'+xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements});this.stale=v=>{accountStale=v;};',context);
+ runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,placements=[],serverOffset=0,spotlight=null,armed=null,hover=null,pointer=null,pin=null,gesture=null,viewWidth=800,viewHeight=600,camera={x:16000,y:16000,zoom:1};'+xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements});this.stale=v=>{accountStale=v;};',context);
  const good=n=>({placements:[{id:n}],stickers:[],serverNow:Date.now()});
  let a=context.loadWall();waiting[0].reject(new TypeError(OFFLINE));await a;
  assert.equal(sign.textContent,'Нет соединения');assert.equal(context.state().wallLoading,0);

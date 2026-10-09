@@ -24,18 +24,28 @@ const held=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;r
 
 // ---- the wall under a mouse and under fingers ----------------------------------------------------------------
 // The wall's own listeners, run on a canvas that only keeps them. now: the clock of performance.now(), moved by hand.
+// under: what lies under a point of the wall, for the page's hitTest (nothing, unless a test puts stickers there).
+// fight: the places where the sticker in hand would fight (none, unless a test names them): what the rules would say
+// of a paste there, cut down to what the gestures ask of it. draws: how many times a redraw was asked for.
+// The sticker in hand is 92 points across, as a common one is.
 function wall(){
- const on={},pasted=[],picked=[];let now=10000;
+ const on={},pasted=[],picked=[];let now=10000,draws=0,plans=0;const scene={under:null,fight:null,hidden:false};
  const canvas={addEventListener:(type,fn)=>{on[type]=fn;},setPointerCapture(){},classList:{add(){},remove(){}}};
  const context={canvas,window:{addEventListener:(type,fn)=>{on['window '+type]=fn;}},performance:{now:()=>now},Math,Map,
-  localPoint:e=>({x:e.clientX,y:e.clientY}),world:(x,y)=>({x,y}),clampCamera(){},queueWall(){},showTarget(){},drawSoon(){},zoomTo(){},disarm(){},
-  hitTest:w=>{picked.push(w);return null;},place:w=>pasted.push(w)};
- runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
-  +';this.arm=(id,from=null)=>{armed=id;armedAt=performance.now();armedFrom=from;};this.look=()=>JSON.stringify({gesture:gesture&&{moved:gesture.moved},pinch:!!pinch,touches:touches.size,camera});',context);
+  localPoint:e=>({x:e.clientX,y:e.clientY}),world:(x,y)=>({x,y}),clampCamera(){},queueWall(){},showTarget(){},drawSoon(){draws++;},zoomTo(){},disarm(){},
+  hitTest:w=>{picked.push(w);return scene.under?.(w)||null;},place:w=>{pasted.push({x:w.x,y:w.y});context.sent();},
+  outcomeAt:w=>{const f=scene.fight?.(w);return f==='shield'?{kind:'shield',target:{}}:f?{kind:'conquer',fights:[{}]}:{kind:'place',fights:[]};},renderPlan(){plans++;},stickers:new Map([['pepe',{size:92}]]),
+  document:{addEventListener:(type,fn)=>{on['document '+type]=fn;},get hidden(){return scene.hidden;}}};
+ runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null,rotation=0;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
+  +';this.arm=(id,from=null)=>{armed=id;armedAt=performance.now();armedFrom=from;};this.look=()=>JSON.stringify({gesture:gesture&&{moved:gesture.moved},pinch:!!pinch,touches:touches.size,camera});'
+  // What place() does with an answer that put a sticker on the wall (fight-messages.test.mjs holds it to that), and what draw() asks.
+  +'this.justPasted=id=>{fresh={id,until:performance.now()+FRESH_GUARD};};this.inHand=()=>inHand();this.guard=FRESH_GUARD;'
+  // The pin: where a paste waits for its second tap. sent: what place() does with it the moment a paste goes out.
+  +'this.pin=()=>pin&&pin.x+","+pin.y;this.sent=()=>unpin();this.unpin=unpin;this.onPin=onPin;this.overPin=overPin;this.turn=d=>{rotation=d;};this.pan=(x,y,zoom=1)=>{camera={x,y,zoom};};this.reach=PIN_REACH;',context);
  context.state=()=>JSON.parse(context.look());
  const event=(o={})=>({pointerId:1,button:0,buttons:1,pointerType:'mouse',clientX:300,clientY:300,prevented:false,preventDefault(){this.prevented=true;},...o});
  const fire=(type,o)=>{const e=event(o);on[type](e);return e;};
- return {on,pasted,picked,fire,context,pass:ms=>{now+=ms;},
+ return {on,pasted,picked,fire,context,scene,draws:()=>draws,plans:()=>plans,pass:ms=>{now+=ms;},
   tap:(o={})=>{fire('pointerdown',o);fire('pointerup',{...o,buttons:0});}};
 }
 
@@ -93,6 +103,184 @@ test('a press whose release never comes ends without a paste: context menu, lost
  assert.equal(finger.pasted.length,1);
  // Leaving the wall's page ends a gesture as well.
  assert.match(app,/if\(name==='wall'\)\{resize\(\);queueWall\(\);\}else dropGesture\(\);/);
+});
+
+test('a press on the sticker just pasted pastes nothing for 0.7 s after its answer; anywhere else, and after that, it pastes at once',()=>{
+ // The sticker «new» was pasted a moment ago around 300,300; an older one of the same player stands around 500,300.
+ const scene=(o={})=>{const w=wall();w.context.arm('pepe');w.pass(5000);w.scene.under=p=>Math.abs(p.x-300)<=40&&Math.abs(p.y-300)<=40?{id:'new'}:Math.abs(p.x-500)<=40&&Math.abs(p.y-300)<=40?{id:'old'}:null;w.context.justPasted('new');return w;};
+ assert.equal(wall().context.guard,700);
+ // The second click of a double click, and the second tap of a double tap, a few points off: 90, 200 and 450 ms after
+ // the answer (the testers' timings), at once, and at the last millisecond of the guard.
+ for(const pointerType of ['mouse','touch'])for(const gap of [0,90,200,450,699]){
+  const w=scene();w.pass(gap);w.tap({pointerType,clientX:306,clientY:296});
+  assert.equal(w.pasted.length,0,`${pointerType}, ${gap} ms after the answer`);
+ }
+ // A paste on purpose somewhere else, 200 ms after: at once. So is one over the player's own older sticker.
+ let w=scene();w.pass(200);w.tap({clientX:400,clientY:300});assert.deepEqual(w.pasted,[{x:400,y:300}]);
+ w=scene();w.pass(200);w.tap({clientX:500,clientY:300});assert.deepEqual(w.pasted,[{x:500,y:300}],'An older sticker of one’s own is not guarded');
+ // A row of quick pastes at different spots: every one goes, whatever was pasted just before.
+ w=scene();for(let i=0;i<6;i++){w.pass(120);w.tap({clientX:420+i*90,clientY:560});}assert.equal(w.pasted.length,6);
+ // On the same sticker after the guard: a paste on purpose, at once.
+ for(const gap of [700,900,3000]){w=scene();w.pass(gap);w.tap({clientX:300,clientY:300});assert.equal(w.pasted.length,1,gap+' ms after the answer');}
+ // A burst of clicks on it: each within the time of a double tap after the one before. One paste was made, no more
+ // follow, however long the burst; a pause, and the next press is a press on purpose.
+ w=scene();for(let i=0;i<12;i++){w.pass(250);w.tap({clientX:300+i,clientY:300});}
+ assert.equal(w.pasted.length,0,'3 seconds of clicking');
+ w.pass(299);w.tap({clientX:300,clientY:300});assert.equal(w.pasted.length,0);
+ w.pass(300);w.tap({clientX:300,clientY:300});assert.equal(w.pasted.length,1);
+ // Enter pastes in the middle of the view: the same guard when the fresh sticker is there.
+ w=scene();w.scene.under=p=>p.x===0&&p.y===0?{id:'new'}:null;w.pass(200);w.fire('keydown',{key:'Enter'});assert.equal(w.pasted.length,0);
+ w.pass(700);w.fire('keydown',{key:'Enter'});assert.equal(w.pasted.length,1);
+ // Another sticker on top of the fresh one (somebody else was quicker): the press is on theirs, and pastes.
+ w=scene();w.scene.under=()=>({id:'theirs'});w.pass(100);w.tap();assert.equal(w.pasted.length,1);
+ // The guard is the last of the three: a tap dropped because the sticker was only just taken in hand stays dropped.
+ assert.match(app,/if\(tooSoon\(g,e\)\)armedAt=Math\.max\(armedAt,performance\.now\(\)-ARM_GUARD\+TAP_AGAIN\);else if\(!pastedJust\(w\)\)\{if\(g\.finger\)tapPaste\(w\);else place\(w\);\}/);
+ // While a paste is on its way nothing is pasted at all, and its answer starts the guard in the same step.
+ assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;unpin\(\);\n/);
+ assert.match(app,/if\(d\.placement\)\{placements\.push\(\{ownerClub:club,extensions:0,\.\.\.d\.placement\}\);fresh=\{id:d\.placement\.id,until:performance\.now\(\)\+FRESH_GUARD\};\}/);
+});
+
+test('the sticker in hand is drawn the moment a finger goes down; not while a finger drags the wall or two fingers are down',()=>{
+ let w=wall();w.context.arm('pepe');w.pass(5000);
+ assert.equal(w.context.inHand(),false,'No finger down: nothing is drawn');
+ // A finger goes down and stays: drawn at once, by a redraw asked for with the press itself.
+ let before=w.draws();w.fire('pointerdown',{pointerType:'touch'});
+ assert.equal(w.context.inHand(),true);assert.ok(w.draws()>before,'The press asks for a redraw');
+ // A finger is never still: a wobble inside the slop changes nothing.
+ w.fire('pointermove',{pointerType:'touch',clientX:304,clientY:303});assert.equal(w.context.inHand(),true);
+ // It drags the wall: lifting will paste nothing, and nothing is drawn as if it would.
+ before=w.draws();w.fire('pointermove',{pointerType:'touch',clientX:340,clientY:300});
+ assert.equal(w.context.inHand(),false);assert.ok(w.draws()>before);
+ w.fire('pointerup',{pointerType:'touch',buttons:0,clientX:340,clientY:300});w.fire('pointerleave',{pointerType:'touch'});
+ assert.equal(w.context.inHand(),false);assert.equal(w.pasted.length,0);
+ // A tap is what it was: the finger goes down (drawn), lifts (pasted at once), and the pointer leaves with it.
+ w.fire('pointerdown',{pointerType:'touch'});assert.equal(w.context.inHand(),true);
+ w.fire('pointerup',{pointerType:'touch',buttons:0});assert.equal(w.pasted.length,1);
+ w.fire('pointerleave',{pointerType:'touch'});assert.equal(w.context.inHand(),false);
+ // A second finger joins: two fingers move and zoom the wall, and nothing is drawn under either.
+ w=wall();w.context.arm('pepe');w.pass(5000);
+ w.fire('pointerdown',{pointerType:'touch',pointerId:1});assert.equal(w.context.inHand(),true);
+ before=w.draws();w.fire('pointerdown',{pointerType:'touch',pointerId:2,clientX:400,clientY:400});
+ assert.equal(w.context.inHand(),false);assert.ok(w.draws()>before);
+ // One lifts, the other drags on: still nothing, and its lift pastes nothing.
+ w.fire('pointerup',{pointerType:'touch',pointerId:2,buttons:0,clientX:400,clientY:400});
+ w.fire('pointermove',{pointerType:'touch',pointerId:1,clientX:302,clientY:301});assert.equal(w.context.inHand(),false);
+ w.fire('pointerup',{pointerType:'touch',pointerId:1,buttons:0});assert.equal(w.pasted.length,0);
+ // A mouse is as before: the sticker follows the pointer, also while the wall is dragged with it.
+ w=wall();w.context.arm('pepe');w.pass(5000);
+ w.fire('pointermove',{buttons:0});assert.equal(w.context.inHand(),true);
+ w.fire('pointerdown');w.fire('pointermove',{clientX:400,clientY:300});assert.equal(w.context.inHand(),true);
+ w.fire('pointerup',{buttons:0,clientX:400,clientY:300});assert.equal(w.pasted.length,0);
+ // With an empty hand there is nothing to draw.
+ w=wall();w.fire('pointerdown',{pointerType:'touch'});assert.equal(w.context.inHand(),false);
+ // draw() asks the wall's gestures, and draws what it drew before.
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
+});
+
+test('under a finger a paste into a fight takes two taps, and the second pastes where the first was shown; a free place, a mouse and the keyboard paste at once',()=>{
+ // Stickers stand around 300,300 and around 600,300: a paste that touches them fights. Everywhere else is free.
+ const fights=p=>Math.abs(p.x-300)<=60&&Math.abs(p.y-300)<=60||Math.abs(p.x-600)<=60&&Math.abs(p.y-300)<=60;
+ const scene=()=>{const w=wall();w.context.arm('pepe');w.pass(5000);w.scene.fight=fights;return w;},finger=(w,x,y)=>w.tap({pointerType:'touch',clientX:x,clientY:y});
+ // A free place: one tap, one paste, nothing waits.
+ let w=scene();finger(w,100,500);assert.deepEqual(w.pasted,[{x:100,y:500}]);assert.equal(w.context.pin(),null);
+ // A fight: the first tap sends nothing and pins the sticker to that place of the wall; the bar is told to say so.
+ w=scene();const told=w.plans();finger(w,310,290);
+ assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'310,290');assert.ok(w.plans()>told,'The bar of the sticker in hand is drawn again');
+ // The second tap, a few points off: the paste goes out for the pinned place, not for where that finger landed.
+ w.pass(600);finger(w,322,301);assert.deepEqual(w.pasted,[{x:310,y:290}]);assert.equal(w.context.pin(),null,'Sent: nothing waits any more');
+ // The second tap of a double tap confirms nothing, nor does a burst: each tap within the time of a double tap after
+ // the one before. After a pause the tap is a tap on purpose.
+ w=scene();finger(w,310,290);for(const gap of [60,150,299,299,299]){w.pass(gap);finger(w,310,290);assert.equal(w.pasted.length,0,gap+' ms');}
+ w.pass(300);finger(w,310,290);assert.deepEqual(w.pasted,[{x:310,y:290}]);
+ // A pen cannot hover either: two taps. A mouse can: its click pastes into a fight at once, and so does Enter.
+ w=scene();w.tap({pointerType:'pen',clientX:310,clientY:290});assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'310,290');
+ w=scene();w.tap({clientX:310,clientY:290});assert.deepEqual(w.pasted,[{x:310,y:290}]);assert.equal(w.context.pin(),null);
+ w=scene();w.scene.fight=()=>true;w.fire('keydown',{key:'Enter'});assert.deepEqual(w.pasted,[{x:0,y:0}]);
+ // A sticker waits, and a mouse click or Enter pastes somewhere: the paste is sent, nothing waits.
+ w=scene();finger(w,310,290);w.tap({clientX:100,clientY:500});assert.equal(w.pasted.length,1);assert.equal(w.context.pin(),null);
+ // A place the page knows to be under a shield is no fight: the tap goes to the server, which says so.
+ w=scene();w.scene.fight=()=>'shield';finger(w,310,290);assert.equal(w.pasted.length,1);assert.equal(w.context.pin(),null);
+ // A tap anywhere else moves on. On a free place it pastes at once, and the wait is over.
+ w=scene();finger(w,310,290);w.pass(600);finger(w,100,500);assert.deepEqual(w.pasted,[{x:100,y:500}]);assert.equal(w.context.pin(),null);
+ // On another fight it pins there instead, and nothing is sent.
+ w=scene();finger(w,310,290);w.pass(600);finger(w,600,300);assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'600,300');
+ // The wall dragged with a finger: the pin is a place on the wall and stays. (The stand-in wall is moved by hand: a
+ // point of the screen is now the place 60 to the left and 40 up.)
+ w=scene();finger(w,310,290);w.pass(600);
+ w.fire('pointerdown',{pointerType:'touch',clientX:500,clientY:500});w.fire('pointermove',{pointerType:'touch',clientX:560,clientY:540});w.fire('pointerup',{pointerType:'touch',buttons:0,clientX:560,clientY:540});
+ assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'310,290');
+ w.context.world=(x,y)=>({x:x-60,y:y-40});
+ w.pass(600);finger(w,372,331);assert.deepEqual(w.pasted,[{x:310,y:290}],'A tap on the sticker where it is drawn now');
+ // Scrolled out of sight: a tap where it used to be on the screen is a tap on another place of the wall. Here that
+ // place is free: the sticker is pasted there, on purpose, and never at the pin nobody can see.
+ w=scene();finger(w,310,290);w.pass(600);w.context.world=(x,y)=>({x:x+2000,y});
+ finger(w,310,290);assert.deepEqual(w.pasted,[{x:2310,y:290}]);assert.equal(w.context.pin(),null);
+ // Zoomed out, the sticker is smaller than a finger: the tap may miss it by as much as a finger is wide, no more.
+ w=scene();finger(w,310,290);w.context.pan(0,0,.2);assert.equal(w.context.reach,56);
+ assert.equal(w.context.onPin({x:310+135,y:290}),true,'27 points of the screen off');assert.equal(w.context.onPin({x:310+145,y:290}),false,'29 points off');
+ w.context.pan(0,0,1);assert.equal(w.context.onPin({x:310+45,y:290-45}),true);assert.equal(w.context.onPin({x:310+47,y:290}),false,'At full size the sticker itself is the target');
+ // The bar of the sticker in hand, taller while a paste waits, must not lie over the waiting sticker: the page asks
+ // whether it does (and moves the bar: fight-messages.test.mjs). Here the bar of a phone held upright, 20..355 by 388..511.
+ {const bar={getBoundingClientRect:()=>({left:20,top:388,right:355,bottom:511})};w.context.canvas.getBoundingClientRect=()=>({left:0,top:0});w.context.screen=p=>({x:p.x,y:p.y});
+  assert.equal(w.context.overPin(bar),false,'The sticker waits at 310,290: 46 points of it and 6 around end at 342');
+  w.context.pan(0,0,1);w.context.screen=p=>({x:p.x,y:p.y+50});assert.equal(w.context.overPin(bar),true,'The wall dragged 50 down: its lower edge is under the bar');
+  w.context.screen=p=>({x:p.x+200,y:p.y+200});assert.equal(w.context.overPin(bar),false,'Out to the right of the bar');
+  // The wall's canvas does not start at the corner of the screen: the bar and the sticker are compared in the same frame.
+  w.context.canvas.getBoundingClientRect=()=>({left:0,top:99});w.context.screen=p=>({x:p.x,y:p.y});assert.equal(w.context.overPin(bar),true,'310,290 of the canvas is 389 on the screen');}
+ // A turned sticker is a turned target.
+ w.context.turn(45);assert.equal(w.context.onPin({x:310+45,y:290+45}),false);assert.equal(w.context.onPin({x:310+60,y:290}),true);w.context.turn(0);
+ // A finger down on the waiting sticker: it is drawn once, where it waits. Down anywhere else: there too, as always.
+ w.fire('pointerdown',{pointerType:'touch',clientX:315,clientY:295});assert.equal(w.context.inHand(),false);w.fire('pointercancel',{pointerType:'touch'});
+ w.fire('pointerdown',{pointerType:'touch',clientX:100,clientY:500});assert.equal(w.context.inHand(),true);w.fire('pointercancel',{pointerType:'touch'});
+ assert.equal(w.context.pin(),'310,290','A press that ended without a lift changes nothing');
+ // The sticker just pasted is guarded first: a tap on it within the guard neither pastes nor pins.
+ w=scene();w.scene.under=p=>fights(p)?{id:'new'}:null;w.context.justPasted('new');w.pass(200);finger(w,310,290);
+ assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),null);
+ // So is a tap that came too soon after the sticker was taken in hand.
+ w=wall();w.scene.fight=fights;w.context.arm('pepe',{x:310,y:290});w.pass(100);finger(w,310,290);assert.equal(w.context.pin(),null);assert.equal(w.pasted.length,0);
+ // The page hidden: nothing waits for a player who is not looking.
+ w=scene();finger(w,310,290);w.scene.hidden=true;w.on['document visibilitychange']();assert.equal(w.context.pin(),null);
+ w=scene();finger(w,310,290);w.on['document visibilitychange']();assert.equal(w.context.pin(),'310,290','Looked at again: it is still there');
+ // It goes when its paste is sent, when the sticker leaves the hand or another is taken, and with another tab.
+ assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;unpin\(\);\n/);
+ assert.match(app,/function disarm\(\)\{armed=null;pin=null;renderPlan\(\);/);
+ assert.match(app,/function armSticker\(id,from=null\)\{[^\n]*\$\('#placementTools'\)\.hidden=false;pin=null;renderPlan\(\);/);
+ assert.match(app,/function showTab\(name,fill=true\)\{[^\n]*featuredAutoplay\.refresh\(\);if\(name!=='wall'\)unpin\(\);\}\n/);
+ // The wait is drawn on the wall as the sticker in hand is, and said in the bar, which a turn of the sticker redraws.
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
+ assert.match(app,/\$\('#rotateDraft'\)\.onclick=\(\)=>\{rotation=\(rotation\+15\)%360;renderPlan\(\);drawSoon\(\);\};/);
+ assert.match(html,/<button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
+ // The row is as wide as the bar and under its first row; the bar is given a width to hold it. On a phone held
+ // sideways, where the bar is narrow and stands beside the map, it takes the map's place for as long as it says this.
+ assert.match(css,/\.placement-plan\{flex:1 1 100%;margin:0;/);assert.match(css,/\.placement-tools\.pinned\{flex-wrap:wrap;width:420px\}/);
+ assert.match(css,/#view-wall \.placement-tools\.pinned\.aloft\{top:10px;bottom:auto!important\}/);
+ assert.match(css,/#view-wall \.wall-viewport:has\(\.placement-tools\.pinned\) \.minimap-wrap\{display:none\}\n  #view-wall \.placement-tools\.pinned\{left:62px;max-width:calc\(100% - var\(--side\) - 86px\);width:auto;flex-wrap:nowrap\}\n  #view-wall \.placement-tools\.pinned>div,#view-wall \.placement-tools\.pinned>img\{display:none\}\n  #view-wall \.placement-tools\.pinned \.placement-plan\{flex:1 1 0;min-width:0;order:-1\}/);
+});
+
+test('after an extension the button stands switched off with the next price for a second and a half: three quick presses buy one',async()=>{
+ const asks=[],timers=[],toasts=[],button={dataset:{extend:'p1'},disabled:false};let clock=5000,click,shown=0;
+ const box={querySelector:()=>null,addEventListener:(type,fn)=>{assert.equal(type,'click');click=fn;}};
+ const context={$:()=>box,document:{activeElement:null,body:{}},performance:{now:()=>clock},setTimeout:(fn,ms)=>timers.push([fn.name,ms]),num:String,asked:p=>p,
+  action:(path,body)=>new Promise((resolve,reject)=>asks.push({path,body,resolve,reject})),toast:m=>toasts.push(m),refused(){},showTarget(){shown++;}};
+ runInNewContext("let placements=[{id:'p1',extensions:0}];"+piece('const EXTEND_PAUSE=','\n')+';'+piece("$('#targetInfo').addEventListener('click',async e=>{",'function armSticker(')
+  +';this.look=()=>({extending,free:extendFree,pause:EXTEND_PAUSE,extensions:placements[0].extensions});',context);
+ assert.equal(context.look().pause,1500);
+ const press=()=>click({target:{closest:()=>button}}),answer=async(i,price)=>{asks[i].resolve({placementId:'p1',shieldUntil:9e12,extensions:i+1,price,nextPrice:price*2});await settle();};
+ // Three quick presses: the first is on its way, the other two find an extension under way.
+ press();press();press();assert.equal(asks.length,1);assert.equal(context.look().extending,'p1');
+ await answer(0,21);
+ assert.equal(context.look().extensions,1);assert.deepEqual(toasts,['Щит продлён за 21 ◎. Следующее продление — 42 ◎.']);
+ // The answer is here and the button says the next price: it is switched off for 1.5 s from this moment, and the
+ // card is drawn again when that is over.
+ assert.equal(context.look().extending,null);assert.equal(context.look().free,clock+1500);assert.deepEqual(timers,[['showTarget',1530]]);assert.ok(shown>0);
+ for(const later of [0,150,400,949]){clock+=later;press();assert.equal(asks.length,1,'A press during the pause buys nothing');}
+ // After it a press is a press at the price shown.
+ clock+=1;press();assert.equal(asks.length,2);await answer(1,42);assert.equal(context.look().free,clock+1500);
+ // A refusal switches nothing off: the next press may come at once.
+ clock+=1500;press();asks[2].reject(Error('Не хватает монет'));await settle();assert.equal(toasts.at(-1),'Не хватает монет');
+ press();assert.equal(asks.length,4);
+ // The card draws the button switched off by the same clock.
+ assert.ok(app.includes("data-extend=\"${esc(p.id)}\"${extending===p.id||performance.now()<extendFree?' disabled':''}"));
 });
 
 test('taking a sticker in hand is never followed by a paste nobody chose: the second tap of a double tap is dropped',()=>{
@@ -419,8 +607,11 @@ test('a message is put where it can be seen: inside the open dialog, the whole-s
  // The page moves it when a dialog opens or closes and when the whole screen is entered or left.
  assert.match(app,/const carouselDialogObserver=new MutationObserver\(\(\)=>\{featuredAutoplay\.refresh\(\);document\.body\.classList\.toggle\('modal-open',!!document\.querySelector\('dialog\[open\]'\)\);toastHome\(\);\}\);/);
  assert.match(app,/document\.addEventListener\('fullscreenchange',\(\)=>\{renderWholeScreen\(\);toastHome\(\);\}\);/);
- // In those places it stands at the bottom of the screen, whatever the page under it says about the strip.
- assert.match(css,/dialog \.toast,\.wall-viewport:fullscreen \.toast\{bottom:24px!important;/);
+ // In those places it stands at the bottom of the screen and in its middle, whatever the page under it says about the
+ // strip and the case card: on a phone held sideways the wall's toast is moved left, and inside a dialog that put the
+ // start of the message off the screen.
+ assert.match(css,/dialog \.toast,\.wall-viewport:fullscreen \.toast\{bottom:24px!important;left:50%!important;/);
+ assert.match(css,/body\[data-view=wall\] \.toast\{left:calc\(\(100vw - var\(--side\)\)\/2\);/,'The rule that moves it on the wall is still there, and is the one overridden');
  // On the whole screen an empty hand has a plain way back to the strip, and the button says what it does now.
  assert.match(html,/<button id="fullscreenLeave" class="fullscreen-leave" type="button" hidden>Выбрать стикер — выйти из полного экрана<\/button>/);
  assert.match(app,/function renderWholeScreen\(\)\{const on=!!wholeScreen\(\);\$\('#fullscreen'\)\.setAttribute\('aria-label',on\?'Выйти из полного экрана':'На весь экран'\);\$\('#fullscreenLeave'\)\.hidden=!on\|\|!!armed;\}/);
@@ -457,7 +648,7 @@ test('a picture that did not load is asked for again after 4 s, 15 s, a minute, 
  made.at(-1).arrive();context.pictureWatch();
  assert.equal(sign.hidden,true);assert.equal(context.image(a).naturalWidth,128);
  assert.match(app,/else\{loaded=false;t\.fillStyle='#f4efff';/);
- assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden\)\{showTarget\(\);pictureWatch\(\);drawSoon\(\);\}\},1000\);/);
+ assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden\)\{showTarget\(\);renderPlan\(\);pictureWatch\(\);drawSoon\(\);\}\},1000\);/);
  // Only pictures of stickers on the loaded part of the wall are asked for again.
  context.placements.length=0;made.length=0;context.images.get('b').failed=true;context.images.get('b').retryAt=0;
  context.pictureWatch();assert.equal(made.length,0);
@@ -781,6 +972,16 @@ test('the arrows lie over the strip, outside everything a click can take a stick
  // The strip stops one gap clear of the left arrow; a finger gets a wider arrow.
  assert.match(css,/#view-wall \.favorite-strip \.favorite-grid\{scroll-padding-inline:calc\(var\(--arrow\) \+ 8px\)\}/);
  assert.match(css,/@media\(pointer:coarse\)\{#view-wall \.favorite-strip\{--arrow:32px\}#view-wall \.strip-arrow\{pointer-events:none\}\}/);
+ // A phone held upright: the strip is two cards wide, the arrows took a third of it and a press brought one card.
+ // Under a finger there the arrows are not drawn, the strip stops flush with its edge, and the edge fades on the side
+ // where stickers are out of sight: the side the script marks by leaving that arrow's `hidden` off.
+ const upright=css.slice(css.indexOf('@media(max-width:559px) and (pointer:coarse){'));
+ assert.match(upright,/^@media\(max-width:559px\) and \(pointer:coarse\)\{\n  #view-wall \.strip-arrow\{display:none\}\n  #view-wall \.favorite-strip \.favorite-grid\{scroll-padding-inline:0\}\n/);
+ assert.match(upright,/#view-wall \.favorite-strip:has\(\.strip-arrow\.next:not\(\[hidden\]\)\) \.favorite-grid\{[^}]*mask-image:linear-gradient\(90deg,#000 calc\(100% - 36px\),#0000\)\}/);
+ assert.match(upright,/#view-wall \.favorite-strip:has\(\.strip-arrow\.previous:not\(\[hidden\]\)\) \.favorite-grid\{[^}]*mask-image:linear-gradient\(90deg,#0000,#000 36px\)\}/);
+ assert.match(upright,/#view-wall \.favorite-strip:has\(\.strip-arrow\.previous:not\(\[hidden\]\)\):has\(\.strip-arrow\.next:not\(\[hidden\]\)\) \.favorite-grid\{[^}]*mask-image:linear-gradient\(90deg,#0000,#000 36px,#000 calc\(100% - 36px\),#0000\)\}\n\}/);
+ // An arrow that is not drawn has no place on the screen: a tap at the strip's edge is the card's (stripArrowAt asks where the arrow lies).
+ assert.match(app,/const stripArrowAt=e=>e\.target\.closest\('\[data-strip-turn\]'\)\|\|stripArrow\.find\(b=>\{if\(b\.hidden\)return false;const r=b\.getBoundingClientRect\(\);return e\.clientX>=r\.left&&e\.clientX<=r\.right&&e\.clientY>=r\.top&&e\.clientY<=r\.bottom;\}\);/);
  // The whole-screen wall is the wall's own box: the strip and its arrows are not in it.
  const wallBox=html.slice(html.indexOf('<div id="wallViewport"'),html.indexOf('<aside class="sidebar">'));
  assert.ok(!wallBox.includes('strip-arrow')&&!wallBox.includes('featuredStickers'));

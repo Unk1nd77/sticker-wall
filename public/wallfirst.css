@@ -30,6 +30,19 @@
 #view-wall .strip-arrow:hover::before{border-color:#5b6b8c}
 #view-wall .strip-arrow.spent{opacity:0;cursor:default}
 @media(pointer:coarse){#view-wall .favorite-strip{--arrow:32px}#view-wall .strip-arrow{pointer-events:none}}
+/* A phone held upright. The strip there is two cards wide (one, on the narrowest phones), and the two arrows took a
+   third of it: between them one card fits whole, so a press could bring one new card and no more (39 stickers were
+   38 presses), while a finger swipes the strip many cards at a time. There the arrows did not earn their place and
+   are not shown. That the strip goes on is said by its edge instead: it fades on the side where stickers are out of
+   sight. Which side that is the script still says, by the arrows' own `hidden`. A mouse in a window this narrow has
+   no swipe and keeps the arrows. */
+@media(max-width:559px) and (pointer:coarse){
+  #view-wall .strip-arrow{display:none}
+  #view-wall .favorite-strip .favorite-grid{scroll-padding-inline:0}
+  #view-wall .favorite-strip:has(.strip-arrow.next:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000)}
+  #view-wall .favorite-strip:has(.strip-arrow.previous:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#0000,#000 36px);mask-image:linear-gradient(90deg,#0000,#000 36px)}
+  #view-wall .favorite-strip:has(.strip-arrow.previous:not([hidden])):has(.strip-arrow.next:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#0000,#000 36px,#000 calc(100% - 36px),#0000);mask-image:linear-gradient(90deg,#0000,#000 36px,#000 calc(100% - 36px),#0000)}
+}
 
 /* carousel arrows: bare chevrons inside the card, same click area as before */
 /* centred on the whole card, not on the carousel inside it */
@@ -129,6 +142,18 @@
 .daily-entry{display:block;width:100%;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-align:inherit;cursor:pointer}
 .daily-entry.ready{color:#58b97a;font-weight:700;text-decoration:underline}.case-card .daily-entry{margin-top:10px;text-align:left}
 @media(max-width:1500px){.save-button b{display:none}.save-button{font-size:15px}}
+/* The short words of that entry, «Войти» and «Выйти» (the script marks the button: brief), are drawn in the sign's
+   place wherever the header has room for them: on a wide phone, on a tablet and a phone held sideways, and on a
+   desktop from 1081 up. A word is 25 points wider than the sign. Where it is drawn, a nick longer than any the game
+   gives by itself yields those points (it had 120 or 150 to itself; 6 where it had 96), the search field the rest;
+   no nick the game gives is cut for it, nothing runs into its neighbour and the menu keeps its last entry in sight.
+   Where the row has nothing to give the sign stays: below 410 and at 481–559 (the first row of a phone's header is
+   full: logo, avatar, nick, balance) and at 901–1080 (a word there pushed «XP» out of the menu's sight). The words
+   are the button's name for a screen reader at every width (aria-label, set by the script). */
+@media(min-width:410px) and (max-width:480px),(min-width:560px) and (max-width:900px),(min-width:1081px) and (max-width:1500px){.save-button.brief b{display:inline;font-size:12px}.save-button.brief span{display:none}}
+@media(min-width:651px) and (max-width:900px),(min-width:1221px) and (max-width:1500px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:124px}}
+@media(min-width:1151px) and (max-width:1220px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:94px}}
+@media(min-width:1081px) and (max-width:1150px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:90px}}
 /* Header columns. The menu column is never narrower than the menu, or the search would lie over its last item. */
 .topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(120px,210px) auto auto}
 /* Narrow header: the avatar and the nickname both stay, so each can be seen and changed at any width. The avatar is
@@ -232,8 +257,10 @@
 .wall-topline{flex-wrap:wrap}
 
 /* The toast lives inside whatever is on top (toastHome in app.js): in a dialog and on the whole-screen wall it stands
-   at the bottom of the screen, whatever the page under it would have said about the strip. */
-dialog .toast,.wall-viewport:fullscreen .toast{bottom:24px!important;max-width:min(640px,calc(100vw - 24px))!important}
+   at the bottom of the screen and in its middle, whatever the page under it would have said about the strip and the
+   case card (on a phone held sideways the wall's toast is moved left, clear of that card: inside a dialog that put
+   the start of the message off the screen). */
+dialog .toast,.wall-viewport:fullscreen .toast{bottom:24px!important;left:50%!important;max-width:min(640px,calc(100vw - 24px))!important}
 
 /* On the whole screen the toast stands above the bar of the sticker in hand. With an empty hand the way back to the
    strip stands where that bar would be (the bar's own places: 65px, 115px on a phone, see game.css). */
@@ -241,6 +268,17 @@ dialog .toast,.wall-viewport:fullscreen .toast{bottom:24px!important;max-width:m
 .fullscreen-leave{position:absolute;z-index:8;left:50%;bottom:65px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:11px 16px;border:1px solid var(--accent);border-radius:12px;background:#18191bf5;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px #0003}
 .fullscreen-leave:hover{background:#272a2d}
 @media(max-width:600px){.fullscreen-leave{bottom:115px}.wall-viewport:fullscreen .toast{bottom:194px!important}}
+
+/* The bar of the sticker in hand while a paste waits for its second tap (app.js: pin). It gets one more row under the
+   name, as wide as the bar, that says what the paste will do and how to make it: that is said here, in the bar, and
+   nothing is written over the wall. On a phone held sideways the bar is narrow and stands beside the map: for as long
+   as it says this it takes the map's place and room (the low layout below). */
+.placement-plan{flex:1 1 100%;margin:0;font-size:12px;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+.placement-tools.pinned{flex-wrap:wrap;width:420px}
+/* The taller bar must not lie over the sticker it speaks of: when it would, the script moves it to the top of the wall
+   (aloft). In the stacked layout of a phone held upright the wall's buttons stand in that corner: the bar keeps right of them. */
+#view-wall .placement-tools.pinned.aloft{top:10px;bottom:auto!important}
+@media(max-width:559px),(max-width:900px) and (min-height:521px){#view-wall .placement-tools.pinned.aloft{left:62px;right:8px;width:auto;max-width:none;transform:none}}
 
 /* Leaders: one plain line while there is nothing to list (still loading, a guest before the «не робот» step, an error). */
 .leaders-dialog.plain .leaders-title,.leaders-dialog.plain .day{display:none}
@@ -283,11 +321,18 @@ body.modal-open{overflow:hidden}
   #view-wall .minimap-wrap span{display:none}
   #view-wall .placement-tools{left:178px;transform:none;bottom:calc(var(--strip) + 22px);max-width:calc(100% - var(--side) - 202px)}
   #view-wall .placement-tools>div{min-width:0}
+  /* a paste waits for its second tap: the wall here is too low for a taller bar, so the bar grows sideways, into the
+     map's place, and holds one row: what the paste will do, then its two buttons. The name of the sticker gives its
+     room to that: the sticker itself is on the wall. */
+  #view-wall .wall-viewport:has(.placement-tools.pinned) .minimap-wrap{display:none}
+  #view-wall .placement-tools.pinned{left:62px;max-width:calc(100% - var(--side) - 86px);width:auto;flex-wrap:nowrap}
+  #view-wall .placement-tools.pinned>div,#view-wall .placement-tools.pinned>img{display:none}
+  #view-wall .placement-tools.pinned .placement-plan{flex:1 1 0;min-width:0;order:-1}
   #view-wall .fullscreen-leave{bottom:calc(var(--strip) + 22px)}
   #view-wall .target-info{top:10px;left:62px;width:170px;max-height:calc(100% - var(--strip) - 34px);overflow-y:auto}
   body[data-view=wall] .toast{left:calc((100vw - var(--side))/2);max-width:calc(100vw - var(--side) - 40px)}
   #view-wall .wall-viewport:fullscreen .placement-tools,#view-wall .wall-viewport:fullscreen .fullscreen-leave{bottom:12px}
-  #view-wall .wall-viewport:fullscreen .toast{left:50%;max-width:calc(100vw - 24px)!important}
+  #view-wall .wall-viewport:fullscreen .toast{max-width:calc(100vw - 24px)!important}
 }
 @media (min-width:560px) and (max-width:900px) and (max-height:520px){
   body{--head:50px}

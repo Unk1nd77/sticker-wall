@@ -168,6 +168,42 @@ test('the panel: too few coins, no account yet, a file that is no picture, a ref
  await p.choose('b.png');p.pane.update({balance:2999});assert.equal(p.go().textContent,'Поставить эту картинку');
 });
 
+test('the panel: after a request that was lost on the way its buttons stay off until the account has been read',async()=>{
+ const UNSURE='Связь пропала, и неизвестно, выполнилось ли действие. Проверь монеты и стикеры, прежде чем повторять.';
+ const p=panel();p.pane.update(account({balance:50000,linked:false}));p.pane.show();await p.choose('a.png');
+ assert.equal(nb(p.go().textContent),'Купить за ◎ 2 000');assert.equal(p.go().disabled,false);
+ // The purchase is sent and its answer is lost twice: the clients' action() says so with a TypeError.
+ p.reply(()=>{throw new TypeError(UNSURE);});p.go().click();await settle();
+ assert.deepEqual(p.failed,[[UNSURE,'Аватарка не изменена']]);assert.equal(p.sent.length,1);
+ // Nobody here knows whether it was bought. The panel still shows the choice, with every button off, and says why.
+ assert.equal(nb(p.go().textContent),'Купить за ◎ 2 000');assert.equal(p.go().disabled,true,'«Купить» is not offered for what may be bought already');assert.equal(p.pick().disabled,true);
+ assert.equal(p.note().textContent,'Связь пропала, и неизвестно, прошло ли действие. Кнопки включатся, когда сервер ответит.');assert.equal(p.note().className,'avatar-note');
+ // A press all the same (the keyboard, a script) sends nothing; nor does a file from a chooser left open.
+ p.go().click();p.go().onclick();await settle();assert.equal(p.sent.length,1);
+ await p.choose('other.png');assert.equal(nb(p.go().textContent),'Купить за ◎ 2 000');assert.equal(p.sent.length,1);
+ // An answer that is not a reading of the account (another action's: coins moved) ends nothing.
+ p.pane.update({balance:49990});assert.equal(p.go().disabled,true);
+ // Closed and opened again: still unknown.
+ p.pane.show();assert.equal(p.pick().disabled,true);assert.match(p.text(),/Кнопки включатся, когда сервер ответит\./);
+ // The account is read: the purchase did happen. The panel shows what the account has, with live buttons, and no «Купить».
+ p.pane.update(account({balance:48000,avatar:{rev:1,bought:true,price:2000},linked:false}));
+ assert.match(p.text(),/^Сейчас у тебя:.*Аватарка куплена: менять её можно бесплатно\.Выбрать картинкуВернуть кота$/);assert.equal(p.go(),null);assert.equal(p.pick().disabled,false);assert.equal(p.cat().disabled,false);assert.equal(p.note(),null);
+ // The other ending: the request never reached the server. The account read says nothing has changed, and the same
+ // choice is offered again, live: the read ends the doubt even when it changes nothing.
+ const q=panel();q.pane.update(account({balance:50000,linked:false}));q.pane.show();await q.choose('a.png');
+ q.reply(()=>{throw new TypeError(UNSURE);});q.go().click();await settle();assert.equal(q.go().disabled,true);
+ q.pane.update(account({balance:50000,linked:false}));
+ assert.equal(q.go().disabled,false);assert.equal(nb(q.go().textContent),'Купить за ◎ 2 000');assert.equal(q.note(),null);
+ q.reply(()=>({kind:'avatar',set:1,paid:2000,balance:48000,avatar:{rev:1,bought:true,price:2000}}));q.go().click();await settle();assert.equal(q.sent.length,2);assert.equal(q.pane.rev,1);
+ // A refusal is an answer: nothing is in doubt, the buttons are live at once (the test above).
+ const r=panel();r.pane.update(account({balance:50000,linked:false}));r.pane.show();await r.choose('a.png');
+ r.reply(()=>{throw Error('Дневной предел новых аватарок: 10.');});r.go().click();await settle();assert.equal(r.go().disabled,false);
+ // The main client asks for the account at once after such a loss: with only the answer lost it comes at once.
+ const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8');
+ assert.ok(app.includes("failed:e=>{toast(e.message);refused(e);if(e instanceof TypeError)refreshState().catch(()=>{});},"));
+ assert.ok(xp.includes("failed:(e,title)=>{fail(failTitle(e,title),e.message);refreshState().catch(()=>{});},"));
+});
+
 test('the panel draws only when it is on screen, tells the page whose face to show, and takes the words of its client',async()=>{
  const p=panel();p.box.offsetParent=null;
  p.pane.update(account());assert.equal(p.box.kids.length,0,'Off screen nothing is drawn');assert.deepEqual(p.faces,[['me',0]]);

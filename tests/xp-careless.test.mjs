@@ -40,15 +40,26 @@ test('xp: a sticker pasted past the limit of protected ones is said to be withou
 });
 
 // The wall's pointer handlers on a stand-in canvas. world() is the screen point moved by the camera, at zoom 1.
+// scene.under: the sticker under a point of the wall, for the page's hitTest (one and the same, unless a test says).
+// scene.fight: the places where the sticker in hand would fight (none, unless a test names them), as the rules would
+// judge a paste there, cut down to what the gestures ask of them. said: every line the status bar was given.
+// The sticker in hand is 92 points across. pass(ms) moves the clock of performance.now().
 function wall(){
- const handlers={},win={},placed=[],opened=[],classes=new Set();
+ const handlers={},win={},placed=[],opened=[],classes=new Set(),said=[],scene={under:()=>({id:'sticker'}),fight:null,narrow:false,scrolled:0,balloon:{hidden:false}};let clock=10000;
  const canvas={addEventListener:(type,fn)=>{handlers[type]=fn;},setPointerCapture(){},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}};
- const context={canvas,addEventListener:(type,fn)=>{(win[type]??=[]).push(fn);},localPoint:e=>({x:e.x,y:e.y}),camera:{x:16000,y:16000,zoom:1},clampCamera(){},queueWall(){},
-  $:()=>({}),num:String,hitTest:()=>({id:'sticker'}),showTip(){},previewStatus(){},drawSoon(){},place:w=>placed.push(w),openProps:id=>opened.push(id)};
+ const context={canvas,Math,addEventListener:(type,fn)=>{(win[type]??=[]).push(fn);},localPoint:e=>({x:e.x,y:e.y}),camera:{x:16000,y:16000,zoom:1},clampCamera(){},queueWall(){},
+  $:id=>id==='#balloon'?scene.balloon:{scrollIntoView(){scene.scrolled++;}},num:String,hitTest:w=>scene.under(w),showTip(){},previewStatus:w=>said.push('под пальцем '+w.x+','+w.y),drawSoon(){},openProps:id=>opened.push(id),
+  place:w=>{placed.push({x:w.x,y:w.y});context.sent();},performance:{now:()=>clock},proposal:w=>w,outside:w=>!!scene.outside?.(w),barred:w=>!!scene.barred?.(w),now:()=>0,stickers:new Map([['sticker-1',{size:92}]]),
+  placementOutcome:p=>{const f=scene.fight?.(p);return f==='shield'?{kind:'shield',target:{}}:f?{kind:'conquer',fights:[{}]}:{kind:'place',fights:[]};},
+  status:t=>said.push(t),forecast:w=>`Прогноз для ${w.x},${w.y}.`,narrow:{get matches(){return scene.narrow;}}};
  context.zoomTo=z=>{context.camera.zoom=z;};context.world=(x,y)=>({x:x+context.camera.x,y:y+context.camera.y});
- runInNewContext('let pointer=null,hover=null,armed=null;'+between('let gesture=null,pinch=null;',"canvas.addEventListener('pointerleave'")+';this.arm=v=>{armed=v;};this.busy=()=>!!gesture||!!pinch||touches.size>0;',context);
+ runInNewContext("let pointer=null,hover=null,armed=null,rotation=0,placements=[];const ARMED_STATUS='Щёлкни по стене, куда клеить.';"+between('let gesture=null,pinch=null;',"canvas.addEventListener('pointerleave'")
+  +';this.arm=v=>{armed=v;};this.busy=()=>!!gesture||!!pinch||touches.size>0;'
+  // What place() does with an answer that put a sticker on the wall, and with a paste the moment it is sent (fight-messages.test.mjs).
+  +'this.justPasted=id=>{fresh={id,until:performance.now()+FRESH_GUARD};};this.guard=FRESH_GUARD;this.sent=()=>{pin=null;};this.pin=()=>pin&&pin.x+","+pin.y;this.unpin=unpin;this.call=PIN_CALL;',context);
  const send=(type,e={})=>handlers[type]({pointerId:1,pointerType:'mouse',button:0,buttons:type==='pointerup'?0:1,x:100,y:100,...e});
- return {context,send,win,placed,opened,classes,camera:()=>({...context.camera})};
+ return {context,send,win,placed,opened,classes,said,scene,camera:()=>({...context.camera}),pass:ms=>{clock+=ms;},
+  tap:(x,y,o={})=>{send('pointerdown',{x,y,...o});send('pointerup',{x,y,...o});}};
 }
 
 test('xp: only the main mouse button, a finger or a pen pastes and drags the wall',()=>{
@@ -59,7 +70,7 @@ test('xp: only the main mouse button, a finger or a pen pastes and drags the wal
  assert.equal(placed.length,0);assert.equal(context.busy(),false);
  // The main button does, at the point of the click.
  send('pointerdown');send('pointerup');
- assert.equal(placed.length,1);assert.equal(placed[0].x,16100);assert.equal(placed[0].y,16100);
+ assert.deepEqual(placed,[{x:16100,y:16100}]);
  // A finger and a pen's tip are a main button too.
  for(const pointerType of ['touch','pen']){send('pointerdown',{pointerType,pointerId:7});send('pointerup',{pointerType,pointerId:7});}
  assert.equal(placed.length,3);
@@ -81,6 +92,108 @@ test('xp: only the main mouse button, a finger or a pen pastes and drags the wal
  context.arm('sticker-1');
  send('pointerdown');send('pointermove',{buttons:3});send('pointermove',{buttons:2});send('pointerup',{button:2});
  assert.equal(placed.length,3);assert.equal(context.busy(),false);
+});
+
+test('xp: a press on the sticker just pasted pastes nothing for 0.7 s after its answer; anywhere else, and after that, it pastes at once',()=>{
+ // The sticker «new» was pasted a moment ago around 16300,16300 (300,300 on the screen); everything else is older.
+ const scene=()=>{const w=wall();w.context.arm('sticker-1');w.scene.under=p=>Math.abs(p.x-16300)<=40&&Math.abs(p.y-16300)<=40?{id:'new'}:{id:'old'};w.context.justPasted('new');return w;};
+ assert.equal(wall().context.guard,700);
+ // The second click of a double click and the second tap of a double tap, a few points off: the testers' timings
+ // (two clicks 0.45 s apart burned both copies), at once, and at the last millisecond of the guard.
+ for(const pointerType of ['mouse','touch'])for(const gap of [0,90,200,450,699]){
+  const w=scene();w.pass(gap);w.tap(306,296,{pointerType});assert.equal(w.placed.length,0,`${pointerType}, ${gap} ms after the answer`);
+ }
+ // A paste on purpose somewhere else, 200 ms after: at once, also over an older sticker of the player's own.
+ let w=scene();w.pass(200);w.tap(450,300);assert.deepEqual(w.placed,[{x:16450,y:16300}]);
+ // A row of quick pastes at different places: every one goes.
+ w=scene();for(let i=0;i<6;i++){w.pass(120);w.tap(420+i*90,560);}assert.equal(w.placed.length,6);
+ // On the same sticker after the guard: a paste on purpose.
+ for(const gap of [700,900,3000]){w=scene();w.pass(gap);w.tap(300,300);assert.equal(w.placed.length,1,gap+' ms after the answer');}
+ // A burst of clicks on it pastes nothing, however long; after a pause the press is a press on purpose.
+ w=scene();for(let i=0;i<12;i++){w.pass(250);w.tap(300+i,300);}assert.equal(w.placed.length,0);
+ w.pass(299);w.tap(300,300);assert.equal(w.placed.length,0);w.pass(300);w.tap(300,300);assert.equal(w.placed.length,1);
+ // Nothing in hand: the click opens the sticker's sheet whatever was pasted when.
+ w=scene();w.context.arm(null);w.tap(300,300);assert.deepEqual(w.opened,['new']);
+ // While a paste is on its way nothing is pasted at all, and its answer starts the guard in the same step.
+ assert.match(xp,/async function place\(w\)\{\n if\(busy\|\|!armed\)return;\n busy=true;/);
+ assert.match(xp,/if\(d\.placement\)\{placements\.push\(\{ownerClub:club,extensions:0,\.\.\.d\.placement\}\);fresh=\{id:d\.placement\.id,until:performance\.now\(\)\+FRESH_GUARD\};\}/);
+});
+
+test('xp: under a finger a paste into a fight takes two taps and the status bar says so; a free place, a mouse and the keyboard paste at once',()=>{
+ // Stickers stand around 16300,16300 and 16600,16300 (300,300 and 600,300 on the screen): a paste that touches them fights.
+ const fights=p=>Math.abs(p.x-16300)<=60&&Math.abs(p.y-16300)<=60||Math.abs(p.x-16600)<=60&&Math.abs(p.y-16300)<=60;
+ const scene=()=>{const w=wall();w.context.arm('sticker-1');w.scene.fight=fights;w.scene.under=()=>null;return w;},finger=(w,x,y)=>w.tap(x,y,{pointerType:'touch',pointerId:7});
+ const WAIT='Прогноз для 16310,16290. Коснись стикера ещё раз, чтобы наклеить.';
+ assert.equal(wall().context.call,'Коснись стикера ещё раз, чтобы наклеить.');
+ // A free place: one tap, one paste, nothing waits.
+ let w=scene();finger(w,100,500);assert.deepEqual(w.placed,[{x:16100,y:16500}]);assert.equal(w.context.pin(),null);
+ // A fight: the first tap sends nothing and pins the sticker to that place of the wall. The status bar says what the
+ // paste will do, in the words of its forecast for that place, and that one more tap makes it.
+ w=scene();finger(w,310,290);
+ assert.equal(w.placed.length,0);assert.equal(w.context.pin(),'16310,16290');assert.equal(w.said.at(-1),WAIT);
+ // The second tap, a few points off: the paste goes out for the pinned place, not for where that finger landed.
+ w.pass(600);finger(w,322,301);assert.deepEqual(w.placed,[{x:16310,y:16290}]);assert.equal(w.context.pin(),null,'Sent: nothing waits any more');
+ // The second tap of a double tap confirms nothing, nor does a burst; after a pause the tap is a tap on purpose.
+ w=scene();finger(w,310,290);for(const gap of [60,150,299,299,299]){w.pass(gap);finger(w,310,290);assert.equal(w.placed.length,0,gap+' ms');assert.equal(w.said.at(-1),WAIT);}
+ w.pass(300);finger(w,310,290);assert.deepEqual(w.placed,[{x:16310,y:16290}]);
+ // A pen cannot hover either: two taps. A mouse can: its click pastes into a fight at once.
+ w=scene();w.tap(310,290,{pointerType:'pen'});assert.equal(w.placed.length,0);assert.equal(w.context.pin(),'16310,16290');
+ w=scene();w.tap(310,290);assert.deepEqual(w.placed,[{x:16310,y:16290}]);assert.equal(w.context.pin(),null);
+ // A sticker waits and a mouse click pastes elsewhere: the paste is sent, nothing waits.
+ w=scene();finger(w,310,290);w.tap(100,500);assert.equal(w.placed.length,1);assert.equal(w.context.pin(),null);
+ // No fight: a place the page knows to be protected, the club quarter for a stranger, the grey past the edge. The
+ // tap is answered as before (by the server, or by the page's own refusal in place()).
+ for(const no of [{fight:()=>'shield'},{fight:fights,barred:()=>true},{fight:fights,outside:()=>true}]){w=scene();Object.assign(w.scene,no);finger(w,310,290);assert.equal(w.placed.length,1);assert.equal(w.context.pin(),null);}
+ // A tap anywhere else moves on: on a free place it pastes at once and the wait is over; on another fight it pins there.
+ w=scene();finger(w,310,290);w.pass(600);finger(w,100,500);assert.deepEqual(w.placed,[{x:16100,y:16500}]);assert.equal(w.context.pin(),null);
+ w=scene();finger(w,310,290);w.pass(600);finger(w,600,300);assert.equal(w.placed.length,0);assert.equal(w.context.pin(),'16600,16300');
+ assert.equal(w.said.at(-1),'Прогноз для 16600,16300. Коснись стикера ещё раз, чтобы наклеить.');
+ // A finger drags the wall: the pin is a place on the wall and stays. While the finger is down the status bar follows
+ // it, as it always did; with the finger up it says again what waits.
+ w=scene();finger(w,310,290);w.pass(600);
+ w.send('pointerdown',{x:500,y:500,pointerType:'touch',pointerId:7});w.send('pointermove',{x:560,y:540,pointerType:'touch',pointerId:7});
+ assert.match(w.said.at(-1),/^под пальцем /);
+ w.send('pointerup',{x:560,y:540,pointerType:'touch',pointerId:7});
+ assert.equal(w.placed.length,0);assert.equal(w.context.pin(),'16310,16290');assert.equal(w.said.at(-1),WAIT);
+ // The sticker is drawn 60 to the right and 40 down now: a tap on it there pastes at the pinned place.
+ w.pass(600);finger(w,372,331);assert.deepEqual(w.placed,[{x:16310,y:16290}]);
+ // Two fingers zoom the wall: the pin stays, and the bar says it again when they lift.
+ w=scene();finger(w,310,290);
+ for(const [id,x] of [[5,60],[6,140]])w.send('pointerdown',{pointerType:'touch',pointerId:id,x});
+ w.send('pointermove',{pointerType:'touch',pointerId:6,x:180});w.send('pointerup',{pointerType:'touch',pointerId:5,x:60});w.send('pointerup',{pointerType:'touch',pointerId:6,x:180});
+ assert.equal(w.placed.length,0);assert.equal(w.context.pin(),'16310,16290');assert.equal(w.said.at(-1),WAIT);
+ // Scrolled out of sight: a tap where it used to be on the screen is a tap on another place of the wall. Here that
+ // place is free: the sticker is pasted there, on purpose, and never at the pin nobody can see.
+ w=scene();finger(w,310,290);w.pass(600);w.context.camera.x+=2000;
+ finger(w,310,290);assert.deepEqual(w.placed,[{x:18310,y:16290}]);assert.equal(w.context.pin(),null);
+ // A press that ended without a lift (the browser took it): the wait stays, and the bar says it.
+ w=scene();finger(w,310,290);w.send('pointerdown',{x:100,y:500,pointerType:'touch',pointerId:7});w.send('pointercancel',{pointerType:'touch',pointerId:7});
+ assert.equal(w.context.pin(),'16310,16290');assert.equal(w.said.at(-1),WAIT);
+ // The sticker just pasted is guarded first: a tap on it within the guard neither pastes nor pins.
+ w=scene();w.scene.under=p=>fights(p)?{id:'new'}:null;w.context.justPasted('new');w.pass(200);finger(w,310,290);
+ assert.equal(w.placed.length,0);assert.equal(w.context.pin(),null);
+ // On a phone the status bar may lie below the screen: it is brought into sight when a paste starts to wait. Not on a desktop.
+ // A balloon left from before goes: it stands just where the bar comes to.
+ w=scene();w.scene.narrow=true;finger(w,310,290);assert.equal(w.scene.scrolled,1);assert.equal(w.scene.balloon.hidden,true);
+ w=scene();finger(w,310,290);assert.equal(w.scene.scrolled,0);assert.equal(w.scene.balloon.hidden,false);
+ assert.match(css,/\n#placementStatus\{scroll-margin:8px 0 calc\(var\(--bar\) \+ 34px\)\}\n/);
+ // The wait ended from outside (another window, the page hidden): the bar is back to what it says of a sticker in hand.
+ w.context.unpin();assert.equal(w.context.pin(),null);assert.equal(w.said.at(-1),'Щёлкни по стене, куда клеить.');
+ // It goes when its paste is sent, when the sticker leaves the hand or another is taken, when another window comes
+ // in front of the wall (on a phone, where windows lie one under another, only a dialog) or the wall's own is put
+ // away, and when the page is hidden.
+ assert.match(xp,/async function place\(w\)\{\n if\(busy\|\|!armed\)return;\n busy=true;pin=null;\n/);
+ assert.match(xp,/function disarm\(\)\{armed=null;pin=null;/);
+ assert.match(xp,/\n armed=id;rotation=0;enterArmed=enterHeld;\n pin=null;\n/);
+ assert.match(xp,/\n if\(id!=='wall'&&\(!narrow\.matches\|\|el\.classList\.contains\('dialog'\)\)\)unpin\(\);\n/);
+ for(const fn of ['closeWin','minWin'])assert.match(xp,new RegExp(`function ${fn}\\(id\\)\\{[^\\n]*if\\(id==='wall'\\)unpin\\(\\);placeBalloon\\(\\);\\}`),fn);
+ assert.match(xp,/\ndocument\.addEventListener\('visibilitychange',\(\)=>\{if\(document\.hidden\)unpin\(\);\}\);\n/);
+ // The wait is drawn on the wall as the sticker in hand is: at the pin, and under the pointer unless a finger is down on the pin itself.
+ assert.match(xp,/\n if\(armed&&pin\)inked\(\{x:pin\.x,y:pin\.y\}\);\n if\(armed&&pointer&&!\(gesture&&!gesture\.mouse&&onPin\(world\(pointer\.x,pointer\.y\)\)\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
+ // What the bar says of it is said again from the wall as each read brings it, and when the sticker is turned.
+ assert.match(xp,/\n  if\(pin&&!gesture\)pinStatus\(\);\n/);
+ assert.match(xp,/\$\('#rotateDraft'\)\.onclick=\(\)=>\{rotation=\(rotation\+15\)%360;if\(pin\)pinStatus\(\);drawSoon\(\);\};/);
+ assert.match(xp,/\nfunction pinStatus\(\)\{status\(`\$\{forecast\(\{x:pin\.x,y:pin\.y\}\)\} \$\{PIN_CALL\}`\);\}\n/);
 });
 
 test('xp: a press that never gets its release leaves nothing stuck on the wall',()=>{
@@ -151,7 +264,7 @@ test('xp: a window or a dialog is put where its title bar can be reached',()=>{
  assert.match(xp,/if\(active===id&&!wins\.get\(id\)\.classList\.contains\('min'\)\)minWin\(id\);else openWin\(id\);/);
  assert.equal(xp.split("el.classList.toggle('max');keepInside(el);").length,3,'the button and the double click');
  assert.match(xp,/\naddEventListener\('resize',\(\)=>\{for\(const el of wins\.values\(\)\)keepInside\(el\);placeBalloon\(\);\}\);/);
- assert.match(xp,/function fail\(title,text\)\{[^\n]*openWin\('error'\);\}/);
+ assert.match(xp,/function fail\(title,text\)\{\n(?: [^\n]*\n)*? \$\('#errorTitle'\)\.textContent=title;\$\('#errorText'\)\.textContent=text;openWin\('error'\);\n/);
  assert.match(xp,/ keepInside\(wins\.get\('props'\)\);placeBalloon\(\);\n\}/);
  // Not on a phone, where windows lie one under another, and not for a window that is hidden, folded or at full size.
  assert.match(xp,/function keepInside\(el\)\{\n if\(narrow\.matches\|\|el\.hidden\|\|el\.matches\('\.min,\.max'\)\)return;/);
@@ -256,8 +369,9 @@ test('xp: the account is read again after a refusal and when the page is looked 
 test('xp: Enter pastes once per press, and never with the press that took the sticker in hand',()=>{
  const onCanvas={},onDocument=[],onWindow={},placed=[];
  const context={canvas:{addEventListener:(type,fn)=>{onCanvas[type]=fn;}},document:{addEventListener:(type,fn,capture)=>onDocument.push({type,fn,capture})},addEventListener:(type,fn)=>{(onWindow[type]??=[]).push(fn);},
-  camera:{x:16000,y:16000,zoom:1},clampCamera(){},queueWall(){},drawSoon(){},zoomTo(){},disarm(){},showStart(){},place:w=>placed.push(w)};
- runInNewContext('let armed=null;'+between("canvas.addEventListener('keydown'",'const IDLE_STATUS=')+";this.arm=()=>{armed='sticker-1';enterArmed=enterHeld;};",context);
+  camera:{x:16000,y:16000,zoom:1},clampCamera(){},queueWall(){},drawSoon(){},zoomTo(){},disarm(){},showStart(){},place:w=>placed.push(w),pastedJust:w=>guarded};
+ let guarded=false;
+ runInNewContext("let armed=null,active='wall';"+between("canvas.addEventListener('keydown'",'const IDLE_STATUS=')+";this.arm=()=>{armed='sticker-1';enterArmed=enterHeld;};this.front=id=>{active=id;};this.closedByEnter=()=>{enterArmed=true;};",context);
  // A key event reaches the document's capturing listeners first, then the element it was pressed on.
  const key=(type,target,e={})=>{const event={key:'Enter',repeat:false,preventDefault(){},...e};for(const l of onDocument)if(l.type===type&&l.capture)l.fn(event);if(target==='canvas'&&type==='keydown')onCanvas.keydown(event);};
  // Enter held on «Наклеить»: the press arms the sticker and the focus moves to the wall, where the key repeats.
@@ -273,9 +387,126 @@ test('xp: Enter pastes once per press, and never with the press that took the st
  context.arm();key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,2);
  // A key let go in another window is not held for ever.
  key('keydown','button');context.arm();for(const fn of onWindow.blur)fn({});key('keydown','canvas');assert.equal(placed.length,3);
+ // Another window in front of the wall (an error, a sticker's sheet, the wizard): the key is not the wall's, though
+ // the keyboard still stands on it. Nothing in front (the window before it was closed): not the wall's either.
+ for(const front of ['error','props','case',null]){context.front(front);key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,3,String(front));}
+ context.front('wall');key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,4);
+ // The Enter that closed the error window is still down when the wall gets the keyboard back: nothing until it is let go.
+ context.closedByEnter();key('keydown','canvas');assert.equal(placed.length,4);key('keyup','canvas');key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,5);
+ // The middle of the view is on the sticker just pasted: not pasted over.
+ guarded=true;key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,5);guarded=false;
  // The arrows and the zoom keys are free to repeat.
  const at=context.camera.x;key('keydown','canvas',{key:'ArrowRight',repeat:true});assert.equal(context.camera.x,at+160);
  assert.match(xp,/function armSticker\(id\)\{[\s\S]*?\n armed=id;rotation=0;enterArmed=enterHeld;\n/);
+});
+
+test('xp: the window that says «не вышло» takes the keyboard, Enter presses its button, and the wall pastes nothing from behind it',()=>{
+ // The page's own fail(), the close of a window and the Enter that belongs to the error window, on stand-ins.
+ const made=(name,more={})=>({name,isConnected:true,focus(){doc.activeElement=this;},closest:()=>null,...more});
+ const wallBox={id:'w-wall',hidden:false,classList:{contains:()=>false}},ok=made('ОК'),canvas=made('canvas',{closest:sel=>sel==='.win'?wallBox:null}),body=made('body'),menuItem=made('menu item');
+ const errorBox={id:'w-error',hidden:true,contains:el=>el===ok,querySelector:sel=>sel==='.btn.def'?ok:null,classList:{contains:()=>false}};
+ const doc={activeElement:body,listeners:[],addEventListener(type,fn,capture){this.listeners.push({type,fn,capture});}},screen={login:{hidden:true},boot:{hidden:true}},text={},fronted=[];
+ const context={document:doc,wins:new Map([['error',errorBox],['wall',wallBox]]),$:id=>id==='#login'?screen.login:id==='#boot'?screen.boot:(text[id]??={}),
+  openWin:id=>{context.wins.get(id).hidden=false;context.front(id);},focusWin:id=>{fronted.push(id);context.front(id);},renderTasks(){},placeBalloon(){},unpin(){}};
+ runInNewContext("let active='wall',enterHeld=false,enterArmed=false;"+between('function closeWin(id){','function minWin(id){')+between('let errorFrom=null;','/* ---------- balloon, feed, clock ---------- */')
+  +';this.fail=fail;this.closeWin=closeWin;this.front=id=>{active=id;};this.look=()=>({active,enterArmed});this.hold=v=>{enterHeld=v;};',context);
+ const enter=(e={})=>{const event={key:'Enter',repeat:false,prevented:false,stopped:false,preventDefault(){this.prevented=true;},stopPropagation(){this.stopped=true;},...e};for(const l of doc.listeners)if(l.type==='keydown'&&l.capture)l.fn(event);return event;};
+ // The tester's case: a sticker in hand, the keyboard on the wall, a click the game refuses.
+ doc.activeElement=canvas;context.fail('Квартал клуба','Стикер не потрачен — выбери другое место.');
+ assert.equal(errorBox.hidden,false);assert.equal(text['#errorTitle'].textContent,'Квартал клуба');assert.equal(context.look().active,'error');
+ assert.equal(doc.activeElement,ok,'The keyboard is on «ОК»: Enter and Space press it, as the browser does for a button');
+ // «ОК» pressed (by Enter, Space or the mouse): the window goes, the wall's window is in front again with the keyboard.
+ context.closeWin('error');
+ assert.equal(errorBox.hidden,true);assert.equal(doc.activeElement,canvas);assert.deepEqual(fronted,['wall']);assert.equal(context.look().active,'wall');
+ // Pressed with Enter: that key is still down when the wall has the keyboard back, and pastes nothing until it is let go.
+ doc.activeElement=canvas;context.fail('a','b');context.hold(true);context.closeWin('error');assert.equal(context.look().enterArmed,true);context.hold(false);
+ doc.activeElement=canvas;context.fail('a','b');context.closeWin('error');assert.equal(context.look().enterArmed,false,'Closed with the mouse: the next Enter is a press on purpose');
+ // A second refusal while the window is up changes its words, and the keyboard still goes back to the wall, not to «ОК».
+ doc.activeElement=canvas;context.fail('one','…');context.fail('two','…');assert.equal(text['#errorTitle'].textContent,'two');
+ context.closeWin('error');assert.equal(doc.activeElement,canvas);
+ // The keyboard was nowhere in a window (the page itself, a line of the Start menu): nothing is brought forward for it.
+ fronted.length=0;
+ for(const from of [body,menuItem]){doc.activeElement=from;context.fail('a','b');assert.equal(doc.activeElement,ok);context.closeWin('error');assert.equal(doc.activeElement,ok,'Left where it was');assert.deepEqual(fronted,[]);}
+ // The wall's window was folded meanwhile: nothing to return to.
+ doc.activeElement=canvas;context.fail('a','b');wallBox.classList.contains=c=>c==='min';context.closeWin('error');assert.equal(doc.activeElement,ok);assert.deepEqual(fronted,[]);wallBox.classList.contains=()=>false;
+ // Enter while the window is in front but the keyboard is not in it (a click on its text took it off the button): the
+ // window closes, and the press goes no further, to the wall least of all. The keyboard goes back to the wall.
+ doc.activeElement=canvas;context.fail('a','b');doc.activeElement=body;
+ let e=enter();assert.equal(errorBox.hidden,true);assert.equal(e.prevented,true);assert.equal(e.stopped,true);assert.equal(context.look().enterArmed,true,'The same press does not paste');
+ assert.equal(doc.activeElement,canvas);assert.equal(context.look().active,'wall');
+ // A held key: swallowed, closes nothing twice.
+ doc.activeElement=canvas;context.fail('a','b');doc.activeElement=body;e=enter({repeat:true});assert.equal(errorBox.hidden,false);assert.equal(e.stopped,true);
+ // With the keyboard on «ОК» itself the page presses it the same way, once: the browser's own press of a button is called off.
+ doc.activeElement=ok;e=enter();assert.equal(errorBox.hidden,true);assert.equal(e.prevented,true);
+ // Another window in front, or no error window at all: Enter is nobody's here.
+ e=enter();assert.equal(e.prevented,false);
+ doc.activeElement=canvas;context.fail('a','b');context.front('wall');doc.activeElement=canvas;e=enter();assert.equal(e.prevented,false);assert.equal(errorBox.hidden,false,'The player brought the wall in front of it');context.closeWin('error');
+ // Behind the welcome screen nothing takes the keyboard, and Enter closes nothing nobody has seen.
+ screen.login.hidden=false;doc.activeElement=body;context.fail('Аккаунт не создан','…');assert.equal(doc.activeElement,body);e=enter();assert.equal(errorBox.hidden,false);assert.equal(e.prevented,false);
+ // The wall's own Enter asks whether its window is the one in front (the test of Enter, below, runs it).
+ assert.match(xp,/ if\(e\.key==='Enter'&&armed&&!e\.repeat&&!enterArmed&&active==='wall'&&!pastedJust\(camera\)\)place\(\{x:camera\.x,y:camera\.y\}\);\n/);
+ assert.match(html,/<div class="dialog-foot"><button class="btn def" data-close="error">ОК<\/button><\/div>/);
+});
+
+test('xp: after an extension the button stands switched off with the next price for a second and a half: three quick presses buy one',async()=>{
+ const button={},asks=[],timers=[],said=[];let clock=5000;
+ const context={$:()=>button,stickers:new Map([['s',{name:'Пепе'}]]),performance:{now:()=>clock},setTimeout:(fn,ms)=>timers.push([fn.name,ms]),num:String,esc:String,
+  action:(path,body)=>new Promise((resolve,reject)=>asks.push({path,body,resolve,reject})),acceptAccount(){},balloon:(title,text)=>said.push(title+': '+text),say(){},
+  fail:(title,text)=>said.push('ОШИБКА '+title),failTitle:(e,title)=>title,extendRefusal:e=>e.message,loadWall(){},refreshState:async()=>{}};
+ runInNewContext("let props={id:'p1',stickerId:'s'},propsBusy=false,placements=[{id:'p1',extensions:0}];let draws=0;function renderProps(){draws++;}"+between('const EXTEND_PAUSE=','\n')
+  +between("$('#propsExtend').onclick=async()=>{",'/* ---------- Clippy')+';this.look=()=>({propsBusy,free:propsFree,pause:EXTEND_PAUSE,extensions:placements[0].extensions,draws});',context);
+ assert.equal(context.look().pause,1500);
+ const press=()=>button.onclick(),answer=async(i,price)=>{asks[i].resolve({placementId:'p1',shieldUntil:9e12,extensions:i+1,price,nextPrice:price*2});await settle();};
+ // Three quick presses: the first is on its way, the other two find the button busy.
+ press();press();press();assert.equal(asks.length,1);assert.equal(context.look().propsBusy,true);
+ await answer(0,21);
+ assert.equal(context.look().extensions,1);assert.deepEqual(said,['Защита продлена: За ◎ 21. Следующее продление этого стикера — ◎ 42.']);
+ // The answer is here and the button says the next price: it is switched off for 1.5 s from this moment, and is
+ // drawn again when that is over.
+ assert.equal(context.look().propsBusy,false);assert.equal(context.look().free,clock+1500);assert.deepEqual(timers,[['renderProps',1530]]);
+ for(const later of [0,150,400,949]){clock+=later;press();assert.equal(asks.length,1,'A press during the pause buys nothing');}
+ // After it a press is a press at the price shown: one more extension, and the same pause again.
+ clock+=1;press();assert.equal(asks.length,2);await answer(1,42);assert.equal(context.look().free,clock+1500);
+ // A refusal changes nothing in what is switched off: the next press may come at once.
+ clock+=1500;press();asks[2].reject(Error('Не хватает монет'));await settle();const free=context.look().free;
+ assert.ok(clock>=free);press();assert.equal(asks.length,4);
+ // The button itself is switched off by the same clock, and a press on it is checked again.
+ assert.match(xp,/ b\.hidden=!open;b\.disabled=propsBusy\|\|!enough\|\|performance\.now\(\)<propsFree;\n/);
+ assert.match(xp,/\n if\(!props\|\|propsBusy\|\|performance\.now\(\)<propsFree\)return;\n/);
+});
+
+test('xp: the forecast in the status bar is read whole: the bar follows the width of the wall’s own window',()=>{
+ // The wall's window is what the bar is measured by: the browser's size, a drag of the window's corner and full size all change it.
+ assert.match(css,/\n#w-wall\{container:wall\/inline-size\}\n/);
+ // Narrower than 940: the forecast has a row to itself (the other two cells share the next one).
+ assert.match(css,/@container wall \(max-width:939px\)\{\n  #w-wall \.statusbar\{flex-wrap:wrap\}\n  #placementStatus\{flex:1 1 100%\}\n  #coordinates\{flex:1\}\n\}/);
+ // Narrower than 690: that row holds two lines. Its height is set, so the wall is not resized under the pointer with
+ // every line; on a phone, where the wall keeps its height anyway, two lines are the least and a third may come.
+ assert.match(css,/@container wall \(max-width:689px\)\{\n  #placementStatus\{white-space:normal;height:calc\(2\.8em \+ 6px\)\}\n  @media\(max-width:900px\)\{#placementStatus\{height:auto;min-height:calc\(2\.8em \+ 6px\)\}\}\n\}/);
+ // The cells of every status bar are one line with an ellipsis otherwise, as before.
+ assert.match(css,/\.statusbar>span\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis\}/);
+ assert.match(html,/<div class="statusbar"><span id="placementStatus" class="grow">Загрузка…<\/span><span id="coordinates">[^<]*<\/span><span id="connectionState">[^<]*<\/span><\/div>/);
+ // Under a finger there is nothing to read before the press: the forecast and the sticker come with the finger going down.
+ assert.match(xp,/ gesture=\{id:e\.pointerId,mouse:e\.pointerType==='mouse',[^\n]*pointer=p;\n(?: \/\/[^\n]*\n)* if\(armed\)\{previewStatus\(world\(p\.x,p\.y\)\);drawSoon\(\);\}\n/);
+ const w=wall();w.context.arm('sticker-1');w.send('pointerdown',{x:300,y:300,pointerType:'touch',pointerId:7});assert.deepEqual(w.said,['под пальцем 16300,16300']);
+ const empty=wall();empty.send('pointerdown',{x:300,y:300,pointerType:'touch',pointerId:7});assert.deepEqual(empty.said,[],'Nothing in hand: nothing to foretell');
+});
+
+test('xp: the lines of the feed, the welcome screen on a low screen, and the rule about the limit of protected stickers',()=>{
+ // A message of the feed is its sticker and its words in a row; the words themselves are not a row of three columns.
+ assert.match(css,/\n\.msn-feed li>span\{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px\}\n/);
+ assert.ok(!/\.msn-feed span\{/.test(css));
+ assert.match(xp,/item\.innerHTML=`<em>[^`]*<\/em><span style="--c:\$\{color\(sticker\)\}">\$\{sticker\?`<img src="\$\{esc\(sticker\.url\)\}" alt="">`:''\}<span>\$\{text\}<\/span><\/span>`;/);
+ // A phone held sideways: the two halves of the welcome screen stand side by side and keep to the light part between
+ // the bands; what does not fit scrolls inside its half. It comes after the rule for narrow screens, which stacks them.
+ const low=css.indexOf('@media(max-height:520px) and (min-width:500px){\n  .login{flex-direction:row;gap:0}'),narrow=css.indexOf('.login{flex-direction:column;gap:20px}');
+ assert.ok(narrow>0&&low>narrow);
+ assert.match(css.slice(low),/^[^\n]*\n[^\n]*\n  \.login>div\{flex:1 1 0;max-width:420px;max-height:76%;overflow-y:auto;padding:0 18px\}\n/);
+ // The rules say what happens past the limit, as the main client's do.
+ const rules={};runInNewContext(between('function renderRules(){','let reportStickerId=null;')+';renderRules();',{$:()=>rules,RARITIES:{},RARITY_NAME:{},charge:null,hours:String,num:String});
+ assert.match(rules.textContent,/Под\nзащитой у одного игрока не больше 30 стикеров: следующий\nклеится без защиты\. Продлевают в свойствах стикера: щёлкни\nсвой стикер на стене\.\n/);
+ assert.ok(rules.textContent.split('\n').every(line=>line.length<=61),'No line of the notepad is longer than its longest was');
+ assert.match(mainHtml,/не больше 30 стикеров — следующий клеится без щита\./);
 });
 
 test('xp: a search is made for the words, not for the spaces around them',()=>{
@@ -326,7 +557,7 @@ test('xp: past the edge of the wall the page says so and asks the server for not
  // The same rule as the server's refusal «Наклей стикер внутри границ стены».
  assert.match(worker,/corners\(proposal\)\.some\(\(\[x,y\]\)=>x<0\|\|y<0\|\|x>WORLD_SIZE\|\|y>WORLD_SIZE\)\)fail\('Наклей стикер внутри границ стены'\)/);
  assert.match(xp,/const OUTSIDE_STATUS='[^']*за краем стены[^']*';/);
- assert.match(xp,/ status\(outside\(p\)\?OUTSIDE_STATUS:barred\(p\)\?CLUB_STATUS:/);
+ assert.match(xp,/ return outside\(p\)\?OUTSIDE_STATUS:barred\(p\)\?CLUB_STATUS:/);
  // place(): the check stands before the request.
  const paste=between('async function place(w){','$(\'#caption button\').onclick'),check=paste.indexOf("if(outside(spot)){status(OUTSIDE_STATUS);return fail('За краем стены',"),request=paste.indexOf("await action('place',");
  assert.ok(check>0&&request>check);

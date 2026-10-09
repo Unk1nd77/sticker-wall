@@ -13,6 +13,9 @@ const stickersCount=n=>`${num(n)} ${plural(n,['стикер','стикера','�
 const hours=h=>h<1?`${Math.round(h*60)} мин`:h<48?`${num(Math.round(h*10)/10)} ч`:`${num(Math.round(h/24*10)/10)} сут`;
 const timeLeft=ms=>{if(ms<=0)return 'Щит закончился';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// What the card of a sticker says of its shield. One pasted past the limit of shielded stickers never had one (its
+// shield ends at the moment it was pasted): «закончился» was untrue of it.
+const shieldLine=p=>p.shieldUntil>now()?`Щит ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?`${p.placedAt>=p.shieldUntil?'Без щита':'Щит закончился'} · можно атаковать`:'Открыт для переклейки';
 let collections=[],inventory={},stickers=new Map(),balance=0,owner='',nick='',placements=[],serverOffset=0,activeTab='wall',armed=null,rotation=0,hover=null,selected=null,busy=false;
 let camera={x:16000,y:16000,zoom:1},pointer=null,viewWidth=800,viewHeight=600,inventoryPage=0,catalogPage=0,catalogSerial=0,wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,wallTimer,toastTimer,renderFrame;
 let currentCase=null,casePool={},caseSerial=0,spinState='idle',win=null,spinAnimation=null,sound=false,audioContext;
@@ -109,14 +112,20 @@ $('#nickButton').onclick=()=>editNick(true);$('#nickInput').addEventListener('ke
 // Saving progress: a quiet entry next to the nickname, shown only when the server offers sign-in. It opens a dialog
 // with Google's button; nothing appears over the wall on its own.
 let save={clientId:'',linked:false,signedIn:false};
-const savePane=savePanel($('#savePanel'),{api,close:()=>$('#saveDialog').close(),state:s=>{save=s;$('#saveButton').hidden=!s.clientId;$('#saveButton').classList.toggle('saved',s.linked);$('#saveLabel').textContent=s.linked?'Выйти':s.known?'Войти':'Сохранить прогресс';$('#saveButton').title=s.linked?'Прогресс сохранён в аккаунте Google. Здесь можно выйти из него':s.known?'Войти в сохранённый аккаунт через Google':'Сохранить прогресс через Google';},
+// What the entry says: «Выйти» with a saved account open, «Войти» in a browser that has held one, «Сохранить прогресс»
+// to a newcomer. The words are its name for a screen reader at every width (aria-label): on a narrow header only the
+// sign is drawn. brief: the word is one of the two short ones, which the header has room for almost everywhere
+// (wallfirst.css).
+const savePane=savePanel($('#savePanel'),{api,close:()=>$('#saveDialog').close(),state:s=>{save=s;const b=$('#saveButton'),words=s.linked?'Выйти':s.known?'Войти':'Сохранить прогресс';b.hidden=!s.clientId;b.classList.toggle('saved',s.linked);b.classList.toggle('brief',s.linked||s.known);$('#saveLabel').textContent=words;b.setAttribute('aria-label',words);b.title=s.linked?'Прогресс сохранён в аккаунте Google. Здесь можно выйти из него':s.known?'Войти в сохранённый аккаунт через Google':'Сохранить прогресс через Google';},
  changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});loadWall();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
 function openSave(){if(!save.clientId)return;showDialog($('#saveDialog'));savePane.show();}
 $('#saveButton').onclick=openSave;$('#saveClose').onclick=()=>$('#saveDialog').close();
 // The player's own avatar (avatar.js): the picture in the header, at every width, opens the dialog where it is chosen,
 // bought once and changed. The cat until then. myAvatar: the number of the picture this account shows, 0 for the cat.
+// A request of the dialog that was lost leaves its buttons off until the account is read (avatar.js): it is asked
+// for at once, and comes at once when only the answer was lost; with no connection, with the wall's next good read.
 let myAvatar=0;
-const avatarPane=avatarPanel($('#avatarPanel'),{send:body=>asked(action('avatar',body)),told:text=>toast(text),failed:e=>{toast(e.message);refused(e);},guestNote:()=>guestNote(),shown:s=>{myAvatar=s.rev;showAvatar($('#avatarImage'),s.owner,s.rev);}});
+const avatarPane=avatarPanel($('#avatarPanel'),{send:body=>asked(action('avatar',body)),told:text=>toast(text),failed:e=>{toast(e.message);refused(e);if(e instanceof TypeError)refreshState().catch(()=>{});},guestNote:()=>guestNote(),shown:s=>{myAvatar=s.rev;showAvatar($('#avatarImage'),s.owner,s.rev);}});
 function openAvatar(){showDialog($('#avatarDialog'));avatarPane.show();}
 $('#avatarButton').onclick=openAvatar;$('#avatarClose').onclick=()=>$('#avatarDialog').close();
 // One reminder a day, inside the case dialog, when a rare or better sticker drops for a guest.
@@ -130,7 +139,7 @@ function eventLog(message){const list=$('#eventLog');if(!list)return;if(list.dat
 // the hidden wall, a blank screen.
 // fill: false only when the page starts on a tab its address names. The lists are drawn by start(), from the first
 // answers; drawn before them they would say «Здесь пока пусто» to a player who has stickers.
-function showTab(name,fill=true){activeTab=name;if(name!=='wall'&&wholeScreen())try{document.exitFullscreen().catch(()=>{});}catch{}document.body.dataset.view=name;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(fill){if(name==='collection')renderInventory();if(name==='cases')renderCases();if(name==='catalog')loadCatalog();}if(name==='wall'){resize();queueWall();}else dropGesture();window.scrollTo({top:0,behavior:'instant'});featuredAutoplay.refresh();}
+function showTab(name,fill=true){activeTab=name;if(name!=='wall'&&wholeScreen())try{document.exitFullscreen().catch(()=>{});}catch{}document.body.dataset.view=name;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(fill){if(name==='collection')renderInventory();if(name==='cases')renderCases();if(name==='catalog')loadCatalog();}if(name==='wall'){resize();queueWall();}else dropGesture();window.scrollTo({top:0,behavior:'instant'});featuredAutoplay.refresh();if(name!=='wall')unpin();}
 function setTab(name){showTab(name);mark();}
 document.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]');if(tab){if(tab.matches('.nav-link[data-tab="catalog"]')&&$('#catalogCollection').value)wholeCatalog();else setTab(tab.dataset.tab);}const arm=e.target.closest('[data-arm]');if(arm)armSticker(arm.dataset.arm,e.detail?{x:e.clientX,y:e.clientY}:null);const open=e.target.closest('[data-case]');if(open)openCase(open.dataset.case);if(e.target.closest('[data-daily]'))pressDaily();const browse=e.target.closest('[data-browse]');if(browse)browseCollection(browse.dataset.browse);const report=e.target.closest('[data-report]');if(report)openReport(report.dataset.report);});
 function openReport(id){reportStickerId=id;$('#reportName').textContent=stickers.get(id)?.name||'Стикер';showDialog($('#reportDialog'),id);}
@@ -314,8 +323,10 @@ function draw(){
  ensureTiles();bakeTiles();drawTiles();
  {const a=screen({x:CLUB_ZONE.x0,y:CLUB_ZONE.y0}),b=screen({x:CLUB_ZONE.x1,y:CLUB_ZONE.y1});if(b.x>0&&b.y>0&&a.x<viewWidth&&a.y<viewHeight){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle='#c9a227';ctx.lineWidth=2;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.setLineDash([]);ctx.fillStyle='#a8861c';ctx.font='600 13px system-ui';ctx.textAlign='left';ctx.fillText(club?'Квартал клуба':'Квартал клуба · клеят только участники',a.x+10,a.y+20);ctx.restore();}}
  // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose shield
- // turns it away. Nothing else is drawn to foretell the outcome.
- if(armed&&pointer){const s=stickers.get(armed);const p={...world(pointer.x,pointer.y),size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};const result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);}
+ // turns it away. Nothing else is drawn to foretell the outcome. It is drawn under the pointer (inHand(), by the
+ // wall's gestures) and at the place where a paste waits for its second tap (pin, there too).
+ const inked=at=>{const s=stickers.get(armed),p=proposal(at),result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);};
+ if(armed&&pin)inked(pin);if(inHand())inked(world(pointer.x,pointer.y));
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
  drawMap();
 }
@@ -354,31 +365,92 @@ function startPinch(){const m=twoFingers();pinch={distance:m.distance,zoom:camer
 // (ARM_NEAR; anywhere, when the card was pressed from the keyboard). One more tap within the time of a double tap
 // (TAP_AGAIN) after a dropped one is dropped too, so a burst of taps pastes nothing either. Any other tap pastes at
 // once, as before: there is no second step. Enter on the wall waits the same half second, and a held key pastes once.
+// The one other press that pastes nothing is the one that lands on the sticker just pasted (pastedJust, below).
 const TAP_SLOP=5,TOUCH_SLOP=10,ARM_GUARD=500,ARM_NEAR=48,TAP_AGAIN=300;let armedAt=-ARM_GUARD,armedFrom=null;
 const tooSoon=(g,e)=>g.at<armedAt||g.at<armedAt+ARM_GUARD&&(!armedFrom||Math.hypot(e.clientX-armedFrom.x,e.clientY-armedFrom.y)<ARM_NEAR);
+// The sticker in hand is drawn under the pointer with the outlines of what it would fight there. Under a finger that
+// is the place a lift would paste at, so every press asks for a redraw the moment it goes down (the drawing used to
+// wait for the once-a-second one, and a tap never showed what it was about to fight). It is not drawn while a finger
+// drags the wall or two fingers are down: lifting then pastes nothing. A lifted finger takes the pointer away with it
+// (pointerleave), and the drawing goes. finger: the gesture is a finger's or a pen's, not a mouse's.
+const inHand=()=>!!armed&&!!pointer&&!pinch&&!(gesture?.finger&&(gesture.moved||onPin(world(pointer.x,pointer.y))));
+// A sticker just pasted is not pasted over by the next press of the same hand. The second click or tap of a double
+// one landed on it: a shielded sticker turned that away, but past the limit of shielded stickers the new one has no
+// shield, the second copy fought the first and both burned. For FRESH_GUARD ms after the answer that put a sticker of
+// this player's on the wall, a press that lands on that sticker pastes nothing (before the answer nothing is pasted
+// at all: busy). A press dropped so holds the guard for TAP_AGAIN more: a burst of presses is one paste. A press
+// anywhere else pastes at once, however fast, and so does one on that sticker a moment later: 700 ms is longer than
+// any double click (half a second at most) and shorter than seeing a sticker land and choosing to cover it.
+const FRESH_GUARD=700;let fresh=null;
+// Under a finger or a pen (a pointer that cannot hover) a paste that would start a fight takes two taps (the owner's
+// decision of 9 October 2026): nobody sees what a tap is about to fight before the finger is down. A paste on a free
+// place stays one tap, and a mouse and the keyboard paste as before, with one press.
+// The first tap on a place where the sticker in hand would fight sends nothing. It pins the sticker to that place of
+// the wall: it stays drawn there, with the outlines of everything it would fight, and the bar of the sticker in hand
+// says what the paste will do and that one more tap makes it (renderPlan). The second tap, on the pinned sticker,
+// pastes at the pinned place, not where that finger happened to land: what was shown is what is sent, whatever has
+// changed on the wall meanwhile (the server's answer says the rest). It has to come later than the second tap of a
+// double tap would (TAP_AGAIN): that one confirms nothing, and neither does a burst. A tap anywhere else moves on:
+// on a free place it pastes at once, on another fight it pins there. A place the page knows to be under a shield is
+// no fight: the tap goes to the server, which says so, as before.
+// The pin is a place on the wall, not on the screen: dragging and zooming the wall keep it, and it is confirmed only
+// by a tap that lands on the sticker drawn there (onPin compares places on the wall; a sticker drawn smaller than a
+// finger gets PIN_REACH points of the screen). It goes when its paste is sent, when the sticker leaves the hand or
+// another is taken, when another tab is opened and when the page is hidden.
+const PIN_REACH=56;let pin=null;
+function onPin(w){if(!pin||!armed)return false;const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2,a=-rotation*Math.PI/180,dx=w.x-pin.x,dy=w.y-pin.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=half&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=half;}
+// Whether the bar of the sticker in hand lies over the sticker that waits (a few points around it too): then the bar
+// stands aside (renderPlan), or the words about a paste would hide the paste, and the tap that confirms it could not land.
+function overPin(bar){const half=Math.max(stickers.get(armed).size*camera.zoom,PIN_REACH)/2+6,q=screen(pin),c=canvas.getBoundingClientRect(),r=bar.getBoundingClientRect();return q.x+half>r.left-c.left&&q.x-half<r.right-c.left&&q.y+half>r.top-c.top&&q.y-half<r.bottom-c.top;}
+function unpin(){if(!pin)return;pin=null;renderPlan();drawSoon();}
+function tapPaste(w){const t=performance.now();if(onPin(w)){if(t<pin.ready)pin.ready=t+TAP_AGAIN;else place({x:pin.x,y:pin.y});return;}if(!outcomeAt(w).fights?.length){unpin();place(w);return;}pin={x:w.x,y:w.y,ready:t+TAP_AGAIN};renderPlan();drawSoon();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)unpin();});
+function pastedJust(w){const t=performance.now();if(!fresh||t>=fresh.until||hitTest(w)?.id!==fresh.id)return false;fresh.until=Math.max(fresh.until,t+TAP_AGAIN);return true;}
 function dropGesture(){gesture=null;pinch=null;touches.clear();canvas.classList.remove('panning');}
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);const p=localPoint(e);touches.set(e.pointerId,p);if(touches.size>1){if(touches.size===2)startPinch();return;}gesture={x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:false,id:e.pointerId,at:performance.now(),slop:e.pointerType==='mouse'?TAP_SLOP:TOUCH_SLOP};pointer=p;});
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);const p=localPoint(e);touches.set(e.pointerId,p);drawSoon();if(touches.size>1){if(touches.size===2)startPinch();return;}gesture={x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:false,id:e.pointerId,at:performance.now(),finger:e.pointerType!=='mouse',slop:e.pointerType==='mouse'?TAP_SLOP:TOUCH_SLOP};pointer=p;});
 canvas.addEventListener('pointermove',e=>{const p=localPoint(e);pointer=p;if(gesture&&gesture.id===e.pointerId&&e.pointerType==='mouse'&&!(e.buttons&1))dropGesture();if(touches.has(e.pointerId))touches.set(e.pointerId,p);if(pinch){if(touches.size>1){const m=twoFingers(),w=world(m.x,m.y);camera.x+=pinch.at.x-w.x;camera.y+=pinch.at.y-w.y;zoomTo(pinch.zoom*m.distance/pinch.distance,m);}return;}if(gesture){const dx=p.x-gesture.x,dy=p.y-gesture.y;if(Math.hypot(dx,dy)>gesture.slop)gesture.moved=true;if(gesture.moved){camera.x=gesture.cx-dx/camera.zoom;camera.y=gesture.cy-dy/camera.zoom;clampCamera();canvas.classList.add('panning');queueWall();}}hover=hitTest(world(p.x,p.y))?.id||null;showTarget();drawSoon();});
 // When a pinch ends, the finger that stays down drags on from where it is; its gesture is born "moved", so lifting it never pastes.
-canvas.addEventListener('pointerup',e=>{if(!touches.delete(e.pointerId))return;if(pinch){if(touches.size>1)startPinch();else{pinch=null;const [p]=touches.values();gesture=p?{x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:true}:null;if(!p)canvas.classList.remove('panning');}return;}const g=gesture;gesture=null;canvas.classList.remove('panning');if(g&&!g.moved){const p=localPoint(e),w=world(p.x,p.y);if(armed){if(tooSoon(g,e))armedAt=Math.max(armedAt,performance.now()-ARM_GUARD+TAP_AGAIN);else place(w);}else{selected=hitTest(w)?.id||null;showTarget();drawSoon();}}});
+canvas.addEventListener('pointerup',e=>{if(!touches.delete(e.pointerId))return;if(pinch){if(touches.size>1)startPinch();else{pinch=null;const [p]=touches.values();gesture=p?{x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:true,finger:true}:null;if(!p)canvas.classList.remove('panning');}return;}const g=gesture;gesture=null;canvas.classList.remove('panning');if(g&&!g.moved){const p=localPoint(e),w=world(p.x,p.y);if(armed){if(tooSoon(g,e))armedAt=Math.max(armedAt,performance.now()-ARM_GUARD+TAP_AGAIN);else if(!pastedJust(w)){if(g.finger)tapPaste(w);else place(w);}}else{selected=hitTest(w)?.id||null;showTarget();drawSoon();}}});
 canvas.addEventListener('pointercancel',dropGesture);canvas.addEventListener('lostpointercapture',e=>{if(touches.has(e.pointerId))dropGesture();});window.addEventListener('blur',dropGesture);
 // A long press of a finger asks for a context menu too: the wall has none to show, and the press stays a press.
 canvas.addEventListener('contextmenu',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')e.preventDefault();else dropGesture();});
 canvas.addEventListener('pointerleave',()=>{if(!gesture){pointer=null;hover=null;showTarget();drawSoon();}});
-canvas.addEventListener('keydown',e=>{const step=160/camera.zoom;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();camera.x+=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0;camera.y+=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0;clampCamera();queueWall();drawSoon();}if(e.key==='Escape')disarm();if(e.key==='+'||e.key==='=')zoomTo(camera.zoom*1.4);if(e.key==='-')zoomTo(camera.zoom/1.4);if(e.key==='Enter'&&armed&&!e.repeat&&performance.now()>=armedAt+ARM_GUARD)place({x:camera.x,y:camera.y});});
+canvas.addEventListener('keydown',e=>{const step=160/camera.zoom;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();camera.x+=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0;camera.y+=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0;clampCamera();queueWall();drawSoon();}if(e.key==='Escape')disarm();if(e.key==='+'||e.key==='=')zoomTo(camera.zoom*1.4);if(e.key==='-')zoomTo(camera.zoom/1.4);if(e.key==='Enter'&&armed&&!e.repeat&&performance.now()>=armedAt+ARM_GUARD&&!pastedJust(camera))place({x:camera.x,y:camera.y});});
 function hitTest(p){return [...placements].reverse().find(s=>{const a=-(s.rotation||0)*Math.PI/180,dx=p.x-s.x,dy=p.y-s.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a)-(s.ox||0))<=(s.w??s.size)/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a)-(s.oy||0))<=(s.h??s.size)/2;});}
 // The card is rebuilt only when its content changes (about once a minute, with the countdown) and never under a pressed
 // button: a rebuild between press and release swallowed the click on «Продлить щит» and dropped keyboard focus.
 // extending: the placement whose extension is on its way to the server; its button stays off until the answer.
-let targetHtml='',extending=null;
-function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;return;}const s=stickers.get(p.stickerId);box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:p.ownerNick?`Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${p.shieldUntil>now()?`Щит ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'Щит закончился · можно атаковать':'Открыт для переклейки'}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
-$('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
-function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;rotation=0;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
-function disarm(){armed=null;$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
-$('#cancelDraft').onclick=disarm;$('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;drawSoon();};
+// After an extension the button says the next price, twice the last, and it used to be live again that very moment,
+// under the same finger: three quick presses bought three extensions. For EXTEND_PAUSE ms after the answer it stands
+// switched off with the new price on it (extendFree: until when); the next extension takes a press made after that
+// price has been shown.
+const EXTEND_PAUSE=1500;let targetHtml='',extending=null,extendFree=0;
+function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;return;}const s=stickers.get(p.stickerId);box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:p.ownerNick?`Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${shieldLine(p)}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id||performance.now()<extendFree?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
+$('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending||performance.now()<extendFree)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}extendFree=performance.now()+EXTEND_PAUSE;setTimeout(showTarget,EXTEND_PAUSE+30);toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
+function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;rotation=0;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;pin=null;renderPlan();canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
+function disarm(){armed=null;pin=null;renderPlan();$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
+$('#cancelDraft').onclick=disarm;$('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;renderPlan();drawSoon();};
+// The sticker in hand as it would lie at a place of the wall, and what pasting it there would do (rules.js).
+const proposal=at=>{const s=stickers.get(armed);return {x:at.x,y:at.y,size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};};
+const outcomeAt=at=>placementOutcome(proposal(at),placements,stickers.get(armed),now());
+// What a paste will do, said before it in the words the toast says it in afterwards (place): the same sentences in
+// the future tense, without the reward, which only the server can count.
+function fightPlan(out,s){
+ const fought=out.fights||[],fallen=fought.filter(f=>f.hp===0).length,last=fought.at(-1),after=out.untouched?.length?` Останутся нетронутые стикеры: ${num(out.untouched.length)}.`:'';
+ if(out.kind==='conquer')return `Стикер встанет после победы: ${num(out.attackerHp)} / ${num(s.hp)} HP.`+(fallen>1?` Уничтожит стикеров: ${num(fallen)}.`:'');
+ if(out.kind==='attack')return fought.length>1?`Твой стикер сгорит. Уничтожит стикеров: ${num(fallen)}.`+(last.hp===0?after:` Следующий потеряет ${num(last.damage)} HP, у него останется ${num(last.hp)} HP.`):last.hp===0?'Оба стикера потеряют все HP.'+after:`Твой стикер сгорит: −${num(last.damage)} HP цели. У неё останется ${num(last.hp)} HP.`;
+ return out.kind==='shield'?`Здесь теперь щит ещё ${timeLeft(out.remaining)}: стикер не наклеится.`:'Здесь теперь свободно.';
+}
+// The bar of the sticker in hand while a paste waits for its second tap (pin): one more row, saying what the paste
+// will do and how to make it. Kept in step with the wall by the once-a-second redraw: what is under the pin may
+// change, and the wall may be dragged. The row makes the bar taller, and the bar lies over the lower part of the wall:
+// when it would lie over the waiting sticker itself it stands at the top of the wall instead (aloft, wallfirst.css),
+// unless it would cover the sticker there too.
+const PIN_CALL='Коснись стикера ещё раз, чтобы наклеить.';
+function renderPlan(){const text=armed&&pin?`${fightPlan(outcomeAt(pin),stickers.get(armed))} ${PIN_CALL}`:'',bar=$('#placementTools'),line=$('#armedPlan');bar.classList.toggle('pinned',!!text);line.hidden=!text;if(line.textContent!==text)line.textContent=text;bar.classList.remove('aloft');if(text&&overPin(bar)){bar.classList.add('aloft');if(overPin(bar))bar.classList.remove('aloft');}}
 async function place(p){
  if(busy||!armed)return;
- busy=true;
+ busy=true;unpin();
  const id=armed,s=stickers.get(id);
  try{
   const d=await asked(action('place',{stickerId:id,x:p.x,y:p.y,rotation}));
@@ -423,7 +495,7 @@ async function place(p){
   if(d.placement||fought.length){
    const gone=new Set(d.removed||[]),left=new Map(fought.map(f=>[f.id,f.hp]));if(d.placement)gone.add(d.placement.id);
    placements=placements.filter(q=>!gone.has(q.id));for(const q of placements)if(left.has(q.id))q.hp=left.get(q.id);
-   if(d.placement)placements.push({ownerClub:club,extensions:0,...d.placement});
+   if(d.placement){placements.push({ownerClub:club,extensions:0,...d.placement});fresh={id:d.placement.id,until:performance.now()+FRESH_GUARD};}
    placementsVersion++;
   }
   updateStats();showTarget();loadWall();
@@ -545,6 +617,8 @@ new ResizeObserver(([entry])=>{const width=entry.contentRect.width;if(width)entr
 // STRIP_LINGER: an arrow that is needed no more fades at once, but for that long after its last press it stays and
 // takes presses: at the end of the strip the next click of a series fell on the card under the arrow and took that
 // sticker in hand. When an arrow goes, the keyboard's place goes to the strip, which the arrow keys scroll.
+// Under a finger on a phone held upright the arrows are not drawn (wallfirst.css says why): the strip's edge fades on
+// the side this function finds stickers hidden on, and a tap there is the card's, since no arrow lies where it fell.
 const STRIP_LINGER=1200,stripArrow=[...document.querySelectorAll('[data-strip-turn]')],stripPressed=new Map();let stripAim=null,stripSettle,stripFrame,stripLate;
 function stripArrows(){
  const strip=$('#featuredStickers'),cards=strip.querySelectorAll('.favorite-card'),box=strip.getBoundingClientRect();
@@ -799,4 +873,4 @@ setInterval(()=>{if(document.hidden||!daily)return;if(!daily.available&&!daily.n
 // The page's own fallback (index.html) waits for this flag: the game script and every module it imports have arrived
 // and run, and from here on the game itself says when there is no connection. Set once, never cleared.
 window.gameStarted=true;
-startup.run();setInterval(()=>{if(activeTab==='wall'&&!document.hidden&&!gesture&&!busy&&!wallLoading){loadWall();showTarget();}},7000);setInterval(()=>{if(activeTab==='wall'&&!document.hidden){showTarget();pictureWatch();drawSoon();}},1000);
+startup.run();setInterval(()=>{if(activeTab==='wall'&&!document.hidden&&!gesture&&!busy&&!wallLoading){loadWall();showTarget();}},7000);setInterval(()=>{if(activeTab==='wall'&&!document.hidden){showTarget();renderPlan();pictureWatch();drawSoon();}},1000);

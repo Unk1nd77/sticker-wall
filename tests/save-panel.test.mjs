@@ -95,6 +95,28 @@ test('reminders: rare or better only, once a day per kind, never without storage
  globalThis.localStorage={getItem(){throw Error('blocked');},setItem(){}};assert.equal(hintDue('other'),false);
 });
 
+test('main client: the entry in the header is named by its words at every width, and shows the short ones where the header has room',async()=>{
+ const app=await readFile('public/app.js','utf8'),html=await readFile('public/index.html','utf8'),css=await readFile('public/wallfirst.css','utf8');
+ // What the page does when the panel reports its state, on a stand-in button.
+ const a=app.indexOf('state:s=>{save=s;'),b=app.indexOf('},\n changed:',a);assert.ok(a>0&&b>a);
+ const classes=new Set(),button={hidden:true,title:'',attrs:{},classList:{toggle:(c,on)=>on?classes.add(c):classes.delete(c)},setAttribute(n,v){this.attrs[n]=v;}},label={textContent:''};
+ const report=new Function('$','let save;return '+app.slice(a+6,b+1))(id=>id==='#saveButton'?button:id==='#saveLabel'?label:assert.fail(id));
+ const shown=s=>{report({clientId:'google',linked:false,known:false,signedIn:false,...s});return {words:label.textContent,name:button.attrs['aria-label'],brief:classes.has('brief'),saved:classes.has('saved'),hidden:button.hidden,hint:button.title};};
+ assert.deepEqual(shown({}),{words:'Сохранить прогресс',name:'Сохранить прогресс',brief:false,saved:false,hidden:false,hint:'Сохранить прогресс через Google'});
+ assert.deepEqual(shown({known:true}),{words:'Войти',name:'Войти',brief:true,saved:false,hidden:false,hint:'Войти в сохранённый аккаунт через Google'});
+ assert.deepEqual(shown({linked:true,known:true}),{words:'Выйти',name:'Выйти',brief:true,saved:true,hidden:false,hint:'Прогресс сохранён в аккаунте Google. Здесь можно выйти из него'});
+ assert.equal(shown({clientId:''}).hidden,true,'No sign-in offered by the server: no entry');
+ // Before the script has spoken the button has a name too: only its sign may be in sight.
+ assert.match(html,/<button class="save-button" aria-label="Сохранить прогресс" id="saveButton" hidden><span aria-hidden="true">☁<\/span><b id="saveLabel">Сохранить прогресс<\/b><\/button>/);
+ // Below 1500 the long words give way to the sign, as before; the short ones stand in the sign's place where the
+ // header has room: a wide phone, a tablet and a phone held sideways, a desktop from 1081 up.
+ assert.match(css,/@media\(max-width:1500px\)\{\.save-button b\{display:none\}\.save-button\{font-size:15px\}\}/);
+ assert.match(css,/@media\(min-width:410px\) and \(max-width:480px\),\(min-width:560px\) and \(max-width:900px\),\(min-width:1081px\) and \(max-width:1500px\)\{\.save-button\.brief b\{display:inline;font-size:12px\}\.save-button\.brief span\{display:none\}\}/);
+ // A nick longer than any the game gives yields the points the word takes; one the game gives (89 points at most are drawn of «Слово_1234») is never cut for it.
+ const caps=[...css.matchAll(/\.mini-profile:has\(\.save-button\.brief:not\(\[hidden\]\)\) \.nick-button strong\{max-width:(\d+)px\}/g)].map(m=>Number(m[1]));
+ assert.deepEqual(caps,[124,94,90]);assert.ok(caps.every(px=>px>=90));
+});
+
 test('both clients carry the entry, the panel and the two reminders, and the page ids exist',async()=>{
  const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),html=await readFile('public/index.html','utf8'),xpHtml=await readFile('public/xp.html','utf8');
  for(const src of [app,xp]){assert.match(src,/import \{savePanel,hintDue,worthSaving\} from '\.\/save\.js'/);assert.match(src,/hintDue\('drop'\)/);assert.match(src,/hintDue\('return'\)/);assert.match(src,/\.update\(d\)/);}

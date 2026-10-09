@@ -92,6 +92,26 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .pages button{border:0;background:none;color:var(--link);text-decoration:underline;padding:0}
 .pages button:disabled{color:var(--edge);text-decoration:none}
 
+/* The wall's status bar. Its first cell says what a paste at this place would do, and that is read whole or it is no
+   use: the longest lines are 580 points in Tahoma and 660 in a font that stands in for it, more than the cell had
+   in a window narrower than 950. So the bar follows the width of the wall's own window, whoever set it (the size of
+   the browser, the player's drag of its corner, full size): wide, one row as before; narrower, the first cell takes a
+   row of its own; narrower than 690, that row holds two lines. The height is set, not left to the text: a bar that
+   grew and shrank with every line would resize the wall under the pointer. On a phone the wall keeps its height
+   whatever the bar does, so there the two lines are the least and a third comes when a small screen needs it. */
+#w-wall{container:wall/inline-size}
+@container wall (max-width:939px){
+  #w-wall .statusbar{flex-wrap:wrap}
+  #placementStatus{flex:1 1 100%}
+  #coordinates{flex:1}
+}
+@container wall (max-width:689px){
+  #placementStatus{white-space:normal;height:calc(2.8em + 6px)}
+  @media(max-width:900px){#placementStatus{height:auto;min-height:calc(2.8em + 6px)}}
+}
+/* Brought into sight on a phone (xp.js, when a paste starts to wait for its second tap), the bar stops clear of the
+   taskbar with its second row. */
+#placementStatus{scroll-margin:8px 0 calc(var(--bar) + 34px)}
 /* wall */
 .canvas-wrap{position:relative;flex:1;min-height:0;background:#fff;border:1px solid #808080;margin:0 2px;overflow:hidden}
 #wallCanvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -168,7 +188,9 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .msn-feed{flex:1;list-style:none;padding:8px 12px;margin:8px 10px 0;overflow:hidden;background:#fff;border:1px solid #9db7dc;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end}
 .msn-feed li{animation:pop .3s}
 .msn-feed em{display:block;font-style:normal;color:#777;font-size:11px}
-.msn-feed span{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px}
+/* A message is its sticker and its words in a row. The words are one piece of that row and wrap inside it: styled as a
+   row themselves, «ударил стикером», the name and the number stood in three columns. */
+.msn-feed li>span{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px}
 .msn-feed img{width:26px;height:26px;object-fit:contain;flex:none}
 .msn-feed b{color:var(--c)}
 .msn-foot{flex:none;padding:6px 12px 8px;font-size:11px;color:#666}
@@ -353,6 +375,25 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
      Moved to the top it takes the width of the screen, to be as low as it can. */
   .balloon{z-index:24}
   .balloon.top{left:8px;right:8px;width:auto}
+}
+/* The welcome screen on a low screen (a phone held sideways, a low window): the two halves stand side by side, as on
+   a desktop, and everything on them is smaller, so the logo, the name, the way to save progress and the footer are
+   all in sight at once and none lies on another. (Stacked, they were taller than the screen: the logo went off its
+   top and Google's button and the note under it were printed over the footer.) Each half keeps to the light part
+   between the two dark bands; what still does not fit there scrolls inside its half. */
+@media(max-height:520px) and (min-width:500px){
+  .login{flex-direction:row;gap:0}
+  .login>div{flex:1 1 0;max-width:420px;max-height:76%;overflow-y:auto;padding:0 18px}
+  .login>.login-left{flex:0 1 36%;text-align:right;border-right:1px solid #ffffff66}
+  .login-left .brand{justify-content:flex-end;font-size:22px;margin-bottom:8px}
+  .login-left p{font-size:13px}
+  .login-left h2{font-size:clamp(18px,3.4vw,24px);margin-top:4px}
+  .user{gap:10px;padding:6px 8px}
+  .user img{width:48px;height:48px;border-width:2px}
+  .user b{font-size:18px}
+  .login-save{margin-top:6px;padding:4px 8px}
+  .login-save .save-panel{gap:5px}
+  .login footer{left:18px;right:18px;bottom:2.4%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 /* ---------- the player's own avatar (avatar.js) ---------- */

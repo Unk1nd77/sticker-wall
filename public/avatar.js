@@ -106,6 +106,7 @@ export const AVATAR_WORDS={
  price:p=>`◎ ${num(p)} один раз, потом менять бесплатно`,owned:'Аватарка куплена: менять её можно бесплатно.',
  short:(p,have)=>`Не хватает ◎ ${num(p-have)}: на счету ◎ ${num(have)}.`,
  pick:'Выбрать картинку',again:'Выбрать другую',buy:p=>`Купить за ◎ ${num(p)}`,set:'Поставить эту картинку',poor:'Недостаточно монет',cat:'Вернуть кота',wait:'Секунду…',opening:'Открываю картинку…',
+ doubt:'Связь пропала, и неизвестно, прошло ли действие. Кнопки включатся, когда сервер ответит.',
  bought:p=>`Аватарка твоя: списано ◎ ${num(p)}. Менять её теперь можно бесплатно.`,changed:'Аватарка обновлена.',back:'Кот вернулся. Покупка осталась: свою картинку можно поставить снова бесплатно.',
  boughtTitle:'Аватарка куплена',changedTitle:'Аватарка изменена',backTitle:'Кот вернулся',failTitle:'Аватарка не изменена'};
 // Draws the panel into `box` and keeps it in step with the account, like the save panel (save.js).
@@ -116,9 +117,13 @@ export const AVATAR_WORDS={
 // shrinkFile: the way from a file to points, for the tests.
 export function avatarPanel(box,{send,told,failed,shown,guestNote,words,shrinkFile=shrink}){
  const w={...AVATAR_WORDS,...words};
- let s={owner:'',nick:'',balance:0,guest:true,rev:0,bought:false,price:0},chosen=null,mine=null,busy=false,opening=0,note='';
+ // doubt: a request of this panel was lost on the way (send threw a TypeError, as the clients' action() does after two
+ // tries): nobody here knows whether the avatar was bought or changed. Until the account has been read again the
+ // buttons stay off: the panel went on offering «Купить» for a picture already paid for, and a press on it, though
+ // it charged nothing twice, set the picture once more and used up one of the day's changes.
+ let s={owner:'',nick:'',balance:0,guest:true,rev:0,bought:false,price:0},chosen=null,mine=null,busy=false,doubt=false,opening=0,note='';
  const add=(to,tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;to.append(el);return el;};
- const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=busy||off;el.onclick=press;return el;};
+ const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=busy||doubt||off;el.onclick=press;return el;};
  // The picture in one of its places: the points just chosen, the points this page itself set a moment ago (no
  // request for what it already holds), or the account's picture from the server.
  const picture=(to,cls)=>{
@@ -129,19 +134,19 @@ export function avatarPanel(box,{send,told,failed,shown,guestNote,words,shrinkFi
  // One file input for the life of the panel, outside the part that is redrawn: a redraw must not close the chooser.
  const input=document.createElement('input');input.type='file';input.accept='image/*';input.hidden=true;input.className='avatar-file';
  input.onchange=async()=>{
-  const file=input.files?.[0];input.value='';if(!file||busy)return;
+  const file=input.files?.[0];input.value='';if(!file||busy||doubt)return;
   const turn=++opening;note=w.opening;draw();
   try{const made=await shrinkFile(file);if(turn!==opening)return;chosen=made;note='';}
   catch(e){if(turn!==opening)return;note=e?.message||UNREADABLE;}
   draw();
  };
  async function run(body,done){
-  if(busy)return;busy=true;note='';draw();
+  if(busy||doubt)return;busy=true;note='';draw();
   try{
    const sent=chosen,d=await send(body);
    if(body.pixels&&d.avatar?.rev===d.set)mine={rev:d.set,rgb:sent.rgb};
    chosen=null;busy=false;draw();done(d);
-  }catch(e){busy=false;draw();failed(e,w.failTitle);}
+  }catch(e){busy=false;doubt=e instanceof TypeError;draw();failed(e,w.failTitle);}
  }
  function draw(){
   box.textContent='';
@@ -157,8 +162,8 @@ export function avatarPanel(box,{send,told,failed,shown,guestNote,words,shrinkFi
   if(short&&!s.guest)add(box,'p','avatar-short',w.short(s.price,s.balance));
   // What is said about the last press and the buttons stand together at the foot: on a screen too low for the whole
   // panel the stylesheet keeps the foot in sight while the rest scrolls under it.
-  const foot=add(box,'div','avatar-foot'),text=busy?w.wait:note;
-  if(text){const said=add(foot,'p','avatar-note'+(busy||text===w.opening?'':' bad'),text);said.setAttribute('role','status');}
+  const foot=add(box,'div','avatar-foot'),text=busy?w.wait:doubt?w.doubt:note;
+  if(text){const said=add(foot,'p','avatar-note'+(busy||doubt||text===w.opening?'':' bad'),text);said.setAttribute('role','status');}
   const row=add(foot,'div','avatar-actions');
   button(row,chosen?'avatar-pick':'avatar-pick main',chosen?w.again:w.pick,()=>input.click());
   if(chosen)button(row,'avatar-go main',s.guest?guestNote?.()||w.wait:short?w.poor:s.bought?w.set:w.buy(s.price),()=>run({pixels:chosen.pixels},d=>told(d.paid>0?w.bought(d.paid):w.changed,d.paid>0?w.boughtTitle:w.changedTitle)),s.guest||short);
@@ -178,8 +183,11 @@ export function avatarPanel(box,{send,told,failed,shown,guestNote,words,shrinkFi
    // The avatar changed and not by a press here that is still waiting for its answer (another device, or a request
    // of this page whose answer was lost): what the account shows now is shown, not a choice made before that.
    if(face&&!busy)chosen=null;
+   // A whole reading of the account (the state: it alone says whether progress is saved) ends the doubt: what it
+   // says of the avatar is what the buttons now offer.
+   const read=doubt&&d.linked!==undefined;if(read)doubt=false;
    s=next;if(face)shown?.({owner:s.owner,rev:s.rev});
-   if(!same&&visible())draw();
+   if((!same||read)&&visible())draw();
   },
   // Call when the panel comes on screen: it starts from the avatar the account shows, with nothing chosen.
   show(){chosen=null;note='';opening++;draw();},

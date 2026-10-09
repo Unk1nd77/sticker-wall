@@ -242,7 +242,8 @@ test('a lost request leaves nothing switched off: every busy flag and every disa
  assert.match(app,/catch\(e\)\{toast\(e\.message\);await refreshState\(\)\.catch\(\(\)=>\{\}\);\}finally\{chargeBusy=false;renderCharge\(\);\}\};/);
  assert.match(app,/\}catch\(e\)\{if\(seq!==caseSerial\|\|!dialog\.open\)return;spinState='error';\$\('#caseDescription'\)\.textContent=e\.message;\$\('#revealButton'\)\.textContent='Повторить загрузку';\$\('#revealButton'\)\.disabled=false;\}\}/);
  assert.match(app,/if\(spinState==='error'\)return openCase\(currentCase\.id\);/);
- assert.match(app,/\}catch\(e\)\{spinState='idle';dialog\.classList\.remove\('spinning'\);\$\('#caseDescription'\)\.textContent=e\.message;\$\('#viewCaseContents'\)\.disabled=false;\$\('#dialogClose'\)\.disabled=false;armReveal\(\);/);
+ // (After «Открыть ещё» the dialog also drops what is left of the last prize: its button and its lines.)
+ assert.match(app,/\}catch\(e\)\{spinState='idle';dialog\.classList\.remove\('spinning'\);\$\('#openAgainButton'\)\.hidden=true;\$\('#winnerReveal'\)\.hidden=true;\$\('#caseDescription'\)\.textContent=e\.message;\$\('#viewCaseContents'\)\.disabled=false;\$\('#dialogClose'\)\.disabled=false;armReveal\(\);/);
  // XP: the charge, an extension, the wizard, the leaders' button, a report.
  assert.match(xp,/\}finally\{chargeBusy=false;renderCharge\(\);\}/);
  assert.match(xp,/\}finally\{propsBusy=false;renderProps\(\);\}/);

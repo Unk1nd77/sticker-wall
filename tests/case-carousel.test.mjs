@@ -27,6 +27,11 @@ test('case carousel cycles through every case with matching price, action and pr
   assert.ok(slide.innerHTML.includes(` ${c.cost}</span>`));
   assert.ok(slide.innerHTML.includes(context.esc(c.name)));
   for(const s of c.preview)assert.ok(slide.innerHTML.includes(context.esc(s.url)));
+  // The five possible stickers are seen in the stacked layout of a narrow screen alone; lazy, they are fetched only there.
+  assert.equal(slide.innerHTML.match(/<div class="odds-art"><img loading="lazy" src="/g).length,c.preview.length);
+  // The picture opens the case as the button does, and the slide says nothing of the guarantee: the case dialog does.
+  assert.ok(slide.innerHTML.includes(`<div data-case="${c.id}" class="case-render" aria-hidden="true">`));
+  assert.ok(!/guarantee|Гарантия/.test(slide.innerHTML));
   runInNewContext('shiftFeaturedCase(1);',context);
  }
  assert.equal(slide.dataset.caseId,collections[0].id);

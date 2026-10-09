@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 // What a careless player can do to the main client: a right click, a double tap, a slow answer after a quick one, a
@@ -9,6 +10,16 @@ import {runInNewContext} from 'node:vm';
 const app=await readFile('public/app.js','utf8'),html=await readFile('public/index.html','utf8'),css=await readFile('public/wallfirst.css','utf8');
 const piece=(from,to)=>{const a=app.indexOf(from),b=app.indexOf(to,a+1);assert.ok(a>=0&&b>a,`The page still has the code between «${from}» and «${to}»`);return app.slice(a,b);};
 const settle=()=>new Promise(r=>setImmediate(r));
+// The page's reel, from its numbers to the making of a strip, run on a stand-in for the strip's element. random: the
+// page's Math.random, replaced by the test where a draw has to be the same every time.
+function runReel({random=Math.random,pool={},stickers=new Map()}={}){
+ const track={innerHTML:'',style:{transform:''}},decoded=[];
+ const context={Math:Object.assign(Object.create(Math),{random}),$:()=>track,RARITIES:Object.fromEntries(['common','rare','epic','legendary','mythic'].map(r=>[r,{label:r,color:'#fff'}])),
+  remember:list=>{for(const s of list)stickers.set(s.id,s);},image:s=>{decoded.push(s.id);return {decode:async()=>{}};},reelItem:s=>`<i>${s.id}</i>`};
+ runInNewContext('let casePool={};'+piece('const REEL_TILES=','// A tick, and a twitch of the marker')
+  +';this.numbers={REEL_TILES,REEL_START,REEL_STOP,REEL_EDGE,REEL_TIME,REEL_BEAT,REEL_LAST,REEL_KINDS,REEL_PATH};this.at=reelAt;this.frames=reelFrames;this.way=reelWay;this.place=reelPlace;this.draw=reelDraw;this.pool=poolReel;this.lay=layReel;this.strip=()=>reel;this.kinds=()=>casePool;this.index=()=>reelIndex;this.won=(i,s)=>{reelIndex=i;reel[i]=s;};',context);
+ return Object.assign(context,{track,decoded});
+}
 const held=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 
 // ---- the wall under a mouse and under fingers ----------------------------------------------------------------
@@ -291,7 +302,7 @@ test('the open case dialog follows the account: coins that arrive switch its but
  // The button itself: a guest is told what it waits for, a player sees the price or that coins are short.
  const button={disabled:false,textContent:''};
  const context={$:()=>button,num:String,freeNow:()=>false,guestNote:()=>'Секунду: проверяем, что ты не робот…'};
- runInNewContext("let guest=true,balance=0,currentCase={id:'pepe-1',cost:149};"+piece('function armReveal(){','// Where the reel stands:')+";this.arm=(g,b)=>{guest=g;balance=b;armReveal();};",context);
+ runInNewContext("let guest=true,balance=0,currentCase={id:'pepe-1',cost:149};"+piece('function armReveal(){','// The reel. The strip of stickers')+";this.arm=(g,b)=>{guest=g;balance=b;armReveal();};",context);
  context.arm(true,0);assert.deepEqual({...button},{disabled:true,textContent:'Секунду: проверяем, что ты не робот…'});
  context.arm(false,50000);assert.deepEqual({...button},{disabled:false,textContent:'Открыть за 149 ◎'});
  context.arm(false,100);assert.deepEqual({...button},{disabled:true,textContent:'Недостаточно монет'});
@@ -506,36 +517,56 @@ test('the case dialog cannot be left while the reel runs, and the reel stops und
  for(const state of ['won','idle','loading','error']){context.be(state);dialog.open=true;dialog.close();assert.equal(dialog.open,false,state+': the player may leave');}
  assert.equal(shown,1);
  assert.match(app,/async function openCase\(id\)\{if\(spinState==='spinning'\)\{if\(!dialog\.open\)dialog\.showModal\(\);return;\}/);
- assert.match(app,/sleep\(duration\+300\)\]\);if\(!dialog\.open\)dialog\.showModal\(\);track\.style\.transform=`translateX\(\$\{reelStops\(\)\.end\}px\)`;spinAnimation\.cancel\(\);spinAnimation=null;spinState='won';/);
+ // The end of a run: the dialog is open whatever happened to it, the strip is left where the run brought it, and only
+ // after the beat is the prize shown. Until then the state is still «spinning», so the dialog stays shut meanwhile.
+ assert.match(app,/sleep\(duration\+300\)\]\);if\(!dialog\.open\)dialog\.showModal\(\);track\.style\.transform=reelAt\(REEL_STOP,stop\);spinAnimation\.cancel\(\);spinAnimation=null;\n[^\n]*\n  if\(!reduced\)await sleep\(REEL_BEAT\);\n  reelIndex=REEL_STOP;spinState='won';/);
 
- // The reel: thirty stickers in a row, the prize is the 25th. The stop is measured from the page as it is.
- const layout={shell:900,item:154,gap:12,pad:30};
- const children=Array.from({length:30},(_,i)=>({get offsetLeft(){return layout.pad+i*(layout.item+layout.gap);},get offsetWidth(){return layout.item;}}));
- const track={children,style:{transform:''},parentElement:{get clientWidth(){return layout.shell;}}};
- let resized=null;const frames=[];
- class ResizeObserver{constructor(fn){resized=fn;}observe(node){assert.equal(node,track.parentElement);}}
- const reel={dialog:{open:true},$:()=>track,ResizeObserver};
- runInNewContext("let spinState='idle',spinAnimation=null;"+piece('let reelIndex=-1;','async function spinCurrentCase(){')
-  +";this.stops=reelStops;this.frames=reelFrames;this.be=(s,i,a)=>{spinState=s;reelIndex=i;spinAnimation=a;};",reel);
- // Under the marker: the centre of the prize is the centre of the box.
- const under=()=>{const end=Number(/translateX\((-?[\d.]+)px\)/.exec(frames.at(-1)?.at(-1).transform||track.style.transform)[1]);return children.findIndex(c=>c.offsetLeft+end<=layout.shell/2&&c.offsetLeft+c.offsetWidth+end>=layout.shell/2);};
- reel.be('spinning',24,{effect:{setKeyframes:f=>frames.push(f)}});
- frames.push(reel.frames(reel.stops()));
- assert.equal(under(),24);assert.equal(frames[0].length,3);assert.equal(frames[0][1].offset,.96);
- // The phone is turned while the reel runs: narrower box, smaller stickers. The running animation gets new stops.
- Object.assign(layout,{shell:356,item:130,gap:12,pad:30});
- const stale=Number(/translateX\((-?[\d.]+)px\)/.exec(frames[0].at(-1).transform)[1]);
- assert.notEqual(children.findIndex(c=>c.offsetLeft+stale<=layout.shell/2&&c.offsetLeft+c.offsetWidth+stale>=layout.shell/2),24,'The stop counted at the start is now another sticker');
- resized();
- assert.equal(frames.length,2);assert.equal(under(),24,'After the turn the marker is on the prize again');
- // Turned back when the reel has stopped: the reel at rest is moved.
- reel.be('won',24,null);Object.assign(layout,{shell:774,item:154});frames.length=0;
- resized();assert.equal(under(),24);assert.match(track.style.transform,/^translateX\(-?[\d.]+px\)$/);
- // A closed dialog has no sizes to measure, and a dialog with no reel yet has nothing to move.
- reel.dialog.open=false;track.style.transform='kept';resized();assert.equal(track.style.transform,'kept');
- reel.dialog.open=true;reel.be('idle',-1,null);resized();assert.equal(track.style.transform,'kept');
+ // The reel: a strip of stickers whose left end stands under the marker, moved by shares of its own length. The page's
+ // own numbers and functions are run on a strip drawn here to scale: `size` is the box, a sticker and its margin.
+ const reel=runReel();
+ const {REEL_TILES:tiles,REEL_START:first,REEL_STOP:prize,REEL_EDGE:edge}=reel.numbers;
+ const share=transform=>Number(/^translateX\((-?[\d.e-]+)%\)$/.exec(transform)[1])/100;
+ // The sticker under the marker and how far across it the marker is, for a strip moved by `transform` in a box.
+ const under=(transform,size)=>{const pitch=size.item+2*size.margin,left=size.shell/2+share(transform)*tiles*pitch,at=(size.shell/2-left)/pitch,i=Math.floor(at),across=(at-i)*pitch;return across>=size.margin&&across<=size.margin+size.item?{i,across:(across-size.margin)/size.item}:{i:-1};};
+ const desk={shell:988,item:150,margin:5},phone={shell:335,item:108,margin:4},narrow={shell:278,item:108,margin:4},wide={shell:1900,item:150,margin:5};
+ assert.equal(tiles,53);assert.equal(first,4);assert.equal(prize,48);
+ for(const size of [desk,phone,narrow,wide]){
+  // At rest: the fifth sticker before a run, the prize after it, each by its middle.
+  for(const [i,name] of [[first,'before a run'],[prize,'after it']]){const u=under(reel.at(i),size);assert.equal(u.i,i,name);assert.ok(Math.abs(u.across-.5)<1e-9,name);}
+  // A run ends on the prize wherever across it the stop was drawn, edge to edge, and never nearer to an edge than that.
+  for(const stop of [edge,.2,.5,.8,1-edge]){
+   const frames=reel.frames(stop),start=under(frames[0].transform,size),end=under(frames.at(-1).transform,size);
+   assert.equal(start.i,first);assert.ok(Math.abs(start.across-.5)<1e-9,'A run starts from where the strip stood');
+   assert.equal(end.i,prize,`stop ${stop} in a box of ${size.shell}`);
+   assert.ok(end.across>.03&&end.across<.97,'The marker is inside the sticker, clear of its edge');
+   // The way there only goes forward, sticker after sticker, and never past the prize.
+   let last=first-.5;for(const f of frames){const at=-share(f.transform)*tiles;assert.ok(at>=last-1e-9&&at<=prize+1);last=at;}
+  }
+ }
+ // A phone turned or a window resized while the reel runs: the frames are shares of the strip, not pixels, so the very
+ // same frames, counted once at the start, end on the prize in the new box too. Nothing is measured and nothing
+ // has to be counted again; the pixels the old reel counted at the start led to another sticker after a turn.
+ const frames=reel.frames(.31);
+ for(const f of frames){assert.deepEqual(Object.keys(f),['transform']);assert.match(f.transform,/^translateX\(-?[\d.e-]+%\)$/);}
+ assert.equal(under(frames.at(-1).transform,desk).i,prize);assert.equal(under(frames.at(-1).transform,phone).i,prize);assert.equal(under(frames.at(-1).transform,narrow).i,prize);
+ assert.ok(Math.abs(under(frames.at(-1).transform,desk).across-under(frames.at(-1).transform,phone).across)<.03,'And at the same place across it');
+ const stalePixels=share(frames.at(-1).transform)*tiles*(desk.item+2*desk.margin),phonePitch=phone.item+2*phone.margin;
+ assert.notEqual(Math.floor(-stalePixels/phonePitch),prize,'In pixels the same stop would be another sticker on the phone');
+ assert.ok(!/ResizeObserver\(\(\)=>\{const track=\$\('#reelTrack'\)/.test(app)&&!app.includes('reelStops'),'No stop is measured from the page any more');
+ assert.match(app,/spinAnimation=track\.animate\(reduced\?\[\{transform:reelAt\(REEL_STOP\),opacity:0\},\{transform:reelAt\(REEL_STOP\),opacity:1\}\]:reelFrames\(stop\),\{duration,easing:'linear',fill:'forwards'\}\);/);
+ assert.match(app,/duration=reduced\?350:REEL_TIME,stop=reduced\?\.5:REEL_EDGE\+Math\.random\(\)\*\(1-2\*REEL_EDGE\);/);
  assert.match(app,/reelIndex=-1;\$\('#reelTrack'\)\.style\.transform='translateX\(0\)';\$\('#reelTrack'\)\.innerHTML='';/);
- assert.match(app,/spinAnimation=track\.animate\(reelFrames\(reelStops\(\)\),\{duration,easing:'cubic-bezier\(\.10,\.74,\.12,1\)',fill:'forwards'\}\);/);
+ // What makes a share a sticker: the strip starts under the marker and is nothing but its stickers, all one width with
+ // one margin on both sides — in the style sheet, at every size it has rules for.
+ const sheet=readFileSync('public/cases.css','utf8'),rule=sel=>{const all=[...sheet.matchAll(new RegExp('(?:^|[}\\n{])\\s*'+sel.replace(/[.\\[\\]]/g,'\\$&')+'\\{([^}]*)\\}','g'))].map(m=>m[1]);assert.ok(all.length,sel);return all;};
+ for(const part of ['position:absolute','left:50%','display:flex','gap:0','width:max-content','padding:0','margin:0'])assert.ok(rule('.reel-track')[0].split(';').includes(part),'.reel-track '+part);
+ const items=rule('.reel-item');assert.equal(items.length,2,'One rule for a desk, one for a phone');
+ for(const text of items){assert.match(text,/(?:^|;)width:\d+px(?:;|$)/);assert.match(text,/(?:^|;)margin:0 \d+px(?:;|$)/,'The same margin left and right');}
+ assert.ok(items[0].split(';').includes('flex:none')&&items[0].split(';').includes('box-sizing:border-box'));
+ assert.ok(rule('.roulette-marker')[0].split(';').includes('left:50%')&&rule('.roulette-marker')[0].split(';').includes('margin-left:-1px'),'The middle of the marker is the middle of the box');
+ // The numbers above are the sheet's own.
+ const px=(text,name)=>Number(new RegExp('(?:^|;)'+name+':(?:0 )?(\\d+)px').exec(text)[1]);
+ assert.deepEqual([px(items[0],'width'),px(items[0],'margin')],[desk.item,desk.margin]);assert.deepEqual([px(items[1],'width'),px(items[1],'margin')],[phone.item,phone.margin]);
 });
 
 // ---- the page's styles -------------------------------------------------------------------------------------------

@@ -15,7 +15,7 @@ const timeLeft=ms=>{if(ms<=0)return 'Щит закончился';const m=Math.c
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let collections=[],inventory={},stickers=new Map(),balance=0,owner='',nick='',placements=[],serverOffset=0,activeTab='wall',armed=null,rotation=0,hover=null,selected=null,busy=false;
 let camera={x:16000,y:16000,zoom:1},pointer=null,viewWidth=800,viewHeight=600,inventoryPage=0,catalogPage=0,catalogSerial=0,wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,wallTimer,toastTimer,renderFrame;
-let currentCase=null,casePool=[],caseSerial=0,spinState='idle',win=null,spinAnimation=null,sound=false,audioContext;
+let currentCase=null,casePool={},caseSerial=0,spinState='idle',win=null,spinAnimation=null,sound=false,audioContext;
 let reportStickerId=null;
 // Retention: the free daily case (what /api/state says about it) and how many stickers of each case were ever obtained.
 let daily=null,collected={};
@@ -29,19 +29,24 @@ let charge=null,chargeBusy=false;
 const chargeReady=()=>!charge?0:Math.min(charge.max,charge.ready+(charge.nextAt&&now()>=charge.nextAt?1+Math.floor((now()-charge.nextAt)/charge.every):0));
 function renderCharge(){const b=$('#chargeButton');if(!b)return;b.hidden=!charge;if(!charge)return;const n=chargeReady(),left=charge.nextAt?Math.max(0,charge.nextAt-now()):0;b.classList.toggle('ready',n>0);b.disabled=n===0||chargeBusy;b.textContent=n>0?`Забрать стикеры: ${n} шт.`:`Бесплатный стикер через ${Math.floor(left/60000)}:${String(Math.floor(left%60000/1000)).padStart(2,'0')}`;b.title='Каждые 10 минут копится один бесплатный обычный стикер, до 6 штук.';}
 setInterval(renderCharge,1000);
-const shieldTimes=c=>`щит ×${(c.cost/(cheapestCase||c.cost)).toFixed(1).replace('.',',')}`;
+const shieldTimes=c=>`щит ${shieldBy(c)}`,shieldBy=c=>`×${(c.cost/(cheapestCase||c.cost)).toFixed(1).replace('.',',')}`;
+// The shield of a case as a mark, a shield and «×1,7»: the whole sentence is its tooltip and what a screen reader says.
+const shieldMark=c=>`<span class="case-shield" role="img" title="Стикеры из этого кейса: ${shieldTimes(c)}" aria-label="Стикеры из этого кейса: ${shieldTimes(c)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.6 3.1v4.3c0 3.2 2.2 6.1 5.4 7.4 3.2-1.3 5.4-4.2 5.4-7.4V3.1z"/></svg>${shieldBy(c)}</span>`;
+// The guarantee is written in one place, the case dialog (renderCaseOdds): where a case is being opened.
 const guaranteeText=c=>{const g=guarantee[c.cost]||GUARANTEE;return `Гарантия · до легендарного: ${num(g.legendary)} · до мифического: ${num(g.mythic)}`;};
 const GUARANTEE_HINT='Столько платных кейсов этой цены осталось открыть, чтобы редкость выпала точно. Кейс дня не считается.';
 const untilNext=ms=>{if(ms<60000)return 'меньше минуты';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const progress=c=>`Собрано ${num(Math.min(collected[c.id]||0,c.count))} из ${num(c.count)}`;
 const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 const dailyText=()=>!daily?'':daily.needsSignIn?'Бесплатный кейс дня — войди через Google':daily.available?'Открыть бесплатный кейс дня':`Бесплатный кейс — через ${untilNext(daily.nextAt-now())}`;
+// The same three states as the label on the card of today's case: short, one line; the sentence is its tooltip.
+const dailyLabel=()=>!daily?'':daily.needsSignIn?'Кейс дня · нужен вход':daily.available?'Кейс дня · бесплатно':`Кейс дня · через ${untilNext(daily.nextAt-now())}`;
 // The case cards are drawn with empty slots; this fills them and keeps them current (the countdown, a new sticker).
-// A daily slot that names a case (the carousel slide) shows only on the case that is free today.
+// A daily slot that names a case (the carousel slide) shows only on the case that is free today, and says it in a
+// sentence; the slot on a card (no name: only today's card has one) is the label.
 function renderRetention(){
  for(const el of document.querySelectorAll('[data-progress]')){const c=collections.find(c=>c.id===el.dataset.progress);el.textContent=c?progress(c):'';}
- for(const el of document.querySelectorAll('[data-guarantee]')){const c=collections.find(c=>c.id===el.dataset.guarantee);el.textContent=c?guaranteeText(c):'';el.title=GUARANTEE_HINT;}
- for(const el of document.querySelectorAll('[data-daily]')){el.hidden=!daily||!!el.dataset.daily&&el.dataset.daily!==daily.collectionId;el.textContent=dailyText();el.classList.toggle('ready',!!daily?.available);el.classList.toggle('waiting',!!daily&&!daily.available&&!daily.needsSignIn);}
+ for(const el of document.querySelectorAll('[data-daily]')){el.hidden=!daily||!!el.dataset.daily&&el.dataset.daily!==daily.collectionId;el.textContent=el.dataset.daily?dailyText():dailyLabel();if(!el.dataset.daily)el.title=dailyText();el.classList.toggle('ready',!!daily?.available);el.classList.toggle('waiting',!!daily&&!daily.available&&!daily.needsSignIn);}
  if(currentCase&&dialog.open)$('#caseSubtitle').textContent=caseSubtitle(currentCase);
 }
 const caseSubtitle=c=>`${stickersCount(c.count)} · ${shieldTimes(c)} · ${progress(c)}`;
@@ -430,7 +435,12 @@ function pagination(el,page,pages,onchange){el.innerHTML=pages>1?`<button data-d
 function renderInventory(){const q=query($('#inventorySearch')).toLowerCase(),c=$('#inventoryCollection').value,r=$('#inventoryRarity').value;const own=[...stickers.values()].filter(s=>inventory[s.id]>0),list=own.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!c||s.collectionId===c)&&(!r||s.rarity===r));const sort=$('#inventorySort').value,rank=s=>Object.keys(RARITIES).indexOf(s.rarity),fresh=new Map(Object.keys(inventory).map((id,i)=>[id,i]));list.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='rarity'?(a,b)=>rank(b)-rank(a)||a.name.localeCompare(b.name):(a,b)=>fresh.get(b.id)-fresh.get(a.id));const pages=Math.ceil(list.length/48);inventoryPage=Math.min(inventoryPage,Math.max(0,pages-1));$('#collectionGrid').innerHTML=list.length?list.slice(inventoryPage*48,(inventoryPage+1)*48).map(s=>card(s,true)).join(''):`<div class="empty-state">${own.length?'Ничего не найдено. Измени поиск или фильтр.':'Здесь пока пусто. Открой кейс, чтобы пополнить коллекцию.'}</div>`;pagination($('#inventoryPagination'),inventoryPage,pages,p=>{inventoryPage=p;renderInventory();window.scrollTo(0,0);});}
 // The grid of all cases is drawn when its page is opened, and its pictures are fetched as they come near the screen:
 // the home page does not ask for 27 pictures nobody is looking at.
-function renderCases(){if(activeTab!=='cases')return;const q=query($('#caseSearch')).toLowerCase(),family=$('#caseFamily').value,list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));$('#casesGrid').innerHTML=list.map(c=>`<article class="case-card" style="--case-glow:${c.color};--case-accent:${caseAccent(c)}"><span class="eyebrow">КОЛЛЕКЦИЯ ${String(c.number).padStart(2,'0')}</span><h2>${esc(c.name)}</h2><p>${c.hero?`Внутри — ${esc(c.hero.label)} · `:''}${stickersCount(c.count)}</p><p class="case-progress" data-progress="${esc(c.id)}"></p><div class="case-art">${caseArtwork(c,true)}</div><div class="drop-miniatures">${c.preview.map(s=>`<img loading="lazy" src="${esc(s.url)}" alt="${esc(s.name)}">`).join('')}</div><div class="case-card-bottom"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div>${daily?.collectionId===c.id?'<button class="daily-entry" data-daily type="button" hidden></button>':''}<button class="text-button" data-browse="${esc(c.id)}">Посмотреть все ${stickersCount(c.count)}</button><span class="case-tier">Стикеры из этого кейса: ${shieldTimes(c)}</span><span class="case-guarantee" data-guarantee="${esc(c.id)}"></span></article>`).join('')||'<p class="empty-state">Таких коллекций пока нет.</p>';renderRetention();}
+// A card: the name, the picture, one sticker of each rarity, how much of the collection is gathered (that line is the
+// way to the whole collection), the shield mark, the price and the button. A click or a tap on the picture or on the
+// small stickers opens the case as the button does. For the keyboard and a screen reader the button is the one way
+// in: the picture is not a second and a third stop that do the same. The case that is free today carries the free
+// entry as a label on its picture; it stands outside the picture's own element, so a press on it is one action.
+function renderCases(){if(activeTab!=='cases')return;const q=query($('#caseSearch')).toLowerCase(),family=$('#caseFamily').value,list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));$('#casesGrid').innerHTML=list.map(c=>`<article class="case-card" style="--case-glow:${c.color};--case-accent:${caseAccent(c)}"><h2>${esc(c.name)}</h2><div class="case-open" data-case="${esc(c.id)}" title="${c.hero?`Внутри — ${esc(c.hero.label)}. `:''}Нажми, чтобы открыть кейс"><div class="case-art">${caseArtwork(c,true)}</div><div class="drop-miniatures">${c.preview.map(s=>`<img loading="lazy" src="${esc(s.url)}" alt="${esc(s.name)}" title="${esc(s.name)} · ${RARITIES[s.rarity].label}" style="--rarity-color:${RARITIES[s.rarity].color}">`).join('')}</div></div>${daily?.collectionId===c.id?'<button class="daily-entry" data-daily type="button" hidden></button>':''}<div class="case-meta"><button class="text-button" data-browse="${esc(c.id)}" title="Посмотреть все ${stickersCount(c.count)}"><span data-progress="${esc(c.id)}"></span></button>${shieldMark(c)}</div><div class="case-card-bottom"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div></article>`).join('')||'<p class="empty-state">Таких коллекций пока нет.</p>';renderRetention();}
 // The whole catalog again, from the catalog of one collection: «Каталог» in the menu and the button over the title. The
 // other filters go too, as they do on the way in (browseCollection): what opens is every sticker there is.
 function wholeCatalog(){for(const id of ['catalogCollection','catalogSearch','catalogRarity'])$('#'+id).value='';catalogPage=0;setTab('catalog');}
@@ -471,7 +481,9 @@ function renderSidebar(){
  slide.setAttribute('aria-label',`${c.name}, ${featuredCaseIndex+1} из ${collections.length}`);
  position.textContent=`${featuredCaseIndex+1} / ${collections.length}`;
  if(collections.length>1)for(const delta of [1,-1])warmCaseArt(featuredNeighbour(delta));
- slide.innerHTML=`<div class="case-feature"><div class="case-render" aria-hidden="true">${caseArtwork(c)}</div><div class="case-copy"><h3 title="${esc(c.name)}">${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:`${stickersCount(c.count)} · ${shieldTimes(c)}`}</p><div class="case-actions"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div><span class="case-progress" data-progress="${esc(c.id)}"></span><span class="case-guarantee" data-guarantee="${esc(c.id)}"></span><button class="daily-entry" data-daily="${esc(c.id)}" type="button" hidden></button></div></div><h3 class="subheading">Возможные стикеры</h3><div class="odds">${c.preview.map(s=>`<article style="--rarity-color:${RARITIES[s.rarity].color}"><div class="odds-art"><img src="${esc(s.url)}" alt="${esc(s.name)}"><span>${RARITIES[s.rarity].label}</span></div><strong title="${esc(s.name)}">${esc(s.name)}</strong><small title="Шанс редкости ${RARITIES[s.rarity].label}">${num(c.odds[s.rarity]||0)}%</small></article>`).join('')}</div>`;
+ // The five possible stickers under the slide are seen in the stacked layout alone (a phone held upright); the wide
+ // layout hides them. Their pictures are lazy: a browser fetches a lazy picture only where it is laid out.
+ slide.innerHTML=`<div class="case-feature"><div data-case="${esc(c.id)}" class="case-render" aria-hidden="true">${caseArtwork(c)}</div><div class="case-copy"><h3 title="${esc(c.name)}">${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:`${stickersCount(c.count)} · ${shieldTimes(c)}`}</p><div class="case-actions"><span class="price"><i>◎</i> ${num(c.cost)}</span><button class="primary" data-case="${esc(c.id)}">Открыть кейс</button></div><span class="case-progress" data-progress="${esc(c.id)}"></span><button class="daily-entry" data-daily="${esc(c.id)}" type="button" hidden></button></div></div><h3 class="subheading">Возможные стикеры</h3><div class="odds">${c.preview.map(s=>`<article style="--rarity-color:${RARITIES[s.rarity].color}"><div class="odds-art"><img loading="lazy" src="${esc(s.url)}" alt="${esc(s.name)}"><span>${RARITIES[s.rarity].label}</span></div><strong title="${esc(s.name)}">${esc(s.name)}</strong><small title="Шанс редкости ${RARITIES[s.rarity].label}">${num(c.odds[s.rarity]||0)}%</small></article>`).join('')}</div>`;
 }
 function shiftFeaturedCase(delta){
  if(featuredCaseTransition){featuredCaseTransition.animations.forEach(a=>a.cancel());featuredCaseTransition.outgoing.remove();featuredCaseTransition=null;}
@@ -578,15 +590,20 @@ new MutationObserver(()=>{stripArrows();if(stripAim===null)return;stripSettled()
 // A card reached by the keyboard must be seen. The browser brings a hidden one into sight by itself, but one that is
 // cut by the edge of the strip or lies under an arrow it leaves there: such a card is made the first whole one.
 $('#featuredStickers').addEventListener('focusin',e=>{const strip=e.currentTarget,c=e.target.closest('.favorite-card');if(!c||!c.matches(':focus-visible'))return;const box=strip.getBoundingClientRect(),r=c.getBoundingClientRect(),clear=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0;if(r.left>=box.left+(c.previousElementSibling?clear:0)-1&&r.right<=box.right-(c.nextElementSibling?clear:0)+1)return;strip.scrollTo({left:strip.scrollLeft+r.left-box.left-clear,behavior:stripGlide()});});
-function beep(freq=600,duration=.018,volume=.025){if(!sound)return;try{audioContext??=new AudioContext();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);osc.start();osc.stop(audioContext.currentTime+duration);}catch{}}
+function beep(freq=600,duration=.018,volume=.025,wave='sine'){if(!sound)return;try{audioContext??=new AudioContext();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.type=wave;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);osc.start();osc.stop(audioContext.currentTime+duration);}catch{}}
 $('#soundToggle').onclick=()=>{sound=!sound;$('#soundToggle').textContent=sound?'Звук вкл.':'Звук выкл.';$('#soundToggle').setAttribute('aria-pressed',String(sound));$('#soundToggle').setAttribute('aria-label',sound?'Выключить звук открытия':'Включить звук открытия');if(sound)beep();};
-function reelItem(s,i){const r=RARITIES[s.rarity];return `<article class="reel-item" data-index="${i}" style="--rarity-color:${r.color}"><small>${r.label}</small><img src="${esc(s.url)}" alt="${esc(s.name)}"><span>${esc(s.name)}</span></article>`;}
-// Under the buttons: the odds and the guarantee of the next opening. Drawn when the dialog opens and again when a win
-// is shown — not earlier, or a counter jumping back to the start would give a legendary away before the reel stops.
-function renderCaseOdds(){const c=currentCase,free=freeNow(c)&&dailyOdds;$('#caseOdds').innerHTML=Object.entries(free?dailyOdds:c.odds).map(([r,p])=>`<span><b style="color:${RARITIES[r].color}">${RARITIES[r].label}</b>${num(p)}%</span>`).join('')+`<span class="case-guarantee">${free?'Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.':esc(guaranteeText(c))}</span>`;}
+// A sticker of the reel: a dark card with the picture, the name, the rarity in words and a bar in the rarity's colour.
+function reelItem(s){const r=RARITIES[s.rarity];return `<article class="reel-item" data-rarity="${s.rarity}" style="--rarity-color:${r.color}"><img src="${esc(s.url)}" alt="${esc(s.name)}" decoding="async" draggable="false"><span>${esc(s.name)}</span><small>${r.label}</small></article>`;}
+// Under the reel: the odds of the next opening, which are also the key to the colours of the reel. Over the buttons:
+// its guarantee. Both are drawn when the dialog opens and again when a win is shown — not earlier, or a counter
+// jumping back to the start would give a legendary away before the reel stops.
+function renderCaseOdds(){const c=currentCase,free=freeNow(c)&&dailyOdds;$('#caseOdds').innerHTML=Object.entries(free?dailyOdds:c.odds).map(([r,p])=>`<span style="--rarity-color:${RARITIES[r].color}"><b>${RARITIES[r].label}</b> ${num(p)}%</span>`).join('');const line=$('#caseGuarantee');line.textContent=free?'Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.':guaranteeText(c);line.title=free?'':GUARANTEE_HINT;}
 // A case whose contents did not load (a lost request) leaves the button as «Повторить загрузку»: nothing stays switched off.
+// Two pages of the case are read: its most popular stickers, where the rare ones are, and its common ones, which
+// the first page has next to none of. The reel is made of both (poolReel). A second press while they are on their
+// way asks for nothing more.
 // seq: an answer or a failure that belongs to an earlier opening of the dialog changes nothing in the one on screen.
-async function openCase(id){if(spinState==='spinning'){if(!dialog.open)dialog.showModal();return;}currentCase=collections.find(c=>c.id===id);if(!currentCase)return;const c=currentCase,seq=++caseSerial;$('#caseStage .case-render').innerHTML=caseArtwork(c);spinState='loading';win=null;$('#openAgainButton').hidden=true;renderCaseWallet();dialog.classList.remove('spinning','won');$('#winnerReveal').hidden=true;$('#revealButton').disabled=true;$('#revealButton').textContent='Загружаем коллекцию…';$('#caseTitle').textContent=c.name;$('#caseSubtitle').textContent=caseSubtitle(c);$('#caseDescription').textContent='Из этого кейса выпадают только стикеры этой коллекции.';renderCaseOdds();$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;reelIndex=-1;$('#reelTrack').style.transform='translateX(0)';$('#reelTrack').innerHTML='';showDialog(dialog,id);try{const d=await api('catalog?collection='+encodeURIComponent(id));if(seq!==caseSerial||!dialog.open)return;casePool=d.stickers;remember(casePool);$('#reelTrack').innerHTML=casePool.slice(0,9).map(reelItem).join('');spinState='idle';armReveal();}catch(e){if(seq!==caseSerial||!dialog.open)return;spinState='error';$('#caseDescription').textContent=e.message;$('#revealButton').textContent='Повторить загрузку';$('#revealButton').disabled=false;}}
+async function openCase(id){if(spinState==='spinning'){if(!dialog.open)dialog.showModal();return;}if(spinState==='loading'&&dialog.open&&currentCase?.id===id)return;currentCase=collections.find(c=>c.id===id);if(!currentCase)return;const c=currentCase,seq=++caseSerial;$('#caseStage .case-render').innerHTML=caseArtwork(c);spinState='loading';win=null;$('#openAgainButton').hidden=true;renderCaseWallet();dialog.classList.remove('spinning','won','again');$('#winnerReveal').hidden=true;$('#revealButton').disabled=true;$('#revealButton').textContent='Загружаем коллекцию…';$('#caseTitle').textContent=c.name;$('#caseSubtitle').textContent=caseSubtitle(c);$('#caseDescription').textContent='Из этого кейса выпадают только стикеры этой коллекции.';renderCaseOdds();$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;reelIndex=-1;$('#reelTrack').style.transform='translateX(0)';$('#reelTrack').innerHTML='';showDialog(dialog,id);try{const [top,plain]=await Promise.all([api('catalog?collection='+encodeURIComponent(id)),api(`catalog?collection=${encodeURIComponent(id)}&rarity=common`)]);if(seq!==caseSerial||!dialog.open)return;poolReel([...top.stickers,...plain.stickers,...c.preview]);layReel(freeNow(c)&&dailyOdds||c.odds);spinState='idle';armReveal();}catch(e){if(seq!==caseSerial||!dialog.open)return;spinState='error';$('#caseDescription').textContent=e.message;$('#revealButton').textContent='Повторить загрузку';$('#revealButton').disabled=false;}}
 $('#viewCaseContents').onclick=()=>{if(spinState==='spinning')return;dialog.close();browseCollection(currentCase.id);};$('#dialogClose').onclick=()=>{if(spinState!=='spinning')dialog.close();};dialog.addEventListener('cancel',e=>{if(spinState==='spinning')e.preventDefault();});
 // Escape (or the phone's Back) pressed twice closes a dialog whatever `cancel` said: the browser lets a page refuse only
 // once. While the reel runs the dialog is put back at once, so the reel is never left running unseen with its win
@@ -599,29 +616,75 @@ closeOnBackdrop(dialog,()=>spinState!=='spinning');for(const id of ['rulesDialog
 // The opening button: free while today's daily case is unclaimed and this is its case, otherwise the price.
 // A guest has no coins yet: the button waits for the «не робот» step and says so, then acceptAccount() calls this again.
 function armReveal(){const c=currentCase,free=freeNow(c);if(guest){$('#revealButton').disabled=true;$('#revealButton').textContent=guestNote();return;}$('#revealButton').disabled=!free&&balance<c.cost;$('#revealButton').textContent=free?'Открыть бесплатно · кейс дня':balance<c.cost?'Недостаточно монет':`Открыть за ${num(c.cost)} ◎`;}
-// Where the reel stands: at rest the sticker at reelIndex is under the marker, and the run starts from the third one.
-// Both are measured from the page as it is now, and measured again whenever the reel's box changes size (a phone
-// turned while the reel runs, a window resized): the running animation gets new stops, a reel at rest is moved. The
-// stop used to be counted once, at the start, and after a turn the marker stood on another sticker than the prize.
-let reelIndex=-1;
-function reelStops(){const track=$('#reelTrack'),target=track.children[reelIndex],half=track.parentElement.clientWidth/2-target.offsetWidth/2;return {start:half-track.children[2].offsetLeft,end:half-target.offsetLeft,over:target.offsetWidth*.14};}
-const reelFrames=({start,end,over})=>[{transform:`translateX(${start}px)`},{transform:`translateX(${end+over}px)`,offset:.96},{transform:`translateX(${end}px)`}];
-new ResizeObserver(()=>{const track=$('#reelTrack');if(!dialog.open||!track.children[reelIndex])return;if(spinState==='spinning')spinAnimation?.effect?.setKeyframes?.(reelFrames(reelStops()));else if(spinState==='won')track.style.transform=`translateX(${reelStops().end}px)`;}).observe($('#reelTrack').parentElement);
-async function spinCurrentCase(){
- if(spinState!=='idle')return;spinState='spinning';$('#openAgainButton').hidden=true;$('#revealButton').disabled=true;$('#viewCaseContents').disabled=true;$('#dialogClose').disabled=true;$('#revealButton').textContent='Открываем…';dialog.classList.add('spinning');$('#caseDescription').textContent='Кейс открывается';
- try{const free=freeNow(currentCase),d=await asked(action(free?'daily':'open',{collectionId:currentCase.id}));win=d.sticker;eventLog(free?`Бесплатный кейс дня: получен «${win.name}»`:`Из кейса «${currentCase.name}» получен «${win.name}»`);const visualPool=casePool.slice(0,14),reel=Array.from({length:30},()=>visualPool[Math.floor(Math.random()*visualPool.length)]);const index=24;reel[index]=win;const track=$('#reelTrack');track.innerHTML=reel.map(reelItem).join('');track.style.transform='translateX(0)';reelIndex=index;
-  // Image decoding happens alongside the animation, so a slow CDN cannot freeze the opening.
-  for(const s of [win,...reel.slice(index-2,index+3)])image(s)?.decode().catch(()=>{});
-  const target=track.children[index],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?350:4300;
+// The reel. The strip of stickers stands with its left end under the marker (cases.css: left:50%) and is moved by a
+// share of its own length: sticker i, the point s of the way across it, is under the marker at -(i+s)/REEL_TILES of the
+// length. A share is the same sticker at any size, so nothing is measured: when a phone is turned or a window resized
+// while the reel runs, the browser lays the strip out anew and the running animation is on the same stickers. (The
+// stops used to be measured in pixels, at first once, and after a turn the marker stood on another sticker than the
+// prize.) At rest the sticker at reelIndex is under the marker: the fifth before a run, the prize after it.
+// reel: the stickers of the strip, in order. REEL_EDGE: how near to a sticker's edge the marker may come to rest.
+const REEL_TILES=53,REEL_START=4,REEL_STOP=48,REEL_EDGE=.08,REEL_TIME=5200,REEL_BEAT=260,REEL_LAST=900;
+let reelIndex=-1,reel=[];
+const reelAt=(i,s=.5)=>`translateX(${-(i+s)/REEL_TILES*100}%)`;
+// How far along its way the reel is at each 1/64 of its time: a short push, then one long slowing down with the speed
+// falling as (1-t)^1.5. The first half of the time is a blur; in the last two seconds the stickers pass the marker
+// one by one, each slower than the one before, and the last edge goes by about a second before the stop or less.
+const REEL_PATH=(()=>{const steps=64,fine=16,path=[0];let sum=0;for(let k=1;k<=steps*fine;k++){const t=(k-.5)/(steps*fine);sum+=Math.min(1,t/.035)*(1-t)**1.5;if(k%fine===0)path.push(sum);}return path.map(v=>v/sum);})();
+const reelWay=t=>{const x=Math.min(1,Math.max(0,t))*(REEL_PATH.length-1),k=Math.min(REEL_PATH.length-2,Math.floor(x));return REEL_PATH[k]+(REEL_PATH[k+1]-REEL_PATH[k])*(x-k);};
+// stop: where across the prize the marker comes to rest, drawn anew for each run from its whole width but the very
+// edges. So the reel may end a hair from the next sticker, and that is the only kind of near miss there is.
+const reelPlace=(stop,way)=>REEL_START+.5+(REEL_STOP+stop-REEL_START-.5)*way;
+const reelFrames=stop=>REEL_PATH.map(way=>({transform:reelAt(reelPlace(stop,way),0)}));
+// What the reel is made of. Every sticker of the strip but the prize is a draw of its own, made the way the case makes
+// it: a rarity by the odds of this opening, then any sticker of that rarity the page has. So the strip shows the case
+// as it drops: mostly common, and a legendary passing by is as rare a sight as a legendary is. (It used to be filled
+// from the fourteen most popular stickers of the case: nearly all legendary and epic, and the one common was the prize.)
+// casePool: by rarity, a few of the stickers the page was told of; their pictures are fetched and decoded when the
+// dialog opens, and every strip of this dialog is drawn from them.
+const REEL_KINDS={common:16,rare:9,epic:5,legendary:3,mythic:2};
+const some=(list,n)=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
+function poolReel(known){remember(known);casePool=Object.fromEntries(Object.keys(RARITIES).map(r=>[r,some(new Map(known.filter(s=>s.rarity===r).map(s=>[s.id,s])).values(),REEL_KINDS[r])]).filter(([,list])=>list.length));for(const s of Object.values(casePool).flat())image(s)?.decode().catch(()=>{});}
+function reelDraw(odds){const pools=Object.entries(casePool);let roll=Math.random()*pools.reduce((sum,[r])=>sum+(odds[r]||0),0);for(const [r,list] of pools){roll-=odds[r]||0;if(roll<0)return list[Math.floor(Math.random()*list.length)];}return pools[0][1][0];}
+// A new strip. The nine stickers around the marker stay as they stand, so that the reel runs on from where it
+// stopped instead of jumping to another strip; the rest are drawn anew.
+function layReel(odds){const kept=reelIndex<0?[]:reel.slice(reelIndex-REEL_START,reelIndex+REEL_START+1),track=$('#reelTrack');reel=Array.from({length:REEL_TILES},(_,i)=>kept[i]||reelDraw(odds));reelIndex=REEL_START;track.innerHTML=reel.map(reelItem).join('');track.style.transform=reelAt(REEL_START);}
+// A tick, and a twitch of the marker, each time the edge of a sticker passes under it. Where the reel is comes from
+// the animation's own clock and the same path, so the ticks follow the stickers and slow down with them. One a frame
+// at most: a phone that drops frames hears fewer ticks, not a burst of late ones. Nothing is measured here either.
+function reelTicks(stop,duration){const marker=$('.roulette-marker');let cell=REEL_START;(function tick(){if(spinState!=='spinning'||!spinAnimation)return;const t=Number(spinAnimation.currentTime||0)/duration,at=Math.floor(reelPlace(stop,reelWay(t)));if(at!==cell){cell=at;beep(1150-(at-REEL_START)*9,.03,.03,'triangle');marker.animate?.([{transform:'scaleX(3.5)'},{transform:'scaleX(1)'}],{duration:140,easing:'ease-out'});}if(t<1)requestAnimationFrame(tick);})();}
+// A tap on the running reel takes it to its last second (REEL_LAST): the wait is shorter and nothing else is
+// different. The prize is the one the server named, the reel comes to its stop by itself and the prize is shown as
+// after a whole run; the dialog stays shut in the same way meanwhile. A tap does nothing before the server has
+// answered, before the prize's picture has come (the reel would stop on a sticker without its face), in the last
+// second, after the stop, and with reduced motion, where nothing runs.
+function hurryReel(){const a=spinAnimation,end=a?.effect?.getComputedTiming?.().duration,picture=image(win);if(spinState==='spinning'&&end===REEL_TIME&&picture?.complete&&picture.naturalWidth>0&&Number(a.currentTime)<end-REEL_LAST)a.currentTime=end-REEL_LAST;}
+$('#reelTrack').parentElement.addEventListener('click',hurryReel);
+// again: the run started by «Открыть ещё». Then the dialog keeps the shape it has with a prize on show: the same
+// buttons at the same places (the pressed one says «Открываем…»), the chest stays away and the lines of the last
+// prize keep their room. So in a row of openings nothing jumps, and the button stays under the finger.
+async function spinCurrentCase(again=false){
+ if(spinState!=='idle')return;spinState='spinning';$('#openAgainButton').hidden=!again;$('#openAgainButton').disabled=true;$('#revealButton').disabled=true;$('#viewCaseContents').disabled=true;$('#dialogClose').disabled=true;$(again?'#openAgainButton':'#revealButton').textContent='Открываем…';dialog.classList.add('spinning');dialog.classList.toggle('again',again);$('#caseDescription').textContent='Кейс открывается';
+ try{const free=freeNow(currentCase),track=$('#reelTrack');layReel(free&&dailyOdds||currentCase.odds);
+  const d=await asked(action(free?'daily':'open',{collectionId:currentCase.id}));win=d.sticker;eventLog(free?`Бесплатный кейс дня: получен «${win.name}»`:`Из кейса «${currentCase.name}» получен «${win.name}»`);
+  // The server has named the prize. It takes its place far along the strip, and its picture is fetched and decoded
+  // while the reel is on its way there: a slow CDN cannot freeze the opening.
+  reel[REEL_STOP]=win;track.children[REEL_STOP].outerHTML=reelItem(win);image(win)?.decode().catch(()=>{});
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?350:REEL_TIME,stop=reduced?.5:REEL_EDGE+Math.random()*(1-2*REEL_EDGE);
   $('#caseDescription').textContent='Твой стикер уже в этой ленте';beep(180,.15,.06);
-  spinAnimation=track.animate(reelFrames(reelStops()),{duration,easing:'cubic-bezier(.10,.74,.12,1)',fill:'forwards'});
-  if(sound){let lastTick=-1;const tick=()=>{if(spinState!=='spinning')return;const t=Number(spinAnimation.currentTime||0)/duration,k=Math.floor(36*(1-Math.pow(1-t,4)));if(k!==lastTick){beep(650-k*4);lastTick=k;}if(t<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
-  await Promise.race([spinAnimation.finished.catch(()=>{}),sleep(duration+300)]);if(!dialog.open)dialog.showModal();track.style.transform=`translateX(${reelStops().end}px)`;spinAnimation.cancel();spinAnimation=null;spinState='won';dialog.classList.remove('spinning');dialog.classList.add('won');dialog.style.setProperty('--drop-color',RARITIES[win.rarity].color);target.classList.add('winning');$('#winnerReveal').hidden=false;$('#winnerReveal').innerHTML=`<img src="${esc(win.url)}" alt="${esc(win.name)}"><div><span class="eyebrow">${RARITIES[win.rarity].label} · ТВОЙ СТИКЕР</span><strong>${esc(win.name)}</strong><small>◇ Щит ${hours(win.shieldHours)} · ${num(win.hp)} HP · ${num(win.hp)} урона</small></div>`;$('#caseDescription').textContent=d.free?'Бесплатный стикер дня добавлен в твой инвентарь. Завтра будет ещё один.':d.fresh?'Новый стикер в коллекции! Он добавлен в твой инвентарь.':'Стикер добавлен в твой инвентарь';dropHint(win);$('#revealButton').textContent='Забрать в коллекцию';$('#openAgainButton').hidden=false;renderCaseWallet();renderCaseOdds();$('#revealButton').disabled=false;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;beep(850,.25,.04);setTimeout(()=>beep(1100,.3,.03),120);
- }catch(e){spinState='idle';dialog.classList.remove('spinning');$('#caseDescription').textContent=e.message;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;armReveal();await refreshState().catch(()=>{});if(spinState==='idle'&&dialog.open)armReveal();}
+  // With reduced motion nothing runs past: the prize comes up under the marker, calmly.
+  spinAnimation=track.animate(reduced?[{transform:reelAt(REEL_STOP),opacity:0},{transform:reelAt(REEL_STOP),opacity:1}]:reelFrames(stop),{duration,easing:'linear',fill:'forwards'});
+  if(!reduced)reelTicks(stop,duration);
+  await Promise.race([spinAnimation.finished.catch(()=>{}),sleep(duration+300)]);if(!dialog.open)dialog.showModal();track.style.transform=reelAt(REEL_STOP,stop);spinAnimation.cancel();spinAnimation=null;
+  // A beat with the marker where the reel stopped; then the prize is lifted out and brought to the middle, and the rest dims.
+  if(!reduced)await sleep(REEL_BEAT);
+  reelIndex=REEL_STOP;spinState='won';dialog.classList.remove('spinning');dialog.classList.add('won');dialog.dataset.drop=win.rarity;dialog.style.setProperty('--drop-color',RARITIES[win.rarity].color);track.style.transform=reelAt(REEL_STOP);track.children[REEL_STOP].classList.add('winning');$('#winnerReveal').hidden=false;$('#winnerReveal').innerHTML=`<span class="eyebrow">${RARITIES[win.rarity].label} · ТВОЙ СТИКЕР</span><strong>${esc(win.name)}</strong><small>◇ Щит ${hours(win.shieldHours)} · ${num(win.hp)} HP · ${num(win.hp)} урона</small>`;$('#caseDescription').textContent=d.free?'Бесплатный стикер дня добавлен в твой инвентарь. Завтра будет ещё один.':d.fresh?'Новый стикер в коллекции! Он добавлен в твой инвентарь.':'Стикер добавлен в твой инвентарь';dropHint(win);$('#revealButton').textContent='Забрать в коллекцию';$('#openAgainButton').hidden=false;renderCaseWallet();renderCaseOdds();$('#revealButton').disabled=false;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;
+  // The rarer the prize, the longer the chime: one note for a common sticker, five for a mythic one.
+  [659,784,988,1319,1568].slice(0,Object.keys(RARITIES).indexOf(win.rarity)+1).forEach((note,k)=>setTimeout(()=>beep(note,.28,.04),k*95));
+ }catch(e){spinState='idle';dialog.classList.remove('spinning');$('#openAgainButton').hidden=true;$('#winnerReveal').hidden=true;$('#caseDescription').textContent=e.message;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;armReveal();await refreshState().catch(()=>{});if(spinState==='idle'&&dialog.open)armReveal();}
 }
 function renderCaseWallet(){
  $('#caseBalance').textContent=num(balance);
- if(!currentCase)return;
+ if(!currentCase||spinState==='spinning')return;
  const button=$('#openAgainButton');
  button.textContent=balance<currentCase.cost?'Недостаточно монет':`Открыть ещё за ${num(currentCase.cost)} ◎`;
  button.disabled=spinState!=='won'||balance<currentCase.cost;
@@ -636,9 +699,8 @@ $('#revealButton').onclick=()=>{
 $('#openAgainButton').onclick=()=>{
  if(spinState!=='won'||balance<currentCase.cost)return;
  spinState='idle';win=null;
- $('#winnerReveal').hidden=true;
  dialog.classList.remove('won');
- return spinCurrentCase();
+ return spinCurrentCase(true);
 };
 // The browser's Back and Forward. Each place is an entry of the browser's history with an address of its own: a tab
 // (/#collection, /#cases, /#catalog; the home page is the bare address) or the catalog of one collection

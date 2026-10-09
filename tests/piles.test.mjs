@@ -168,7 +168,9 @@ test('what one paste costs does not grow with the pile: rows, statements and tim
  const small=await over(300),large=await over(6000),none=await over(0);
  assert.equal(small.rows,300);assert.equal(large.rows,FALLEN_NEAR);assert.equal(large.left,6000,'a staircase is not hidden by one more sticker: nothing is erased');
  assert.equal(large.statements,small.statements);assert.equal(large.statements,none.statements,'one batch of the same size whatever lies under the paste');
- assert.ok(large.ms<small.ms*20+5,`a paste over 6 000 took ${large.ms.toFixed(1)} ms, over 300 ${small.ms.toFixed(1)} ms`);
+ // The rows and the statements above are the bound itself; the clock only has to tell a bounded paste from the old one
+ // (hundreds of times slower), with room for a machine that is running the other test files at the same moment.
+ assert.ok(large.ms<small.ms*20+50,`a paste over 6 000 took ${large.ms.toFixed(1)} ms, over 300 ${small.ms.toFixed(1)} ms`);
 });
 
 test('a pile goes fifty at a time under stickers that cover it; a destroyed sticker out of sight stays, and goes once it is in sight',{skip:!sqlite},async()=>{

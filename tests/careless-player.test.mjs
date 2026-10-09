@@ -150,7 +150,7 @@ test('a finger may drift 10px and still tap, a mouse 5px; further is a drag; a p
 // The account code of the page with the rest of the page as stand-ins. Requests to api('state') wait until the test answers.
 function account(){
  const nodes={},$=id=>nodes[id]??={hidden:true,disabled:false,textContent:''},reads=[],calls=[];
- const context={$,Date,Promise,TypeError,Error,Map,Object,dialog:{open:false},savePane:{update(){}},
+ const context={$,Date,Promise,TypeError,Error,Map,Object,dialog:{open:false},savePane:{update(){}},avatarPane:{update(){}},
   api:path=>{const h=held();reads.push({path,...h});return h.promise;},
   remember(){},renderNick(){},renderCases(){},renderCharge(){},renderRetention(){},updateStats(){},renderFavorites(){},renderInventory(){},toastHome:()=>calls.push('toastHome'),
   disarm:()=>{calls.push('disarm');context.set('armed',null);},armReveal:()=>calls.push('armReveal')};
@@ -362,7 +362,7 @@ test('a browser that keeps no cookies is told so once, instead of «Готово
 test('leaders opened by a guest show one plain line, not a refusal under empty headings',async()=>{
  const nodes={},$=id=>nodes[id]??={innerHTML:'',open:false,showModal(){this.open=true;},classList:{list:new Set(),add(c){this.list.add(c);},remove(c){this.list.delete(c);}}};
  const asked=[];let answer;
- const context={$,showDialog:d=>{if(!d.open)d.showModal();},esc:String,num:String,remember(){},standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
+ const context={$,showDialog:d=>{if(!d.open)d.showModal();},esc:String,num:String,remember(){},avatarTag:()=>'',standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
  runInNewContext("let guest=true,cookieless=false,joinFailed=false;"+piece('async function showLeaders(){',"$('#chargeButton').onclick")+";this.showLeaders=showLeaders;this.be=(g,c)=>{guest=g;cookieless=!!c;};",context);
  await context.showLeaders();
  assert.equal($('#leadersDialog').open,true);assert.deepEqual(asked,[],'Nothing is asked that the server would refuse');

@@ -3,6 +3,7 @@ import {caseArtwork} from './case-art.js?v=4';
 import {joinAsHuman} from './join.js';
 import {createRetry} from './retry.js';
 import {savePanel,hintDue,worthSaving} from './save.js';
+import {avatarPanel,showAvatar,avatarTag} from './avatar.js';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -105,6 +106,7 @@ function acceptAccount(d){
  if(d.owner)owner=d.owner;
  if(d.nick!==undefined){nick=d.nick;renderNick();}
  for(const pane of savePanes)pane.update(d);
+ avatarPane.update(d);
  if(d.mine!==undefined){myPlaced=d.mine||0;accountStale=false;}
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
  if(d.daily)daily=d.daily;
@@ -262,11 +264,27 @@ const saveChanged=async(d,how)=>{
  lastBare=false;
  if(d)acceptAccount(d);
  await refreshState().catch(()=>{});
- $('#loginAvatar').src=$('#startAvatar').src=avatar();$('#loginInfo').textContent=loginInfo();loadWall();
+ $('#loginInfo').textContent=loginInfo();loadWall();
  balloon(how==='out'?'Выход выполнен':'Прогресс сохранён',how==='out'?'В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Войди через Google на другом устройстве, чтобы продолжить там.');
 };
 const saveState=s=>{save=s;$('#saveItem').hidden=$('#loginSave').hidden=!s.clientId;$('#saveItemText').textContent=s.linked?'Выйти из аккаунта Google':s.known?'Войти через Google':'Сохранить прогресс';};
 const savePanes=[savePanel($('#savePanel'),{api,changed:saveChanged,state:saveState}),savePanel($('#loginSavePanel'),{api,changed:saveChanged})];
+// The player's own avatar (avatar.js), the way Windows did it: the picture of the account, on the welcome screen and
+// at the top of the Start menu, where a click on it opens the window to choose another. It is the player's own
+// picture or the cat everyone starts with, the same as in the main client. myAvatar: the number of the picture, 0 for the cat.
+let myAvatar=0;
+const avatarPane=avatarPanel($('#avatarPanel'),{
+ send:async body=>{const d=await action('avatar',body);acceptAccount(d);return d;},
+ told:(text,title)=>balloon(title,text),
+ failed:(e,title)=>{fail(failTitle(e,title),e.message);refreshState().catch(()=>{});},
+ guestNote:()=>'Аккаунт ещё создаётся…',
+ shown:a=>{myAvatar=a.rev;for(const img of [$('#loginAvatar'),$('#startAvatar')])showAvatar(img,a.owner,a.rev);},
+ words:{now:'Текущий рисунок:',next:'Новый рисунок:',self:'в меню «Пуск»',others:'на стене и в лидерах',
+  about:'Это твоя аватарка. Подойдёт любой рисунок с компьютера: он уменьшится до 32×32 точек. Сам файл никуда не отправляется.',
+  owned:'Аватарка куплена: менять рисунок можно бесплатно.',pick:'Обзор…',again:'Обзор…',set:'Изменить рисунок',poor:'Не хватает монет',opening:'Открываю рисунок…',
+  bought:p=>`Списано ◎ ${num(p)}. Менять рисунок теперь можно бесплатно.`,changed:'Теперь на стене тебя видят с этим рисунком.',back:'Покупка осталась: свой рисунок можно поставить снова бесплатно.',
+  boughtTitle:'Аватарка куплена',changedTitle:'Рисунок изменён',backTitle:'Кот вернулся',failTitle:'Рисунок не изменён'}});
+onOpen.avatar=()=>avatarPane.show();
 function fail(title,text){$('#errorTitle').textContent=title;$('#errorText').textContent=text;openWin('error');}
 
 /* ---------- balloon, feed, clock ---------- */
@@ -509,7 +527,7 @@ function showTip(){
  if(!p||!pointer||gesture?.moved){tip.hidden=true;return;}
  const s=stickers.get(p.stickerId),shielded=p.shieldUntil>now();
  tip.style.setProperty('--c',color(s));
- tip.innerHTML=`<b>${esc(s?.name)}</b>${p.owner===owner?'Твой стикер':p.ownerNick?`Наклеил ${esc(p.ownerNick)}${p.ownerClub?CLUB_MARK:''}`:'Чужой стикер'} · ${RARITY_NAME[s?.rarity||'common']}<br>${shielded?`Защита ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'Защита кончилась — можно бить':'Сила на нуле — место свободно'}<br>Сила ${num(p.hp)} из ${num(p.maxHp)}<div class="hp"><i style="width:${p.maxHp?p.hp/p.maxHp*100:0}%"></i></div><small>${canExtend(p)?'Щёлкни, чтобы продлить защиту':'Щёлкни, чтобы открыть свойства'}</small>`;
+ tip.innerHTML=`<b>${esc(s?.name)}</b>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:p.ownerNick?`Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?CLUB_MARK:''}`:'Чужой стикер'} · ${RARITY_NAME[s?.rarity||'common']}<br>${shielded?`Защита ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'Защита кончилась — можно бить':'Сила на нуле — место свободно'}<br>Сила ${num(p.hp)} из ${num(p.maxHp)}<div class="hp"><i style="width:${p.maxHp?p.hp/p.maxHp*100:0}%"></i></div><small>${canExtend(p)?'Щёлкни, чтобы продлить защиту':'Щёлкни, чтобы открыть свойства'}</small>`;
  tip.hidden=false;
  tip.style.left=Math.min(pointer.x+16,viewWidth-tip.offsetWidth-6)+'px';
  tip.style.top=Math.min(pointer.y+18,viewHeight-tip.offsetHeight-6)+'px';
@@ -715,7 +733,7 @@ function renderProps(){
  retitle('props',`Свойства: ${name}`);
  if($('#propsImage').getAttribute('src')!==(s?.url||''))$('#propsImage').src=s?.url||'';
  $('#propsBody').innerHTML=`<b>${esc(name)}</b><p class="rar" style="--c:${color(s)}">${RARITY_NAME[s?.rarity||'common']}${s?.collectionName?` · ${esc(s.collectionName)}`:''}</p>
-<dl><dt>Наклеил:</dt><dd>${p.owner===owner?'ты':p.ownerNick?`${esc(p.ownerNick)}${p.ownerClub?CLUB_MARK:''}`:'другой игрок'}</dd>${propsGone?'':`
+<dl><dt>Наклеил:</dt><dd>${p.owner===owner?`${avatarTag(owner,myAvatar)}ты`:p.ownerNick?`${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?CLUB_MARK:''}`:'другой игрок'}</dd>${propsGone?'':`
 <dt>Защита:</dt><dd>${shielded?`ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?'кончилась — можно бить':'нет'}</dd>
 <dt>Сила:</dt><dd>${p.hp>0?`${num(p.hp)} из ${num(p.maxHp)}`:'на нуле — место свободно'}<div class="hp" style="--c:${color(s)}"><i style="width:${p.maxHp?p.hp/p.maxHp*100:0}%"></i></div></dd>`}</dl>
 ${propsGone?'<p class="note gone">Этого стикера больше нет на стене.</p>':open?`<p class="note">Продление добавит ещё ${hours(s.shieldHours)} защиты. Каждое следующее продление этого стикера вдвое дороже.${enough?'':` <b>Не хватает монет: на счету ◎ ${num(balance)}.</b>`}</p>`:''}`;
@@ -922,7 +940,7 @@ async function loadLeaders(){
   const d=await api('leaders',{});
   if(serial!==leadersSerial)return;
   learn(d.stickers);
-  const who=l=>`${esc(l.nick||'Игрок')}${l.club?CLUB_MARK:''}`;
+  const who=l=>`${avatarTag(l.owner,l.avatar)}${esc(l.nick||'Игрок')}${l.club?CLUB_MARK:''}`;
   const day=(title,list,none)=>`<h4>${title}</h4>${list.length?`<ol>${list.map(l=>`<li><div><span>${who(l)}</span><b>${num(l.n)}</b></div></li>`).join('')}</ol>`:`<p class="none">${none}</p>`}`;
   body.innerHTML=day('Сегодня добили больше всех',d.today.killers,'Сегодня ещё никто никого не добил.')+day('Сегодня наклеили больше всех',d.today.pasters,'Сегодня ещё никто не клеил.')
    +`<h4>Дольше всех на стене</h4>${d.leaders.length?`<ol>${d.leaders.map(l=>{const s=stickers.get(l.stickerId);return `<li><button data-jump="${l.x},${l.y}" data-id="${esc(l.id)}"><img loading="lazy" src="${esc(s?.url||'')}" alt=""><span><strong>${esc(s?.name||'Стикер')}</strong><small>${who(l)}${l.shielded?' · под защитой':''}</small></span><b>${standing(l.hours)}</b></button></li>`;}).join('')}</ol>`:'<p class="none">На стене пока пусто.</p>'}`;
@@ -1032,10 +1050,6 @@ $('#reportForm').onsubmit=async e=>{
 };
 
 /* ---------- boot ---------- */
-function avatar(){
- const mine=[...stickers.values()].filter(s=>inventory[s.id]>0).sort((a,b)=>rank(b)-rank(a))[0];
- return (mine||collections[0]?.preview[0])?.url||'';
-}
 let joining=false;
 function enterDesktop(){
  $('#login').hidden=true;
@@ -1069,7 +1083,6 @@ async function start([cat,state]){
  joining=!!state.guest;
  if(state.guest)joinAsHuman(state.siteKey,token=>api('join',{token})).then(d=>{acceptAccount(d);$('#loginInfo').textContent=loginInfo();balloon('Добро пожаловать',`На счету ◎ ${num(balance)} и стартовый набор стикеров.`);}).catch(e=>fail('Аккаунт не создан',e.message)).finally(()=>{joining=false;});
  renderRules();
- $('#loginAvatar').src=$('#startAvatar').src=avatar();
  $('#loginInfo').textContent=loginInfo();
  if(returning){$('#boot').hidden=true;enterDesktop();}
  else{await sleep(Math.max(0,1300-(Date.now()-bootBegan)));$('#login').hidden=false;$('#boot').hidden=true;savePanes[1].show();}

@@ -131,8 +131,9 @@
 @media(max-width:1500px){.save-button b{display:none}.save-button{font-size:15px}}
 /* Header columns. The menu column is never narrower than the menu, or the search would lie over its last item. */
 .topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(120px,210px) auto auto}
-/* Narrow header: the avatar goes, the nickname stays, so it can be seen and changed at any width. */
-@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(0,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
+/* Narrow header: the avatar and the nickname both stay, so each can be seen and changed at any width. The avatar is
+   the way to the player's own picture (avatar.css makes it smaller here); it used to go, and the search gives it room. */
+@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(0,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}}
 @media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto auto}}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto auto}.topbar .mini-profile{grid-column:2;grid-row:1}.topbar .balance{grid-column:3}}
 @media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}

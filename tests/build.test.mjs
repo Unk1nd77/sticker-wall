@@ -33,7 +33,7 @@ test('each built page asks for one script and one stylesheet, under names made f
   assert.equal(bare(html),bare(source),page);
   assert.equal(stylesOf(source).length>=1,true);assert.equal(pages.find(p=>p.page===page).styleSources.length,stylesOf(source).length);
  }
- // The stylesheet of the main page is its six files in the order the page lists them, each one whole.
+ // The stylesheet of the main page is its seven files in the order the page lists them, each one whole.
  const index=await readFile('public/index.html','utf8'),css=await readFile(path.join(to,stylesOf(await readFile(path.join(to,'index.html'),'utf8'))[0]),'utf8');let at=0;
  for(const href of stylesOf(index)){const text=await readFile('public'+href.replace(/\?.*$/,''),'utf8'),found=css.indexOf(text,at);assert.ok(found>=at,href);at=found+text.length;}
 });

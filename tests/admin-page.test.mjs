@@ -114,7 +114,7 @@ test('the owner\'s page end to end: complaints, the wall, a player, the steps, t
  button($('wallList'),'Боб_2').click();await settle();
  assert.equal($('tab-players').hidden,false);assert.equal($('playersQuery').value,'bob');assert.equal($('playersNote').textContent,'Найдено: 1.');
  const player=()=>$('playersList').children[0];
- assert.match(plainNumbers(player().textContent),/^Боб_2Номер игрока: bobМонеты: 500 · стикеров на стене: 1 · в игре с \d+ \S+ \d{4} г\.Заблокировать/);
+ assert.match(plainNumbers(player().textContent),/^Боб_2Номер игрока: bobМонеты: 500 · стикеров на стене: 1 · в игре с \d+ \S+ \d{4} г\.Аватарка: кот, как у всех\.Заблокировать/);
 
  // Blocking asks first, then the game refuses the player; unblocking lets them back.
  button(player(),'Заблокировать').click();await settle();
@@ -294,4 +294,55 @@ test('on the page: more complaints with one press, who complained with another, 
  assert.deepEqual([...new Set(p.made.map(n=>n.tagName))].sort(),['ARTICLE','BUTTON','CODE','DIV','H3','IMG','P','SPAN','STRONG']);
  assert.ok(!p.made.some(n=>n.children.includes('null')||n.children.includes('undefined')));
  for(const c of calls)assert.match(c,/^(GET \/api\/(complaints(\?(order=new)?&?(after=%5B[\w%.-]+%5D)?|\/accounts\?sticker=[\w-]+)?|players\?q=[\w-]+|health)|POST \/api\/block)$/,c);
+});
+
+test('on the page: a player\'s avatar stands where the player is shown, and «Сбросить аватарку» takes it off after a second yes',{skip:!sqlite},async()=>{
+ const w=await wall(),pixels=seed=>Buffer.from(Uint8Array.from({length:3072},(_,i)=>(i*7+seed)&255)).toString('base64');
+ for(const [player,nick] of [['bob','Боб_2'],['ann','Аня_Стена']]){await play(w,player,'api/state');await play(w,player,'api/nick',{nick});}
+ w.db.prepare("UPDATE accounts SET balance=2500 WHERE id='bob'").run();
+ const set=async seed=>{const r=await play(w,'bob','api/avatar',{requestId:crypto.randomUUID(),pixels:pixels(seed)});assert.equal(r.status,200,await r.clone().text());return (await r.json()).avatar.rev;};
+ assert.equal(await set(1),1);
+ const signed=await admin.fetch(new Request(ORIGIN+'/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:ORIGIN},body:JSON.stringify({key:KEY})}),w.admin),cookie=signed.headers.get('Set-Cookie').split(';')[0];
+ const calls=[],sent=[],fetch=async(path,init={})=>{calls.push((init.method||'GET')+' '+path);if(init.body)sent.push([path,JSON.parse(init.body)]);return admin.fetch(new Request(ORIGIN+path,{method:init.method,headers:{...init.headers,Cookie:cookie,...(init.method==='POST'?{Origin:ORIGIN}:{})},body:init.body}),w.admin);};
+ const html=await (await admin.fetch(new Request(ORIGIN+'/',{headers:{Cookie:cookie}}),w.admin)).text(),p=page(html),$=p.$;
+ run(SCRIPTS[1],p,fetch);await settle();
+ const find=async q=>{$('playersQuery').value=q;$('playersForm').fire('submit');await settle();return $('playersList').children[0];};
+ const faces=root=>root.all(n=>n.tagName==='IMG'&&n.className.split(' ').includes('face')),kept=()=>w.db.prepare("SELECT revision FROM avatars WHERE account='bob'").get()?.revision??null;
+ // A player with a picture of their own: the picture, from the tools' own address, and the way to take it off.
+ let card=await find('bob');
+ assert.deepEqual(faces(card).map(f=>[f.getAttribute('src'),f.className]),[['/api/avatar?id=bob&v=1','pic face own']]);
+ assert.match(card.textContent,/Аватарка: своя картинка\.ЗаблокироватьСбросить аватарку$/);
+ // The picture the page asks for is the one the tools give the signed-in owner, and it fits the page's own policy for pictures.
+ const seen=await admin.fetch(new Request(ORIGIN+faces(card)[0].getAttribute('src'),{headers:{Cookie:cookie}}),w.admin);
+ assert.equal(seen.status,200);assert.equal(seen.headers.get('Content-Type'),'image/bmp');assert.match((await admin.fetch(new Request(ORIGIN+'/',{headers:{Cookie:cookie}}),w.admin)).headers.get('Content-Security-Policy'),/img-src 'self'/);
+ // A player with the cat: the cat, from the tools' own copy of the game's pictures, and nothing to take off.
+ const plain=await find('ann');
+ assert.deepEqual(faces(plain).map(f=>[f.getAttribute('src'),f.className]),[['/assets/stickers/cat-0.png','pic face']]);
+ assert.match(plain.textContent,/Аватарка: кот, как у всех\.Заблокировать$/);assert.ok(!plain.textContent.includes('Сбросить аватарку'));
+ assert.equal((await admin.fetch(new Request(ORIGIN+'/assets/stickers/cat-0.png',{headers:{Cookie:cookie}}),w.admin)).status,200);
+ // The press asks first; «Отмена» changes nothing.
+ card=await find('bob');button(card,'Сбросить аватарку').click();await settle();
+ assert.equal($('confirm').open,true);assert.equal($('confirmYes').textContent,'Сбросить аватарку');assert.equal($('confirmOptionRow').hidden,true);
+ assert.equal($('confirmText').textContent,'Сбросить аватарку игрока Боб_2? У него снова будет обычный кот, а картинка удалится. Покупка останется: он сможет поставить другую картинку бесплатно. Чтобы не смог — заблокируй его.');
+ $('confirmNo').click();await settle();assert.equal(kept(),1);assert.ok(!calls.some(c=>c.startsWith('POST /api/avatar')));
+ // The second yes: one request, the picture is gone, the card shows the cat and says that the purchase stays.
+ button($('playersList').children[0],'Сбросить аватарку').click();await settle();$('confirmYes').click();await settle();
+ assert.deepEqual(sent,[['/api/avatar/reset',{account:'bob'}]]);assert.equal(kept(),null);assert.equal($('toast').textContent,'Аватарка игрока Боб_2 сброшена: теперь у него кот.');
+ card=$('playersList').children[0];
+ assert.deepEqual(faces(card).map(f=>f.getAttribute('src')),['/assets/stickers/cat-0.png']);assert.match(card.textContent,/Аватарка: кот\. Своя куплена, но сейчас не стоит\.Заблокировать$/);
+ assert.deepEqual((await (await play(w,'bob','api/state')).json()).avatar,{rev:0,bought:true,price:2000});
+ // Where a complainer is shown with the way to block: the avatar and the way to take it off are there too.
+ assert.equal(await set(2),2);
+ for(const player of ['bob','ann'])assert.equal((await play(w,player,'api/report',{stickerId:'legacy-peepo-sad',reason:'not_meme'})).status,200);
+ $('nav-complaints').click();await settle();
+ const sad=$('complaintsList').children[0],rows=()=>sad.all(n=>n.className==='who-row');
+ button(sad,'Кто жаловался').click();await settle();
+ const [mine,theirs]=['Боб_2','Аня_Стена'].map(nick=>rows().find(r=>r.textContent.startsWith(nick)));
+ assert.deepEqual(faces(mine).map(f=>[f.getAttribute('src'),f.className]),[['/api/avatar?id=bob&v=2','pic face own small']]);assert.match(mine.textContent,/ЗаблокироватьСбросить аватарку$/);
+ assert.equal(faces(theirs).length,0);assert.match(theirs.textContent,/Заблокировать$/);assert.ok(!theirs.textContent.includes('аватарку'));
+ button(mine,'Сбросить аватарку').click();await settle();$('confirmYes').click();await settle();
+ assert.equal(kept(),null);assert.deepEqual(sent.at(-1),['/api/avatar/reset',{account:'bob'}]);
+ assert.ok(!rows().find(r=>r.textContent.startsWith('Боб_2')).textContent.includes('аватарку'),'The list of who complained is shown anew, without the picture');
+ // Every text of the new part is put in as text, like the rest of the page.
+ assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML/.test(SCRIPTS[1]));
 });

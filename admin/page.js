@@ -52,6 +52,7 @@ section{padding-top:20px;display:grid;gap:14px}
 .body{flex:1;min-width:0;display:grid;gap:6px}
 .pic{width:64px;height:64px;flex:none;object-fit:contain;border-radius:8px;background:var(--bg)}
 .pic.none{display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;line-height:1.2}
+.face{object-fit:cover;background:#fff}.face.own{image-rendering:pixelated}.face.small{width:32px;height:32px;border-radius:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip,.badge{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px}
 .badge{margin-left:8px;font-weight:600;vertical-align:middle}
@@ -81,7 +82,7 @@ dialog .actions{justify-content:flex-end}
 @media(prefers-color-scheme:dark){.toast.bad{color:#200a08}}
 .sign{min-height:100vh;display:grid;place-items:center;padding:16px}
 .sign form{width:min(100%,340px);display:grid;gap:12px}
-@media(max-width:520px){.actions button{flex:1 1 100%}.card{padding:10px}.pic{width:52px;height:52px}}
+@media(max-width:520px){.actions button{flex:1 1 100%}.card{padding:10px}.pic{width:52px;height:52px}.face.small{width:32px;height:32px}}
 `;
 const SIGN_SCRIPT=String.raw`(()=>{
 'use strict';
@@ -142,6 +143,16 @@ const ask=(text,yes,option)=>new Promise(done=>{
 const act=async(button,work)=>{button.disabled=true;try{await work();}catch(e){toast(e.message,true);}finally{button.disabled=false;}};
 const pic=s=>s.image?el('img',{class:'pic',src:s.image,alt:'',loading:'lazy',referrerpolicy:'no-referrer',width:64,height:64}):el('div',{class:'pic none',text:'нет картинки'});
 const failed=(box,e)=>fill(box,el('p',{class:'error',text:e.message}));
+// A player's avatar: their own picture (32 by 32 points, shown twice that size with its points sharp), which this
+// worker writes itself from the database, or the cat everyone starts with. a: {id, avatar} — the account and the
+// number of its picture, nothing for the cat.
+const face=(a,small)=>el('img',{class:'pic face'+(a.avatar?' own':'')+(small?' small':''),src:a.avatar?'/api/avatar?id='+encodeURIComponent(a.id)+'&v='+a.avatar:'/assets/stickers/cat-0.png',alt:a.avatar?'Своя аватарка игрока':'Обычная аватарка: кот',title:a.avatar?'Своя аватарка игрока':'Обычная аватарка: кот',width:small?32:64,height:small?32:64});
+// Taking an avatar off, after a second yes like everything else here. The player keeps what was paid for it.
+const resetAvatar=async(button,a,after)=>{
+ const nick=a.nick||'без ника';
+ if(!await ask('Сбросить аватарку игрока '+nick+'? У него снова будет обычный кот, а картинка удалится. Покупка останется: он сможет поставить другую картинку бесплатно. Чтобы не смог — заблокируй его.','Сбросить аватарку'))return;
+ await act(button,async()=>{const d=await api('/api/avatar/reset',{account:a.id});toast(d.reset?'Аватарка игрока '+nick+' сброшена: теперь у него кот.':'У игрока '+nick+' уже был кот.');await after();});
+};
 const removeFromWall=async(button,what,question,after)=>{
  if(!await ask(question,'Убрать со стены'))return;
  await act(button,async()=>{const d=await api('/api/remove',what);toast(d.removed?'Убрано со стены: '+num(d.removed):'На стене уже ничего не было.');await after();});
@@ -159,10 +170,14 @@ const showWho=async(box,s)=>{
   fill(box,el('p',{class:'meta',text:d.total>d.accounts.length?'Кто жаловался — последние '+num(d.accounts.length)+' из '+num(d.total)+':':'Кто жаловался:'}),d.accounts.map(c=>{
    const stop=c.known&&!c.blocked?el('button',{class:'danger',text:'Заблокировать'}):null;
    if(stop)stop.addEventListener('click',()=>block(stop,{id:c.account,nick:c.nick},true,false,loadComplaints));
+   // A complainer with a picture of their own is shown with it, and it can be taken off right here.
+   const off=c.known&&c.avatar?el('button',{class:'danger',text:'Сбросить аватарку'}):null;
+   if(off)off.addEventListener('click',()=>resetAvatar(off,{id:c.account,nick:c.nick},()=>showWho(box,s)));
    return el('div',{class:'who-row'},
     el('p',{class:'meta'},c.known?el('button',{class:'link',text:c.nick||'игрок без ника',click:()=>openPlayer(c.account)}):'Такого игрока уже нет',' · номер ',el('code',{text:shortId(c.account)}),c.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
     el('p',{class:'meta',text:(REASONS[c.reason]||c.reason)+' · '+when(c.at)+' · всего жалоб от этого игрока: '+num(c.filed)}),
-    stop?el('div',{class:'actions'},stop):null);
+    off?face({id:c.account,avatar:c.avatar},true):null,
+    stop||off?el('div',{class:'actions'},stop,off):null);
   }));
  }catch(e){failed(box,e);}
 };
@@ -303,10 +318,13 @@ const playerCard=a=>{
   if(a.onWall)add('Заблокировать и убрать стикеры ('+num(a.onWall)+')','danger',b=>block(b,a,true,true));
  }
  if(a.onWall)add('Его стикеры на стене','',()=>{show('wall');showWall({kind:'owner',id:a.id});});
- return el('article',{class:'card'},el('div',{class:'body'},
+ // The avatar stands where the player is shown, with the way to take it off next to the way to block.
+ if(a.avatar)add('Сбросить аватарку','danger',b=>resetAvatar(b,a,()=>showPlayers(playersView)));
+ return el('article',{class:'card'},face(a),el('div',{class:'body'},
   el('h3',null,a.nick||'Игрок без ника',a.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
   el('p',{class:'meta'},'Номер игрока: ',el('code',{text:a.id})),
   el('p',{class:'meta',text:'Монеты: '+num(a.balance)+' · стикеров на стене: '+num(a.onWall)+(a.since?' · в игре с '+day(a.since):'')}),
+  el('p',{class:'meta',text:a.avatar?'Аватарка: своя картинка.':a.avatarBought?'Аватарка: кот. Своя куплена, но сейчас не стоит.':'Аватарка: кот, как у всех.'}),
   a.blocked?el('p',{class:'meta',text:'Заблокирован '+when(a.blocked)}):null,
   el('div',{class:'actions'},actions)));
 };

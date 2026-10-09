@@ -1,10 +1,12 @@
 // The owner's tools: a separate worker with its own address, on the same database as the game. It never calls the
-// game's server for its own work and shares none of its request code: four small pure modules come along at build
+// game's server for its own work and shares none of its request code: five small pure modules come along at build
 // time (the size of a wall region, the limiter's statements, the funnel report, the statement that trims the log of
-// answers), and the catalog files are this worker's own copy, deployed with it. If the game is down, this still opens.
+// answers, the writer of an avatar's picture), and the catalog files are this worker's own copy, deployed with it. If
+// the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
 import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
+import {avatarPixels,avatarBmp} from '../worker/avatar.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {sweepTick} from './sweep.js';
 import {signInPage,appPage} from './page.js';
@@ -121,8 +123,10 @@ const ACCOUNT_ID=/^[\w.:@-]{1,80}$/,STICKER_ID=/^[\w:.-]{1,120}$/,PLACEMENT_ID=/
 const likeText=s=>'%'+s.replace(/[\\%_]/g,'\\$&')+'%';
 const PLACED='SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.hp,p.max_hp,p.shield_until,p.placed_at,a.nick AS owner_nick,a.blocked AS owner_blocked FROM placements p LEFT JOIN accounts a ON a.id=p.owner';
 const placedView=(p,book)=>({id:p.id,...describe(book,p.sticker_id),owner:p.owner,ownerNick:p.owner_nick||'',ownerBlocked:!!p.owner_blocked,x:Math.round(p.x),y:Math.round(p.y),hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at});
-const PLAYER='SELECT a.id,a.nick,a.balance,a.blocked,a.created_day,(SELECT count(*) FROM placements p WHERE p.owner=a.id) AS on_wall FROM accounts a';
-const playerView=a=>({id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocked||0,since:a.created_day||'',onWall:a.on_wall});
+// avatar: the number of the picture the player shows now; a player with the cat everyone starts with has none.
+// avatarBought: the price of an avatar is paid (it stays paid when the picture is taken off).
+const PLAYER='SELECT a.id,a.nick,a.balance,a.blocked,a.created_day,a.avatar,a.avatar_made,(SELECT count(*) FROM placements p WHERE p.owner=a.id) AS on_wall FROM accounts a';
+const playerView=a=>({id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocked||0,since:a.created_day||'',onWall:a.on_wall,...(a.avatar?{avatar:a.avatar}:{}),...(a.avatar_made>0?{avatarBought:true}:{})});
 // Where a page of the complaints list ended: the count, the latest complaint and the id of its last sticker, as the
 // page got them from here and sends them back. Read as three plain values of the right kind, or refused.
 function pageMark(raw){
@@ -158,12 +162,12 @@ async function api(request,env,u,now,post){
   // complaints of that account are in the queue now: one that files them by the dozen stands out and can be blocked.
   if(route==='complaints/accounts'){
    const id=q('sticker');if(!STICKER_ID.test(id))fail('Стикер не найден.');
-   const rows=(await db.prepare('SELECT r.owner,r.reason,r.created_at,a.id AS known,a.nick,a.blocked FROM sticker_reports r LEFT JOIN accounts a ON a.id=r.owner WHERE r.sticker_id=? ORDER BY r.created_at DESC,r.id LIMIT ?').bind(id,LIMITS.complainers).all()).results;
+   const rows=(await db.prepare('SELECT r.owner,r.reason,r.created_at,a.id AS known,a.nick,a.blocked,a.avatar FROM sticker_reports r LEFT JOIN accounts a ON a.id=r.owner WHERE r.sticker_id=? ORDER BY r.created_at DESC,r.id LIMIT ?').bind(id,LIMITS.complainers).all()).results;
    const [filed,total,book]=await Promise.all([
     db.prepare('SELECT owner,count(*) AS n FROM sticker_reports WHERE owner IN (SELECT value FROM json_each(?)) GROUP BY owner').bind(JSON.stringify(rows.map(r=>r.owner))).all(),
     db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE sticker_id=?').bind(id).first(),stickerBook(env,u.origin)]);
    const all=new Map(filed.results.map(r=>[r.owner,r.n]));
-   return json({sticker:describe(book,id),accounts:rows.map(r=>({account:r.owner,nick:r.nick||'',known:!!r.known,blocked:r.blocked||0,reason:String(r.reason).slice(0,40),at:r.created_at,filed:all.get(r.owner)||0})),total:total.n,limit:LIMITS.complainers});
+   return json({sticker:describe(book,id),accounts:rows.map(r=>({account:r.owner,nick:r.nick||'',known:!!r.known,blocked:r.blocked||0,...(r.avatar?{avatar:r.avatar}:{}),reason:String(r.reason).slice(0,40),at:r.created_at,filed:all.get(r.owner)||0})),total:total.n,limit:LIMITS.complainers});
   }
   // Catalog stickers by a piece of their name (or the exact id), with how many of each are on the wall now.
   if(route==='stickers'){
@@ -200,6 +204,14 @@ async function api(request,env,u,now,post){
    const rows=await db.prepare(`${PLAYER} WHERE a.id=? OR (length(?)>=8 AND substr(a.id,1,length(?))=?) OR ${spellings.map(()=>"a.nick LIKE ? ESCAPE '\\'").join(' OR ')} ORDER BY (a.id=?) DESC,(a.nick=?) DESC,on_wall DESC LIMIT ?`).bind(text,text,text,text,...spellings.map(likeText),text,text,LIMITS.players).all();
    return json({players:rows.results.map(playerView),by:'search',limit:LIMITS.players});
   }
+  // A player's own avatar, for the owner to look at: the picture the account shows now, written from the same row and
+  // by the same code as the game writes it (worker/avatar.js). Like everything here, only for the signed-in owner.
+  if(route==='avatar'){
+   const id=q('id'),v=q('v');
+   const kept=ACCOUNT_ID.test(id)&&/^[1-9]\d{0,8}$/.test(v)?await db.prepare('SELECT pixels FROM avatars WHERE account=? AND revision=?').bind(id,Number(v)).first():null;
+   if(!kept||!avatarPixels(kept.pixels))return json({error:'Не найдено'},404);
+   return new Response(avatarBmp(kept.pixels),{headers:{...BASE,'Content-Type':'image/bmp'}});
+  }
   // The step counters the game keeps (worker/funnel.js): this is the only place they are shown.
   if(route==='funnel')return json(await funnelReport(db,now));
   if(route==='health')return json(await healthView(env,now));
@@ -231,6 +243,17 @@ async function api(request,env,u,now,post){
   const done=await db.batch([db.prepare('UPDATE accounts SET blocked=CASE WHEN ?=0 THEN 0 WHEN blocked>0 THEN blocked ELSE ? END WHERE id=?').bind(body.blocked?1:0,now,id),
    ...(quiet?[db.prepare('SELECT count(*) AS n FROM sticker_reports WHERE owner=?').bind(id),db.prepare('DELETE FROM sticker_reports WHERE owner=?').bind(id)]:[]),...(sweep?removal(db,'owner',id):[])]);
   return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),removed:sweep?done[quiet?3:1].results[0].n:0,complaints:quiet?done[1].results[0].n:0});
+ }
+ // Taking a player's avatar off: the account shows the cat again and the picture is deleted, in one transaction, so
+ // the game stops giving it out at once (it gives out only the picture an account shows now) and open pages draw the
+ // cat on their next read of the wall. What the player paid stays paid: they can set another picture for free. To
+ // stop that as well, block the account: the game refuses every action of a blocked one.
+ // reset: there was a picture to take off.
+ if(route==='avatar/reset'){
+  const id=body.account;if(typeof id!=='string'||!ACCOUNT_ID.test(id))fail('Игрок не найден.');
+  if(!await db.prepare('SELECT 1 AS yes FROM accounts WHERE id=?').bind(id).first())fail('Игрок не найден.');
+  const done=await db.batch([db.prepare('SELECT avatar FROM accounts WHERE id=?').bind(id),db.prepare('UPDATE accounts SET avatar=0 WHERE id=?').bind(id),db.prepare('DELETE FROM avatars WHERE account=?').bind(id)]);
+  return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),reset:done[0].results[0].avatar>0});
  }
  if(route==='health/check'){await healthTick(env);return json(await healthView(env,Date.now()));}
  // A trial alert goes the same way as a real one. If it does not go, the page is told why in words.

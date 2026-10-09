@@ -21,7 +21,7 @@
 <div id="boot" class="boot"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><div class="boot-bar"></div><div class="net-notice" id="startupNotice" role="status" hidden><span id="startupText">Нет связи с сервером. Пробую ещё раз…</span><button id="startupRetry" type="button">Повторить сейчас</button></div></div>
 <div id="login" class="login" hidden>
   <div class="login-left"><div class="brand"><i></i>СтикерСтена<sup>xp</sup></div><p>Чтобы начать, щёлкните своё имя</p><h2>с возвращением.</h2></div>
-  <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" alt=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button><div class="login-save" id="loginSave" hidden><div class="save-panel" id="loginSavePanel"></div></div></div>
+  <div class="login-right"><button class="user" id="loginUser"><img id="loginAvatar" src="/assets/stickers/cat-0.png" alt="" data-avatar=""><span><b id="loginName">Игрок</b><small id="loginInfo">…</small></span></button><div class="login-save" id="loginSave" hidden><div class="save-panel" id="loginSavePanel"></div></div></div>
   <footer><a href="/">⏻ Классическая версия сайта</a><span>Стикеры клеятся без регистрации. <a href="/privacy" target="_blank" rel="noopener">Приватность</a></span></footer>
 </div>
 
@@ -111,6 +111,11 @@
     <div class="dialog-foot"><button class="btn" data-close="save">Закрыть</button></div>
   </section>
 
+  <section class="win dialog" id="w-avatar" data-title="Рисунок учётной записи" data-icon="👤" hidden>
+    <div class="dialog-body"><div class="avatar-panel" id="avatarPanel"></div></div>
+    <div class="dialog-foot"><button class="btn" data-close="avatar">Закрыть</button></div>
+  </section>
+
   <section class="win dialog" id="w-report" data-title="Пожаловаться на стикер" data-icon="🚩" hidden>
     <form id="reportForm">
       <div class="dialog-body"><i class="ask">?</i><div><b id="reportName"></b><p>Что не так с этим стикером?</p><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select></div></div>
@@ -123,7 +128,7 @@
 <div id="balloon" class="balloon" hidden><button aria-label="Закрыть">✕</button><b id="balloonTitle"></b><span id="balloonText"></span></div>
 
 <div id="startMenu" class="start-menu" hidden>
-  <header><img id="startAvatar" alt=""><button class="nick-button" id="nickButton" title="Сменить ник" aria-label="Сменить ник" disabled><b id="startName">Игрок</b><span aria-hidden="true">✎</span></button><form id="nickForm" hidden><input id="nickInput" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Новый ник, Enter — сохранить"></form><mark class="club" id="startClub" title="Участник клуба" hidden>★ клуб</mark></header>
+  <header><button class="avatar-button" data-open="avatar" title="Сменить рисунок учётной записи" aria-label="Сменить рисунок учётной записи"><img id="startAvatar" src="/assets/stickers/cat-0.png" alt="" data-avatar=""></button><button class="nick-button" id="nickButton" title="Сменить ник" aria-label="Сменить ник" disabled><b id="startName">Игрок</b><span aria-hidden="true">✎</span></button><form id="nickForm" hidden><input id="nickInput" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Новый ник, Enter — сохранить"></form><mark class="club" id="startClub" title="Участник клуба" hidden>★ клуб</mark></header>
   <div class="start-items">
     <button data-open="wall"><i>🖼️</i>Общая стена</button>
     <button data-open="case"><i>📦</i>Открыть кейс</button>

@@ -46,7 +46,7 @@ const ODD='7tv:01JC2VYF9GH650W2J6GF4X6CVY';
 
 test('the migration adds what the tools need and nothing in it touches a player\'s data',{skip:!sqlite},async()=>{
  const {db}=await wall(),sql=await readFile('drizzle/0014_owner_tools.sql','utf8');
- assert.deepEqual((await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort().at(-1),'0014_owner_tools.sql');
+ assert.ok((await readdir('drizzle')).includes('0014_owner_tools.sql'));
  assert.ok(db.prepare('PRAGMA table_info(accounts)').all().some(c=>c.name==='blocked'&&c.dflt_value==='0'&&c.notnull===1));
  const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r=>r.name);
  for(const t of ['site_health','site_outages','admin_sessions'])assert.ok(tables.includes(t),t);
@@ -72,13 +72,13 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: four small modules without requests in them. Never its server.
+ // What the tools take from the game at build time: five small modules without requests in them. Never its server.
  const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/funnel.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.
  assert.deepEqual(Object.keys(await import('../admin/index.js')),['default']);assert.deepEqual(Object.keys(admin).sort(),['fetch','scheduled']);
- for(const file of ['public/rules.js','worker/funnel.js','worker/rate-limit.js','worker/sweep.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
+ for(const file of ['public/rules.js','worker/avatar.js','worker/funnel.js','worker/rate-limit.js','worker/sweep.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
 });
 
 test('without a key, or with a short one, everything is closed',{skip:!sqlite},async()=>{

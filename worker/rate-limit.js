@@ -56,6 +56,13 @@ const signs=new Map();
 export const signLimit=(key,now,counts=signs)=>memoryLimit(counts,key,now,SIGN_LIMIT);
 // For tests: the minute is over for everyone.
 export const forgetSigns=()=>signs.clear();
+// A player's avatar is a picture the pages ask for wherever a nick is shown (GET /api/avatar), each one a row read from
+// the database. A browser keeps a picture it has got, so a page asks once for each: the forty nicks of the leaders'
+// lists at most, and one more for a sticker pointed at. The same ceiling as for the reads above, counted apart from
+// them: pictures take nothing from what an address may read of the wall, and a flood of them stops here.
+export const PICTURE_LIMIT=1200;
+const pictures=new Map();
+export const pictureLimit=(key,now,counts=pictures)=>memoryLimit(counts,key,now,PICTURE_LIMIT);
 // One row per key (an account, or an address with a prefix), two fixed windows in it. The single statement counts the request and returns the
 // counters, so simultaneous requests cannot all read the same "still under the limit" value. A request over
 // the limit is counted too: flooding does not get through sooner. A window start a whole window or more in the future

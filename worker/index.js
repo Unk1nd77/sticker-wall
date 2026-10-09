@@ -1,14 +1,21 @@
 import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
-import {rateLimit,rateSweepOf,rateMessage,firstToday,addressKey,readLimit,signLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
+import {rateLimit,rateSweepOf,rateMessage,firstToday,addressKey,readLimit,signLimit,pictureLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {actionSweep} from './sweep.js';
 import {funnelDay,funnelBump,funnelMark,funnelDue,counted,FUNNEL_STEPS} from './funnel.js';
 import {googleSubject,GOOGLE_CERTS} from './google.js';
+import {AVATAR_PRICE,AVATAR_PER_DAY,avatarPixels,avatarBmp,avatarView} from './avatar.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const json=(data,status=200)=>Response.json(data,{status,headers:HEADERS});
+// The one answer that is not JSON: a player's avatar, a picture written by the server itself (see /api/avatar below).
+// It says what it is and must not be taken for anything else; it never changes under its address; only this site's
+// own pages may show it; opened by itself it can run nothing.
+const PICTURE_HEADERS={'Content-Type':'image/bmp','Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; sandbox"};
+// An account as an address may name it: the 64 hex characters of a real one, or a local preview's test name.
+const AVATAR_OWNER=/^[\w.:@-]{1,80}$/;
 const fail=(message,status=400,headers)=>{throw Object.assign(new Error(message),{status,shown:true,headers});};
 // The error log is what the owner reads to find a fault, and every line of it costs. A refusal written for the player
 // (not enough coins, the charge is not ready, a shield, too many requests) is the game working: it is answered and
@@ -222,7 +229,7 @@ async function guestProgress(db,a){
  const placed=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').bind(a.id).first()).n;
  return placed>0||a.balance!==startBalance||a.funnel&FUNNEL_STEPS.nick_changed?{nick:a.nick,placed,spent:Math.max(0,startBalance-a.balance)}:null;
 }
-function accountView(a,cat){return {nick:a.nick,balance:a.balance,inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
+function accountView(a,cat){return {nick:a.nick,balance:a.balance,avatar:avatarView(a),inventory:visibleInventory(a.inventory,cat),stickers:Object.keys(a.inventory).filter(id=>a.inventory[id]>0).map(id=>cat.byId.get(id)).filter(Boolean)};}
 // The next draw layer, taken from the one world-wide counter inside the committing batch itself.
 const NEXT_LAYER='(SELECT coalesce(max(revision),0)+1 FROM world WHERE id=1)';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -303,6 +310,23 @@ async function handle(request,env,session,ctx){
   // A page over it keeps what it has on screen and asks again on its next refresh.
   const ceiling=wait=>{if(wait)fail('Слишком много запросов с этого адреса. Попробуй через минуту.',429,{'Retry-After':String(Math.ceil(wait/1000))});};
   if(client&&(stateRead||wallRead))ceiling(readLimit(client,Date.now()));
+  // A player's own avatar as a picture (see avatar.js): the file is written here from the colours kept for the account.
+  // The pages ask for it by the account and the number of its picture, both of which the wall and the lists give
+  // them. Only the picture that is shown now is kept, so any other number, an account with the cat, an account that
+  // does not exist and an address that makes no sense all get the same «не найдено» after the same single read (or
+  // none): nothing here tells whether an account exists. A picture never changes under its number, so a browser may
+  // keep it for a year; one that the player or the owner took off is not given out any more. It has a ceiling per
+  // address of its own, in memory. The answer carries no cookie, whoever asked: it is the same for everyone. It is
+  // shown only by this site's own pages (Cross-Origin-Resource-Policy), so nobody can use the game to hold pictures
+  // for another site. A database that has not had its migration yet has no pictures: «не найдено» as well.
+  if(u.pathname==='/api/avatar'&&request.method==='GET'){
+   session.cookie=null;
+   if(client)ceiling(pictureLimit(client,Date.now()));
+   const id=u.searchParams.get('id')||'',v=u.searchParams.get('v')||'';
+   const kept=AVATAR_OWNER.test(id)&&/^[1-9]\d{0,8}$/.test(v)?await db.prepare('SELECT pixels FROM avatars WHERE account=? AND revision=?').bind(id,Number(v)).first().catch(e=>/no such table/i.test(e?.message||'')?null:Promise.reject(e)):null;
+   if(!kept||!avatarPixels(kept.pixels))return json({error:'Не найдено'},404);
+   return new Response(avatarBmp(kept.pixels),{headers:PICTURE_HEADERS});
+  }
   // Every action is a POST that names this site as its origin, if it names any, and carries JSON: a page of another
   // site cannot send that without asking first, and nothing here answers that question with a yes.
   const ours=request.method==='POST'&&!(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)&&JSON_TYPE.test(request.headers.get('Content-Type')||'');
@@ -334,7 +358,7 @@ async function handle(request,env,session,ctx){
    // wall or every account: no page shows those numbers, and counting them on every state read cost a full pass.
    const mine=a?(await db.prepare('SELECT count(*) AS mine FROM placements WHERE owner=?').bind(owner).first()).mine:0;
    const sign=await signView(db,google,a,self);
-   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,inventory:{},stickers:[],owner,serverNow:clock(),mine,...sign});
+   if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,avatar:avatarView(),inventory:{},stickers:[],owner,serverNow:clock(),mine,...sign});
    return json({...accountView(a,cat),owner,serverNow:clock(),mine,...sign,...await retentionView(db,a,cat,!!google&&!sign.linked)});
   }
   if(wallRead){
@@ -342,8 +366,10 @@ async function handle(request,env,session,ctx){
    const x=number('x',16000),y=number('y',16000),width=Math.min(WORLD_SIZE,Math.max(100,number('width',1400))),height=Math.min(WORLD_SIZE,Math.max(100,number('height',1000)));
    // The club mark needs a column of a later migration; a database not migrated yet still shows the wall, without it.
    const read=extra=>db.prepare(`SELECT p.*,a.nick AS owner_nick${extra} FROM (SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY layer DESC LIMIT 10000) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.layer`).bind(x-width/2-400,x+width/2+400,y-height/2-400,y+height/2+400).all();
-   const p=await read(',a.purchased AS owner_purchased').catch(()=>read(''));
-   const rows=p.results.map(r=>mapPlacement(r,cat)),ids=[...new Set(rows.map(p=>p.stickerId))];
+   // So does the owner's avatar: the number of the picture comes with the row of the account the wall read joins
+   // anyway, no row more is read for it, and only a sticker whose owner shows a picture of their own carries it.
+   const p=await read(',a.purchased AS owner_purchased,a.avatar AS owner_avatar').catch(()=>read(',a.purchased AS owner_purchased')).catch(()=>read(''));
+   const rows=p.results.map(r=>r.owner_avatar?{...mapPlacement(r,cat),ownerAvatar:r.owner_avatar}:mapPlacement(r,cat)),ids=[...new Set(rows.map(p=>p.stickerId))];
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
   if(request.method!=='POST')return json({error:'Не найдено'},404);
@@ -485,10 +511,42 @@ async function handle(request,env,session,ctx){
   }
   // The stickers that have stood the longest. Everyone sees the list; a club member's nick carries the mark.
   if(u.pathname==='/api/leaders'){
-   const rows=await db.prepare('SELECT p.id,p.sticker_id,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at').all();
-   const now=clock(),day=funnelDay(now),top=column=>db.prepare(`SELECT nick,purchased,${column} AS n FROM accounts WHERE score_day=? AND ${column}>0 ORDER BY ${column} DESC LIMIT 10`).bind(day).all().then(r=>r.results.map(a=>({nick:a.nick||'',club:(a.purchased||0)>=CLUB_COINS,n:a.n})));
+   // A player who shows a picture of their own is listed with the account and the number of the picture, which is
+   // what the page asks for it by; everyone else is listed as before, and the page draws the cat. The number is a
+   // column of a later migration: a database not migrated yet still gives the lists, with the cat for everyone.
+   const picture=(owner,avatar)=>avatar?{owner,avatar}:{};
+   const longest=extra=>db.prepare(`SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased${extra} FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at`).all(),rows=await longest(',a.avatar').catch(()=>longest(''));
+   const now=clock(),day=funnelDay(now),list=(column,extra)=>db.prepare(`SELECT id,nick,purchased,${column} AS n${extra} FROM accounts WHERE score_day=? AND ${column}>0 ORDER BY ${column} DESC LIMIT 10`).bind(day).all(),top=column=>list(column,',avatar').catch(()=>list(column,'')).then(r=>r.results.map(a=>({nick:a.nick||'',club:(a.purchased||0)>=CLUB_COINS,...picture(a.id,a.avatar),n:a.n})));
    const today={killers:await top('kills_today'),pasters:await top('placed_today')};
-   return json({today,leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+   return json({today,leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,...picture(r.owner,r.avatar),hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+  }
+  // The player's own avatar (see avatar.js). A new picture: the first one is bought, AVATAR_PRICE coins once; every
+  // later one is free, and so is one set after a return to the cat. {reset:true} is that return: free, and what was
+  // paid stays paid. The body is one of these two and nothing else, and the colours are checked to the last character
+  // before anything is read: what does not fit is refused as any wrong request, and nothing of it is kept.
+  // The same commit path as every paid action: the coins go and the picture arrives in one batch, a repeat of the
+  // request gets the stored answer and pays nothing, and of two requests sent at once the second is decided again
+  // from the account the first one left. The stored answer is what this action did (which picture, what it cost);
+  // the avatar as the account has it now is read when the answer is given, the first time and on a repeat alike.
+  // New pictures are counted for the account's UTC day in the same batch and refused past AVATAR_PER_DAY; a return to
+  // the cat is not counted (it can only follow a picture) and changes nothing when the cat is there already.
+  if(u.pathname==='/api/avatar'){
+   const reset=body.reset===true;
+   if(Object.keys(body).sort().join()!==(reset?'requestId,reset':'pixels,requestId')||!reset&&!avatarPixels(body.pixels))fail('Неверный запрос');
+   const tally='avatar:'+owner,nothing={kind:'avatar',set:0,paid:0};
+   const done=await mutate(db,owner,body,cat,async a=>{
+    // The columns come with a migration; until the database has had it, nobody has an avatar to set.
+    if(!('avatar_made' in a))fail('Свои аватарки ещё не включены. Попробуй позже.',503);
+    if(reset)return a.avatar?{result:nothing,statements:(g,k)=>[db.prepare(`UPDATE accounts SET avatar=0 WHERE id=? AND ${g}`).bind(owner,k),db.prepare(`DELETE FROM avatars WHERE account=? AND ${g}`).bind(owner,k)]}:{noCommit:true,result:nothing};
+    const paid=a.avatar_made>0?0:AVATAR_PRICE,day=funnelDay(clock()),rev=a.avatar_made+1;
+    // The price is written the way the pages write coins: thousands apart, by a space that does not break the line.
+    if(a.balance<paid)fail(`Своя аватарка стоит ◎ ${String(AVATAR_PRICE).replace(/\B(?=(\d{3})+$)/g,'\u00a0')} — монет не хватает.`);
+    if(await dayTaken(db,tally,day)>=AVATAR_PER_DAY)fail(`Дневной предел новых аватарок: ${AVATAR_PER_DAY}. Следующую можно поставить завтра, а вернуть кота — в любой момент.`,429);
+    a.balance-=paid;
+    return {result:{kind:'avatar',set:rev,paid},statements:(g,k)=>[db.prepare(`UPDATE accounts SET avatar=?,avatar_made=? WHERE id=? AND ${g}`).bind(rev,rev,owner,k),
+     db.prepare(`INSERT INTO avatars (account,revision,pixels) SELECT ?,?,? WHERE ${g} ON CONFLICT(account) DO UPDATE SET revision=excluded.revision,pixels=excluded.pixels`).bind(owner,rev,body.pixels,k),dayCount(db,tally,day,g,[k])]};
+   });
+   return json({...done,avatar:avatarView(await db.prepare('SELECT avatar,avatar_made FROM accounts WHERE id=?').bind(owner).first())});
   }
   // The charge: every sticker that has come since the last time, at once. Commons of the cheapest case.
   if(u.pathname==='/api/charge'){

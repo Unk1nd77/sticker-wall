@@ -355,3 +355,37 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
   .balloon.top{left:8px;right:8px;width:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ---------- the player's own avatar (avatar.js) ---------- */
+/* By a nick, in the tip, in a sticker's sheet and in the leaders: a square as tall as the line it stands in. Its box
+   is there before the picture is, and stays when no picture comes, so the line never moves. */
+.nick-avatar,.leaders img.nick-avatar,.props img.nick-avatar{display:inline-block;box-sizing:border-box;flex:none;width:14px;height:14px;margin:-1px 5px -1px 0;vertical-align:-2px;border:1px solid #7f9db9;border-radius:0;background:#fff;object-fit:cover}
+/* The picture of the account at the top of the Start menu is a button, as it was in Windows: it opens the window below. */
+.avatar-button{flex:none;padding:0;border:0;background:none;line-height:0;border-radius:4px}
+.avatar-button:hover img,.avatar-button:focus-visible img{border-color:#fc0}
+.start-menu header img[data-avatar=own],.user img[data-avatar=own],.avatar-large [data-avatar=own],.avatar-sample .avatar>[data-avatar=own]{image-rendering:pixelated}
+.start-menu header img,.user img{object-fit:cover}
+@media(min-width:901px){#w-avatar{width:400px}}
+.avatar-panel{flex:1;min-width:0;display:grid;gap:9px;justify-items:start}.avatar-panel p{margin:0}
+.avatar-stage{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%}
+.avatar-large{flex:none;width:128px;height:128px;border:1px solid #7f9db9;background:#fff;box-shadow:inset 0 0 0 2px #fff}
+.avatar-large .avatar-pic{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-seen{flex:1 1 140px;min-width:0;display:grid;gap:8px}
+.avatar-caption{font-weight:700;color:#0c327d}
+.avatar-sample{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-width:0}
+.avatar-sample small{flex-basis:100%;font-size:11px;color:#555}
+.avatar-sample .avatar{flex:none;width:42px;height:42px;border:2px solid #dbe6ff;border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #1868ce}
+.avatar-sample .avatar>*{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-sample-nick{gap:0}.avatar-sample-nick span{white-space:pre}.avatar-sample-nick b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.avatar-text{font-size:12px;color:#444}
+.avatar-price{font-weight:700}.avatar-price.owned{font-weight:400;color:#1a7a2e}
+.avatar-short{font-size:12px;color:#b02a12;font-weight:700}
+/* The foot (what was said last, and the buttons) stays in sight when the window is too low for the whole panel and
+   scrolls inside itself, as on a phone: the rest goes under it. */
+.avatar-foot{position:sticky;bottom:-8px;z-index:1;justify-self:stretch;display:grid;gap:6px;margin-bottom:-8px;padding:6px 0 8px;background:var(--face)}
+.avatar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.avatar-panel button{background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);border:1px solid #003c74;border-radius:3px;padding:3px 12px;min-height:23px;color:#000;white-space:nowrap}
+.avatar-panel button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #f8b636}
+.avatar-panel button.main{box-shadow:inset 0 0 0 2px #98b8ea;font-weight:700}
+.avatar-panel button:disabled{color:#aca899;border-color:#c9c7ba;cursor:default;box-shadow:none}
+.avatar-note{font-size:12px;color:#555}.avatar-note.bad{color:#b02a12}
+@media(pointer:coarse){.avatar-panel button{min-height:40px;padding:6px 16px}.avatar-button{position:relative}.avatar-button::after{content:"";position:absolute;inset:-4px}}

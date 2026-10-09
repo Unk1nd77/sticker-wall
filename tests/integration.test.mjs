@@ -88,7 +88,7 @@ test('a rename racing the same player\'s placements loses nothing: every sticker
  const [a,b,c]=await Promise.all([ask(env,me,'api/place',{requestId:id(),stickerId:one,x:3000,y:3000}),ask(env,me,'api/nick',{nick:'Гонщик_1'}),ask(env,me,'api/place',{requestId:id(),stickerId:two,x:15000,y:15000})]);
  for(const r of [a,b,c])assert.equal(r.status,200,await r.clone().text());
  const end=await (await ask(env,me,'api/state')).json();
- assert.equal(end.nick,'Гонщик_1');assert.deepEqual([end.inventory[one],end.inventory[two]],[start.inventory[one]-1,start.inventory[two]-1]);
+ assert.equal(end.nick,'Гонщик_1');assert.deepEqual([start.inventory[one],start.inventory[two]],[1,1]);assert.ok(!(one in end.inventory)&&!(two in end.inventory));assert.equal(Object.keys(end.inventory).length,Object.keys(start.inventory).length-2);
  assert.equal(db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get(me).n,2);
  assert.deepEqual(funnel(db),{visited:1,verified:1,nick_changed:1,first_sticker:1});
  for(const p of (await (await ask(env,me,'api/wall?x=3000&y=3000')).json()).placements)assert.equal(p.ownerNick,'Гонщик_1');

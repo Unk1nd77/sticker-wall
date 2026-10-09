@@ -56,10 +56,11 @@ test('xp: a refused extension speaks of «защита», the word this client u
  const context={};
  runInNewContext(between('const extendRefusal=','function retitle(')+';this.say=extendRefusal;',context);
  const refusal=(message,status)=>context.say(Object.assign(Error(message),{status}));
- // The two sentences the server has for /api/extend, as worker/index.js words them.
+ // The two sentences about a shield the server has for /api/extend, as worker/index.js words them.
  assert.equal(refusal('Щит уже закончился — продлить можно, только пока он действует.',409),'Защита уже закончилась — продлить можно, только пока она действует.');
  assert.equal(refusal('Продлить можно только щит своего стикера.',403),'Продлить можно только защиту своего стикера.');
- // Everything else is the server's to say.
+ // Everything else is the server's to say: a sticker placed without a shield has a sentence without that word.
+ assert.equal(refusal('Продлевать нечего: этот стикер с самого начала стоит открытым.',409),'Продлевать нечего: этот стикер с самого начала стоит открытым.');
  assert.equal(refusal('Продление стоит ◎ 43 — монет не хватает.',400),'Продление стоит ◎ 43 — монет не хватает.');
  assert.equal(refusal('Стена только что изменилась. Попробуй ещё раз.',409),'Стена только что изменилась. Попробуй ещё раз.');
  assert.ok(!/[^а-яё]щит/i.test(xp.replace(/\/\/.*$/gm,'').replace(/\/щит\/i/,'')),'No «щит» in what this client shows');

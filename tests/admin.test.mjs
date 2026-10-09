@@ -72,13 +72,13 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: three small modules without requests in them. Never its server.
- const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','tools.js']);
+ // What the tools take from the game at build time: four small modules without requests in them. Never its server.
+ const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/funnel.js','../worker/rate-limit.js','./health.js','./page.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/funnel.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.
  assert.deepEqual(Object.keys(await import('../admin/index.js')),['default']);assert.deepEqual(Object.keys(admin).sort(),['fetch','scheduled']);
- for(const file of ['public/rules.js','worker/funnel.js','worker/rate-limit.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
+ for(const file of ['public/rules.js','worker/funnel.js','worker/rate-limit.js','worker/sweep.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
 });
 
 test('without a key, or with a short one, everything is closed',{skip:!sqlite},async()=>{
@@ -309,6 +309,12 @@ test('complaints come grouped by sticker, with its picture and name, and can be 
  // Closing complaints removes nothing from the wall.
  assert.equal(count(w.db,'placements'),2);
  for(const bad of [{},{stickerId:''},{stickerId:'a b'},{all:'yes'}])assert.equal((await call(w,'/api/complaints/dismiss',{cookie,body:bad})).status,400,JSON.stringify(bad));
+ // The moment "up to which" is a number (or a text that reads as one). Anything else in its place is a wrong request,
+ // not a database that did not answer: turning such a value into a number can throw.
+ for(const before of [{toString:1},{toString:null,valueOf:null},[{toString:1}],[5],{},true]){
+  const r=await call(w,'/api/complaints/dismiss',{cookie,body:{stickerId:'legacy-peepo-sad',before}});assert.equal(r.status,400,JSON.stringify(before));assert.deepEqual(await r.json(),{error:'Запрос не разобран'});
+ }
+ assert.equal(count(w.db,'sticker_reports'),4);
  assert.deepEqual(await post(w,cookie,'/api/complaints/dismiss',{all:true,before:list.now+60000}),{dismissed:4});
  assert.equal(count(w.db,'sticker_reports'),0);
  // The list has an upper bound however many stickers are complained about.

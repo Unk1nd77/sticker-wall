@@ -258,8 +258,8 @@ test('limiter rows nobody has touched for days are swept, live ones stay',{skip:
  assert.deepEqual(w.db.prepare('SELECT owner FROM rate_limits ORDER BY owner').all().map(r=>r.owner),['fresh-account','ip-daily:today','ip-new:today']);
  // A faster local clock stretches the windows, and what is kept with them.
  put('scaled',now-RATE_KEEP_MS*3);await rateSweep(w.env.DB,now,10);assert.equal(count(w.db,'rate_limits',"owner='scaled'"),1);await rateSweep(w.env.DB,now,1);assert.equal(count(w.db,'rate_limits',"owner='scaled'"),0);
- // The worker runs it on the same occasional pass that trims the action log, with its own clock.
- const src=await readFile('worker/index.js','utf8');assert.match(src,/DELETE FROM actions[^\n]*await rateSweep\(db,clock\(\),clockScale\)/);
+ // The worker runs it on the same occasional pass that trims the action log, in one batch with it and with its own clock.
+ const src=await readFile('worker/index.js','utf8');assert.match(src,/await db\.batch\(\[actionSweep\(db,clock\(\)\),rateSweepOf\(db,clock\(\),clockScale\)\]\)\.catch/);
  assert.match(await readFile('drizzle/0010_cleanup_indexes.sql','utf8'),/CREATE INDEX rate_limits_minute_start ON rate_limits \(minute_start\)/);
 });
 

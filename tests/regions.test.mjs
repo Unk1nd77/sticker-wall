@@ -108,12 +108,12 @@ test('a repeated requestId is applied once and answers the same; nothing is spen
  const ok=same.filter(([status])=>status===200);assert.ok(ok.length>=2);assert.ok(same.every(([status])=>status===200||status===409));
  for(const [,d] of ok)assert.deepEqual(d,ok[0][1]);
  assert.equal(db.prepare('SELECT count(*) AS n FROM placements').get().n,1);assert.equal(db.prepare('SELECT layer FROM placements').get().layer,ok[0][1].placement.layer);
- assert.equal(JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('twice').inventory)[stickerId],0);
+ assert.ok(!(stickerId in JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('twice').inventory)));
  // Three copies of one sticker of the kit, twelve simultaneous placements in twelve different regions: at most three go through.
  const [spent]=await heldBy(env,'greedy');hand(db,'greedy',spent,3);
  const many=await Promise.all(Array.from({length:12},(_,i)=>ask(env,'greedy','api/place',{requestId:id(),stickerId:spent,x:1000+i*2000,y:21000})));
  const through=many.filter(r=>r.status===200).length,left=JSON.parse(db.prepare('SELECT inventory FROM accounts WHERE id=?').get('greedy').inventory);
- assert.ok(through>=1&&through<=3);assert.equal(left[spent],3-through);assert.equal(db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get('greedy').n,through);
+ assert.ok(through>=1&&through<=3);assert.equal(left[spent]||0,3-through);assert.ok(through<3||!(spent in left));assert.equal(db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get('greedy').n,through);
  // Coins: the same opening sent ten times is charged once.
  const cases=(await (await ask(env,'twice','api/catalog')).json()).collections.sort((a,b)=>a.cost-b.cost),opening={requestId:id(),collectionId:cases[0].id};
  const before=db.prepare('SELECT balance FROM accounts WHERE id=?').get('twice').balance;

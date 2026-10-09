@@ -1,11 +1,12 @@
 // The owner's tools: a separate worker with its own address, on the same database as the game. It never calls the
-// game's server for its own work and shares none of its request code: three small pure modules come along at build
-// time (the size of a wall region, the limiter's statement, the funnel report), and the catalog files are this
-// worker's own copy, deployed with it. If the game is down, this still opens.
+// game's server for its own work and shares none of its request code: four small pure modules come along at build
+// time (the size of a wall region, the limiter's statements, the funnel report, the statement that trims the log of
+// answers), and the catalog files are this worker's own copy, deployed with it. If the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
 import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
+import {sweepTick} from './sweep.js';
 import {signInPage,appPage} from './page.js';
 
 // Placeholders to tune. A key shorter than KEY_MIN counts as no key at all: everything stays closed.
@@ -207,6 +208,8 @@ async function api(request,env,u,now,post){
  const body=await readBody(request);
  // Complaints of one sticker (or all of them) are closed up to the moment the owner saw: ones filed since stay.
  if(route==='complaints/dismiss'){
+  // The moment comes as a number (or a text that reads as one); an object or an array in its place is a wrong request.
+  if(body.before!==undefined&&body.before!==null&&!['number','string'].includes(typeof body.before))fail('Запрос не разобран');
   const before=Number.isFinite(Number(body.before))&&Number(body.before)>0?Number(body.before):now,all=body.all===true;
   if(!all&&(body.all!==undefined||typeof body.stickerId!=='string'||!STICKER_ID.test(body.stickerId)))fail('Стикер не найден.');
   const where=all?'created_at<=?':'sticker_id=? AND created_at<=?',binds=all?[before]:[body.stickerId,before];
@@ -284,5 +287,8 @@ export const worker={
   if(request.url.startsWith('https:'))response.headers.set('Strict-Transport-Security','max-age=31536000');
   return response;
  },
- async scheduled(event,env,ctx){ctx.waitUntil(healthTick(env).catch(e=>log('health check',e)));}
+ // The site check goes first and alone. The housekeeping (sweep.js) starts only when the check is over, its state
+ // written and its alert sent or given up: no statement of it can delay the check or the alert, and whatever happens
+ // to one of the two, the other still runs.
+ async scheduled(event,env,ctx){ctx.waitUntil(healthTick(env).catch(e=>log('health check',e)).then(()=>sweepTick(env,{log})).catch(e=>log('sweep',e)));}
 };

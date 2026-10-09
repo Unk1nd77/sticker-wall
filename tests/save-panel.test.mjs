@@ -73,6 +73,21 @@ test('a saved account in a window of its own is offered «Готово» before 
  inline.update({googleClientId:'cid',linked:true,signedIn:true});await settle();assert.ok(!bare.find('save-close'));assert.ok(bare.find('save-out'));
 });
 
+test('the entry button is told when this browser has held a saved account before, and both clients word it as a way in and out',async()=>{
+ store.clear();const box=new El('div'),states=[];
+ const pane=savePanel(box,{api:async()=>({}),changed:async()=>{},state:s=>states.push(s)});
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});assert.equal(states.at(-1).known,false);
+ pane.update({googleClientId:'cid',linked:true,signedIn:true});assert.equal(states.at(-1).known,true);
+ // Signed out: a guest again, but not a newcomer.
+ pane.update({googleClientId:'cid',linked:false,signedIn:false});assert.deepEqual([states.at(-1).linked,states.at(-1).known],[false,true]);
+ // Another panel in the same browser, later: the mark is still there.
+ const later=[];savePanel(new El('div'),{api:async()=>({}),changed:async()=>{},state:s=>later.push(s)}).update({googleClientId:'cid',linked:false,signedIn:false});
+ assert.equal(later.at(-1).known,true);
+ const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8');
+ assert.match(app,/s\.linked\?'Выйти':s\.known\?'Войти':'Сохранить прогресс'/);assert.match(xp,/s\.linked\?'Выйти из аккаунта Google':s\.known\?'Войти через Google':'Сохранить прогресс'/);
+ assert.ok(!/textContent=s\.linked\?'Прогресс сохранён'/.test(app+xp));
+});
+
 test('reminders: rare or better only, once a day per kind, never without storage',()=>{
  assert.deepEqual(['common','rare','epic','legendary','mythic',undefined].map(worthSaving),[false,true,true,true,true,false]);
  assert.equal(hintDue('drop'),true);assert.equal(hintDue('drop'),false);assert.equal(hintDue('return'),true);assert.equal(hintDue('return'),false);

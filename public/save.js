@@ -22,11 +22,17 @@ export function hintDue(kind){
  const day=new Date().toISOString().slice(0,10);
  try{if(localStorage.getItem('sw-save-'+kind)===day)return false;localStorage.setItem('sw-save-'+kind,day);return true;}catch{return false;}
 }
+// A browser that has once held a saved account is marked, so that its entry button can say «Войти» after a sign-out
+// instead of offering to save progress as if to a newcomer. Without storage the mark is simply not kept.
+const KNOWN='sw-save-known';
+const known=()=>{try{return localStorage.getItem(KNOWN)==='1';}catch{return false;}};
+const mark=()=>{try{localStorage.setItem(KNOWN,'1');}catch{}};
 // Draws the panel into `box` and keeps it in step with the account. api(path,body) is the client's own call;
-// changed(account,how) runs after a sign-in ('in') or a sign-out ('out'); state(s) reports what the entry button should show.
+// changed(account,how) runs after a sign-in ('in') or a sign-out ('out'); state(s) reports what the entry button should show:
+// linked (a saved account is open here), known (this browser has held one before).
 // close(), when the panel sits in a window of its own, shuts that window: a saved account is then offered «Готово».
 export function savePanel(box,{api,changed,state,close}){
- let s={clientId:'',linked:false,signedIn:false},pending=null,busy=false,error='';
+ let s={clientId:'',linked:false,signedIn:false,known:false},pending=null,busy=false,error='';
  const add=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.append(el);return el;};
  const button=(cls,text,press)=>{const el=add('button',cls,text);el.type='button';el.disabled=busy;el.onclick=press;return el;};
  async function run(work){
@@ -78,7 +84,8 @@ export function savePanel(box,{api,changed,state,close}){
   // Takes any account answer; only a full state (or a sign-in answer) says anything about saving.
   update(d){
    if(!d||d.linked===undefined)return;
-   const next={clientId:d.googleClientId||'',linked:!!d.linked,signedIn:!!d.signedIn};
+   if(d.linked)mark();
+   const next={clientId:d.googleClientId||'',linked:!!d.linked,signedIn:!!d.signedIn,known:!!d.linked||known()};
    const same=next.clientId===s.clientId&&next.linked===s.linked&&next.signedIn===s.signedIn;
    s=next;state?.(s);if(same)return;if(s.linked)pending=null;
    // Off screen nothing is drawn, so Google's script is fetched only for a player who opens the panel.

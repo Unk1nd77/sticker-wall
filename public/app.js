@@ -99,7 +99,7 @@ $('#nickButton').onclick=()=>editNick(true);$('#nickInput').addEventListener('ke
 // Saving progress: a quiet entry next to the nickname, shown only when the server offers sign-in. It opens a dialog
 // with Google's button; nothing appears over the wall on its own.
 let save={clientId:'',linked:false,signedIn:false};
-const savePane=savePanel($('#savePanel'),{api,close:()=>$('#saveDialog').close(),state:s=>{save=s;$('#saveButton').hidden=!s.clientId;$('#saveButton').classList.toggle('saved',s.linked);$('#saveLabel').textContent=s.linked?'Прогресс сохранён':'Сохранить прогресс';$('#saveButton').title=s.linked?'Прогресс сохранён в аккаунте Google':'Сохранить прогресс через Google';},
+const savePane=savePanel($('#savePanel'),{api,close:()=>$('#saveDialog').close(),state:s=>{save=s;$('#saveButton').hidden=!s.clientId;$('#saveButton').classList.toggle('saved',s.linked);$('#saveLabel').textContent=s.linked?'Выйти':s.known?'Войти':'Сохранить прогресс';$('#saveButton').title=s.linked?'Прогресс сохранён в аккаунте Google. Здесь можно выйти из него':s.known?'Войти в сохранённый аккаунт через Google':'Сохранить прогресс через Google';},
  changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});loadWall();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
 function openSave(){if(!save.clientId)return;if(!$('#saveDialog').open)$('#saveDialog').showModal();savePane.show();}
 $('#saveButton').onclick=openSave;$('#saveClose').onclick=()=>$('#saveDialog').close();

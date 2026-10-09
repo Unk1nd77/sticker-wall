@@ -193,7 +193,7 @@ test('main: the wall\'s «Нет соединения» appears after a failed r
  a=context.loadWall();waiting[6].reject(new TypeError(OFFLINE));await a;assert.equal(stateReads,0,'Not while the connection is still down');
  a=context.loadWall();waiting[7].resolve(good(4));await a;assert.equal(stateReads,1);
  a=context.loadWall();waiting[8].resolve(good(5));await a;assert.equal(stateReads,1);
- assert.match(app,/async function refreshState\(\)\{acceptAccount\(await api\('state'\)\);accountStale=false;\}/);
+ assert.match(app,/async function refreshState\(\)\{const seq=asking\(\);try\{acceptAccount\(await api\('state'\),seq\);if\(seq===accountSeq\)accountStale=false;\}finally\{settled\(\);\}\}/);
  // The timer does not start a read on top of one that is still on its way, and nothing shows a toast or a dialog for it.
  assert.match(app,/&&!busy&&!wallLoading\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);
  assert.ok(!/toast\(/.test(app.slice(app.indexOf('async function loadWall(){'),app.indexOf('function queueWall()'))));
@@ -239,7 +239,7 @@ test('a lost request leaves nothing switched off: every busy flag and every disa
  // Main: extending a shield, a report, the charge, a case whose contents did not load, an opening that failed.
  assert.match(app,/finally\{extending=null;targetHtml='';showTarget\(\);/);
  assert.match(app,/\}catch\(error\)\{toast\(error\.message\);\}finally\{button\.disabled=false;\}/);
- assert.match(app,/catch\(e\)\{toast\(e\.message\);await refreshState\(\)\.catch\(\(\)=>\{\}\);\}renderCharge\(\);\};/);
+ assert.match(app,/catch\(e\)\{toast\(e\.message\);await refreshState\(\)\.catch\(\(\)=>\{\}\);\}finally\{chargeBusy=false;renderCharge\(\);\}\};/);
  assert.match(app,/\}catch\(e\)\{if\(seq!==caseSerial\|\|!dialog\.open\)return;spinState='error';\$\('#caseDescription'\)\.textContent=e\.message;\$\('#revealButton'\)\.textContent='Повторить загрузку';\$\('#revealButton'\)\.disabled=false;\}\}/);
  assert.match(app,/if\(spinState==='error'\)return openCase\(currentCase\.id\);/);
  assert.match(app,/\}catch\(e\)\{spinState='idle';dialog\.classList\.remove\('spinning'\);\$\('#caseDescription'\)\.textContent=e\.message;\$\('#viewCaseContents'\)\.disabled=false;\$\('#dialogClose'\)\.disabled=false;armReveal\(\);/);

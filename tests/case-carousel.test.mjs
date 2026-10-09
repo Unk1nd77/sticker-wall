@@ -27,6 +27,11 @@ test('case carousel cycles through every case with matching price, action and pr
   assert.ok(slide.innerHTML.includes(` ${c.cost}</span>`));
   assert.ok(slide.innerHTML.includes(context.esc(c.name)));
   for(const s of c.preview)assert.ok(slide.innerHTML.includes(context.esc(s.url)));
+  // The five possible stickers are seen in the stacked layout of a narrow screen alone; lazy, they are fetched only there.
+  assert.equal(slide.innerHTML.match(/<div class="odds-art"><img loading="lazy" src="/g).length,c.preview.length);
+  // The picture opens the case as the button does, and the slide says nothing of the guarantee: the case dialog does.
+  assert.ok(slide.innerHTML.includes(`<div data-case="${c.id}" class="case-render" aria-hidden="true">`));
+  assert.ok(!/guarantee|Гарантия/.test(slide.innerHTML));
   runInNewContext('shiftFeaturedCase(1);',context);
  }
  assert.equal(slide.dataset.caseId,collections[0].id);
@@ -109,7 +114,7 @@ test('the home page fetches only the pictures it is about to show: the slide\'s 
 
  // The page of all cases draws nothing until it is opened, and its pictures are lazy; so are the xp list's.
  assert.match(app,/function renderCases\(\)\{if\(activeTab!=='cases'\)return;/);
- assert.match(app,/function setTab\(name\)\{activeTab=name;[^\n]*if\(name==='cases'\)renderCases\(\);/);
+ assert.match(app,/function showTab\(name,fill=true\)\{activeTab=name;[^\n]*if\(name==='cases'\)renderCases\(\);/);
  assert.ok(app.includes('class="case-art">${caseArtwork(c,true)}'));
  assert.ok(xp.includes('title="${esc(c.name)}">${caseArtwork(c,true)}<span>'));
  assert.ok(xp.includes('<div class="case-pic">${caseArtwork(c)}</div>'),'The xp wizard shows one case at a time: its picture is fetched at once');

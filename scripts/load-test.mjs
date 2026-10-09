@@ -74,7 +74,8 @@ async function spot(n){
  let problems=s.nonJson+await audit(list,results,r=>committed(r)?1:0);const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
  // What the server says happened: every sticker it placed, minus every sticker it reported destroyed, must be exactly what is on the wall.
  const done=results.filter(committed).map(r=>r.data),placed=new Map(done.filter(d=>d.placement).map(d=>[d.placement.id,d.placement])),hp=new Map([...placed].map(([id,p])=>[id,p.hp])),killed=[];
- for(const d of done.filter(d=>d.kind==='attack')){if(!placed.has(d.targetId))bad('удар по стикеру, которого никто не клеил: '+d.targetId);hp.set(d.targetId,Math.min(hp.get(d.targetId)??Infinity,d.hp));if(d.destroyed)killed.push(d.targetId);}
+ // A paste fights every live sticker under it: each answer lists its fights, whether its own sticker was spent or pasted.
+ for(const d of done)for(const f of d.fights||[]){if(!placed.has(f.id))bad('удар по стикеру, которого никто не клеил: '+f.id);hp.set(f.id,Math.min(hp.get(f.id)??Infinity,f.hp));if(f.destroyed)killed.push(f.id);}
  if(new Set(killed).size!==killed.length)bad('один стикер уничтожен дважды');
  const expected=[...placed.keys()].filter(id=>!killed.includes(id)).sort(),wall=await wallAt(x,y),actual=wall.map(p=>p.id).sort();
  if(JSON.stringify(expected)!==JSON.stringify(actual))bad(`на стене ${actual.length} стикеров, по ответам сервера должно быть ${expected.length}`);
@@ -87,7 +88,7 @@ async function spot(n){
   const o=placementOutcome(proposal,model,sticker,now);
   if(o.kind==='shield'){bad(`последовательно применилось бы только ${i} действий, сервер применил ${done.length}`);break;}
   kinds[o.kind]++;
-  if(o.kind!=='place')model=o.hp===0?model.filter(p=>p.id!==o.target.id):model.map(p=>p.id===o.target.id?{...p,hp:o.hp}:p);
+  for(const f of o.fights)model=f.hp===0?model.filter(p=>p.id!==f.target.id):model.map(p=>p.id===f.target.id?{...p,hp:f.hp}:p);
   if(o.kind!=='attack'){const real=[...placed.values()].sort((a,b)=>a.layer-b.layer)[kinds.place+kinds.conquer-1];model.push({...proposal,id:'m'+i,hp:o.kind==='conquer'?o.attackerHp:sticker.hp,shieldUntil:real?real.shieldUntil:0,layer:i+1});now=real?real.placedAt:now;}
  }
  const got={place:0,attack:0,conquer:0};for(const d of done)got[d.kind]++;

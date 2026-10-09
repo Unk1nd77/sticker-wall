@@ -84,27 +84,61 @@ export function overlaps(a,b){const aa=corners(a),bb=corners(b);for(const poly o
 // edges included, lies under stickers from `covers`. The corners of a footprint are often transparent, so one cover
 // hides a point only with the middle 80% of its footprint; near the edges it takes two covers on top of each other.
 // A sticker peeking out from under another is therefore kept rather than erased.
-export function hiddenUnder(d,covers,n=6,core=.8){
- const inside=(c,x,y,k)=>{const a=-(c.rotation||0)*Math.PI/180,dx=x-c.x,dy=y-c.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a)-(c.ox||0))<=(c.w??c.size)*k/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a)-(c.oy||0))<=(c.h??c.size)*k/2;};
- const a=(d.rotation||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a),w=d.w??d.size,h=d.h??d.size;
+// The work is in two steps so that a caller with many destroyed stickers under the same covers measures the covers
+// once: coverFrames and hiddenAmong. hiddenUnder is the two together and answers as it always has.
+export function hiddenUnder(d,covers,n=6,core=.8){return hiddenAmong(d,coverFrames(covers,core),null,n);}
+// Ten numbers a cover: where it is, how it is turned, how far its core and its whole footprint (a hair wider) reach
+// from its middle.
+export function coverFrames(covers,core=.8){
+ const f=new Float64Array(covers.length*10);
+ for(let k=0,o=0;k<covers.length;k++,o+=10){const c=covers[k],a=-(c.rotation||0)*Math.PI/180,w=c.w??c.size,h=c.h??c.size;f[o]=c.x;f[o+1]=c.y;f[o+2]=Math.cos(a);f[o+3]=Math.sin(a);f[o+4]=c.ox||0;f[o+5]=c.oy||0;f[o+6]=w*core/2;f[o+7]=h*core/2;f[o+8]=w*1.0001/2;f[o+9]=h*1.0001/2;}
+ return f;
+}
+// hiddenUnder over covers measured beforehand. picked: which of them to weigh, by their numbers in `frames`; all of
+// them when it is left out. A point is done with at its first core or its second cover.
+// work, when given, is {left}: how many more times a cover may be weighed against a point, in this call and in later
+// calls handed the same object. When it runs out the answer is false: "not known to be hidden" keeps a sticker and
+// never erases one.
+export function hiddenAmong(d,frames,picked,n=6,work){
+ const m=picked?picked.length:frames.length/10,a=(d.rotation||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a),w=d.w??d.size,h=d.h??d.size;
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
   const u=(d.ox||0)+w*(i/(n-1)-.5),v=(d.oy||0)+h*(j/(n-1)-.5),x=d.x+u*cos-v*sin,y=d.y+u*sin+v*cos;
-  if(!covers.some(c=>inside(c,x,y,core))&&covers.filter(c=>inside(c,x,y,1.0001)).length<2)return false;
+  let over=0,hidden=false;
+  for(let k=0;k<m&&!hidden;k++){
+   if(work&&--work.left<0)return false;
+   const o=(picked?picked[k]:k)*10,dx=x-frames[o],dy=y-frames[o+1],s=Math.abs(dx*frames[o+2]-dy*frames[o+3]-frames[o+4]),t=Math.abs(dx*frames[o+3]+dy*frames[o+2]-frames[o+5]);
+   hidden=s<=frames[o+6]&&t<=frames[o+7]||s<=frames[o+8]&&t<=frames[o+9]&&++over>1;
+  }
+  if(!hidden)return false;
  }
  return true;
 }
+// What pasting `sticker` at `proposal` does. A shield on any sticker the footprint touches refuses the paste: nothing
+// is spent, nobody is hit. Otherwise the new sticker fights every live sticker it touches, whole or by an edge, its
+// own included: the freshest (highest layer) first, then the older ones, each fight with the HP the fight before left
+// it. The moment its HP is gone it is spent: the sticker it was fighting keeps what that fight left it, the older ones
+// are not touched, nothing is pasted. One that outlives every fight is pasted with the HP it has left. (The owner's
+// rule of 9 October 2026. Before it only the top sticker was fought, and a live one under it was buried without a fight.)
+// fights: every fight in order: the target, the damage it took, its HP after, the attacker's HP after.
+// kind: 'place' without a fight, 'conquer' when the sticker is pasted after its fights, 'attack' when it was spent.
+// attackerHp: what the new sticker has left in the end, 0 when spent. target, damage, hp: the last fight, the one
+// that decided it; on 'attack' that target is the only one a fight can have left alive. untouched: the live stickers
+// under the footprint a spent sticker never reached.
 export function placementOutcome(proposal,placed,sticker,now){
- const hits=placed.filter(p=>overlaps(proposal,p));
- const shielded=hits.filter(p=>p.shieldUntil>now).sort((a,b)=>b.layer-a.layer)[0];
+ const hits=placed.filter(p=>overlaps(proposal,p)).sort((a,b)=>b.layer-a.layer);
+ const shielded=hits.find(p=>p.shieldUntil>now);
  if(shielded)return {kind:'shield',target:shielded,remaining:shielded.shieldUntil-now};
- const target=hits.filter(p=>p.hp>0).sort((a,b)=>b.layer-a.layer)[0];
- if(target){
-  // The whole sticker is worth sticker.hp*share of damage, at least 1. What is left of it after a win is in its own HP.
-  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(sticker.hp*share));
-  const damage=Math.min(target.hp,reach),hp=target.hp-damage,attackerHp=reach>target.hp?Math.max(1,Math.floor(sticker.hp-target.hp/share)):0;
-  return {kind:attackerHp>0?'conquer':'attack',target,damage,hp,attackerHp};
+ const live=hits.filter(p=>p.hp>0),fights=[];let left=sticker.hp;
+ for(const target of live){
+  if(!(left>0))break;
+  // What is left of the sticker is worth left*share of damage, at least 1. What a win leaves it is in its own HP.
+  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(left*share)),damage=Math.min(target.hp,reach);
+  left=reach>target.hp?Math.max(1,Math.floor(left-target.hp/share)):0;
+  fights.push({target,damage,hp:target.hp-damage,attackerHp:left});
  }
- return {kind:'place'};
+ const last=fights.at(-1);
+ if(!last)return {kind:'place',attackerHp:left,fights,untouched:[]};
+ return {kind:left>0?'conquer':'attack',target:last.target,damage:last.damage,hp:last.hp,attackerHp:left,fights,untouched:live.slice(fights.length)};
 }
 // The free daily case: the two top rarities drop eight times more rarely than from a paid one.
 export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};

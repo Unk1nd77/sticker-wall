@@ -1,0 +1,164 @@
+/* Cases: the card of a case on the «Кейсы» page, the dialog that opens a case, and the reel in it. This sheet comes
+   after the older ones and has the last word on these three. */
+
+/* ---- The card ---------------------------------------------------------------------------------------------------
+   Top to bottom: the name; the picture and one sticker of each rarity (a click on either opens the case); how much is
+   gathered, which is the link to the whole collection, and the shield mark; the price and the button. Where the
+   browser can (subgrid), the four rows of the cards standing side by side are the same height, so pictures, prices
+   and buttons line up whatever the length of a name, and a short name leaves no hole under itself. */
+.case-card{display:flex;flex-direction:column;gap:14px;min-height:0;padding:14px}
+.case-card h2{margin:0;min-height:2.5em}
+@supports (grid-template-rows:subgrid){
+  .case-card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 4;grid-template-rows:subgrid}
+  .case-card h2{grid-row:1;min-height:0}
+  .case-open{grid-row:2;grid-column:1}
+  .case-meta{grid-row:3}
+  .case-card .case-card-bottom{grid-row:4}
+  /* the free entry lies on the corner of the picture and adds no row */
+  .case-card .daily-entry{grid-row:2;grid-column:1;z-index:1;align-self:start;justify-self:start;margin:6px;max-width:calc(100% - 12px)}
+}
+.case-open{display:grid;gap:8px;min-width:0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.case-card .case-art{margin:0;transition:transform .18s ease-out}
+.case-open:hover .case-art{transform:translateY(-3px) scale(1.03)}
+.case-open:active .case-art{transform:scale(.985)}
+.case-card .drop-miniatures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}
+.case-card .drop-miniatures img{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;margin:0;padding:3px;object-fit:contain;background:#0f1012;border:1px solid #32363d;border-bottom:2px solid var(--rarity-color,#32363d);border-radius:7px;transition:transform .15s ease-out,background .15s}
+.case-open:hover .drop-miniatures img{background:#17191d;border-color:#4a4f58 #4a4f58 var(--rarity-color,#4a4f58)}
+.case-card .drop-miniatures img:hover{transform:translateY(-2px)}
+/* The button under a hovered picture answers too, and the picture is ringed while the button has the keyboard's focus:
+   the three are one control with one stop for the Tab key. */
+.case-card:has(.case-open:hover) .primary{background:#f3dfba}
+.case-card:has(.primary:focus-visible) .case-open{outline:2px solid #b78aff;outline-offset:3px}
+.case-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.case-card .case-meta .text-button{flex:0 1 auto;width:auto;min-width:0;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:12px;color:var(--case-accent)}
+.case-card .case-meta .text-button::after{content:" →"}
+.case-card .case-meta .text-button:hover{text-decoration:underline}
+.case-shield{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 6px;border:1px solid #3a3f47;border-radius:999px;background:#1b1d21;color:#eceef1;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;cursor:help}
+.case-shield svg{flex:none;width:12px;height:12px;fill:var(--case-accent)}
+.case-card .case-card-bottom{align-self:start;width:100%;margin:0;box-sizing:border-box}
+/* The free case of the day: a label on the card of today's case. Green while the free opening waits to be taken. */
+.case-card .daily-entry{align-self:flex-start;width:auto;margin:0;padding:5px 9px;border:1px solid #3a3f47;border-radius:999px;background:#101214eb;color:#cfd3d9;font-size:11px;font-weight:600;line-height:1.3;text-align:left;text-decoration:none}
+.case-card .daily-entry.ready{border-color:#3fae6d;background:#103a25f2;color:#c9f5da;font-weight:700}
+.case-card .daily-entry:hover{border-color:#6b7280}
+.case-card .daily-entry.ready:hover{border-color:#62d391;background:#14492ff2}
+@media(pointer:coarse){.case-card .case-meta .text-button{min-height:36px}}
+/* The picture of the home slide opens its case as well. */
+.featured-case .case-render[data-case]{cursor:pointer}
+
+/* ---- The dialog -------------------------------------------------------------------------------------------------
+   Under the reel, the odds: they are also the key to the colours of its bars. Over the buttons, next to the balance,
+   the guarantee of this case: it is written here and nowhere else, where a case is about to be opened. */
+.case-dialog{--drop-color:#e7d2ae}
+.case-odds{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;border:0;padding:10px 12px 0;font-size:11px;color:#9aa2ad}
+.case-odds span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.case-odds span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--rarity-color)}
+.case-odds b{display:inline;margin:0;font-weight:600;color:#d5d9df}
+.case-dialog .case-result{min-height:0;padding:12px 20px 6px;text-wrap:balance}
+.case-dialog .case-wallet{padding:2px 20px 4px}
+.case-dialog .case-guarantee{margin:0;padding:0 20px 10px;text-align:center;text-wrap:balance}
+.winner-reveal{display:block;padding:14px 20px 0;text-align:center;animation:none}
+.case-dialog.won .winner-reveal{animation:rewardIn .5s cubic-bezier(.2,.9,.2,1)}
+/* «Открыть ещё»: the dialog keeps its shape while the reel runs again. The chest stays away and the lines of the last
+   prize keep their room, unseen, so the reel and the buttons stand where they stood. */
+.case-dialog.again .case-stage{height:0;opacity:0}
+.case-dialog.again.spinning .winner-reveal{visibility:hidden}
+.winner-reveal .eyebrow{display:block;color:var(--drop-color)}
+.winner-reveal strong{display:block;margin:5px 0 6px;font-size:clamp(19px,2.6vw,26px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.winner-reveal small{display:block;font-size:12px;color:#a7b4c6}
+
+/* ---- The reel ---------------------------------------------------------------------------------------------------
+   The strip's left end stands under the marker and the script moves the strip by shares of its own length (app.js,
+   «The reel»). That holds while every sticker is the same width with the same margin on both sides and the strip is
+   nothing but its stickers: no gap, no padding. Only `transform` and `opacity` change while it runs. */
+.roulette-shell{position:relative;isolation:isolate;height:214px;overflow:hidden;border-block:1px solid #2c3037;background:linear-gradient(180deg,#08090b,#111215 50%,#08090b);box-shadow:inset 0 14px 18px -14px #000,inset 0 -14px 18px -14px #000}
+/* both ends fade out */
+.roulette-shell::before,.roulette-shell::after{content:"";position:absolute;top:0;bottom:0;z-index:3;width:24%;pointer-events:none}
+.roulette-shell::before{left:0;background:linear-gradient(90deg,#0a0b0d 6%,transparent)}
+.roulette-shell::after{right:0;background:linear-gradient(-90deg,#0a0b0d 6%,transparent)}
+.reel-track{position:absolute;z-index:1;left:50%;top:0;display:flex;align-items:center;gap:0;width:max-content;height:100%;margin:0;padding:0;will-change:transform}
+.reel-item{position:relative;flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:150px;height:176px;margin:0 5px;padding:12px 10px 0;overflow:hidden;border:1px solid #2a2d33;border-radius:8px;background:linear-gradient(180deg,#24272c,#16181b 60%,color-mix(in srgb,var(--rarity-color) 28%,#15171a));box-shadow:none;filter:none;transition:none}
+/* the bar in the rarity's colour */
+.reel-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--rarity-color)}
+.reel-item img{flex:none;width:118px;height:102px;object-fit:contain;filter:none;pointer-events:none;-webkit-user-drag:none}
+.reel-item span{display:block;max-width:100%;margin-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.2;color:#e3e6ea}
+.reel-item small{display:block;margin-top:4px;font-size:9px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--rarity-color)}
+/* the two rarest are their own metal, as on the cards of the collection: gold, and an opal of pink, violet and cyan */
+.reel-item[data-rarity=legendary]{border-color:#6d5514;background:linear-gradient(180deg,#2c2715,#1c180b 56%,#62480a)}
+.reel-item[data-rarity=legendary]::after{background:linear-gradient(90deg,#c9971c,#ffe9a3 30%,#ffc745 55%,#fff3c4 78%,#c9971c)}
+.reel-item[data-rarity=legendary] small{color:#ffe08a}
+.reel-item[data-rarity=mythic]{border-color:#7c2f6c;background:linear-gradient(180deg,#2b1a2e,#1a1027 56%,#5d1f5a)}
+.reel-item[data-rarity=mythic]::after{background:linear-gradient(90deg,#ff5fba,#9b8cff 35%,#5fe1ff 60%,#ff5fba)}
+.reel-item[data-rarity=mythic] small{color:#ff9bd3}
+.case-dialog.spinning .reel-item{filter:none}
+/* the marker: a thin line with a point at each end; the script makes it twitch at every sticker that passes */
+.roulette-marker{position:absolute;z-index:5;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#ffe9b0;box-shadow:0 0 10px #ffcf6acc;pointer-events:none;transition:opacity .3s}
+.roulette-marker::before,.roulette-marker::after{content:"";position:absolute;left:-6px;border-left:7px solid transparent;border-right:7px solid transparent}
+.roulette-marker::before{top:0;border-top:10px solid #ffe9b0}
+.roulette-marker::after{bottom:0;border-bottom:10px solid #ffe9b0}
+
+/* The stop. The prize is lifted out and brought to the middle, the rest of the strip dims, the marker steps aside, and
+   light in the rarity's colour comes up behind the prize: a little for a common sticker, a ring from an epic one up,
+   turning rays and a sheen for a legendary and a mythic one. */
+.case-dialog.won .reel-track{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.case-dialog.won .reel-item{opacity:.2;transition:opacity .35s,transform .5s cubic-bezier(.2,1.5,.35,1)}
+.case-dialog.won .reel-item.winning{z-index:2;opacity:1;transform:translateY(-3px) scale(1.12);border-color:var(--rarity-color);box-shadow:0 0 0 1px var(--rarity-color),0 12px 36px -8px var(--rarity-color)}
+.case-dialog.won .roulette-marker{opacity:0}
+/* the running reel can be tapped (app.js, hurryReel) */
+.case-dialog.spinning .roulette-shell{cursor:pointer}
+.reel-burst{position:absolute;z-index:0;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--drop-color) 62%,transparent),color-mix(in srgb,var(--drop-color) 16%,transparent) 55%,transparent);opacity:0;pointer-events:none;--glow:.3}
+.case-dialog.won .reel-burst{animation:reelGlow .9s cubic-bezier(.2,.8,.2,1) forwards}
+.case-dialog.won[data-drop=rare] .reel-burst{--glow:.45}
+.case-dialog.won[data-drop=epic] .reel-burst{--glow:.6}
+.case-dialog.won[data-drop=legendary] .reel-burst{--glow:.8}
+.case-dialog.won[data-drop=mythic] .reel-burst{--glow:.85;background:radial-gradient(closest-side,#ff5fba9e,#9b8cff40 50%,#5fe1ff1f 70%,transparent)}
+@keyframes reelGlow{from{opacity:0;transform:scale(.35)}40%{opacity:1;transform:scale(1.08)}to{opacity:var(--glow);transform:scale(1)}}
+/* a ring that runs out from the prize */
+.reel-burst::after{content:"";position:absolute;inset:28%;border:2px solid var(--drop-color);border-radius:50%;opacity:0}
+.case-dialog.won:is([data-drop=epic],[data-drop=legendary],[data-drop=mythic]) .reel-burst::after{animation:reelRing .9s ease-out .1s}
+@keyframes reelRing{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.6)}}
+/* rays that turn slowly behind the prize */
+.reel-burst::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--drop-color) 46%,transparent) 0 5deg,transparent 5deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 22%,transparent 78%);mask:radial-gradient(closest-side,#000 22%,transparent 78%);opacity:0}
+.case-dialog.won:is([data-drop=legendary],[data-drop=mythic]) .reel-burst::before{opacity:.75;animation:reelRays 16s linear infinite}
+.case-dialog.won[data-drop=mythic] .reel-burst::before{background:repeating-conic-gradient(#ff5fba70 0 5deg,transparent 5deg 20deg,#9b8cff70 20deg 25deg,transparent 25deg 40deg,#5fe1ff66 40deg 45deg,transparent 45deg 60deg)}
+@keyframes reelRays{to{transform:rotate(360deg)}}
+/* a sheen that crosses the prize */
+.case-dialog.won .reel-item.winning:is([data-rarity=legendary],[data-rarity=mythic])::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(115deg,transparent 36%,#ffffff59 50%,transparent 64%);transform:translateX(-130%);animation:reelSheen 2.6s ease-in-out .5s infinite;pointer-events:none}
+@keyframes reelSheen{0%,30%{transform:translateX(-130%)}70%,100%{transform:translateX(130%)}}
+
+/* A phone: smaller stickers, so three of them are in sight at once. */
+@media(max-width:600px){
+  .roulette-shell{height:168px}
+  .reel-item{width:108px;height:138px;margin:0 4px;padding:9px 7px 0}
+  .reel-item img{width:88px;height:78px}
+  .reel-item span{margin-top:7px;font-size:11px}
+  .reel-item small{margin-top:3px;font-size:8px}
+  .reel-burst{width:320px;height:320px;margin:-160px 0 0 -160px}
+  .case-odds{gap:3px 10px;padding-top:8px;font-size:10.5px}
+  .case-dialog .case-result{min-height:2.7em}
+}
+/* A short screen (a small phone, a phone on its side): the dialog gives up what the next press does not need, so that
+   the prize, the balance and the guarantee stay in sight over the buttons, which keep their place at the bottom. First
+   the word over the name goes and the buttons close up; under 600px of height the chest and the key to the colours go
+   too (the bars keep their colours, the stickers their rarity in words) and the reel is lower. */
+@media(max-height:700px){
+  .case-dialog .dialog-head{padding-top:12px;padding-bottom:10px}
+  .case-dialog .dialog-head .eyebrow{display:none}
+  .case-dialog .dialog-actions{gap:8px;padding-top:4px;padding-bottom:10px}
+}
+@media(max-height:600px){
+  .case-dialog .case-stage,.case-dialog .case-odds{display:none}
+  .case-dialog .roulette-shell{height:150px}
+  .case-dialog .reel-item{height:124px}
+  .case-dialog .winner-reveal{padding-top:8px}
+  .case-dialog .case-result{min-height:0;padding-top:8px}
+}
+/* Reduced motion: the prize is simply shown; nothing is lifted, turned or swept. */
+@media(prefers-reduced-motion:reduce){
+  .case-open .case-art,.case-card .drop-miniatures img,.case-dialog.won .reel-track,.case-dialog.won .reel-item{transition:none}
+  .case-open:hover .case-art,.case-open:active .case-art,.case-card .drop-miniatures img:hover{transform:none}
+  .case-dialog.won .reel-item.winning{transform:none}
+  .case-dialog.won .reel-burst{animation:none;opacity:var(--glow)}
+  .case-dialog.won .winner-reveal,.case-dialog.won .reel-burst::before,.case-dialog.won .reel-burst::after,.case-dialog.won .reel-item.winning::before{animation:none!important}
+  .case-dialog.won .reel-burst::before{opacity:0!important}
+  .case-dialog.won .reel-item.winning::before{content:none!important}
+}

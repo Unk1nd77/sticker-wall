@@ -193,7 +193,7 @@ test('main: the wall\'s «Нет соединения» appears after a failed r
  a=context.loadWall();waiting[6].reject(new TypeError(OFFLINE));await a;assert.equal(stateReads,0,'Not while the connection is still down');
  a=context.loadWall();waiting[7].resolve(good(4));await a;assert.equal(stateReads,1);
  a=context.loadWall();waiting[8].resolve(good(5));await a;assert.equal(stateReads,1);
- assert.match(app,/async function refreshState\(\)\{acceptAccount\(await api\('state'\)\);accountStale=false;\}/);
+ assert.match(app,/async function refreshState\(\)\{const seq=asking\(\);try\{acceptAccount\(await api\('state'\),seq\);if\(seq===accountSeq\)accountStale=false;\}finally\{settled\(\);\}\}/);
  // The timer does not start a read on top of one that is still on its way, and nothing shows a toast or a dialog for it.
  assert.match(app,/&&!busy&&!wallLoading\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);
  assert.ok(!/toast\(/.test(app.slice(app.indexOf('async function loadWall(){'),app.indexOf('function queueWall()'))));
@@ -203,7 +203,7 @@ test('xp: the status bar says «Нет соединения» after a failed rea
  const sign={textContent:'Подключение…'},waiting=[];let stateReads=0;
  const api=path=>path==='state'?(stateReads++,Promise.resolve({mine:0})):new Promise((resolve,reject)=>waiting.push({resolve,reject}));
  const context={$:()=>sign,api,learn(){},announce(){},syncProps(){},drawSoon(){},showTip(){},Math,Date,acceptAccount:()=>context.stale(false)};
- runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,placements=[],serverOffset=0,spotlight=null,armed=null,hover=null,pointer=null,viewWidth=800,viewHeight=600,camera={x:16000,y:16000,zoom:1};'+xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements});this.stale=v=>{accountStale=v;};',context);
+ runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,placements=[],serverOffset=0,spotlight=null,armed=null,hover=null,pointer=null,pin=null,gesture=null,viewWidth=800,viewHeight=600,camera={x:16000,y:16000,zoom:1};'+xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements});this.stale=v=>{accountStale=v;};',context);
  const good=n=>({placements:[{id:n}],stickers:[],serverNow:Date.now()});
  let a=context.loadWall();waiting[0].reject(new TypeError(OFFLINE));await a;
  assert.equal(sign.textContent,'Нет соединения');assert.equal(context.state().wallLoading,0);
@@ -227,7 +227,7 @@ test('xp: the status bar says «Нет соединения» after a failed rea
  // And after a lost connection the page does not claim that the sticker was kept: it cannot know.
  assert.match(xp,/fail\(failTitle\(e,'Не удалось наклеить'\),e instanceof TypeError\?e\.message:e\.message\+' Стикер не списан\.'\)/);
  // After an answer lost twice no dialog of XP says that the action did not happen: the title turns neutral.
- for(const title of ['Заряд не получен','Защита не продлена','Кейс не открылся','Не удалось наклеить'])assert.ok(xp.includes("fail(failTitle(e,'"+title+"'),"),title);
+ for(const title of ['Стикеры не получены','Защита не продлена','Кейс не открылся','Не удалось наклеить'])assert.ok(xp.includes("fail(failTitle(e,'"+title+"'),"),title);
  assert.match(xp,/const failTitle=\(e,title\)=>e\?\.message===UNSURE\?'Нет ответа от сервера':title;/);
  assert.match(xp,/&&!busy&&!wallLoading\)loadWall\(\);\},7000\)/);
  assert.ok(!/fail\(|balloon\(/.test(xp.slice(xp.indexOf('async function loadWall(){'),xp.indexOf('function queueWall()'))));
@@ -239,10 +239,11 @@ test('a lost request leaves nothing switched off: every busy flag and every disa
  // Main: extending a shield, a report, the charge, a case whose contents did not load, an opening that failed.
  assert.match(app,/finally\{extending=null;targetHtml='';showTarget\(\);/);
  assert.match(app,/\}catch\(error\)\{toast\(error\.message\);\}finally\{button\.disabled=false;\}/);
- assert.match(app,/catch\(e\)\{toast\(e\.message\);await refreshState\(\)\.catch\(\(\)=>\{\}\);\}renderCharge\(\);\};/);
+ assert.match(app,/catch\(e\)\{toast\(e\.message\);await refreshState\(\)\.catch\(\(\)=>\{\}\);\}finally\{chargeBusy=false;renderCharge\(\);\}\};/);
  assert.match(app,/\}catch\(e\)\{if\(seq!==caseSerial\|\|!dialog\.open\)return;spinState='error';\$\('#caseDescription'\)\.textContent=e\.message;\$\('#revealButton'\)\.textContent='Повторить загрузку';\$\('#revealButton'\)\.disabled=false;\}\}/);
  assert.match(app,/if\(spinState==='error'\)return openCase\(currentCase\.id\);/);
- assert.match(app,/\}catch\(e\)\{spinState='idle';dialog\.classList\.remove\('spinning'\);\$\('#caseDescription'\)\.textContent=e\.message;\$\('#viewCaseContents'\)\.disabled=false;\$\('#dialogClose'\)\.disabled=false;armReveal\(\);/);
+ // (After «Открыть ещё» the dialog also drops what is left of the last prize: its button and its lines.)
+ assert.match(app,/\}catch\(e\)\{spinState='idle';dialog\.classList\.remove\('spinning'\);\$\('#openAgainButton'\)\.hidden=true;\$\('#winnerReveal'\)\.hidden=true;\$\('#caseDescription'\)\.textContent=e\.message;\$\('#viewCaseContents'\)\.disabled=false;\$\('#dialogClose'\)\.disabled=false;armReveal\(\);/);
  // XP: the charge, an extension, the wizard, the leaders' button, a report.
  assert.match(xp,/\}finally\{chargeBusy=false;renderCharge\(\);\}/);
  assert.match(xp,/\}finally\{propsBusy=false;renderProps\(\);\}/);

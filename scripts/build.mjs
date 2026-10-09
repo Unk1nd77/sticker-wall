@@ -10,7 +10,9 @@
 //    and the stylesheet tags that are no longer needed go; inline scripts and every other attribute stay as written;
 //  - the originals that were folded into the bundles are taken out of dist/. Everything else is copied as it is:
 //    the game's server reads /catalog.json, /collections.json and /retired-catalog.json from there, and the pictures
-//    keep their addresses.
+//    keep their addresses;
+//  - files that lie in public/ only for the tests and the catalog scripts (NOT_PUBLISHED) are left out: no page and
+//    no server asks for them, so the site has no reason to hand them to anyone.
 //
 // It stops with an error, and publishes nothing, when a page is not what it expects: no script tag to rewrite, a
 // stylesheet that does not exist, a mention of a folded file left somewhere the build does not rewrite.
@@ -19,7 +21,7 @@
 import {build as bundle} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {constants,realpathSync} from 'node:fs';
-import {cp,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
+import {cp,lstat,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
@@ -35,6 +37,9 @@ export const PAGES=[
 ];
 // What the workers ask the folder for by name (worker/index.js, admin/tools.js), besides the pictures.
 export const SERVER_FILES=['catalog.json','collections.json','retired-catalog.json'];
+// Files of public/ that are not published (paths inside public/). curation-report.json is the record of the catalog's
+// review: the tests and the catalog scripts read it from public/, where it stays.
+export const NOT_PUBLISHED=['curation-report.json'];
 // How long a browser keeps a file without asking the server again.
 // Fingerprinted files never change under their name. Pictures keep their names when they are redrawn, so a week.
 // Pages and the .json files get no rule: Cloudflare's own "ask every time" (max-age=0, must-revalidate) stays.
@@ -134,9 +139,11 @@ export function headersFile(fingerprinted,pictures){
 }
 
 // --- the build ------------------------------------------------------------------------------------------------
-export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'dist'),pages=PAGES,serverFiles=SERVER_FILES}={}){
+export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'dist'),pages=PAGES,serverFiles=SERVER_FILES,notPublished=NOT_PUBLISHED}={}){
  from=path.resolve(from);to=path.resolve(to);
  if(to===from||from.startsWith(to+path.sep)||to.startsWith(from+path.sep))fail(`the output folder ${to} must lie apart from the sources ${from}`);
+ // A link is copied as a link, and the files folded into the bundles would then be removed through it: from the sources.
+ if((await lstat(from)).isSymbolicLink())fail(`the sources ${from} are a link to a folder; the build needs the folder itself`);
  // The rules for the headers live in this file. A _headers among the sources would also reach `wrangler dev` and
  // the owner's tools, which serve public/ as it is.
  if(await exists(path.join(from,'_headers')))fail('public/_headers exists: the build writes dist/_headers itself, put the rule into scripts/build.mjs');
@@ -177,12 +184,15 @@ export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'di
  // 4. Copy the folder, then swap the folded originals for the bundles. If anything from here on goes wrong, the
  // half-made folder is removed: there must never be a dist/ lying around that a deploy could pick up by mistake.
  await rm(to,{recursive:true,force:true});
- try{return await write({from,to,plans,folded,scriptOf,serverFiles});}
+ try{return await write({from,to,plans,folded,scriptOf,serverFiles,notPublished});}
  catch(error){await rm(to,{recursive:true,force:true});throw error;}
 }
 
-async function write({from,to,plans,folded,scriptOf,serverFiles}){
- await cp(from,to,{recursive:true,mode:constants.COPYFILE_FICLONE,filter:source=>path.basename(source)!=='.DS_Store'});
+async function write({from,to,plans,folded,scriptOf,serverFiles,notPublished}){
+ // A file the server reads cannot be among the ones left out.
+ for(const file of notPublished)if(serverFiles.includes(file)||folded.has(file))fail(`${file} is listed as not published, but the site needs it`);
+ const left=new Set(notPublished.map(file=>path.normalize(file)));
+ await cp(from,to,{recursive:true,mode:constants.COPYFILE_FICLONE,filter:source=>path.basename(source)!=='.DS_Store'&&!left.has(path.relative(from,source))});
  for(const file of folded)await rm(path.join(to,file));
  const written=new Map(),report=[];
  const put=async(name,ext,bytes)=>{const file=`${name}.${fingerprint(bytes)}.${ext}`;if(!written.has(file)){await writeFile(path.join(to,file),bytes);written.set(file,bytes);}return file;};

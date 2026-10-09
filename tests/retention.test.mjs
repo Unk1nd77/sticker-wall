@@ -241,7 +241,7 @@ test('collection progress: counted once per sticker ever obtained, kept after th
  // Using every copy keeps the record (the kit gave one; the cases above may have added to it).
  const [gone]=kit,had=(await get(w,me,'api/state')).inventory[gone];assert.ok(had>=1);
  for(let i=0;i<had;i++)assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId:gone,x:4000+i*2000,y:4000})).kind,'place');
- const used=await get(w,me,'api/state');assert.equal(used.inventory[gone],0);assert.equal(total(used.collected),total1);
+ const used=await get(w,me,'api/state');assert.ok(!(gone in used.inventory));assert.equal(total(used.collected),total1);
  // The daily case records its sticker as well.
  const daily=await get(w,me,'api/daily',{requestId:id()}),after=await get(w,me,'api/state');
  assert.equal(total(after.collected)>total1,daily.fresh);assert.ok(w.db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').get(me,daily.sticker.visualIdentity||daily.sticker.id));

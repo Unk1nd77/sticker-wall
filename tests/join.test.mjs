@@ -131,7 +131,9 @@ test('the step keeps its place in both clients: same call, same module, and no s
  await assert.rejects(joinAsHuman('',async()=>({})),{message:'Проверка «не робот» не настроена на сервере.'});
  assert.equal(body.kids.length,0);
  const call=/if\(state\.guest\)joinAsHuman\(state\.siteKey,token=>api\('join',\{token\}\)\)\.then\(d=>\{acceptAccount\(d\);/;
- for(const file of ['public/app.js','public/xp.js']){const src=await readFile(file,'utf8');assert.match(src,/import \{joinAsHuman\} from '\.\/join\.js';/,file);assert.match(src,call,file);}
+ // The main client makes the same call from a function of its own, which also checks that the session stuck (tests/careless-player.test.mjs).
+ const calls={'public/app.js':/if\(state\.guest\)join\(state\.siteKey\);\}[\s\S]*?\n joinAsHuman\(siteKey,token=>\{asking\(\);return api\('join',\{token\}\)\.finally\(settled\);\}\)\.then\(async d=>\{/,'public/xp.js':call};
+ for(const file of ['public/app.js','public/xp.js']){const src=await readFile(file,'utf8');assert.match(src,/import \{joinAsHuman\} from '\.\/join\.js';/,file);assert.match(src,calls[file],file);}
  // The message of a lost join request is the one start-up shows.
  for(const file of ['public/index.html','public/xp.html'])assert.ok((await readFile(file,'utf8')).includes(LOST),file);
  assert.ok((await readFile('public/join.js','utf8')).includes(`'${LOST}'`));

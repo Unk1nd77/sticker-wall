@@ -46,7 +46,7 @@ const ODD='7tv:01JC2VYF9GH650W2J6GF4X6CVY';
 
 test('the migration adds what the tools need and nothing in it touches a player\'s data',{skip:!sqlite},async()=>{
  const {db}=await wall(),sql=await readFile('drizzle/0014_owner_tools.sql','utf8');
- assert.deepEqual((await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort().at(-1),'0014_owner_tools.sql');
+ assert.ok((await readdir('drizzle')).includes('0014_owner_tools.sql'));
  assert.ok(db.prepare('PRAGMA table_info(accounts)').all().some(c=>c.name==='blocked'&&c.dflt_value==='0'&&c.notnull===1));
  const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r=>r.name);
  for(const t of ['site_health','site_outages','admin_sessions'])assert.ok(tables.includes(t),t);
@@ -72,13 +72,13 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: three small modules without requests in them. Never its server.
- const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','tools.js']);
+ // What the tools take from the game at build time: five small modules without requests in them. Never its server.
+ const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/funnel.js','../worker/rate-limit.js','./health.js','./page.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.
  assert.deepEqual(Object.keys(await import('../admin/index.js')),['default']);assert.deepEqual(Object.keys(admin).sort(),['fetch','scheduled']);
- for(const file of ['public/rules.js','worker/funnel.js','worker/rate-limit.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
+ for(const file of ['public/rules.js','worker/avatar.js','worker/funnel.js','worker/rate-limit.js','worker/sweep.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
 });
 
 test('without a key, or with a short one, everything is closed',{skip:!sqlite},async()=>{
@@ -309,6 +309,12 @@ test('complaints come grouped by sticker, with its picture and name, and can be 
  // Closing complaints removes nothing from the wall.
  assert.equal(count(w.db,'placements'),2);
  for(const bad of [{},{stickerId:''},{stickerId:'a b'},{all:'yes'}])assert.equal((await call(w,'/api/complaints/dismiss',{cookie,body:bad})).status,400,JSON.stringify(bad));
+ // The moment "up to which" is a number (or a text that reads as one). Anything else in its place is a wrong request,
+ // not a database that did not answer: turning such a value into a number can throw.
+ for(const before of [{toString:1},{toString:null,valueOf:null},[{toString:1}],[5],{},true]){
+  const r=await call(w,'/api/complaints/dismiss',{cookie,body:{stickerId:'legacy-peepo-sad',before}});assert.equal(r.status,400,JSON.stringify(before));assert.deepEqual(await r.json(),{error:'Запрос не разобран'});
+ }
+ assert.equal(count(w.db,'sticker_reports'),4);
  assert.deepEqual(await post(w,cookie,'/api/complaints/dismiss',{all:true,before:list.now+60000}),{dismissed:4});
  assert.equal(count(w.db,'sticker_reports'),0);
  // The list has an upper bound however many stickers are complained about.
@@ -679,14 +685,14 @@ test('blocking an account can close the complaints it filed, in the same transac
  const batches=[],batch=w.DB.batch;w.DB.batch=list=>{batches.push(list.map(s=>s.sql));return batch(list);};
  const done=await post(w,cookie,'/api/block',{account:'spam',blocked:true,removeComplaints:true});
  assert.equal(done.complaints,41);assert.equal(done.removed,0);assert.ok(done.player.blocked>0);assert.equal(done.player.onWall,1);
- assert.equal(batches.length,1);assert.deepEqual(batches[0].map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET blocked=CASE','SELECT count(*) AS n','DELETE FROM sticker_reports WHERE']);
+ assert.equal(batches.length,1);assert.deepEqual(batches[0].map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET blocked=CASE','SELECT count(*) AS n','DELETE FROM sticker_reports WHERE','UPDATE accounts SET avatar=0','DELETE FROM avatars WHERE']);
  // Only that account's: not a neighbour's on the same sticker, not those of an account whose name begins the same.
  assert.deepEqual(left(),{ann:1,spam2:40,spammer:1});assert.equal(count(w.db,'placements'),3);
  // The owner's list shows it at once: the flooded stickers are down to one complaint each.
  const list=await get(w,cookie,'/api/complaints');assert.equal(list.totalComplaints,42);assert.ok(list.stickers.filter(s=>s.stickerId.startsWith('fine-')).every(s=>s.count===1));
  // Together with taking the stickers off the wall: all three in one batch, each number said for what it counts.
  batches.length=0;const both=await post(w,cookie,'/api/block',{account:'spam2',blocked:true,removeStickers:true,removeComplaints:true});
- assert.deepEqual([both.complaints,both.removed,both.player.onWall],[40,1,0]);assert.equal(batches.length,1);assert.equal(batches[0].length,7);
+ assert.deepEqual([both.complaints,both.removed,both.player.onWall],[40,1,0]);assert.equal(batches.length,1);assert.equal(batches[0].length,9);assert.deepEqual(batches[0].slice(-2).map(sql=>sql.split(' ').slice(0,4).join(' ')),['UPDATE accounts SET avatar=0','DELETE FROM avatars WHERE'],'The avatar goes last, so the counts before it keep their places');
  assert.deepEqual(left(),{ann:1,spammer:1});assert.deepEqual(w.db.prepare('SELECT owner FROM placements ORDER BY owner').all().map(r=>r.owner),['ann','spam']);
  // Blocked again with the box ticked: nothing left to close, the first date kept.
  const once=await post(w,cookie,'/api/block',{account:'spam2',blocked:true,removeComplaints:true});assert.deepEqual([once.complaints,once.player.blocked],[0,both.player.blocked]);

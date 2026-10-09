@@ -43,9 +43,11 @@ img{display:block}
 /* desktop */
 .desktop{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden}
 .icons{position:absolute;left:8px;top:10px;display:flex;flex-direction:column;gap:14px;width:84px}
-.icons button{background:none;border:0;color:#fff;font-size:12px;line-height:1.2;text-shadow:1px 1px 2px #000;padding:2px}
+.icons button,.icons a{background:none;border:0;color:#fff;font-size:12px;line-height:1.2;text-shadow:1px 1px 2px #000;padding:2px}
+/* An icon that is a link: the way to the other version of the game. It looks and stands like the others. */
+.icons a{display:block;text-align:center;text-decoration:none;cursor:pointer}
 .icons i{display:block;font:normal 34px/1.15 sans-serif;filter:drop-shadow(1px 2px 2px #0006)}
-.icons button:hover span,.icons button:focus-visible span{background:var(--sel);outline:1px dotted #fff}
+.icons button:hover span,.icons button:focus-visible span,.icons a:hover span,.icons a:focus-visible span{background:var(--sel);outline:1px dotted #fff}
 
 /* windows */
 .win{position:absolute;display:flex;flex-direction:column;min-width:240px;min-height:120px;background:var(--face);border:3px solid var(--frame);border-top:0;border-radius:9px 9px 3px 3px;box-shadow:0 14px 40px #0006}
@@ -85,10 +87,31 @@ input[type=search],select{background:#fff;border:1px solid #7f9db9;padding:3px 6
 .toolbar input{flex:1;min-width:120px}
 .statusbar{flex:none;display:flex;gap:2px;padding:2px;border-top:1px solid #fff;font-size:12px}
 .statusbar>span{padding:2px 8px;border:1px solid;border-color:var(--edge) #fff #fff var(--edge);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statusbar a{color:var(--link)}
 .pages{display:flex;align-items:center;gap:6px}
 .pages button{border:0;background:none;color:var(--link);text-decoration:underline;padding:0}
 .pages button:disabled{color:var(--edge);text-decoration:none}
 
+/* The wall's status bar. Its first cell says what a paste at this place would do, and that is read whole or it is no
+   use: the longest lines are 580 points in Tahoma and 660 in a font that stands in for it, more than the cell had
+   in a window narrower than 950. So the bar follows the width of the wall's own window, whoever set it (the size of
+   the browser, the player's drag of its corner, full size): wide, one row as before; narrower, the first cell takes a
+   row of its own; narrower than 690, that row holds two lines. The height is set, not left to the text: a bar that
+   grew and shrank with every line would resize the wall under the pointer. On a phone the wall keeps its height
+   whatever the bar does, so there the two lines are the least and a third comes when a small screen needs it. */
+#w-wall{container:wall/inline-size}
+@container wall (max-width:939px){
+  #w-wall .statusbar{flex-wrap:wrap}
+  #placementStatus{flex:1 1 100%}
+  #coordinates{flex:1}
+}
+@container wall (max-width:689px){
+  #placementStatus{white-space:normal;height:calc(2.8em + 6px)}
+  @media(max-width:900px){#placementStatus{height:auto;min-height:calc(2.8em + 6px)}}
+}
+/* Brought into sight on a phone (xp.js, when a paste starts to wait for its second tap), the bar stops clear of the
+   taskbar with its second row. */
+#placementStatus{scroll-margin:8px 0 calc(var(--bar) + 34px)}
 /* wall */
 .canvas-wrap{position:relative;flex:1;min-height:0;background:#fff;border:1px solid #808080;margin:0 2px;overflow:hidden}
 #wallCanvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -165,7 +188,9 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .msn-feed{flex:1;list-style:none;padding:8px 12px;margin:8px 10px 0;overflow:hidden;background:#fff;border:1px solid #9db7dc;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end}
 .msn-feed li{animation:pop .3s}
 .msn-feed em{display:block;font-style:normal;color:#777;font-size:11px}
-.msn-feed span{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px}
+/* A message is its sticker and its words in a row. The words are one piece of that row and wrap inside it: styled as a
+   row themselves, «ударил стикером», the name and the number stood in three columns. */
+.msn-feed li>span{display:flex;align-items:center;gap:6px;padding-left:10px;margin-bottom:5px}
 .msn-feed img{width:26px;height:26px;object-fit:contain;flex:none}
 .msn-feed b{color:var(--c)}
 .msn-foot{flex:none;padding:6px 12px 8px;font-size:11px;color:#666}
@@ -244,7 +269,10 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .save-panel .save-note{font-size:11px;color:#555}.save-panel .save-error{color:#c00}.save-panel .save-done{color:#1a7a2e}
 .save-panel .save-google{min-height:44px}.save-panel .save-actions{display:flex;flex-wrap:wrap;gap:8px}
 .save-panel button{background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);border:1px solid #003c74;border-radius:3px;padding:3px 12px;min-height:23px;color:#000}
-.login-save{margin-top:14px;padding:10px;font-size:12px}.login-save .save-note{color:#dbe6ff}.login-save .save-done{color:#c9ffd2}.login-save .save-error{color:#ffd0c8}
+.login-save{margin-top:14px;padding:10px;font-size:12px}.login-save .save-note{color:#dbe6ff}
+/* The login screen has the same link in its footer, whether saving is offered or not. */
+.login-save .save-privacy{display:none}
+.login-save .save-done{color:#c9ffd2}.login-save .save-error{color:#ffd0c8}
 
 /* taskbar */
 .taskbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--bar);display:flex;align-items:stretch;gap:4px;color:#fff;background:linear-gradient(#1f2f86 0,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
@@ -269,7 +297,10 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .battery span.on{background:linear-gradient(#e2ffb0,#7be53a 45%,#3fae12)}
 
 /* start menu */
-.start-menu{position:fixed;left:0;bottom:var(--bar);z-index:31;width:270px;border:2px solid #1a56c9;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;box-shadow:4px -2px 14px #0006;overflow:hidden}
+/* Never taller than the room above the taskbar: on a short screen (a phone on its side, a small window) the name and
+   the footer stay and the list between them scrolls. */
+.start-menu{position:fixed;left:0;bottom:var(--bar);z-index:31;width:270px;max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));display:flex;flex-direction:column;border:2px solid #1a56c9;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;box-shadow:4px -2px 14px #0006;overflow:hidden}
+.start-menu header,.start-menu footer{flex:none}
 .start-menu header{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#fff;font:700 15px var(--head);text-shadow:1px 1px 1px #0008;background:linear-gradient(#1868ce,#0e60cb 12%,#1164cf 20%,#1667cf 32%,#1b6cd3 33%,#1e70d9 47%,#2476dc 54%,#297ae0 60%,#3482e3 65%,#3786e5 77%,#428ee9 79%,#4791eb 90%,#4791eb)}
 .nick-button{display:flex;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-shadow:inherit}
 .nick-button b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nick-button span{font-size:12px;opacity:.8}
@@ -277,17 +308,28 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .start-menu header form{min-width:0}.start-menu header input{width:100%;height:24px;padding:0 5px;border:1px solid #7f9db9;font:400 13px var(--body,Tahoma,sans-serif);color:#000;background:#fff}
 .start-menu header img{width:42px;height:42px;object-fit:contain;background:#fff;border:2px solid #dbe6ff;border-radius:4px}
 .start-menu header mark.club{flex:none;margin-left:auto;color:#ffe44d;font:700 12px var(--ui)}
-.start-items{padding:6px}
+.start-items{flex:1 1 auto;min-height:0;padding:6px;overflow-y:auto;overscroll-behavior:contain}
 .start-items button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 8px;text-align:left;font-weight:700}
 .start-items button:hover{background:var(--sel);color:#fff}
 .start-items i{font:normal 22px/1 sans-serif}
 .start-menu footer{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:linear-gradient(#4282d6,#3b85e0 3%,#418ae3 5%,#418ae3 17%,#3c87e2 21%,#3786e4 26%,#3482e3 29%,#2e7ee1 39%,#2374df 49%,#2072db 57%,#196edb 62%,#176bd8 72%,#1468d5 75%,#1165d2 83%,#0f61cb 88%)}
 .start-menu footer a,.start-menu footer button{color:#fff;border:0;background:none;font-size:12px}
+@media(max-height:520px){
+  .start-menu header{padding:5px 10px}
+  .start-menu header img{width:30px;height:30px}
+  .start-items{padding:4px 6px}
+  .start-items button{padding:3px 8px}
+  .start-items i{font-size:18px}
+}
 
 /* balloon + cascade */
 .balloon{position:fixed;right:16px;bottom:calc(var(--bar) + 14px);z-index:32;width:280px;background:#ffffe1;border:1px solid #000;border-radius:10px;padding:10px 26px 10px 12px;box-shadow:2px 4px 10px #0005;cursor:pointer;animation:pop .25s}
 .balloon::after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#ffffe1;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg)}
 .balloon b{display:block;margin-bottom:3px}
+/* Away from home (xp.js moves it off the Start menu and off dialogs) the balloon points at nothing. */
+.balloon.top{top:8px;bottom:auto}
+.balloon.left{left:16px;right:auto}
+.balloon.top::after,.balloon.left::after{display:none}
 .balloon button{position:absolute;right:6px;top:5px;border:0;background:none;font-size:11px}
 .cascade{position:fixed;inset:0;z-index:40;pointer-events:none}
 .cascade.on{pointer-events:auto;cursor:pointer;background:#0a7a0a}
@@ -296,7 +338,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
   body{overflow:auto}
   .desktop{position:static;overflow:visible;padding:8px 8px calc(var(--bar) + 12px)}
   .icons{position:static;flex-direction:row;width:auto;gap:4px;overflow-x:auto;margin-bottom:8px}
-  .icons button{flex:none;width:76px}
+  .icons button,.icons a{flex:none;width:76px}
   .win,.dialog{position:relative;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;transform:none;margin-bottom:10px;z-index:auto!important}
   .win.max{position:fixed;inset:0 0 var(--bar) 0!important;z-index:20!important;margin:0}
   #w-wall .canvas-wrap{height:62vh;flex:none}
@@ -329,5 +371,62 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
   .login-left{text-align:center;border:0}
   .login-left .brand{justify-content:center}
   .caption{font-size:14px;height:30px}
+  /* On a phone the balloon is under the dialogs and the Start menu, whatever its place: a tap on them is theirs.
+     Moved to the top it takes the width of the screen, to be as low as it can. */
+  .balloon{z-index:24}
+  .balloon.top{left:8px;right:8px;width:auto}
+}
+/* The welcome screen on a low screen (a phone held sideways, a low window): the two halves stand side by side, as on
+   a desktop, and everything on them is smaller, so the logo, the name, the way to save progress and the footer are
+   all in sight at once and none lies on another. (Stacked, they were taller than the screen: the logo went off its
+   top and Google's button and the note under it were printed over the footer.) Each half keeps to the light part
+   between the two dark bands; what still does not fit there scrolls inside its half. */
+@media(max-height:520px) and (min-width:500px){
+  .login{flex-direction:row;gap:0}
+  .login>div{flex:1 1 0;max-width:420px;max-height:76%;overflow-y:auto;padding:0 18px}
+  .login>.login-left{flex:0 1 36%;text-align:right;border-right:1px solid #ffffff66}
+  .login-left .brand{justify-content:flex-end;font-size:22px;margin-bottom:8px}
+  .login-left p{font-size:13px}
+  .login-left h2{font-size:clamp(18px,3.4vw,24px);margin-top:4px}
+  .user{gap:10px;padding:6px 8px}
+  .user img{width:48px;height:48px;border-width:2px}
+  .user b{font-size:18px}
+  .login-save{margin-top:6px;padding:4px 8px}
+  .login-save .save-panel{gap:5px}
+  .login footer{left:18px;right:18px;bottom:2.4%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ---------- the player's own avatar (avatar.js) ---------- */
+/* By a nick, in the tip, in a sticker's sheet and in the leaders: a square as tall as the line it stands in. Its box
+   is there before the picture is, and stays when no picture comes, so the line never moves. */
+.nick-avatar,.leaders img.nick-avatar,.props img.nick-avatar{display:inline-block;box-sizing:border-box;flex:none;width:14px;height:14px;margin:-1px 5px -1px 0;vertical-align:-2px;border:1px solid #7f9db9;border-radius:0;background:#fff;object-fit:cover}
+/* The picture of the account at the top of the Start menu is a button, as it was in Windows: it opens the window below. */
+.avatar-button{flex:none;padding:0;border:0;background:none;line-height:0;border-radius:4px}
+.avatar-button:hover img,.avatar-button:focus-visible img{border-color:#fc0}
+.start-menu header img[data-avatar=own],.user img[data-avatar=own],.avatar-large [data-avatar=own],.avatar-sample .avatar>[data-avatar=own]{image-rendering:pixelated}
+.start-menu header img,.user img{object-fit:cover}
+@media(min-width:901px){#w-avatar{width:400px}}
+.avatar-panel{flex:1;min-width:0;display:grid;gap:9px;justify-items:start}.avatar-panel p{margin:0}
+.avatar-stage{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%}
+.avatar-large{flex:none;width:128px;height:128px;border:1px solid #7f9db9;background:#fff;box-shadow:inset 0 0 0 2px #fff}
+.avatar-large .avatar-pic{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-seen{flex:1 1 140px;min-width:0;display:grid;gap:8px}
+.avatar-caption{font-weight:700;color:#0c327d}
+.avatar-sample{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-width:0}
+.avatar-sample small{flex-basis:100%;font-size:11px;color:#555}
+.avatar-sample .avatar{flex:none;width:42px;height:42px;border:2px solid #dbe6ff;border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #1868ce}
+.avatar-sample .avatar>*{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-sample-nick{gap:0}.avatar-sample-nick span{white-space:pre}.avatar-sample-nick b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.avatar-text{font-size:12px;color:#444}
+.avatar-price{font-weight:700}.avatar-price.owned{font-weight:400;color:#1a7a2e}
+.avatar-short{font-size:12px;color:#b02a12;font-weight:700}
+/* The foot (what was said last, and the buttons) stays in sight when the window is too low for the whole panel and
+   scrolls inside itself, as on a phone: the rest goes under it. */
+.avatar-foot{position:sticky;bottom:-8px;z-index:1;justify-self:stretch;display:grid;gap:6px;margin-bottom:-8px;padding:6px 0 8px;background:var(--face)}
+.avatar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.avatar-panel button{background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);border:1px solid #003c74;border-radius:3px;padding:3px 12px;min-height:23px;color:#000;white-space:nowrap}
+.avatar-panel button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #f8b636}
+.avatar-panel button.main{box-shadow:inset 0 0 0 2px #98b8ea;font-weight:700}
+.avatar-panel button:disabled{color:#aca899;border-color:#c9c7ba;cursor:default;box-shadow:none}
+.avatar-note{font-size:12px;color:#555}.avatar-note.bad{color:#b02a12}
+@media(pointer:coarse){.avatar-panel button{min-height:40px;padding:6px 16px}.avatar-button{position:relative}.avatar-button::after{content:"";position:absolute;inset:-4px}}

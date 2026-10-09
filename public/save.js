@@ -22,10 +22,17 @@ export function hintDue(kind){
  const day=new Date().toISOString().slice(0,10);
  try{if(localStorage.getItem('sw-save-'+kind)===day)return false;localStorage.setItem('sw-save-'+kind,day);return true;}catch{return false;}
 }
+// A browser that has once held a saved account is marked, so that its entry button can say «Войти» after a sign-out
+// instead of offering to save progress as if to a newcomer. Without storage the mark is simply not kept.
+const KNOWN='sw-save-known';
+const known=()=>{try{return localStorage.getItem(KNOWN)==='1';}catch{return false;}};
+const mark=()=>{try{localStorage.setItem(KNOWN,'1');}catch{}};
 // Draws the panel into `box` and keeps it in step with the account. api(path,body) is the client's own call;
-// changed(account,how) runs after a sign-in ('in') or a sign-out ('out'); state(s) reports what the entry button should show.
-export function savePanel(box,{api,changed,state}){
- let s={clientId:'',linked:false,signedIn:false},pending=null,busy=false,error='';
+// changed(account,how) runs after a sign-in ('in') or a sign-out ('out'); state(s) reports what the entry button should show:
+// linked (a saved account is open here), known (this browser has held one before).
+// close(), when the panel sits in a window of its own, shuts that window: a saved account is then offered «Готово».
+export function savePanel(box,{api,changed,state,close}){
+ let s={clientId:'',linked:false,signedIn:false,known:false},pending=null,busy=false,error='';
  const add=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.append(el);return el;};
  const button=(cls,text,press)=>{const el=add('button',cls,text);el.type='button';el.disabled=busy;el.onclick=press;return el;};
  async function run(work){
@@ -53,6 +60,8 @@ export function savePanel(box,{api,changed,state}){
    row.append(button('save-go','Перейти к сохранённому',()=>signIn(pending.credential,true)),button('save-stay','Остаться здесь',()=>{pending=null;error='';draw();}));
   }else if(s.linked){
    add('p','save-text save-done','✓ Прогресс сохранён. Войди через Google на другом устройстве — стикеры, монеты и ник будут там же.');
+   // The way out that most players want comes first: without it the window offered two ways to leave the account and none to just go on playing.
+   if(close)add('div','save-actions','').append(button('save-close','Готово',close));
    // Any browser of a saved account can leave it: one that signed in returns to its own guest, the one the account
    // was made in becomes a new guest. "Everywhere" also signs out every other browser, for a device left behind.
    const out=everywhere=>run(async()=>{await api('logout',everywhere?{everywhere:true}:{});await changed(null,'out');});
@@ -66,6 +75,8 @@ export function savePanel(box,{api,changed,state}){
    waiting.add(take);
    gsi(s.clientId).then(id=>{if(slot.isConnected)id.renderButton(slot,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',locale:'ru'});}).catch(e=>{if(slot.isConnected)slot.textContent=e.message;});
   }
+  // What the site keeps about a player is written on its own page; it opens beside the game, not in place of it.
+  const privacy=add('a','save-note save-privacy','Приватность');privacy.href='/privacy';privacy.target='_blank';privacy.rel='noopener';
   if(busy)add('p','save-text save-busy','Секунду…');
   if(error)add('p','save-text save-error',error);
  }
@@ -73,7 +84,8 @@ export function savePanel(box,{api,changed,state}){
   // Takes any account answer; only a full state (or a sign-in answer) says anything about saving.
   update(d){
    if(!d||d.linked===undefined)return;
-   const next={clientId:d.googleClientId||'',linked:!!d.linked,signedIn:!!d.signedIn};
+   if(d.linked)mark();
+   const next={clientId:d.googleClientId||'',linked:!!d.linked,signedIn:!!d.signedIn,known:!!d.linked||known()};
    const same=next.clientId===s.clientId&&next.linked===s.linked&&next.signedIn===s.signedIn;
    s=next;state?.(s);if(same)return;if(s.linked)pending=null;
    // Off screen nothing is drawn, so Google's script is fetched only for a player who opens the panel.

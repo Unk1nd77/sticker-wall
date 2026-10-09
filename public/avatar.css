@@ -1,0 +1,51 @@
+/* The player's own avatar (avatar.js): the small picture by a nick, the picture in the header, and the dialog where it
+   is chosen. A player's own picture is 32 by 32 points; where it is shown larger than that its points stay sharp. */
+
+/* By a nick: a square as tall as the line it stands in, never taller. Its box is there before the picture is, and
+   stays when no picture comes, so the line never moves. */
+.nick-avatar,.leaders img.nick-avatar{display:inline-block;box-sizing:border-box;width:1.3em;height:1.3em;margin:-.2em .4em -.2em 0;vertical-align:-.25em;border-radius:3px;background:#8f9bb033;object-fit:cover}
+
+/* In the header the avatar is the way into the dialog, so it is there at every width: smaller on a narrow screen. */
+.mini-profile-avatar{flex:none;border-radius:50%}
+.mini-profile-avatar .avatar{background:var(--surface-2,#1b2636)}
+.avatar img[data-avatar=own],.avatar canvas{image-rendering:pixelated}
+.mini-profile-avatar:hover .avatar,.mini-profile-avatar:focus-visible .avatar{border-color:#b78aff}
+@media(max-width:1350px){.mini-profile .avatar{width:30px;height:30px}}
+@media(max-width:650px){.mini-profile .avatar{width:28px;height:28px}}
+/* A phone 360 points wide or less: the nick gives the avatar its room. At 345 and less (the narrowest phone is 320)
+   the first row of the header has no room to spare at all: the gaps around the avatar close up, and the balance is
+   drawn as tightly as it already was below 320. */
+@media(max-width:360px){.mini-profile .avatar{width:26px;height:26px}.nick-button strong{max-width:62px}.mini-profile-avatar,.nick-button{gap:4px}}
+@media(max-width:345px){.mini-profile .avatar{width:24px;height:24px}.topbar .mini-profile{gap:6px}.nick-button strong{max-width:56px}.topbar .balance{gap:5px;padding:0 6px 0 8px}}
+@media(pointer:coarse){.mini-profile-avatar{position:relative}.mini-profile-avatar::after{content:"";position:absolute;inset:-9px -5px}}
+
+/* The dialog. */
+.avatar-dialog{width:min(460px,calc(100% - 24px))}
+.avatar-panel{display:grid;gap:12px;justify-items:start}
+.avatar-panel p{margin:0}
+.avatar-stage{display:flex;flex-wrap:wrap;align-items:center;gap:16px;width:100%}
+.avatar-large{flex:none;width:160px;height:160px;border:1px solid var(--control-line,#43516a);border-radius:10px;overflow:hidden;background:#fff}
+.avatar-large .avatar-pic{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-large [data-avatar=own]{image-rendering:pixelated}
+.avatar-seen{flex:1 1 150px;min-width:0;display:grid;gap:10px}
+.avatar-caption{color:var(--text,#d8e1ef);font-weight:600}
+.avatar-sample{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-width:0;font-size:13px;color:var(--text,#d8e1ef)}
+.avatar-sample small{flex-basis:100%;color:var(--muted,#8f9bb0);font-size:11px}
+.avatar-sample .avatar{border-color:var(--control-line,#536078);background:#fff}
+.avatar-sample .avatar>*{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-sample-nick{gap:0}.avatar-sample-nick span{white-space:pre}.avatar-sample-nick b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.avatar-text{font-size:12px}
+.avatar-price{color:var(--text,#d8e1ef);font-weight:700}.avatar-price.owned{color:#58b97a;font-weight:600}
+.avatar-short{color:#ffb86b;font-size:12px}
+/* The foot (what was said last, and the buttons) stays in sight when the screen is too low for the whole dialog: the
+   rest scrolls under it. */
+.avatar-foot{position:sticky;bottom:0;z-index:1;justify-self:stretch;display:grid;gap:8px;margin-bottom:-12px;padding:10px 0 12px;background:var(--surface,#111a29)}
+.avatar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.avatar-panel button{min-height:36px;padding:0 14px;border:1px solid var(--control-line,#43516a);border-radius:8px;background:var(--surface,#111a29);color:var(--text,#d8e1ef);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.avatar-panel button.main{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.avatar-note{font-size:12px;color:var(--muted,#8f9bb0)}.avatar-note.bad{color:#ff8f8f}
+@media(pointer:coarse){.avatar-panel button{min-height:44px}}
+/* A narrow phone: the picture is smaller and what others see stays beside it. */
+@media(max-width:380px){.avatar-large{width:104px;height:104px}.avatar-stage{gap:12px}.avatar-seen{flex-basis:120px;gap:8px}.avatar-text{font-size:11px;line-height:1.45}}
+/* A phone on its side: the picture gives its height to the rest. */
+@media(max-height:520px){.avatar-large{width:96px;height:96px}.avatar-panel{gap:8px}.avatar-dialog .dialog-head{padding-top:12px;padding-bottom:8px}.avatar-foot{padding-top:8px}}

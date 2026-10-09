@@ -45,7 +45,7 @@ async function startServer(){
  await writeFile(vars,`LOCAL_PREVIEW=true\nTIME_SCALE=${SCALE}\nTIME_ANCHOR=${Date.now()}\nSIM_GRANT=true\n`);
  execFileSync('npx',['wrangler','d1','migrations','apply','sticker-wall','--local','--persist-to',STATE],{cwd:ROOT,stdio:'pipe',env:{...process.env,CI:'true'}});
  serverLog=createWriteStream(path.join(OUT,'server.log'));
- server=spawn('npx',['wrangler','dev','--port',String(PORT),'--persist-to',STATE,'--env-file',vars],{cwd:ROOT,env:{...process.env,CI:'true'},detached:true});
+ server=spawn('npx',['wrangler','dev','--port',String(PORT),'--local-upstream','127.0.0.1:'+PORT,'--upstream-protocol','http','--persist-to',STATE,'--env-file',vars],{cwd:ROOT,env:{...process.env,CI:'true'},detached:true});
  server.stdout.pipe(serverLog);server.stderr.pipe(serverLog);
  for(let i=0;i<180;i++){try{if((await fetch(BASE+'/api/catalog')).ok)return;}catch{}await sleep(1000);}
  stopServer();
@@ -89,7 +89,9 @@ function record(level,bot,result,kind){
 //  - they are not here all day: a casual player comes once a day for a quarter of an hour, an active one for two
 //    or three hours, a whale looks in three times, and the clan gathers at one hour for a raid;
 //  - the best sticker goes on the wall first, legendaries and mythics towards the centre; commons are kept as ammunition;
-//  - a hit is aimed at something the player can actually destroy, with the cheapest sticker that does it;
+//  - a hit is aimed at something the player can actually destroy, with the cheapest sticker that does it. A paste
+//    fights every live sticker under it, the freshest first, so the shot is judged by what is left of the sticker
+//    when it reaches its target, and one that would run into the player's own sticker is not taken;
 //  - a paying player keeps coins back to extend the shield of the best sticker and stops when an extension costs
 //    more than half of what such a sticker costs to get;
 //  - a player who had nothing to do two days in a row leaves, and a new one takes the seat.
@@ -188,15 +190,17 @@ async function step(bot,level){
   const gems=have.filter(s=>rank(s.rarity)>=rank('epic')).sort((a,b)=>rank(b.rarity)-rank(a.rarity)),ammo=have.filter(s=>rank(s.rarity)<rank('epic'));
   const foreign=placed.filter(p=>p.owner!==bot.id&&p.shieldUntil<=now).sort((a,b)=>Math.hypot(a.x-focus.x,a.y-focus.y)-Math.hypot(b.x-focus.x,b.y-focus.y)).slice(0,24);
   const freeSpot=(s,radius)=>{for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*radius*(1+i/15);const q=proposal(s,clamp(focus.x+Math.cos(a)*d,200,WORLD_SIZE-200),clamp(focus.y+Math.sin(a)*d,200,WORLD_SIZE-200));if(placementOutcome(q,around(q.x,q.y),s,now).kind==='place'&&(bot.club||!inClubZone(q)))return q;}return null;};
-  const tries=(pool,t)=>{const local=around(t.x,t.y);return kinds(pool).map(s=>({s,q:proposal(s,t.x,t.y)})).map(o=>({...o,out:placementOutcome(o.q,local,o.s,now)})).filter(o=>o.out.kind!=='shield'&&o.out.target?.id===t.id&&(bot.club||!inClubZone(o.q)));};
-  const kills=o=>o.out.kind==='conquer'||o.out.hp===0;
+  // on: the fight with t itself, among all the fights of that paste. No shot that never reaches t, none through a shield,
+  // none that would also hit a sticker of the bot's own.
+  const tries=(pool,t)=>{const local=around(t.x,t.y);return kinds(pool).map(s=>({s,t,q:proposal(s,t.x,t.y)})).map(o=>({...o,out:placementOutcome(o.q,local,o.s,now)})).filter(o=>o.out.kind!=='shield'&&(bot.club||!inClubZone(o.q))&&!o.out.fights.some(f=>f.target.owner===bot.id)).map(o=>({...o,on:o.out.fights.find(f=>f.target.id===t.id)})).filter(o=>o.on);};
+  const kills=o=>o.on.hp===0;
   let s,q;
   if(raid){
    // the raid: everything the clan has on the rarest foreign sticker in sight
    const prey=foreign.filter(p=>classOf(p.owner)!=='clan'&&rank(p.rarity)>=rank('epic')).sort((a,b)=>rank(b.rarity)-rank(a.rarity)||b.hp-a.hp)[0];
    clan.target=prey?{x:prey.x,y:prey.y}:null;
-   const hit=prey&&tries(have,prey).sort((a,b)=>b.out.damage-a.out.damage)[0];
-   if(hit&&hit.out.damage>=prey.hp*.01){s=hit.s;q=hit.q;}
+   const hit=prey&&tries(have,prey).sort((a,b)=>b.on.damage-a.on.damage)[0];
+   if(hit&&hit.on.damage>=prey.hp*.01){s=hit.s;q=hit.q;}
   }
   if(!q&&!raid&&gems.length){
    // the best sticker goes up first, on a free place
@@ -205,12 +209,12 @@ async function step(bot,level){
   if(!q&&ammo.length){
    // something I can destroy outright, with the cheapest sticker that does it; past the day's cap only half the time
    const paysOff=bot.bounty<50||Math.random()<.5;
-   const shots=paysOff?foreign.map(t=>tries(ammo,t).filter(kills).sort((a,b)=>a.s.hp-b.s.hp)[0]).filter(Boolean).sort((a,b)=>a.s.hp-b.s.hp||rank(b.out.target.rarity)-rank(a.out.target.rarity)):[];
+   const shots=paysOff?foreign.map(t=>tries(ammo,t).filter(kills).sort((a,b)=>a.s.hp-b.s.hp)[0]).filter(Boolean).sort((a,b)=>a.s.hp-b.s.hp||rank(b.t.rarity)-rank(a.t.rarity)):[];
    if(shots.length){s=shots[0].s;q=shots[0].q;}
    else if(bot.raider){
     // a raider also wears down the rarest thing around, if a hit takes at least a tenth of it
-    const prize=foreign.sort((a,b)=>rank(b.rarity)-rank(a.rarity))[0],chip=prize&&tries(ammo,prize).sort((a,b)=>b.out.damage-a.out.damage)[0];
-    if(chip&&chip.out.damage>=prize.hp*.1){s=chip.s;q=chip.q;}
+    const prize=foreign.sort((a,b)=>rank(b.rarity)-rank(a.rarity))[0],chip=prize&&tries(ammo,prize).sort((a,b)=>b.on.damage-a.on.damage)[0];
+    if(chip&&chip.on.damage>=prize.hp*.1){s=chip.s;q=chip.q;}
    }
    // otherwise claim a place, keeping two stickers as ammunition
    if(!q&&ammo.length>2){s=pick(ammo);q=freeSpot(s,raid?500:300);}
@@ -221,17 +225,21 @@ async function step(bot,level){
   const r=await call(bot,'place',{stickerId:s.id,x:q.x,y:q.y,rotation:q.rotation});
   if(!done(r,r.data.kind||'place'))return;
   accept(bot,r.data);
-  const t=expected.target,put=r.data.placement;
+  const put=r.data.placement;
   if(put){
    per('placedBy',bot.cls,s.rarity);if(inClubZone(put))per('classes',bot.cls,'quarter');if(!(put.shieldUntil>now))per('classes',bot.cls,'bare');
    placed.push(put);
    if(keep&&rank(s.rarity)>=rank(keep)&&put.shieldUntil>now)bot.assets.push({id:put.id,rarity:s.rarity,caseCost:s.caseCost,extensions:0,shieldUntil:put.shieldUntil});
   }
   if(r.data.bounty)per('classes',bot.cls,'bounty',r.data.bounty);
-  if(t&&r.data.damage)per('damageTo',t.rarity||'common',bot.cls,r.data.damage);
-  const dead=r.data.kind==='conquer'||(r.data.kind==='attack'&&r.data.destroyed);
-  if(t){const i=placed.findIndex(p=>p.id===t.id);if(i>=0){if(dead)placed.splice(i,1);else placed[i]={...t,hp:r.data.hp??t.hp};}}
-  if(dead&&t&&metrics.kills.length<200000){per('classes',bot.cls,'kills');per('killsOf',t.rarity||'common',bot.cls);metrics.kills.push({rarity:t.rarity||'common',by:bot.cls,of:classOf(t.owner),lifeH:(now-t.placedAt)/3600000,shieldH:(t.shieldUntil-t.placedAt)/3600000,afterH:(now-t.shieldUntil)/3600000,day:+(now/86400000-metrics.day0).toFixed(2)});}
+  // Every sticker the paste fought, as the server tells it: what each lost, and which of them fell.
+  for(const f of r.data.fights||[]){
+   const i=placed.findIndex(p=>p.id===f.id),t=placed[i];if(!t)continue;
+   if(f.damage)per('damageTo',t.rarity||'common',bot.cls,f.damage);
+   if(!f.destroyed){placed[i]={...t,hp:f.hp};continue;}
+   placed.splice(i,1);
+   if(!f.own&&metrics.kills.length<200000){per('classes',bot.cls,'kills');per('killsOf',t.rarity||'common',bot.cls);metrics.kills.push({rarity:t.rarity||'common',by:bot.cls,of:classOf(t.owner),lifeH:(now-t.placedAt)/3600000,shieldH:(t.shieldUntil-t.placedAt)/3600000,afterH:(now-t.shieldUntil)/3600000,day:+(now/86400000-metrics.day0).toFixed(2)});}
+  }
  }
 }
 

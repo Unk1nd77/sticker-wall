@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdir,mkdtemp,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,readdir,rm,stat,symlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {build as esbuild} from 'esbuild';
-import {build,headersFile,CACHE_FOREVER,CACHE_PICTURE} from '../scripts/build.mjs';
+import {build,headersFile,CACHE_FOREVER,CACHE_PICTURE,NOT_PUBLISHED,SERVER_FILES} from '../scripts/build.mjs';
 
 // The build is run here, into a folder of its own that is removed afterwards: the tests neither need a dist/ made
 // beforehand nor touch the one in the project.
@@ -33,7 +33,7 @@ test('each built page asks for one script and one stylesheet, under names made f
   assert.equal(bare(html),bare(source),page);
   assert.equal(stylesOf(source).length>=1,true);assert.equal(pages.find(p=>p.page===page).styleSources.length,stylesOf(source).length);
  }
- // The stylesheet of the main page is its six files in the order the page lists them, each one whole.
+ // The stylesheet of the main page is its seven files in the order the page lists them, each one whole.
  const index=await readFile('public/index.html','utf8'),css=await readFile(path.join(to,stylesOf(await readFile(path.join(to,'index.html'),'utf8'))[0]),'utf8');let at=0;
  for(const href of stylesOf(index)){const text=await readFile('public'+href.replace(/\?.*$/,''),'utf8'),found=css.indexOf(text,at);assert.ok(found>=at,href);at=found+text.length;}
 });
@@ -77,7 +77,7 @@ test('what the servers read from the folder, and every picture, stays at its add
   }
  }
  assert.ok(places>=4);assert.deepEqual([...asked].sort(),['catalog.json','collections.json','retired-catalog.json']);
- for(const name of [...asked,'curation-report.json','case-heroes.js','logo-mark.png','.assetsignore'])assert.deepEqual(await readFile(path.join(to,name)),await readFile('public/'+name),name);
+ for(const name of [...asked,'case-heroes.js','logo-mark.png','.assetsignore'])assert.deepEqual(await readFile(path.join(to,name)),await readFile('public/'+name),name);
  const pictures=await files('public/assets'),built=await files(path.join(to,'assets'));
  assert.ok(pictures.length>1500);assert.deepEqual(built,pictures.filter(f=>path.basename(f)!=='.DS_Store'));
  for(const f of built)assert.equal((await stat(path.join(to,'assets',f))).size,(await stat('public/assets/'+f)).size,f);
@@ -87,6 +87,25 @@ test('what the servers read from the folder, and every picture, stays at its add
   const file=address.replace(/[?#].*$/,'');
   assert.ok(file==='/'||await there(path.join(to,file))||await there(path.join(to,file+'.html')),`${page}: ${address}`);
  }
+});
+
+test('what lies in public/ only for the tests and the catalog scripts is not published',async()=>{
+ const {to}=await real();
+ // The record of the catalog's review: no page and no server asks for it, so the site does not hand it out.
+ assert.deepEqual(NOT_PUBLISHED,['curation-report.json']);
+ for(const name of NOT_PUBLISHED){assert.ok(await there('public/'+name),name+' stays among the sources, where the tests read it');assert.ok(!await there(path.join(to,name)),name+' is not in dist');}
+ assert.ok(!(await files(to)).some(file=>path.basename(file)==='curation-report.json'));
+ // Nothing that is published asks for it: not a page, not a bundle, not the servers.
+ for(const file of (await readdir(to)).filter(f=>/\.(html|js|css)$/.test(f)))assert.ok(!(await readFile(path.join(to,file),'utf8')).includes('curation-report'),file);
+ for(const file of [...(await readdir('worker')).map(f=>'worker/'+f),...(await readdir('admin')).map(f=>'admin/'+f)].filter(f=>f.endsWith('.js')))assert.ok(!(await readFile(file,'utf8')).includes('curation-report'),file);
+ // Everything else at the top of public/ is still there, under its own name or inside a bundle.
+ const {removed}=await real(),top=(await readdir('public',{withFileTypes:true})).filter(e=>e.isFile()&&e.name!=='.DS_Store').map(e=>e.name);
+ for(const name of top)assert.equal(await there(path.join(to,name)),!NOT_PUBLISHED.includes(name)&&!removed.includes(name),name);
+ // A file the servers read can never be left out by mistake: the build stops, and leaves no folder behind.
+ assert.ok(!SERVER_FILES.some(name=>NOT_PUBLISHED.includes(name)));
+ const bad=path.join(tmp,'left-out');
+ await assert.rejects(build({to:bad,notPublished:['catalog.json']}),/catalog\.json is listed as not published, but the site needs it/);assert.ok(!await stat(bad).then(()=>true,()=>false));
+ await assert.rejects(build({to:bad,notPublished:['app.js']}),/app\.js is listed as not published/);
 });
 
 // Cloudflare's way of reading _headers, as its documentation and its code describe it: a rule is an address where
@@ -224,6 +243,9 @@ test('the build stops, and leaves no folder behind, when a page is not what it e
  await refuses({'_headers':'/*\n  X-Test: 1\n'},/_headers exists/);
  const inside=await site();await assert.rejects(build({...inside,to:path.join(inside.from,'dist')}),/must lie apart/);
  const same=await site();await assert.rejects(build({...same,to:same.from}),/must lie apart/);assert.ok(await there(path.join(same.from,'page.html')));
+ // Sources reached through a link: nothing is built and nothing of the sources is removed (it happened once, in a scratch copy).
+ const real=await site(),link=real.from+'-link';await symlink(real.from,link);
+ await assert.rejects(build({...real,from:link}),/are a link to a folder/);assert.ok(await there(path.join(real.from,'page.html')));assert.ok(!await stat(real.to).then(()=>true,()=>false));
 });
 
 test('publishing builds first and takes dist; the local site and the owner\'s tools still serve the sources',async()=>{
@@ -231,8 +253,10 @@ test('publishing builds first and takes dist; the local site and the owner\'s to
  // The build, then the migrations, then the code with dist as its folder. A failed build stops the chain before the database is touched.
  assert.equal(scripts.deploy,'node scripts/build.mjs && wrangler d1 migrations apply sticker-wall --remote && wrangler deploy --assets ./dist');
  assert.equal(scripts.build,'node scripts/build.mjs');
- assert.equal(scripts.dev,'wrangler dev --port 4173');
- assert.equal(scripts['dev:dist'],'node scripts/build.mjs && wrangler dev --assets ./dist --port 4185');
+ // With a route in the configuration `wrangler dev` would tell the worker it runs on the domain, and the local preview
+ // mode (it asks for localhost) would switch off without a word: both local commands name localhost themselves.
+ assert.equal(scripts.dev,'wrangler dev --port 4173 --local-upstream localhost:4173 --upstream-protocol http');
+ assert.equal(scripts['dev:dist'],'node scripts/build.mjs && wrangler dev --assets ./dist --port 4185 --local-upstream localhost:4185 --upstream-protocol http');
  assert.ok(!/dist|build/.test(scripts['deploy:admin']));assert.ok(!/dist|build/.test(scripts['admin:dev']));
  // --assets replaces only the folder: the binding and "the worker answers /api first" come from the configuration,
  // which goes on naming public/, so `wrangler dev` and the launch configurations serve the sources as before.

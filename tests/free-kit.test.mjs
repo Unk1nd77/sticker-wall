@@ -52,7 +52,8 @@ test('a new player starts with 500 coins and fifteen different commons: three fr
   assert.deepEqual(JSON.parse(row(w.db,me).inventory),state.inventory);assert.equal(row(w.db,me).balance,500);
   // Every one of them can be pasted: the first lands, and its only copy is spent.
   const put=await get(w,me,'api/place',{requestId:id(),stickerId:ids[0],x:3000+Math.random()*9000,y:16000+Math.random()*12000});
-  assert.equal(put.status,200,put.error);assert.equal(put.inventory[ids[0]],0);
+  assert.equal(put.status,200,put.error);assert.ok(!(ids[0] in put.inventory),'A used-up sticker has no entry, not one at zero');assert.equal(Object.keys(put.inventory).length,14);
+  assert.deepEqual(JSON.parse(row(w.db,me).inventory),put.inventory);
  }
  // The same through the front door: a browser with a cookie, in the production shape.
  const prod=await wall({LOCAL_PREVIEW:''}),first=await visit(prod,null,'198.51.100.40','api/state');
@@ -105,7 +106,7 @@ test('the kit counts in the collection: fifteen obtained from the first moment, 
  // Pasting all fifteen empties the hands and keeps the record.
  for(const [i,stickerId] of kit.entries())assert.equal((await get(w,me,'api/place',{requestId:id(),stickerId,x:2000+i*1500,y:24000})).kind,'place');
  const used=await get(w,me,'api/state');
- assert.deepEqual(Object.values(used.inventory),Array(15).fill(0));assert.deepEqual(used.stickers,[]);assert.equal(used.mine,15);assert.deepEqual(used.collected,state.collected);
+ assert.deepEqual(used.inventory,{});assert.equal(row(w.db,me).inventory,'{}');assert.deepEqual(used.stickers,[]);assert.equal(used.mine,15);assert.deepEqual(used.collected,state.collected);
  // A case that gives one of them again is a duplicate: the server knows the kit's stickers as obtained.
  for(const s of kit)assert.ok(w.db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').get(me,s));
 });

@@ -1,5 +1,7 @@
 /* Home: the wall is the page. It fills the window under the header, and the case card, the activity log
-   and the sticker strip float over it. Narrow screens keep the stacked layout. */
+   and the sticker strip float over it. Narrow screens keep the stacked layout, except a phone on its side
+   (wider than 560px and no taller than 520px): there the stacked wall was taller than the window and a finger
+   on it scrolls nothing, so the bar of the sticker in hand, the map and the strip could not be reached. */
 #view-wall .favorite-grid{scrollbar-width:none}
 #view-wall .favorite-grid::-webkit-scrollbar{display:none}
 /* «Все» is its own fixed cell at the right; the strip scrolls and is clipped before it */
@@ -7,6 +9,40 @@
 #view-wall .favorite-row .favorite-grid{flex:1;min-width:0}
 #view-wall .favorite-all{flex:none;width:82px;border:1px solid #364157;border-radius:10px;background:#161b24;color:var(--accent-text,#b8c4ff);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #view-wall .favorite-all:hover{color:#fff;border-color:#5b6b8c}
+/* The strip has no scrollbar, so two arrows say that there is more and turn it. They lie over its two ends, in the
+   look of «Все», as tall as a card: no card moves when one shows or goes, and the card under one keeps most of
+   itself to be pressed. The script shows an arrow only while a card is out of sight that way. One that is needed no
+   more right after its own press fades at once but takes presses a moment longer (.spent): the next click of a
+   quick series must not land on the card under it and take that sticker in hand.
+   The button's own box is a plain patch of the panel's colour, a little wider than itself (the shadow), so the card
+   under it ends in a clean gap; the rounded face is drawn inside it (::before, under the chevron).
+   The strip stops with a card's edge one gap clear of the left arrow (scroll-padding), so the first card in sight is
+   whole and the one before it is wholly under the arrow.
+   Under a finger an arrow is wider and lets touches through to the strip: a swipe that starts on it drags the strip
+   as anywhere else, and the script takes a tap by the place where it fell. */
+#view-wall .favorite-strip{--arrow:26px;position:relative;display:flex;flex:1;min-width:0;min-height:0}
+#view-wall .favorite-strip .favorite-grid{scroll-padding-inline:calc(var(--arrow) + 8px)}
+#view-wall .strip-arrow{position:absolute;z-index:2;top:3px;bottom:8px;width:var(--arrow);padding:0 0 3px;border:0;background:var(--surface,#18191b);box-shadow:0 0 0 3px var(--surface,#18191b);color:var(--accent-text,#b8c4ff);font:inherit;font-weight:700;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;transition:opacity .15s}
+#view-wall .strip-arrow::before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid #364157;border-radius:10px;background:#161b24}
+#view-wall .strip-arrow.previous{left:0}
+#view-wall .strip-arrow.next{right:0}
+#view-wall .strip-arrow:hover{color:#fff}
+#view-wall .strip-arrow:hover::before{border-color:#5b6b8c}
+#view-wall .strip-arrow.spent{opacity:0;cursor:default}
+@media(pointer:coarse){#view-wall .favorite-strip{--arrow:32px}#view-wall .strip-arrow{pointer-events:none}}
+/* A phone held upright. The strip there is two cards wide (one, on the narrowest phones), and the two arrows took a
+   third of it: between them one card fits whole, so a press could bring one new card and no more (39 stickers were
+   38 presses), while a finger swipes the strip many cards at a time. There the arrows did not earn their place and
+   are not shown. That the strip goes on is said by its edge instead: it fades on the side where stickers are out of
+   sight. Which side that is the script still says, by the arrows' own `hidden`. A mouse in a window this narrow has
+   no swipe and keeps the arrows. */
+@media(max-width:559px) and (pointer:coarse){
+  #view-wall .strip-arrow{display:none}
+  #view-wall .favorite-strip .favorite-grid{scroll-padding-inline:0}
+  #view-wall .favorite-strip:has(.strip-arrow.next:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000)}
+  #view-wall .favorite-strip:has(.strip-arrow.previous:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#0000,#000 36px);mask-image:linear-gradient(90deg,#0000,#000 36px)}
+  #view-wall .favorite-strip:has(.strip-arrow.previous:not([hidden])):has(.strip-arrow.next:not([hidden])) .favorite-grid{-webkit-mask-image:linear-gradient(90deg,#0000,#000 36px,#000 calc(100% - 36px),#0000);mask-image:linear-gradient(90deg,#0000,#000 36px,#000 calc(100% - 36px),#0000)}
+}
 
 /* carousel arrows: bare chevrons inside the card, same click area as before */
 /* centred on the whole card, not on the carousel inside it */
@@ -19,10 +55,10 @@
 #view-wall .case-carousel-arrow.previous:hover{transform:translateY(-50%) translateX(-2px)}
 #view-wall .case-carousel-arrow.next:hover{transform:translateY(-50%) translateX(2px)}
 
-@media (min-width:901px){
+@media (min-width:901px),(min-width:560px) and (max-height:520px){
   body[data-view=wall]{overflow:hidden;--strip:132px;--side:306px}
   body[data-view=wall] main{width:100%;max-width:none;margin:0;padding:0}
-  #view-wall{position:fixed;inset:62px 0 0 0;min-height:0;animation:none}
+  #view-wall{position:fixed;inset:var(--head,62px) 0 0 0;min-height:0;animation:none}
   #view-wall .play-layout{display:block;position:absolute;inset:0}
   #view-wall .wall-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}
   #view-wall .wall-viewport{height:100%;min-height:0;border:0;border-radius:0}
@@ -33,13 +69,16 @@
   #view-wall .placement-tools{bottom:calc(var(--strip) + 26px)}
 
   /* case card: same card, about 300px wide */
-  #view-wall .sidebar{position:absolute;right:14px;top:14px;z-index:8;width:var(--side);display:flex;flex-direction:column;gap:10px;height:auto;pointer-events:none}
+  /* never taller than the room above the strip: on a low window the chest shrinks, and what still does not fit scrolls inside the card */
+  #view-wall .sidebar{position:absolute;right:14px;top:14px;z-index:8;width:var(--side);display:flex;flex-direction:column;gap:10px;height:auto;max-height:calc(100% - var(--strip) - 50px);pointer-events:none}
+  #view-wall .sidebar .featured-case{flex:0 1 auto;min-height:0}
+  #view-wall .case-carousel-window{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin}
   #view-wall .sidebar>*{pointer-events:auto}
   #view-wall .sidebar .panel{padding:11px 12px;box-shadow:0 10px 30px #0007}
   #view-wall .featured-case .panel-heading{margin-bottom:4px;font-size:11px}
   /* one case, shown large: chest, name, price, button. The contents live behind «Состав коллекции». */
-  #view-wall .featured-case .case-feature{grid-template-columns:minmax(0,1fr);gap:4px;min-height:0;text-align:center}
-  #view-wall .featured-case .case-render{height:176px}
+  #view-wall .featured-case .case-feature{grid-template-columns:minmax(0,1fr);gap:4px;min-height:0;overflow:visible;text-align:center}
+  #view-wall .featured-case .case-render{height:clamp(56px,calc(100dvh - 520px),176px)}
   #view-wall .featured-case .case-copy h3{font-size:19px;line-height:1.15;margin:0 0 4px}
   #view-wall .featured-case .case-copy p{font-size:13px;margin:0 0 12px}
   #view-wall .featured-case .case-actions{display:flex;gap:8px;align-items:stretch;justify-content:center}
@@ -55,17 +94,22 @@
   #view-wall .favorites-panel{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var(--strip);min-height:0;margin:0;padding:9px 12px 10px;box-shadow:0 10px 30px #0007}
   #view-wall .favorites-panel .panel-heading{margin:0 0 7px;font-size:11px}
   #view-wall .favorites-panel h2{font-size:12px;margin:0}
-  #view-wall .favorite-grid{grid-auto-columns:calc((100% - (var(--fit,12) - 1)*8px)/var(--fit,12));gap:8px;padding:1px 0;scroll-snap-type:x mandatory;scroll-padding:0}
+  #view-wall .favorite-grid{grid-auto-columns:calc((100% - (var(--fit,12) - 1)*8px)/var(--fit,12));gap:8px;padding:1px 0;scroll-snap-type:x mandatory}
   #view-wall .favorite-card{scroll-snap-align:start}
   #view-wall .favorite-card{position:relative;height:82px;padding:5px;border-bottom:3px solid var(--rarity-color)}
   #view-wall .favorite-art{height:100%}
   #view-wall .favorite-card h3,#view-wall .favorite-card p,#view-wall .favorite-meta b{display:none}
   #view-wall .favorite-meta{position:absolute;right:3px;top:3px;margin:0;padding:0;border:0}
   #view-wall .favorite-all{height:82px;margin-top:1px}
+  #view-wall .strip-arrow{top:1px;bottom:auto;height:82px}
   body[data-view=wall] .toast{bottom:calc(var(--strip) + 28px);max-width:min(640px,calc(100vw - 2*var(--side) - 56px))}
   /* with a sticker in hand the bar of that sticker stands on the same spot: the toast goes above it */
   body[data-view=wall]:has(#placementTools:not([hidden])) .toast{bottom:calc(var(--strip) + 100px)}
   #view-wall .favorite-meta span{display:block;padding:1px 6px;border-radius:99px;background:#0b111aeb;color:#fff;font-size:10px;font-weight:700}
+  /* the wall on the whole screen has no strip under it: the bar of the sticker in hand and the map go down to the edge */
+  #view-wall .wall-viewport:fullscreen .placement-tools,#view-wall .wall-viewport:fullscreen .fullscreen-leave{bottom:24px}
+  #view-wall .wall-viewport:fullscreen .minimap-wrap{bottom:12px}
+  #view-wall .wall-viewport:fullscreen .toast{bottom:104px!important}
 }
 @media (min-width:901px) and (max-height:790px){
   #view-wall .sidebar .activity-panel{display:none}
@@ -89,7 +133,8 @@
 .save-panel .save-google{min-height:44px;color-scheme:light}.save-panel .save-error{color:#ff8f8f}.save-panel .save-done{color:#58b97a}
 .save-panel .save-actions{display:flex;flex-wrap:wrap;gap:8px}
 .save-panel button{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.save-panel .save-go{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.save-panel .save-go,.save-panel .save-close{background:#8d46ff;border-color:#8d46ff;color:#fff}
+.save-panel .save-close{min-width:120px}
 .save-inline{border:0;background:none;padding:0;color:#ad6eff;font:inherit;text-decoration:underline;cursor:pointer}
 .toast.action.show{pointer-events:auto;cursor:pointer}
 /* Retention: collection progress and the free daily case on the case cards. */
@@ -97,10 +142,23 @@
 .daily-entry{display:block;width:100%;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-align:inherit;cursor:pointer}
 .daily-entry.ready{color:#58b97a;font-weight:700;text-decoration:underline}.case-card .daily-entry{margin-top:10px;text-align:left}
 @media(max-width:1500px){.save-button b{display:none}.save-button{font-size:15px}}
+/* The short words of that entry, «Войти» and «Выйти» (the script marks the button: brief), are drawn in the sign's
+   place wherever the header has room for them: on a wide phone, on a tablet and a phone held sideways, and on a
+   desktop from 1081 up. A word is 25 points wider than the sign. Where it is drawn, a nick longer than any the game
+   gives by itself yields those points (it had 120 or 150 to itself; 6 where it had 96), the search field the rest;
+   no nick the game gives is cut for it, nothing runs into its neighbour and the menu keeps its last entry in sight.
+   Where the row has nothing to give the sign stays: below 410 and at 481–559 (the first row of a phone's header is
+   full: logo, avatar, nick, balance) and at 901–1080 (a word there pushed «XP» out of the menu's sight). The words
+   are the button's name for a screen reader at every width (aria-label, set by the script). */
+@media(min-width:410px) and (max-width:480px),(min-width:560px) and (max-width:900px),(min-width:1081px) and (max-width:1500px){.save-button.brief b{display:inline;font-size:12px}.save-button.brief span{display:none}}
+@media(min-width:651px) and (max-width:900px),(min-width:1221px) and (max-width:1500px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:124px}}
+@media(min-width:1151px) and (max-width:1220px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:94px}}
+@media(min-width:1081px) and (max-width:1150px){.mini-profile:has(.save-button.brief:not([hidden])) .nick-button strong{max-width:90px}}
 /* Header columns. The menu column is never narrower than the menu, or the search would lie over its last item. */
 .topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(120px,210px) auto auto}
-/* Narrow header: the avatar goes, the nickname stays, so it can be seen and changed at any width. */
-@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(0,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}.topbar .mini-profile-avatar{display:none}}
+/* Narrow header: the avatar and the nickname both stay, so each can be seen and changed at any width. The avatar is
+   the way to the player's own picture (avatar.css makes it smaller here); it used to go, and the search gives it room. */
+@media(max-width:1350px){.topbar{grid-template-columns:auto minmax(max-content,1fr) minmax(0,190px) auto auto}.topbar .mini-profile{padding:0 10px 0 0}}
 @media(max-width:1080px){.topbar{grid-template-columns:auto 1fr auto auto}}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto auto}.topbar .mini-profile{grid-column:2;grid-row:1}.topbar .balance{grid-column:3}}
 @media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}
@@ -185,3 +243,136 @@
   .collection-card a.source-link{margin-top:4px;line-height:36px}
   .report-button{margin-top:4px;padding:0}
 }
+
+/* What a careless player ran into: messages seen everywhere, long names, dialogs that keep their scroll, short screens. */
+
+/* A long name without spaces (the catalog has 100-character ones) wraps inside its card instead of running out of it. */
+.target-info strong,#reportName,.event-log li{overflow-wrap:anywhere}
+.report-dialog{overflow-x:hidden}
+
+/* The sign over the wall. «Нет соединения» was red on mint; the script sets that red itself (tests pin it), so the
+   readable pair is forced here. The second sign speaks of pictures that are late or missing. */
+#connectionState{background:#fdecec;border-color:#f0b9b9;color:#9c2b2b!important}
+#picturesState{background:#fff7df;border-color:#ecd9a0;color:#6b4e00}
+.wall-topline{flex-wrap:wrap}
+
+/* The toast lives inside whatever is on top (toastHome in app.js): in a dialog and on the whole-screen wall it stands
+   at the bottom of the screen and in its middle, whatever the page under it would have said about the strip and the
+   case card (on a phone held sideways the wall's toast is moved left, clear of that card: inside a dialog that put
+   the start of the message off the screen). */
+dialog .toast,.wall-viewport:fullscreen .toast{bottom:24px!important;left:50%!important;max-width:min(640px,calc(100vw - 24px))!important}
+
+/* On the whole screen the toast stands above the bar of the sticker in hand. With an empty hand the way back to the
+   strip stands where that bar would be (the bar's own places: 65px, 115px on a phone, see game.css). */
+.wall-viewport:fullscreen .toast{bottom:144px!important}
+.fullscreen-leave{position:absolute;z-index:8;left:50%;bottom:65px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:11px 16px;border:1px solid var(--accent);border-radius:12px;background:#18191bf5;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px #0003}
+.fullscreen-leave:hover{background:#272a2d}
+@media(max-width:600px){.fullscreen-leave{bottom:115px}.wall-viewport:fullscreen .toast{bottom:194px!important}}
+
+/* The bar of the sticker in hand while a paste waits for its second tap (app.js: pin). It gets one more row under the
+   name, as wide as the bar, that says what the paste will do and how to make it: that is said here, in the bar, and
+   nothing is written over the wall. On a phone held sideways the bar is narrow and stands beside the map: for as long
+   as it says this it takes the map's place and room (the low layout below). */
+.placement-plan{flex:1 1 100%;margin:0;font-size:12px;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+.placement-tools.pinned{flex-wrap:wrap;width:420px}
+/* The taller bar must not lie over the sticker it speaks of: when it would, the script moves it to the top of the wall
+   (aloft). In the stacked layout of a phone held upright the wall's buttons stand in that corner: the bar keeps right of them. */
+#view-wall .placement-tools.pinned.aloft{top:10px;bottom:auto!important}
+@media(max-width:559px),(max-width:900px) and (min-height:521px){#view-wall .placement-tools.pinned.aloft{left:62px;right:8px;width:auto;max-width:none;transform:none}}
+
+/* Leaders: one plain line while there is nothing to list (still loading, a guest before the «не робот» step, an error). */
+.leaders-dialog.plain .leaders-title,.leaders-dialog.plain .day{display:none}
+
+/* A dialog scrolled to its end does not go on to scroll the page behind it, and the page behind an open dialog does not
+   scroll at all (the script marks the body while any dialog is open). */
+dialog{overscroll-behavior:contain}
+body.modal-open{overflow:hidden}
+
+/* The narrowest phones (320px): the six menu items still fit in one row. Narrower than that (a browser zoomed to
+   500%) the page no longer insists on 320px, the nickname gives way, and nothing scrolls sideways. */
+@media(max-width:359px){.topbar .nav{gap:4px}.nav-link{font-size:10.5px}}
+@media(max-width:319px){body{min-width:0}.nick-button strong{max-width:56px}.topbar .balance{gap:5px;padding:0 6px 0 8px}}
+
+/* A low window in the wall-first layout (a phone on its side, a short browser window): everything a player presses
+   stays in sight at once. The strip is one low row with the charge at its left; the case card loses its chest and
+   scrolls inside itself; the map is small and stands beside the wall buttons, the bar of the sticker in hand beside
+   the map, both clear of the case card. Below 901px the header is one row (--head) instead of two. */
+@media (min-width:560px) and (max-height:520px){
+  body[data-view=wall]{--strip:78px}
+  #view-wall .favorites-panel{display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:8px 10px}
+  #view-wall .favorites-panel .panel-heading{flex:none;margin:0;align-items:center}
+  #view-wall .favorites-panel h2{display:none}
+  #view-wall .charge-button{max-width:116px;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
+  #view-wall .favorite-card,#view-wall .favorite-all,#view-wall .strip-arrow{height:60px}
+  #view-wall .favorite-all{width:58px;margin-top:1px}
+  #view-wall .sidebar{top:10px;right:10px;max-height:calc(100% - var(--strip) - 34px)}
+  #view-wall .sidebar .activity-panel{display:none}
+  #view-wall .favorite-row{min-width:0}
+  #view-wall .featured-case .case-render,#view-wall .featured-case .case-copy p,#view-wall .case-carousel-progress-track{display:none}
+  #view-wall .featured-case .case-copy h3{font-size:16px}
+  #view-wall .featured-case .case-actions .price,#view-wall .featured-case .case-actions .primary{min-height:38px}
+  /* the arrows stand beside the name, in the row, not over the button */
+  #view-wall .case-carousel-arrow{position:static;flex:none;align-self:flex-start;width:24px;height:30px;transform:none}
+  #view-wall .case-carousel-arrow.previous:hover,#view-wall .case-carousel-arrow.next:hover{transform:none}
+  #view-wall .wall-controls{top:10px}
+  #view-wall .wall-topline{top:10px;left:62px}
+  #view-wall .minimap-wrap{left:62px;bottom:calc(var(--strip) + 22px)}
+  #view-wall .minimap-wrap canvas{width:96px;height:72px}
+  #view-wall .minimap-wrap span{display:none}
+  #view-wall .placement-tools{left:178px;transform:none;bottom:calc(var(--strip) + 22px);max-width:calc(100% - var(--side) - 202px)}
+  #view-wall .placement-tools>div{min-width:0}
+  /* a paste waits for its second tap: the wall here is too low for a taller bar, so the bar grows sideways, into the
+     map's place, and holds one row: what the paste will do, then its two buttons. The name of the sticker gives its
+     room to that: the sticker itself is on the wall. */
+  #view-wall .wall-viewport:has(.placement-tools.pinned) .minimap-wrap{display:none}
+  #view-wall .placement-tools.pinned{left:62px;max-width:calc(100% - var(--side) - 86px);width:auto;flex-wrap:nowrap}
+  #view-wall .placement-tools.pinned>div,#view-wall .placement-tools.pinned>img{display:none}
+  #view-wall .placement-tools.pinned .placement-plan{flex:1 1 0;min-width:0;order:-1}
+  #view-wall .fullscreen-leave{bottom:calc(var(--strip) + 22px)}
+  #view-wall .target-info{top:10px;left:62px;width:170px;max-height:calc(100% - var(--strip) - 34px);overflow-y:auto}
+  body[data-view=wall] .toast{left:calc((100vw - var(--side))/2);max-width:calc(100vw - var(--side) - 40px)}
+  #view-wall .wall-viewport:fullscreen .placement-tools,#view-wall .wall-viewport:fullscreen .fullscreen-leave{bottom:12px}
+  #view-wall .wall-viewport:fullscreen .toast{max-width:calc(100vw - 24px)!important}
+}
+@media (min-width:560px) and (max-width:900px) and (max-height:520px){
+  body{--head:50px}
+  body[data-view=wall]{--side:204px}
+  .topbar{grid-template-columns:auto minmax(0,1fr) auto auto;height:50px;min-height:0;padding:0 12px;gap:10px}
+  .topbar .nav{grid-column:2;grid-row:1;height:100%;gap:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .topbar .nav::-webkit-scrollbar{display:none}
+  .topbar .mini-profile{grid-column:3;grid-row:1}
+  .topbar .balance{grid-column:4;grid-row:1}
+  .topbar .brand-name,.topbar .beta{display:none}
+  .nav-link{font-size:12px}
+  #view-wall .featured-case .case-actions{flex-wrap:wrap}
+  #view-wall .sidebar .panel{padding:8px 10px}
+  #view-wall .featured-case .case-copy h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #view-wall .featured-case .case-actions .price{flex:1 1 100%;justify-content:center;font-size:15px;min-height:26px}
+  #view-wall .featured-case .case-actions .primary{font-size:13px;padding:0 8px}
+}
+@media (min-width:560px) and (max-width:700px) and (max-height:520px){
+  #view-wall .placement-tools{gap:6px;padding:6px 8px}
+  #view-wall .placement-tools img{display:none}
+}
+/* Over the catalog's title. With one collection on screen the way back to all of them is a button and looks like one:
+   a bordered pill in the action colour, tall enough for a finger. With the whole catalog it is the plain label, on a
+   line of the same height, so the title does not jump when one gives way to the other. */
+.catalog-all{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--control-line,#43484e);border-radius:999px;background:var(--surface-2,#212225);color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.catalog-all:hover{background:var(--surface-hover,#272a2d);border-color:var(--accent-text,#9eb1ff);color:#fff}
+#catalogEyebrow{display:inline-flex;align-items:center;min-height:36px}
+/* The way to the other version of the game is the last entry of the menu row, an ordinary link. On a wide header a
+   thin line sets it apart from the game's own pages. The row was full with six entries, so it gives way for the
+   seventh in the order the header already follows: tighter gaps and a narrower search first; and where the row still
+   has no room for the whole name (the one-row header up to 1000px, a phone held upright) the entry reads «XP», with
+   the whole name left to its label and hint. Only the rows that scrolled before (a phone on its side) scroll now.
+   Below 340px the menu's letters are 10px: that is the width of the smallest phones only. */
+@media(min-width:1151px){.topbar .nav .nav-other::before{content:"";width:1px;height:14px;margin-right:12px;background:var(--control-line,#43484e)}}
+@media(min-width:1351px) and (max-width:1440px){.topbar .nav{gap:16px}}
+@media(min-width:901px) and (max-width:1350px){.topbar .nav{max-width:520px}}
+@media(min-width:1001px) and (max-width:1150px){.topbar .nav{gap:6px}}
+@media(min-width:901px) and (max-width:1000px){.topbar .nav{max-width:445px}}
+@media(min-width:901px) and (max-width:1000px),(max-width:480px){.nav-other span{display:none}}
+@media(min-width:481px) and (max-width:540px){.topbar .nav{gap:12px}}
+@media(max-width:380px){.topbar .nav{gap:5px}}
+@media(max-width:359px){.topbar .nav{gap:3px}}
+@media(max-width:339px){.nav-link{font-size:10px}}

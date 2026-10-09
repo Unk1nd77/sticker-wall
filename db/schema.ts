@@ -5,13 +5,19 @@ export const accounts = sqliteTable('accounts', {
  dailyDay: text('daily_day').notNull().default(''), bountyDay: text('bounty_day').notNull().default(''), bountyEarned: integer('bounty_earned').notNull().default(0), collectionSeeded: integer('collection_seeded').notNull().default(0), pity: text('pity').notNull().default('{}'), purchased: integer('purchased').notNull().default(0), starter: integer('starter').notNull().default(0), chargeAt: integer('charge_at').notNull().default(0), scoreDay: text('score_day').notNull().default(''), killsToday: integer('kills_today').notNull().default(0), placedToday: integer('placed_today').notNull().default(0),
  // Owner's tools: 0, or the time (ms) the owner blocked this account. A blocked account can look but cannot act.
  // (The migration also keeps a partial index accounts_blocked over the blocked ones.)
- blocked: integer('blocked').notNull().default(0)
+ blocked: integer('blocked').notNull().default(0),
+ // The player's own avatar (worker/avatar.js). avatar: the number of the picture shown, 0 for the cat. avatarMade: how
+ // many pictures the account has ever set; above 0 the avatar is bought, and a new picture takes the next number.
+ avatar: integer('avatar').notNull().default(0), avatarMade: integer('avatar_made').notNull().default(0)
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const placements = sqliteTable('placements', {
  id:text('id').primaryKey(), stickerId:text('sticker_id').notNull(), owner:text('owner').notNull(), x:real('x').notNull(), y:real('y').notNull(), size:real('size').notNull(), rotation:real('rotation').notNull(), hp:integer('hp').notNull(), maxHp:integer('max_hp').notNull(), shieldUntil:integer('shield_until').notNull(), placedAt:integer('placed_at').notNull(), layer:integer('layer').notNull()
 }, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner),index('placements_sticker').on(t.stickerId)]);
+// (Migration 0016 also keeps two partial indexes for what a paste reads of the wall, both beginning with the wall
+// square of a sticker's centre, an expression: placements_standing over the stickers with HP, by square, x and y, and
+// placements_fallen over the destroyed ones, by square and layer. See sight in worker/index.js.)
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
@@ -31,3 +37,5 @@ export const siteHealth = sqliteTable('site_health',{id:integer('id').primaryKey
 export const siteOutages = sqliteTable('site_outages',{startedAt:integer('started_at').primaryKey(),endedAt:integer('ended_at').notNull().default(0),detail:text('detail').notNull().default('')});
 // Sign-ins to the owner's tools: the SHA-256 of the random token in the owner's cookie. Nothing about players.
 export const adminSessions = sqliteTable('admin_sessions',{id:text('id').primaryKey(),expiresAt:integer('expires_at').notNull()});
+// The avatar of an account that shows its own picture: the colours of its 32 by 32 points as base64, under the number the pages ask for it by.
+export const avatars = sqliteTable('avatars',{account:text('account').primaryKey(),revision:integer('revision').notNull(),pixels:text('pixels').notNull()});

@@ -12,8 +12,9 @@ export const chargeView=(chargeAt,now)=>{const since=Math.max(0,now-(chargeAt||0
 export const DAILY_PER_ADDRESS=5;
 export const nextDayAt=ms=>Date.parse(funnelDay(ms))+86400000;
 export const bountyToday=(a,day)=>a.bounty_day===day?a.bounty_earned:0;
-// What destroying a sticker pays an account that already earned `earned` today.
-export const bountyFor=earned=>Math.max(0,Math.min(BOUNTY_PER_KILL,BOUNTY_DAILY_CAP-earned));
+// What destroying a sticker pays an account that already earned `earned` today. kills: how many one paste destroyed;
+// each is paid in its turn, so together they get what is left of the day's cap and never more.
+export const bountyFor=(earned,kills=1)=>Math.max(0,Math.min(BOUNTY_PER_KILL*kills,BOUNTY_DAILY_CAP-earned));
 // Records stickers as obtained; ones already recorded stay as they are. One statement whatever the number of ids.
 export const collect=(db,account,ids,now,cond='1',binds=[])=>db.prepare(`INSERT OR IGNORE INTO collected (account,sticker_id,first_at) SELECT ?,value,? FROM json_each(?) WHERE ${cond}`).bind(account,now,JSON.stringify(ids),...binds);
 // The per-address count of free cases lives in the limiter's table: one row per address, the day's start and a count.

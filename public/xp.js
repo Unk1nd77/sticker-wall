@@ -434,11 +434,13 @@ function draw(){
  if(end.y<viewHeight)ctx.fillRect(0,end.y,viewWidth,viewHeight-end.y);
  for(const p of placements)drawSticker(p);
  drawQuarter();
+ // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose
+ // protection turns it away. What comes of it is said in the status bar, never drawn over the wall.
  if(armed&&pointer){
   const p=proposal(world(pointer.x,pointer.y)),off=outside(p),closed=off||barred(p),result=placementOutcome(p,placements,stickers.get(armed),now()),stroke=off?OUTCOME_COLOR.outside:closed?OUTCOME_COLOR.club:OUTCOME_COLOR[result.kind];
   drawSticker(p,.65);
   ctx.setLineDash([5,4]);outline(p,stroke,true);
-  if(result.target&&!closed){ctx.setLineDash([2,3]);outline(result.target,stroke);}
+  if(!closed){ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])outline(t,stroke);}
   ctx.setLineDash([]);
  }
  const ts=performance.now();
@@ -513,9 +515,13 @@ function showTip(){
  tip.style.top=Math.min(pointer.y+18,viewHeight-tip.offsetHeight-6)+'px';
 }
 function status(text){$('#placementStatus').textContent=text;}
+// The sticker in hand fights every live sticker under it, the freshest first (placementOutcome). With one sticker
+// under it the line reads as it always did; with several it counts those that will burn.
 function previewStatus(w){
- const s=stickers.get(armed),p=proposal(w),out=placementOutcome(p,placements,s,now());
- status(outside(p)?OUTSIDE_STATUS:barred(p)?CLUB_STATUS:out.kind==='shield'?`Тут защита ещё ${timeLeft(out.remaining)} — стикер не потратится.`:out.kind==='attack'?`Атака: твой стикер сгорит, цель потеряет ${num(out.damage)} силы, останется ${num(out.hp)}.`:out.kind==='conquer'?`Победа: твой стикер встанет сюда с силой ${num(out.attackerHp)} из ${num(s.hp)}.`:freeSpot(s));
+ const s=stickers.get(armed),p=proposal(w),out=placementOutcome(p,placements,s,now()),many=out.fights?.length>1,fallen=many?out.fights.filter(f=>f.hp===0).length:0,burns=`${num(fallen)} ${plural(fallen,'стикер','стикера','стикеров')}`;
+ status(outside(p)?OUTSIDE_STATUS:barred(p)?CLUB_STATUS:out.kind==='shield'?`Тут защита ещё ${timeLeft(out.remaining)} — стикер не потратится.`
+  :out.kind==='attack'?(many?`Атака: твой стикер уничтожит ${burns} и сгорит${out.hp>0?`, у следующего останется ${num(out.hp)} силы`:' сам'}.`:`Атака: твой стикер сгорит, цель потеряет ${num(out.damage)} силы, останется ${num(out.hp)}.`)
+  :out.kind==='conquer'?(many?`Победа: твой стикер уничтожит ${burns} и встанет сюда с силой ${num(out.attackerHp)} из ${num(s.hp)}.`:`Победа: твой стикер встанет сюда с силой ${num(out.attackerHp)} из ${num(s.hp)}.`):freeSpot(s));
 }
 // Protection is the server's to give: past SHIELDED_LIMIT protected stickers of one player the new one goes up without
 // it. This page does not know that count. It knows how many stickers of the player are on the wall at all (myPlaced):
@@ -611,8 +617,12 @@ function armSticker(id){
 function disarm(){armed=null;$('#armedBox').hidden=true;canvas.classList.remove('armed');status(IDLE_STATUS);renderClippy();drawSoon();}
 $('#cancelDraft').onclick=disarm;
 $('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;drawSoon();};
-// What destroying another player's sticker earned; empty when it was one's own or nothing fell.
-const rewardText=d=>d.bounty>0?` +${num(d.bounty)} ◎ за уничтоженный чужой стикер.`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
+// What destroying other players' stickers earned; empty when only one's own fell, or nothing did.
+// paid: how many of theirs one paste destroyed. Each pays until the day's limit, so the last coins may be fewer.
+const rewardText=(d,paid=1)=>d.bounty>0?` +${num(d.bounty)} ◎ за ${paid>1?'уничтоженные чужие стикеры':'уничтоженный чужой стикер'}.${d.bountyToday>=d.bountyCap?' Дневной лимит наград исчерпан.':''}`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
+// Every sticker a paste fought, in the order it fought them, from the server's answer: id, damage, hp left, destroyed,
+// own. An answer stored before a paste could fight several names its one target the old way.
+const foughtIn=d=>d.fights||(d.kind==='attack'?[{id:d.targetId,damage:d.damage,hp:d.hp,maxHp:d.maxHp,destroyed:d.destroyed}]:[]);
 async function place(w){
  if(busy||!armed)return;
  busy=true;
@@ -624,29 +634,40 @@ async function place(w){
   if(barred(spot)){await refreshState().catch(()=>{});if(barred(spot))return refused(w,CLUB_REFUSAL);}
   const d=await action('place',{stickerId:id,x:w.x,y:w.y,rotation});
   acceptAccount(d);
+  // One paste fights every live sticker under it. fallen: how many it destroyed; paid: how many of those were another
+  // player's; dealt: the strength it took off all of them together.
+  const fought=foughtIn(d),fallen=fought.filter(f=>f.destroyed).length,paid=fought.filter(f=>f.destroyed&&!f.own).length,dealt=fought.reduce((n,f)=>n+f.damage,0),reward=rewardText(d,paid),prize=`получил <b>+${num(d.bounty)} ◎</b> за ${paid>1?'уничтоженные стикеры':'уничтоженный стикер'}`;
   if(d.kind==='shield'){
    fx.push({...w,text:'ЗАЩИТА',color:OUTCOME_COLOR.shield,start:performance.now()});
    fail(`${s.name} наткнулся на защиту и вернулся в инвентарь.`,`Защита продержится ещё ${timeLeft(d.target.shieldUntil-now())}. Стикер не потрачен — попробуй другое место.`);
   }else if(d.kind==='attack'){
-   fx.push({...w,text:`−${num(d.damage)}`,color:OUTCOME_COLOR.attack,start:performance.now()});
-   balloon(d.destroyed?'Оба стикера сгорели':'Удар прошёл',d.destroyed?'Место теперь свободно.'+rewardText(d):`Твой стикер сгорел, у цели осталось ${num(d.hp)} силы.`);
-   say('Ты',`ударил стикером <b>${esc(s.name)}</b>: −${num(d.damage)}`,s);
-   if(d.bounty>0)say('Ты',`получил <b>+${num(d.bounty)} ◎</b> за уничтоженный стикер`);
+   fx.push({...w,text:`−${num(dealt)}`,color:OUTCOME_COLOR.attack,start:performance.now()});
+   // The sticker was spent. untouched: live stickers under it that it never reached; with any left the place is not free.
+   const last=fought.at(-1),after=d.untouched>0?`Остались нетронутые стикеры: ${num(d.untouched)}.`:'Место теперь свободно.';
+   if(fought.length>1)balloon('Твой стикер сгорел',`Уничтожено стикеров: ${num(fallen)}. `+(last.destroyed?after:`У следующего осталось ${num(last.hp)} силы.`)+reward);
+   else balloon(d.destroyed?'Оба стикера сгорели':'Удар прошёл',d.destroyed?after+reward:`Твой стикер сгорел, у цели осталось ${num(d.hp)} силы.`);
+   say('Ты',`ударил стикером <b>${esc(s.name)}</b>: −${num(dealt)}`,s);
+   if(d.bounty>0)say('Ты',prize);
   }else{
    myPlaced++;
    // Past the limit of protected stickers the server pastes without protection, and this balloon is the only sign of it.
    lastBare=d.placement.shieldUntil<=d.serverNow;
    say('Ты',`наклеил <b>${esc(s.name)}</b>${lastBare?' — без защиты':''}`,s);
    fx.push({...w,text:d.kind==='conquer'?`ПОБЕДА · ${num(d.placement.hp)}`:'НАКЛЕЕН',color:OUTCOME_COLOR.place,start:performance.now()});
-   if(d.bounty>0)say('Ты',`получил <b>+${num(d.bounty)} ◎</b> за уничтоженный стикер`);
-   if(d.bounty!==undefined)balloon(d.bounty>0?'Награда за победу':'Победа без награды',rewardText(d).trim()+(lastBare?' '+BARE_NOTE:''));
+   if(d.bounty>0)say('Ты',prize);
+   // A win says what it cost and what it brought: how many stickers burned, the strength left, the coins.
+   if(d.kind==='conquer')balloon(d.bounty>0?'Награда за победу':d.bounty===0?'Победа без награды':'Победа',(fallen>1?`Уничтожено стикеров: ${num(fallen)}. `:'')+`Твой стикер наклеен с силой ${num(d.placement.hp)} из ${num(d.placement.maxHp)}.`+reward+(lastBare?' '+BARE_NOTE:''));
    else if(lastBare)balloon('Наклеен без защиты',BARE_NOTE);
    else if(myPlaced===1)balloon('Первый стикер на стене','Теперь его видит весь интернет. Пока действует защита, его не перекрыть.');
   }
   if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=armedStats(s);
   // The answer already says what changed on the wall here: show it at once, and let the full read catch up behind.
-  if(d.placement){const gone=new Set([d.placement.id,...(d.removed||[])]);placements=[...placements.filter(q=>!gone.has(q.id)),{ownerClub:club,extensions:0,...d.placement}];}
-  else if(d.kind==='attack'){const t=placements.find(q=>q.id===d.targetId);if(t)t.hp=d.hp;}
+  // Every sticker fought gets the strength its fight left it, the ones the server erased go, the new one is added.
+  if(d.placement||fought.length){
+   const gone=new Set(d.removed||[]),left=new Map(fought.map(f=>[f.id,f.hp]));if(d.placement)gone.add(d.placement.id);
+   placements=placements.filter(q=>!gone.has(q.id));for(const q of placements)if(left.has(q.id))q.hp=left.get(q.id);
+   if(d.placement)placements.push({ownerClub:club,extensions:0,...d.placement});
+  }
   drawSoon();loadWall().then(()=>{if(armed)previewStatus(w);});
   if(armed)previewStatus(w);
   renderClippy();
@@ -928,9 +949,9 @@ onOpen.leaders=loadLeaders;
 function renderRules(){
  const rows=Object.entries(RARITIES).map(([key,r])=>`${RARITY_NAME[key].padEnd(13)}${hours(r.shieldHours).padEnd(10)}${num(r.hp)}`).join('\n');
  // The numbers of the charge are the server's; until it has named them (a guest before joining) the section waits.
- const chargeRules=charge?`ЗАРЯД
-Раз в ${num(charge.every/60000)} мин копится бесплатный обычный стикер — заряд,
-до ${num(charge.max)} шт., даже пока тебя нет. Батарейка заряда — внизу
+ const chargeRules=charge?`БЕСПЛАТНЫЕ СТИКЕРЫ
+Раз в ${num(charge.every/60000)} мин копится бесплатный обычный стикер,
+до ${num(charge.max)} шт., даже пока тебя нет. Батарейка — внизу
 справа, рядом с монетами: щёлкни по ней, чтобы забрать.
 
 `:'';
@@ -952,8 +973,13 @@ function renderRules(){
 остаётся на стене с остатком. При равенстве сгорают оба,
 и место освобождается.
 
-Если твой стикер задел сразу несколько чужих, сначала
-проверяются все защиты, потом удар принимает верхний.
+Новый стикер дерётся со всеми живыми стикерами, которые
+задел, даже краешком, и со своими тоже. Сначала проверяются
+все защиты: хватит одной, и стикер вернётся в инвентарь.
+Потом он бьёт по очереди, от самого свежего к старым,
+и в каждый бой идёт с той силой, что у него осталась.
+Кончилась сила — сгорел, до остальных удар не дошёл.
+Выстоял против всех — наклеен с остатком.
 
 Редкость     Защита    Сила
 ---------------------------

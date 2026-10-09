@@ -21,10 +21,86 @@ test('strong attacker survives with the defender HP subtracted',()=>{
  assert.equal(result.damage,10);
  assert.equal(placementOutcome(basic,[weak],{hp:10},2000).attackerHp,0);
 });
-test('a lower-layer shield blocks attack on top layer; attack selects only top HP',()=>{
+test('a shield on a lower layer refuses the paste; without it the freshest sticker is fought first, and a spent sticker reaches no further',()=>{
  const low={...defender,shieldUntil:3000},high={...defender,id:'top',shieldUntil:0,layer:2};
- assert.equal(placementOutcome(basic,[low,high],{hp:10},2000).kind,'shield');
- assert.equal(placementOutcome(basic,[{...low,shieldUntil:0},high],{hp:10},2000).target.id,'top');
+ const refused=placementOutcome(basic,[low,high],{hp:10},2000);
+ assert.equal(refused.kind,'shield');assert.equal(refused.target.id,'epic');assert.equal(refused.remaining,1000);assert.ok(!('fights' in refused));
+ const spent=placementOutcome(basic,[{...low,shieldUntil:0},high],{hp:10},2000);
+ assert.equal(spent.kind,'attack');assert.equal(spent.target.id,'top');assert.deepEqual(spent.fights.map(f=>[f.target.id,f.damage,f.hp,f.attackerHp]),[['top',10,990,0]]);
+ assert.deepEqual(spent.untouched.map(t=>t.id),['epic']);
+ // The order is by layer, whatever the order the stickers are listed in.
+ assert.equal(placementOutcome(basic,[high,{...low,shieldUntil:0}],{hp:10},2000).target.id,'top');
+});
+// The owner's rule of 9 October 2026 and the examples he approved with it, number for number.
+test('a new sticker fights every live sticker it touches, the freshest first, with the HP the fight before left it',()=>{
+ const spot={x:500,y:500,size:100,rotation:0};
+ const on=(id,rarity,layer,hp=RARITIES[rarity].hp,extra={})=>({...spot,id,rarity,layer,hp,maxHp:RARITIES[rarity].hp,shieldUntil:0,...extra});
+ const paste=(rarity,placed,now=10)=>placementOutcome(spot,placed,{rarity,hp:RARITIES[rarity].hp},now);
+ const told=o=>o.fights.map(f=>[f.target.id,f.damage,f.hp,f.attackerHp]);
+ // An epic over four commons: all four destroyed, the epic is pasted with 2 880 HP.
+ const epic=paste('epic',[1,2,3,4].map(i=>on('c'+i,'common',i)));
+ assert.equal(epic.kind,'conquer');assert.equal(epic.attackerHp,2880);
+ assert.deepEqual(told(epic),[['c4',30,0,2970],['c3',30,0,2940],['c2',30,0,2910],['c1',30,0,2880]]);assert.deepEqual(epic.untouched,[]);
+ // A common over two commons: the new one and the fresher of the two both burn, the older one is not touched.
+ const common=paste('common',[on('older','common',1),on('fresher','common',2)]);
+ assert.equal(common.kind,'attack');assert.equal(common.attackerHp,0);assert.deepEqual(told(common),[['fresher',30,0,0]]);assert.deepEqual(common.untouched.map(t=>t.id),['older']);
+ // A rare over a fresh common and an older rare: the common is destroyed, the rare is hit for 570 and left with 30,
+ // the new rare burns.
+ const rare=paste('rare',[on('rare','rare',1),on('common','common',2)]);
+ assert.equal(rare.kind,'attack');assert.deepEqual(told(rare),[['common',30,0,570],['rare',570,30,0]]);
+ assert.deepEqual([rare.target.id,rare.damage,rare.hp,rare.attackerHp],['rare',570,30,0]);assert.deepEqual(rare.untouched,[]);
+ // A legendary over ten rares: all ten destroyed, pasted with 9 000 HP.
+ const legendary=paste('legendary',Array.from({length:10},(_,i)=>on('r'+i,'rare',i+1)));
+ assert.equal(legendary.kind,'conquer');assert.equal(legendary.attackerHp,9000);assert.equal(legendary.fights.length,10);
+ assert.ok(legendary.fights.every((f,i)=>f.target.id==='r'+(9-i)&&f.damage===600&&f.hp===0&&f.attackerHp===15000-600*(i+1)));
+ // target, damage and hp speak of the last fight; with one sticker under it the answer is what it always was.
+ assert.deepEqual([legendary.target.id,legendary.damage,legendary.hp],['r0',600,0]);
+ const one=paste('rare',[on('only','common',1)]);assert.deepEqual([one.kind,one.target.id,one.damage,one.hp,one.attackerHp,one.fights.length],['conquer','only',30,0,570,1]);
+ // No live sticker under it: no fight, the sticker goes up whole.
+ const free=paste('rare',[on('far','common',1,30,{x:5000})]);assert.deepEqual([free.kind,free.attackerHp,free.fights.length,free.untouched.length],['place',600,0,0]);assert.ok(!('target' in free));
+});
+test('what the approved rule leaves to arithmetic: weaker blows partway, the 1 HP minimum, destroyed stickers, own stickers, shields',()=>{
+ const spot={x:500,y:500,size:100,rotation:0};
+ const on=(id,rarity,layer,hp=RARITIES[rarity].hp,extra={})=>({...spot,id,rarity,layer,hp,maxHp:RARITIES[rarity].hp,shieldUntil:0,...extra});
+ const paste=(rarity,placed,now=10)=>placementOutcome(spot,placed,{rarity,hp:RARITIES[rarity].hp},now);
+ const told=o=>o.fights.map(f=>[f.target.id,f.damage,f.hp,f.attackerHp]);
+ // A rare works down through a common, then a wounded epic, legendary and mythic. Each win costs it the target's HP
+ // divided by its share against that rarity: 30, then 100, then 10×4, then 3×16; the damage it can still do is what it
+ // has left times the share, rounded down (470/4=117 against the legendary, 430/16=26 against the mythic).
+ const chain=paste('rare',[on('m','mythic',1,3),on('l','legendary',2,10),on('e','epic',3,100),on('c','common',4)]);
+ assert.equal(chain.kind,'conquer');assert.deepEqual(told(chain),[['c',30,0,570],['e',100,0,470],['l',10,0,430],['m',3,0,382]]);assert.equal(chain.attackerHp,382);
+ // The same chain against a legendary with more HP than the rare can still take off: 117 of its 200 go, the rare is
+ // spent there and the mythic under it is not touched.
+ const stopped=paste('rare',[on('m','mythic',1,3),on('l','legendary',2,200),on('e','epic',3,100),on('c','common',4)]);
+ assert.equal(stopped.kind,'attack');assert.deepEqual(told(stopped),[['c',30,0,570],['e',100,0,470],['l',117,83,0]]);assert.deepEqual(stopped.untouched.map(t=>t.id),['m']);
+ // Exactly as much as the target has is a draw, as in a single fight: both burn. One more HP is a win that leaves 4.
+ assert.deepEqual(told(paste('rare',[on('l','legendary',1,142),on('e','epic',2,30)])),[['e',30,0,570],['l',142,0,0]]);
+ assert.deepEqual(told(paste('rare',[on('l','legendary',1,141),on('e','epic',2,30)])),[['e',30,0,570],['l',141,0,6]]);
+ // What is left of a sticker always takes at least 1 HP off: a common with 7 HP left against an epic deals 7/4, one
+ // whole HP; with 1 HP left against a legendary it still deals 1.
+ assert.deepEqual(told(paste('common',[on('e','epic',1,7),on('c','common',2,23)])),[['c',23,0,7],['e',1,6,0]]);
+ assert.deepEqual(told(paste('common',[on('l','legendary',1,5),on('c','common',2,29)])),[['c',29,0,1],['l',1,4,0]]);
+ assert.deepEqual(told(paste('common',[on('l','legendary',1,1),on('c','common',2,29)])),[['c',29,0,1],['l',1,0,0]]);
+ // HP is whole at every step, and a sticker that wins keeps at least 1.
+ for(const a of ['common','rare','epic','legendary','mythic'])for(const t of ['common','rare','epic','legendary','mythic'])for(const hp of [1,2,3,29,30,31,599,600]){
+  const o=paste(a,[on('second',t,1,hp),on('first','common',2,29)]);
+  for(const f of o.fights){assert.ok(Number.isInteger(f.hp)&&f.hp>=0&&Number.isInteger(f.attackerHp)&&f.attackerHp>=0&&f.damage>=1,`${a} over ${t} ${hp}`);}
+  assert.equal(o.kind==='conquer',o.attackerHp>0);assert.equal(o.fights.at(-1).attackerHp,o.attackerHp);
+ }
+ // A destroyed sticker is not fought, wherever it lies in the pile: it is only covered.
+ const pile=paste('rare',[on('dead-low','rare',1,0),on('live','common',2),on('dead-top','epic',3,0)]);
+ assert.deepEqual(told(pile),[['live',30,0,570]]);assert.equal(pile.kind,'conquer');
+ assert.equal(paste('common',[on('dead','mythic',1,0)]).kind,'place');
+ // The player's own stickers are fought like anyone's: the rule does not look at the owner.
+ assert.deepEqual(told(paste('rare',[on('mine','common',1,30,{owner:'me'}),on('theirs','common',2,30,{owner:'other'})])),[['theirs',30,0,570],['mine',30,0,540]]);
+ // A shield on any sticker under the footprint refuses the whole paste, the oldest and a destroyed one's neighbour
+ // included; the moment it ends, the fights go ahead.
+ const guarded=[on('old','common',1,30,{shieldUntil:100}),on('mid','common',2),on('new','common',3)];
+ assert.equal(paste('legendary',guarded,99).kind,'shield');assert.equal(paste('legendary',guarded,99).target.id,'old');assert.equal(paste('legendary',guarded,100).fights.length,3);
+ // Two shields: the answer names the fresher one, as before.
+ assert.equal(paste('legendary',[on('a','common',1,30,{shieldUntil:500}),on('b','common',2,30,{shieldUntil:300})],99).target.id,'b');
+ // A sticker that only touches the edge of the footprint is fought like one covered whole; one a pixel away is not.
+ assert.equal(paste('rare',[on('edge','common',1,30,{x:599})]).fights.length,1);assert.equal(paste('rare',[on('edge','common',1,30,{x:600})]).kind,'place');
 });
 test('rotated footprints, edge contact, and distant stickers',()=>{
  assert.equal(overlaps(basic,{...basic,x:1090}),false);

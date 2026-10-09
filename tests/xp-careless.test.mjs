@@ -30,8 +30,9 @@ test('xp: a sticker pasted past the limit of protected ones is said to be withou
  // The answer decides, as in the main client: a placement whose protection ends at the server's «now» has none.
  assert.match(xp,/ lastBare=d\.placement\.shieldUntil<=d\.serverNow;\n/);
  assert.match(xp,/else if\(lastBare\)balloon\('Наклеен без защиты',BARE_NOTE\);/);
- // A victory has its own balloon, and there is one balloon at a time: the note goes into it.
- assert.match(xp,/rewardText\(d\)\.trim\(\)\+\(lastBare\?' '\+BARE_NOTE:''\)\);/);
+ // A victory has its own balloon, and there is one balloon at a time: the note goes into it, after the reward
+ // (what the balloon says of the fights is in fight-messages.test.mjs).
+ assert.match(xp,/ if\(d\.kind==='conquer'\)balloon\([^\n]*\+reward\+\(lastBare\?' '\+BARE_NOTE:''\)\);\n   else if\(lastBare\)balloon\('Наклеен без защиты',BARE_NOTE\);/);
  // The number is the game's own, and another account starts without the memory of this one's last answer.
  assert.match(xp,/import \{[^}]*\bSHIELDED_LIMIT\b[^}]*\} from '\.\/rules\.js';/);
  assert.match(xp,/const saveChanged=async\(d,how\)=>\{\n lastBare=false;/);

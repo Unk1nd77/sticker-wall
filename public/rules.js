@@ -93,18 +93,32 @@ export function hiddenUnder(d,covers,n=6,core=.8){
  }
  return true;
 }
+// What pasting `sticker` at `proposal` does. A shield on any sticker the footprint touches refuses the paste: nothing
+// is spent, nobody is hit. Otherwise the new sticker fights every live sticker it touches, whole or by an edge, its
+// own included: the freshest (highest layer) first, then the older ones, each fight with the HP the fight before left
+// it. The moment its HP is gone it is spent: the sticker it was fighting keeps what that fight left it, the older ones
+// are not touched, nothing is pasted. One that outlives every fight is pasted with the HP it has left. (The owner's
+// rule of 9 October 2026. Before it only the top sticker was fought, and a live one under it was buried without a fight.)
+// fights: every fight in order: the target, the damage it took, its HP after, the attacker's HP after.
+// kind: 'place' without a fight, 'conquer' when the sticker is pasted after its fights, 'attack' when it was spent.
+// attackerHp: what the new sticker has left in the end, 0 when spent. target, damage, hp: the last fight, the one
+// that decided it; on 'attack' that target is the only one a fight can have left alive. untouched: the live stickers
+// under the footprint a spent sticker never reached.
 export function placementOutcome(proposal,placed,sticker,now){
- const hits=placed.filter(p=>overlaps(proposal,p));
- const shielded=hits.filter(p=>p.shieldUntil>now).sort((a,b)=>b.layer-a.layer)[0];
+ const hits=placed.filter(p=>overlaps(proposal,p)).sort((a,b)=>b.layer-a.layer);
+ const shielded=hits.find(p=>p.shieldUntil>now);
  if(shielded)return {kind:'shield',target:shielded,remaining:shielded.shieldUntil-now};
- const target=hits.filter(p=>p.hp>0).sort((a,b)=>b.layer-a.layer)[0];
- if(target){
-  // The whole sticker is worth sticker.hp*share of damage, at least 1. What is left of it after a win is in its own HP.
-  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(sticker.hp*share));
-  const damage=Math.min(target.hp,reach),hp=target.hp-damage,attackerHp=reach>target.hp?Math.max(1,Math.floor(sticker.hp-target.hp/share)):0;
-  return {kind:attackerHp>0?'conquer':'attack',target,damage,hp,attackerHp};
+ const live=hits.filter(p=>p.hp>0),fights=[];let left=sticker.hp;
+ for(const target of live){
+  if(!(left>0))break;
+  // What is left of the sticker is worth left*share of damage, at least 1. What a win leaves it is in its own HP.
+  const share=strikeShare(sticker.rarity,target.rarity),reach=Math.max(1,Math.floor(left*share)),damage=Math.min(target.hp,reach);
+  left=reach>target.hp?Math.max(1,Math.floor(left-target.hp/share)):0;
+  fights.push({target,damage,hp:target.hp-damage,attackerHp:left});
  }
- return {kind:'place'};
+ const last=fights.at(-1);
+ if(!last)return {kind:'place',attackerHp:left,fights,untouched:[]};
+ return {kind:left>0?'conquer':'attack',target:last.target,damage:last.damage,hp:last.hp,attackerHp:left,fights,untouched:live.slice(fights.length)};
 }
 // The free daily case: the two top rarities drop eight times more rarely than from a paid one.
 export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};

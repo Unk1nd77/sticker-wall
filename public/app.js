@@ -45,8 +45,12 @@ function renderRetention(){
 }
 const caseSubtitle=c=>`${stickersCount(c.count)} · ${shieldTimes(c)} · ${progress(c)}`;
 function pressDaily(){if(!daily)return;if(daily.needsSignIn)return openSave();if(daily.available)return openCase(daily.collectionId);toast(`Сегодняшний бесплатный кейс уже открыт. Следующий — через ${untilNext(daily.nextAt-now())}.`);}
-// What destroying another player's sticker earned, for the toast; empty when it was one's own or nothing fell.
-const rewardText=d=>d.bounty>0?` +${num(d.bounty)} ◎ за уничтоженный чужой стикер.`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
+// What destroying other players' stickers earned, for the toast; empty when only one's own fell, or nothing did.
+// paid: how many of theirs one paste destroyed. Each pays until the day's limit, so the last coins may be fewer.
+const rewardText=(d,paid=1)=>d.bounty>0?` +${num(d.bounty)} ◎ за ${paid>1?'уничтоженные чужие стикеры':'уничтоженный чужой стикер'}.${d.bountyToday>=d.bountyCap?' Дневной лимит наград исчерпан.':''}`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
+// Every sticker a paste fought, in the order it fought them, from the server's answer: id, damage, hp left, destroyed,
+// own. An answer stored before a paste could fight several names its one target the old way.
+const foughtIn=d=>d.fights||(d.kind==='attack'?[{id:d.targetId,damage:d.damage,hp:d.hp,maxHp:d.maxHp,destroyed:d.destroyed}]:[]);
 const images=new Map(),fx=[],canvas=$('#wallCanvas'),ctx=canvas.getContext('2d'),mini=$('#minimap'),mctx=mini.getContext('2d'),dialog=$('#caseDialog');
 const now=()=>Date.now()+serverOffset;
 // A toast with an action can be clicked; a plain one lets clicks through to the wall, as before.
@@ -242,7 +246,9 @@ function draw(){
  ctx.fillStyle='#fff';ctx.fillRect(0,0,viewWidth,viewHeight);
  ensureTiles();bakeTiles();drawTiles();
  {const a=screen({x:CLUB_ZONE.x0,y:CLUB_ZONE.y0}),b=screen({x:CLUB_ZONE.x1,y:CLUB_ZONE.y1});if(b.x>0&&b.y>0&&a.x<viewWidth&&a.y<viewHeight){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle='#c9a227';ctx.lineWidth=2;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.setLineDash([]);ctx.fillStyle='#a8861c';ctx.font='600 13px system-ui';ctx.textAlign='left';ctx.fillText(club?'Квартал клуба':'Квартал клуба · клеят только участники',a.x+10,a.y+20);ctx.restore();}}
- if(armed&&pointer){const s=stickers.get(armed);const p={...world(pointer.x,pointer.y),size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};const result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([]);if(result.target){ctx.setLineDash([2,3]);footprint(result.target,color);ctx.setLineDash([]);}}
+ // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose shield
+ // turns it away. Nothing else is drawn to foretell the outcome.
+ if(armed&&pointer){const s=stickers.get(armed);const p={...world(pointer.x,pointer.y),size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};const result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);}
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
  drawMap();
 }
@@ -306,6 +312,9 @@ async function place(p){
  const id=armed,s=stickers.get(id);
  try{
   const d=await asked(action('place',{stickerId:id,x:p.x,y:p.y,rotation}));
+  // One paste fights every live sticker under it. fallen: how many it destroyed; paid: how many of those were another
+  // player's; dealt: the HP it took off all of them together.
+  const fought=foughtIn(d),fallen=fought.filter(f=>f.destroyed).length,paid=fought.filter(f=>f.destroyed&&!f.own).length,dealt=fought.reduce((n,f)=>n+f.damage,0),reward=rewardText(d,paid);
   let status;
   if(d.kind==='shield'){
    selected=d.target.id;
@@ -313,20 +322,23 @@ async function place(p){
    toast(status);
    fx.push({...p,text:'ЩИТ',color:'#a76bf0',start:performance.now()});
   }else if(d.kind==='attack'){
-   status=d.destroyed?'Оба стикера потеряли все HP. Клеить поверх можно сразу.'+rewardText(d):`Твой стикер сгорел: −${num(d.damage)} HP цели. У неё осталось ${num(d.hp)} HP.`;
+   // The sticker was spent. untouched: live stickers under it that it never reached; with any left the place is not free.
+   const last=fought.at(-1),after=d.untouched>0?` Остались нетронутые стикеры: ${num(d.untouched)}.`:' Клеить поверх можно сразу.';
+   status=fought.length>1?`Твой стикер сгорел. Уничтожено стикеров: ${num(fallen)}.`+(last.destroyed?after:` Следующий потерял ${num(last.damage)} HP, у него осталось ${num(last.hp)} HP.`)+reward
+    :d.destroyed?'Оба стикера потеряли все HP.'+after+reward:`Твой стикер сгорел: −${num(d.damage)} HP цели. У неё осталось ${num(d.hp)} HP.`;
    toast(status);
-   eventLog(`Атака: ${s.name}, −${num(d.damage)} HP`);
-   if(d.bounty>0)eventLog(`Награда: +${num(d.bounty)} ◎ за уничтоженный стикер`);
-   fx.push({...p,text:`−${num(d.damage)} HP`,color:'#ef8848',start:performance.now()});
+   eventLog(`Атака: ${s.name}, −${num(dealt)} HP`);
+   if(d.bounty>0)eventLog(`Награда: +${num(d.bounty)} ◎ за ${paid>1?'уничтоженные стикеры':'уничтоженный стикер'}`);
+   fx.push({...p,text:`−${num(dealt)} HP`,color:'#ef8848',start:performance.now()});
   }else{
    selected=d.placement.id;
    // Past the limit of shielded stickers the server pastes without a shield, and this message is the only sign of it.
    const bare=d.placement.shieldUntil<=d.serverNow?`Под щитом уже ${stickersCount(SHIELDED_LIMIT)} — этот наклеен без щита.`:'';
    if(d.kind==='conquer'){
-    status=`Стикер наклеен после победы: ${num(d.placement.hp)} / ${num(d.placement.maxHp)} HP.`+rewardText(d);
+    status=`Стикер наклеен после победы: ${num(d.placement.hp)} / ${num(d.placement.maxHp)} HP.`+(fallen>1?` Уничтожено стикеров: ${num(fallen)}.`:'')+reward;
     toast(bare?`${status} ${bare}`:status);
     eventLog(`Победа: «${s.name}» наклеен с ${num(d.placement.hp)} HP`);
-    if(d.bounty>0)eventLog(`Награда: +${num(d.bounty)} ◎ за уничтоженный стикер`);
+    if(d.bounty>0)eventLog(`Награда: +${num(d.bounty)} ◎ за ${paid>1?'уничтоженные стикеры':'уничтоженный стикер'}`);
     fx.push({...p,text:`${num(d.placement.hp)} HP`,color:'#48ac86',start:performance.now()});
    }else{
     if(bare)toast(bare);
@@ -337,8 +349,13 @@ async function place(p){
   // Another sticker may have been taken in hand while this one was on its way: only this one's last copy empties the hand.
   if(armed===id){if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;}
   // The answer already says what changed on the wall here: show it at once, and let the full read catch up behind.
-  if(d.placement){const gone=new Set([d.placement.id,...(d.removed||[])]);placements=[...placements.filter(q=>!gone.has(q.id)),{ownerClub:club,extensions:0,...d.placement}];placementsVersion++;}
-  else if(d.kind==='attack'){const t=placements.find(q=>q.id===d.targetId);if(t){t.hp=d.hp;placementsVersion++;}}
+  // Every sticker fought gets the HP its fight left it, the ones the server erased go, the new one is added.
+  if(d.placement||fought.length){
+   const gone=new Set(d.removed||[]),left=new Map(fought.map(f=>[f.id,f.hp]));if(d.placement)gone.add(d.placement.id);
+   placements=placements.filter(q=>!gone.has(q.id));for(const q of placements)if(left.has(q.id))q.hp=left.get(q.id);
+   if(d.placement)placements.push({ownerClub:club,extensions:0,...d.placement});
+   placementsVersion++;
+  }
   updateStats();showTarget();loadWall();
  }catch(e){toast(e.message);refused(e);}
  finally{busy=false;drawSoon();}

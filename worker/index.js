@@ -529,9 +529,10 @@ async function handle(request,env,session,ctx){
    const proposal={x:numberField(body.x),y:numberField(body.y),size:sticker.size,...footprintSize(sticker,sticker.size),rotation:numberField(body.rotation,0)};
    if(!Number.isFinite(proposal.x)||!Number.isFinite(proposal.y)||!Number.isFinite(proposal.rotation)||Math.abs(proposal.rotation)>360||corners(proposal).some(([x,y])=>x<0||y<0||x>WORLD_SIZE||y>WORLD_SIZE))fail('Наклей стикер внутри границ стены');
    // The outcome is decided from the stickers within NEIGHBOUR_REACH, so every region that box touches is guarded.
-   // Each sticker written or removed bumps the region its centre is in. Two stickers that can overlap are within
-   // reach of each other, so each one's centre region is among the other's guarded regions: of two such placements
-   // racing, the second to commit sees a changed region and is decided again from the fresh wall.
+   // Each sticker written or removed bumps the region its centre is in: the new one, every one it fought, every one
+   // erased. Two stickers that can overlap are within reach of each other, so each one's centre region is among the
+   // other's guarded regions: of two placements racing over stickers they share, or over each other, the second to
+   // commit sees a changed region and is decided again from the fresh wall.
    const guarded=regionsAround(proposal.x,proposal.y),touch=(...list)=>[...new Set(list.map(p=>regionOf(p.x,p.y)))];
    return json(await mutate(db,owner,body,cat,async a=>{
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
@@ -541,38 +542,47 @@ async function handle(request,env,session,ctx){
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     // The last copy takes its entry with it (see inventoryOf).
     if(--a.inventory[sticker.id]<=0&&a.collection_seeded)delete a.inventory[sticker.id];
-    // Coins for destroying another player's sticker, the same for any sticker, up to the daily cap. Never for one's
-    // own. Paid inside the action's own batch: a retried request gets the stored answer and is paid once. The same
-    // statement keeps the day's scores (destroyed, placed) for the list of the day.
-    const day=funnelDay(now),killed=outcome.kind==='conquer'||(outcome.kind==='attack'&&outcome.hp===0),theirs=killed&&outcome.target.owner!==owner,before=bountyToday(a,day);
-    const bounty=theirs?bountyFor(before):0,reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
+    // The paste fights every live sticker under it in turn (placementOutcome). down: the ones it destroyed; hurt: the
+    // one it was spent on and left alive, one at most; theirs: how many of the destroyed were another player's.
+    const fights=outcome.fights,down=fights.filter(f=>f.hp===0).map(f=>f.target),hurt=fights.find(f=>f.hp>0),theirs=down.filter(t=>t.owner!==owner).length;
+    // Coins for destroying another player's sticker, the same for any sticker, each of those one paste destroyed, up
+    // to the daily cap. Never for one's own. Paid inside the action's own batch: a retried request gets the stored
+    // answer and is paid once. The same statement keeps the day's scores (destroyed, placed) for the list of the day.
+    const day=funnelDay(now),before=bountyToday(a,day),bounty=bountyFor(before,theirs),reward=theirs?{bounty,bountyToday:before+bounty,bountyCap:BOUNTY_DAILY_CAP}:{};
     a.balance+=bounty;
     const today=a.score_day===day,stays=outcome.kind!=='attack';
     // scored: the columns of the day's scores exist (a database not migrated yet still lets people play).
-    const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+(theirs?1:0),(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
+    const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+theirs,(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
     // A destroyed sticker stays on the wall with 0 HP: what is still seen of it is not erased. It is removed only
     // once nothing of it can be seen: it lies completely under the stickers above it, the new one included if this
-    // action leaves one. `down` is the sticker this action destroys. Only stickers under the footprint of this
+    // action leaves one. `fallen` are the stickers this action destroys. Only stickers under the footprint of this
     // action are looked at, 50 at most; covers out of reach are not counted, which can only keep a sticker longer.
-    const hiddenNow=(down,cover=[])=>placed.filter(d=>(d.hp<=0||d.id===down)&&overlaps(proposal,d)&&hiddenUnder(d,[...cover,...placed.filter(c=>c.layer>d.layer)])).slice(0,50);
+    const fallen=new Set(down.map(t=>t.id)),hiddenNow=(cover=[])=>placed.filter(d=>(d.hp<=0||fallen.has(d.id))&&overlaps(proposal,d)&&hiddenUnder(d,[...cover,...placed.filter(c=>c.layer>d.layer)])).slice(0,50);
     const erase=(gone,g,k)=>gone.length?[db.prepare(`DELETE FROM placements WHERE id IN (SELECT value FROM json_each(?)) AND ${g}`).bind(JSON.stringify(gone.map(d=>d.id)),k)]:[];
-    // A hit leaves no sticker of its own, but it can destroy one that lies under others (it was hit "through" a
-    // destroyed sticker above it): then that one is hidden already and goes at once, by the same rule.
+    // What the fights did to the wall: one statement for all the stickers destroyed and one for the damaged one,
+    // however many the paste touched.
+    const wounds=(g,k)=>[...(down.length?[db.prepare(`UPDATE placements SET hp=0 WHERE id IN (SELECT value FROM json_each(?)) AND ${g}`).bind(JSON.stringify(down.map(t=>t.id)),k)]:[]),...(hurt?[db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(hurt.hp,hurt.target.id,k)]:[])];
+    // What the answer says of each fight, in the order they were fought. own: the sticker was the player's own.
+    const told=fights.map(f=>({id:f.target.id,damage:f.damage,hp:f.hp,maxHp:f.target.maxHp,destroyed:f.hp===0,...(f.target.owner===owner?{own:true}:{})}));
+    // A spent sticker leaves none of its own, but it can destroy stickers that lie under others (hit "through" a
+    // destroyed sticker above them): then those are hidden already and go at once, by the same rule.
+    // targetId, damage, hp, maxHp, destroyed: the last fight, the one the sticker was spent in (what an answer said
+    // before there could be several fights). untouched: live stickers under the footprint it never reached.
     if(outcome.kind==='attack'){
-     const gone=hiddenNow(outcome.hp===0?outcome.target.id:null);
-     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(outcome.target,...gone),statements:(g,k)=>[...paid(g,k),db.prepare(`UPDATE placements SET hp=? WHERE id=? AND ${g}`).bind(outcome.hp,outcome.target.id,k),...erase(gone,g,k)]};
+     const gone=hiddenNow();
+     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,fights:told,untouched:outcome.untouched.length,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(...fights.map(f=>f.target),...gone),statements:(g,k)=>[...paid(g,k),...wounds(g,k),...erase(gone,g,k)]};
     }
     // Past the limit of shielded stickers the new one goes up without a shield.
     const shielded=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=? AND shield_until>? AND hp>0').bind(owner,now).first()).n,bare=shieldsOff||shielded>=SHIELDED_LIMIT;
-    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,rarity:sticker.rarity,owner,ownerNick:a.nick,hp:outcome.kind==='conquer'?outcome.attackerHp:sticker.hp,maxHp:sticker.hp,shieldUntil:now+(bare?0:shieldMs(sticker)),placedAt:now,layer:0};
+    const p={...proposal,id:crypto.randomUUID(),stickerId:sticker.id,rarity:sticker.rarity,owner,ownerNick:a.nick,hp:outcome.attackerHp,maxHp:sticker.hp,shieldUntil:now+(bare?0:shieldMs(sticker)),placedAt:now,layer:0};
     // Layer (higher is drawn on top) is the world counter at the moment of commit. D1 applies batches one at a
     // time and each one that changes the wall moves the counter, so no two stickers ever share a layer and the
     // order is the commit order: placements in different regions can never need a tie-break, and a sticker is
     // always above everything it was decided against, because anything newer nearby would have failed its guard.
     // The new sticker is one more cover: whatever it hides completely, together with everything above, is removed.
-    const beaten=outcome.kind==='conquer'?outcome.target.id:null,hidden=hiddenNow(beaten,[p]);
-    return {funnel:steps,result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,removed:hidden.map(d=>d.id),...reward,serverNow:now},layerPath:'$.placement.layer',touched:touch(p,...hidden,...(beaten?[outcome.target]:[])),statements:(g,k)=>[
-     ...paid(g,k),...(beaten?[db.prepare(`UPDATE placements SET hp=0 WHERE id=? AND ${g}`).bind(beaten,k)]:[]),
+    const hidden=hiddenNow([p]);
+    return {funnel:steps,result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,fights:told,removed:hidden.map(d=>d.id),...reward,serverNow:now},layerPath:'$.placement.layer',touched:touch(p,...hidden,...down),statements:(g,k)=>[
+     ...paid(g,k),...wounds(g,k),
      ...erase(hidden,g,k),
      db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};

@@ -1,4 +1,4 @@
-import {WORLD_SIZE, RARITIES, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, hiddenUnder, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
+import {WORLD_SIZE, RARITIES, REGION_SIZE, REGION_SPAN, NEIGHBOUR_REACH, SHIELDED_LIMIT, DAILY_WEIGHTS, GUARANTEE, CLUB_COINS, STARTER_COINS, extendPrice, inClubZone, shieldHoursFor, placementOutcome, overlaps, coverFrames, hiddenAmong, weightedPick, corners, canonicalInventory, footprintSize, regionOf, regionsAround, generateNick, cleanNick, NICK_RULE} from '../public/rules.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
 import {rateLimit,rateSweepOf,rateMessage,firstToday,addressKey,readLimit,signLimit,pictureLimit,dayTaken,dayCount,REPORTS_PER_DAY,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS} from './rate-limit.js';
 import {actionSweep} from './sweep.js';
@@ -233,6 +233,58 @@ function accountView(a,cat){return {nick:a.nick,balance:a.balance,avatar:avatarV
 // The next draw layer, taken from the one world-wide counter inside the committing batch itself.
 const NEXT_LAYER='(SELECT coalesce(max(revision),0)+1 FROM world WHERE id=1)';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// What a paste reads of the wall: one statement, and no more rows than this whatever has been piled up near it.
+// Every sticker that stands (hp>0) with its centre within `reach` of the paste. These are the ones that fight and
+// the ones that shield, so none of them is ever left out, however many destroyed ones lie around or on top of them.
+// Stickers that stand do not lie on one another (a paste that stays has destroyed everything it touched), so there are
+// only as many as fit side by side. (Ones pasted before the rule of 9 October 2026 may: all of those are read too.)
+// Of the destroyed ones, which neither fight nor refuse and can only be erased or hide another destroyed one: from
+// each square the paste guards the FALLEN_PER_SQUARE freshest, and of those within reach the FALLEN_NEAR nearest to
+// the paste. One that is left out is not erased by this paste and hides nothing for it: it stays on the wall longer,
+// and nothing else can come of it. Play does not get there by itself: a place fought over 60 000 times held 400.
+// SQUARE is regionOf of public/rules.js in SQL, word for word what the two indexes of migration 0016 are built on.
+// With them the database looks only at the standing stickers of the guarded squares and at FALLEN_PER_SQUARE rows of
+// each, however many lie there. A database that has not had the migration has no such indexes: the statement is then
+// sent again without their names and gives the same rows from the old index, only slower (the second range on x is
+// the square's own column, says nothing new and is there for that index to go by).
+const FALLEN_PER_SQUARE=2000,FALLEN_NEAR=600;
+const SQUARE=`min(${REGION_SPAN-1},max(0,CAST(y/${REGION_SIZE} AS INTEGER)))*${REGION_SPAN}+min(${REGION_SPAN-1},max(0,CAST(x/${REGION_SIZE} AS INTEGER)))`;
+const columnOf=square=>{const c=square%REGION_SPAN;return [c?c*REGION_SIZE:-1e300,c<REGION_SPAN-1?(c+1)*REGION_SIZE:1e300];};
+function sight(db,squares,at,reach=NEIGHBOUR_REACH){
+ const box=[at.x-reach,at.x+reach,at.y-reach,at.y+reach];
+ const read=async by=>db.prepare(`SELECT * FROM placements${by('placements_standing')} WHERE ${SQUARE} IN (${squares.map(()=>'?').join(',')}) AND hp>0 AND x BETWEEN ? AND ? AND y BETWEEN ? AND ? UNION ALL SELECT * FROM (SELECT * FROM (${squares.map(()=>`SELECT * FROM (SELECT * FROM placements${by('placements_fallen')} WHERE ${SQUARE}=? AND hp<=0 AND x>=? AND x<? ORDER BY layer DESC LIMIT ${FALLEN_PER_SQUARE})`).join(' UNION ALL ')}) WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ? ORDER BY (x-?)*(x-?)+(y-?)*(y-?) LIMIT ${FALLEN_NEAR})`).bind(...squares,...box,...squares.flatMap(square=>[square,...columnOf(square)]),...box,at.x,at.x,at.y,at.y).all();
+ return read(name=>` INDEXED BY ${name}`).catch(()=>read(()=>''));
+}
+// How far from its centre a sticker's footprint can reach, with the hair hiddenUnder adds and a little to spare. Two
+// stickers farther apart than their reaches added cannot touch, and neither can lie over any point of the other.
+const reachOf=p=>Math.hypot(p.ox||0,p.oy||0)+Math.hypot(p.w??p.size,p.h??p.size)*.5001+.01;
+const within=(a,b,reach)=>(a.x-b.x)**2+(a.y-b.y)**2<=reach*reach;
+// A destroyed sticker stays on the wall with 0 HP: what is still seen of it is not erased. It is removed only once
+// nothing of it can be seen: it lies completely under the stickers above it (hiddenUnder of public/rules.js), `cover`
+// included, which is the new sticker when the paste leaves one. `fallen` are the stickers this paste destroys.
+// Only stickers under the footprint of the paste are looked at, the freshest first, each against the stickers above
+// it that are near enough to lie over it. ERASED_AT_ONCE at most are removed, and the weighing stops after
+// HIDDEN_WORK steps. A step is one sticker looked at as a possible cover, or one cover weighed against one point;
+// finding out whether a destroyed sticker is under the paste at all counts as TOUCH_WORK of them. What is not
+// reached, like a cover out of reach, can only keep a sticker longer, and the next paste there starts again.
+// Ordinary play does not come near the end of the count: a place fought over 60 000 times used a third of it at
+// its worst, and tests/piles.test.mjs holds a run of play to what the rule's own text erases.
+const ERASED_AT_ONCE=50,HIDDEN_WORK=400000,TOUCH_WORK=500;
+function hiddenBelow(proposal,placed,fallen,cover){
+ // The covers there can be, from the top down: the new sticker, then the wall by layer. Each is measured once.
+ const all=[...cover,...placed.slice().sort((a,b)=>b.layer-a.layer)],n=all.length,first=cover.length,frames=coverFrames(all),x=new Float64Array(n),y=new Float64Array(n),r=new Float64Array(n),picked=new Int32Array(n),mine=reachOf(proposal),work={left:HIDDEN_WORK},gone=[];
+ for(let i=0;i<n;i++){x[i]=all[i].x;y[i]=all[i].y;r[i]=reachOf(all[i]);picked[i]=i;}
+ // above: where the stickers above this one end in the list.
+ for(let i=first,above=first;i<n&&gone.length<ERASED_AT_ONCE&&work.left>0;i++){
+  const d=all[i];if(i>first&&all[i-1].layer>d.layer)above=i;
+  if(!(d.hp<=0||fallen.has(d.id))||!within(d,proposal,r[i]+mine))continue;
+  work.left-=TOUCH_WORK;if(!overlaps(proposal,d))continue;
+  let m=first;work.left-=above-first;
+  for(let j=first;j<above;j++){const dx=x[j]-x[i],dy=y[j]-y[i],reach=r[j]+r[i];if(dx*dx+dy*dy<=reach*reach)picked[m++]=j;}
+  if(hiddenAmong(d,frames,picked.subarray(0,m),undefined,work))gone.push(d);
+ }
+ return gone;
+}
 // An action commits only if the account, and every wall region in `guarded`, is as it was when read.
 // Nothing here depends on the wall as a whole: with no guarded regions (a case opening) only the account counts.
 //
@@ -594,8 +646,10 @@ async function handle(request,env,session,ctx){
    const guarded=regionsAround(proposal.x,proposal.y),touch=(...list)=>[...new Set(list.map(p=>regionOf(p.x,p.y)))];
    return json(await mutate(db,owner,body,cat,async a=>{
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
-    const now=clock();const nearby=await db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').bind(proposal.x-NEIGHBOUR_REACH,proposal.x+NEIGHBOUR_REACH,proposal.y-NEIGHBOUR_REACH,proposal.y+NEIGHBOUR_REACH).all();
-    const placed=nearby.results.map(r=>mapPlacement(r,cat)),outcome=placementOutcome(proposal,placed,sticker,now);
+    const now=clock(),placed=(await sight(db,guarded,proposal)).results.map(r=>mapPlacement(r,cat)),mine=reachOf(proposal);
+    // The fights and the refusal are decided from what can decide them: a sticker that stands or shields and is near
+    // enough to touch. A destroyed one changes neither, however many of them there are.
+    const outcome=placementOutcome(proposal,placed.filter(p=>(p.hp>0||p.shieldUntil>now)&&within(p,proposal,reachOf(p)+mine)),sticker,now);
     if(inClubZone(proposal)&&!((a.purchased||0)>=CLUB_COINS))fail('Это квартал клуба: клеить здесь могут только его участники. Смотреть можно всем.',403);
     if(outcome.kind==='shield')return {noCommit:true,result:{kind:'shield',target:outcome.target,serverNow:now,balance:a.balance,inventory:visibleInventory(a.inventory,cat)}};
     // The last copy takes its entry with it (see inventoryOf).
@@ -611,11 +665,9 @@ async function handle(request,env,session,ctx){
     const today=a.score_day===day,stays=outcome.kind!=='attack';
     // scored: the columns of the day's scores exist (a database not migrated yet still lets people play).
     const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+theirs,(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
-    // A destroyed sticker stays on the wall with 0 HP: what is still seen of it is not erased. It is removed only
-    // once nothing of it can be seen: it lies completely under the stickers above it, the new one included if this
-    // action leaves one. `fallen` are the stickers this action destroys. Only stickers under the footprint of this
-    // action are looked at, 50 at most; covers out of reach are not counted, which can only keep a sticker longer.
-    const fallen=new Set(down.map(t=>t.id)),hiddenNow=(cover=[])=>placed.filter(d=>(d.hp<=0||fallen.has(d.id))&&overlaps(proposal,d)&&hiddenUnder(d,[...cover,...placed.filter(c=>c.layer>d.layer)])).slice(0,50);
+    // Destroyed stickers nothing of which can be seen any more are erased with the paste (hiddenBelow). `fallen`
+    // are the stickers this paste destroys.
+    const fallen=new Set(down.map(t=>t.id)),hiddenNow=(cover=[])=>hiddenBelow(proposal,placed,fallen,cover);
     const erase=(gone,g,k)=>gone.length?[db.prepare(`DELETE FROM placements WHERE id IN (SELECT value FROM json_each(?)) AND ${g}`).bind(JSON.stringify(gone.map(d=>d.id)),k)]:[];
     // What the fights did to the wall: one statement for all the stickers destroyed and one for the damaged one,
     // however many the paste touched.

@@ -15,6 +15,9 @@ export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),rev
 export const placements = sqliteTable('placements', {
  id:text('id').primaryKey(), stickerId:text('sticker_id').notNull(), owner:text('owner').notNull(), x:real('x').notNull(), y:real('y').notNull(), size:real('size').notNull(), rotation:real('rotation').notNull(), hp:integer('hp').notNull(), maxHp:integer('max_hp').notNull(), shieldUntil:integer('shield_until').notNull(), placedAt:integer('placed_at').notNull(), layer:integer('layer').notNull()
 }, (t)=>[index('placements_xy').on(t.x,t.y),index('placements_owner').on(t.owner),index('placements_sticker').on(t.stickerId)]);
+// (Migration 0016 also keeps two partial indexes for what a paste reads of the wall, both beginning with the wall
+// square of a sticker's centre, an expression: placements_standing over the stickers with HP, by square, x and y, and
+// placements_fallen over the destroyed ones, by square and layer. See sight in worker/index.js.)
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()

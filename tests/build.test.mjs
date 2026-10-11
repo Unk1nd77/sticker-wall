@@ -286,9 +286,9 @@ test('publishing builds first and takes dist; the local site and the owner\'s to
 });
 
 test('the overview atlas: checked against the catalog before anything is written; a stale one stops the build, a partial one passes only while the overview is off',async()=>{
- // The real one: made from this catalog, whole, and the overview is switched off in the configuration.
+ // The real one: made from this catalog, whole, and the overview is switched on in the configuration.
  const {atlas}=await real();
- assert.deepEqual({cover:atlas.cover,partial:atlas.partial,on:atlas.on},{cover:'all',partial:false,on:false});
+ assert.deepEqual({cover:atlas.cover,partial:atlas.partial,on:atlas.on},{cover:'all',partial:false,on:true});
  assert.ok(atlas.stickers>24000&&atlas.stickers+atlas.absent===atlas.of&&atlas.files>=90);
  // A small site with two stickers: the picture of one lies in the folder, the other's on another site. An atlas of
  // the local pictures only says so itself (cover "local"), and the build takes it at its word.
@@ -319,7 +319,8 @@ test('the overview atlas: checked against the catalog before anything is written
  const cut=await made();await writeFile(path.join(cut.from,ATLAS_FOLDER,'000.bin'),'short');await refuses(cut,/000\.bin is 5 bytes/);
  await refuses(await made({[ATLAS_FOLDER+'/notes.txt']:'x'}),/notes\.txt is not a file of the atlas/);
  // The real configuration is the one the real build reads, and a deploy with the overview on would need the whole atlas.
- assert.deepEqual(JSON.parse((await readFile('wrangler.jsonc','utf8')).replace(/^\s*\/\/.*$/gm,'')).vars.OVERVIEW,'off');
+ // On since 12 October 2026, when the owner moved to the paid plan; with it on, the build accepts only an atlas of the whole wall.
+ assert.deepEqual(JSON.parse((await readFile('wrangler.jsonc','utf8')).replace(/^\s*\/\/.*$/gm,'')).vars.OVERVIEW,'on');
  assert.equal(JSON.parse(await readFile('package.json','utf8')).scripts.atlas,'node scripts/build-overview-atlas.mjs');
  assert.match(JSON.parse(await readFile('package.json','utf8')).devDependencies.sharp,/^\^?0\.35\./);
  assert.match(await readFile('.gitignore','utf8'),/^\/\.overview-cache\/$/m);

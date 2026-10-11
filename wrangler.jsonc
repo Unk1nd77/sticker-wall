@@ -17,7 +17,7 @@
  // the Workers Paid plan (one run draws for longer than the free plan allows) and migration 0018.
  // WALL_EPOCH: raised by one with the launch wipe (scripts/wipe-wall.sql), so that no browser and no data centre goes
  // on showing what it kept of the wall before it.
- "vars":{"START_BALANCE":"50000","OVERVIEW":"off","WALL_EPOCH":"1"},
+ "vars":{"START_BALANCE":"50000","OVERVIEW":"on","WALL_EPOCH":"1"},
  // Every minute: the overview's run. A change of this line takes up to fifteen minutes to reach Cloudflare's schedule.
  "triggers":{"crons":["* * * * *"]},
  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},

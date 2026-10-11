@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>СтикерСтена xp</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23245edb'/%3E%3Cpath d='M16 16h32v24L36 52H16z' fill='%23a3e635'/%3E%3Cpath d='M48 40H36v12z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/xp.css?v=15">
+<link rel="stylesheet" href="/xp.css?v=16">
 <!-- The two connection notices are styled here, in the page itself: they must show when no other file has arrived. -->
 <style>
 .net-notice{box-sizing:border-box;max-width:min(360px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;font:13px/1.4 Tahoma,Verdana,sans-serif;text-align:center}
@@ -29,6 +29,7 @@
   <nav class="icons" aria-label="Рабочий стол">
     <button data-open="stickers"><i>🗂️</i><span>Мои стикеры</span></button>
     <button data-open="cases"><i>📦</i><span>Кейсы</span></button>
+    <button data-open="quests" id="questsIcon" hidden><i>📋</i><span>Задания</span></button>
     <button data-open="catalog"><i>🌐</i><span>Каталог</span></button>
     <button data-open="leaders"><i>🏆</i><span>Лидеры</span></button>
     <button data-open="rules"><i>📄</i><span>Правила.txt</span></button>
@@ -116,6 +117,11 @@
     <div class="dialog-foot"><button class="btn" data-close="avatar">Закрыть</button></div>
   </section>
 
+  <section class="win dialog" id="w-quests" data-title="Задания" data-icon="📋" hidden>
+    <div class="dialog-body"><div class="quests-panel" id="questsPanel"></div></div>
+    <div class="dialog-foot"><button class="btn" data-close="quests">Закрыть</button></div>
+  </section>
+
   <section class="win dialog" id="w-report" data-title="Пожаловаться на стикер" data-icon="🚩" hidden>
     <form id="reportForm">
       <div class="dialog-body"><i class="ask">?</i><div><b id="reportName"></b><p>Что не так с этим стикером?</p><select id="reportReason" required><option value="wrong_collection">Не относится к коллекции</option><option value="not_meme">Не мем или случайное изображение</option><option value="duplicate">Дубликат</option><option value="blank_image">Пустое или битое изображение</option></select></div></div>
@@ -134,6 +140,7 @@
     <button data-open="case"><i>📦</i>Открыть кейс</button>
     <button data-open="stickers"><i>🗂️</i>Мои стикеры</button>
     <button data-charge id="chargeItem" hidden><i>🔋</i><span id="chargeItemText">Бесплатные стикеры</span></button>
+    <button data-open="quests" id="questsItem" hidden><i>📋</i><span id="questsItemText">Задания</span><b class="wait" id="questsItemCount"></b></button>
     <button data-open="cases"><i>💻</i>Все кейсы</button>
     <button data-open="catalog"><i>🌐</i>Каталог</button>
     <button data-open="msn"><i>💬</i>Разговор</button>
@@ -147,7 +154,7 @@
 <footer class="taskbar">
   <button class="start" id="startButton"><i></i>пуск</button>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><button data-charge id="chargeButton" class="charge" hidden><i class="battery" id="chargeMeter"></i><b id="chargeValue"></b></button><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
+  <div class="tray"><button data-open="quests" id="questsButton" class="quests-mark" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v11h-9z"/><path d="M5.6 6.3l1.2 1.2 2.4-2.6M5.6 10.7l1.2 1.2 2.4-2.6"/></svg><b id="questsCount"></b></button><button data-charge id="chargeButton" class="charge" hidden><i class="battery" id="chargeMeter"></i><b id="chargeValue"></b></button><button id="balanceButton" title="Баланс. Нажми, чтобы выбрать кейс"><span>◎</span> <b id="balanceValue">…</b></button><span id="clock"></span></div>
 </footer>
 
 <script data-load-fallback>

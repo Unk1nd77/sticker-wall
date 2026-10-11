@@ -257,5 +257,5 @@ test('both clients: the avatar is the player\'s own picture or the cat, it opens
  // The address of the picture is the game's own API: files of the site never stand in its way.
  const config=JSON.parse((await source('wrangler.jsonc')).replace(/^\s*\/\/.*$/gm,''));assert.deepEqual(config.assets.run_worker_first,['/api/*']);assert.ok(!(await readdir('public')).includes('api'));
  // What the site keeps is on its page before it is kept.
- const privacy=await source('public/privacy.html');assert.match(privacy,/<b>Аватарка\.<\/b>[^<]*32×32 точек[^<]*остаётся на вашем устройстве/);assert.match(privacy,/Другим игрокам видны только ник, аватарка и ваши стикеры на стене\./);
+ const privacy=await source('public/privacy.html');assert.match(privacy,/<b>Аватарка\.<\/b>[^<]*32×32 точек[^<]*остаётся на вашем устройстве/);assert.match(privacy,/Другим игрокам видны только ник, аватарка, ваши стикеры на стене и число ваших достижений\./);
 });

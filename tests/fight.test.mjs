@@ -303,7 +303,7 @@ test('a storm of pastes over one small place, replays among them: HP, coins, sti
  // Every answer is a paste done (200), the wall having changed too often (409) or a copy already spent (400): no fault.
  for(const a of answers)assert.ok([200,400,409,429].includes(a.d.status),JSON.stringify(a.d));
  const done=new Map();   // requestId → the answer; every repeat of it must be the same answer
- for(const a of answers.filter(a=>a.d.status===200)){const {balance,inventory,...did}=a.d,key=a.player+' '+a.body.requestId;if(done.has(key))assert.deepEqual(did,done.get(key).did,'a repeated request answered differently');else done.set(key,{player:a.player,body:a.body,did});}
+ for(const a of answers.filter(a=>a.d.status===200)){const {balance,inventory,quests,...did}=a.d,key=a.player+' '+a.body.requestId;if(done.has(key))assert.deepEqual(did,done.get(key).did,'a repeated request answered differently');else done.set(key,{player:a.player,body:a.body,did});}
  const acts=[...done.values()];assert.ok(acts.length>60,`only ${acts.length} pastes went through`);
  assert.ok(acts.filter(a=>a.did.fights.length>1).length>=2,'pastes that fought several stickers');assert.ok(acts.some(a=>a.did.kind==='attack'&&a.did.fights.length>1),'a paste that destroyed some and was then spent');
  // The wall. Every sticker ever pasted, by the answers; its HP after every fight that names it.

@@ -325,6 +325,8 @@ const playerCard=a=>{
   el('p',{class:'meta'},'Номер игрока: ',el('code',{text:a.id})),
   el('p',{class:'meta',text:'Монеты: '+num(a.balance)+' · стикеров на стене: '+num(a.onWall)+(a.since?' · в игре с '+day(a.since):'')}),
   el('p',{class:'meta',text:a.avatar?'Аватарка: своя картинка.':a.avatarBought?'Аватарка: кот. Своя куплена, но сейчас не стоит.':'Аватарка: кот, как у всех.'}),
+  // Tasks of the day (worker/quests.js): the days in a row the player is on now, and what the layer has paid in all.
+  el('p',{class:'meta',text:'Серия дней: '+num(a.streak)+' · монет за задания, серию и достижения: '+num(a.questCoins)}),
   a.blocked?el('p',{class:'meta',text:'Заблокирован '+when(a.blocked)}):null,
   el('div',{class:'actions'},actions)));
 };

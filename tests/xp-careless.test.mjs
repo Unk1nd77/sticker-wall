@@ -286,7 +286,7 @@ test('xp: the wizard stays on the case being opened until its result is shown',(
  context.shiftCase(1);assert.deepEqual([...context.now()],[2,'pick']);
  context.showCase('no-such-case');assert.deepEqual([...context.now()],[2,'pick']);
  // The result and «Ещё за» are written from the case the wizard stands on.
- assert.match(xp,/const c=currentCase\(\),free=freeNow\(c\);\n if\(wizard==='opening'\|\|\(!free&&balance<c\.cost\)\)return;\n wizard='opening';renderWizard\(\);/);
+ assert.match(xp,/const c=currentCase\(\),free=freeWay\(c\);\n if\(wizard==='opening'\|\|\(!free&&balance<c\.cost\)\)return;\n wizard='opening';renderWizard\(\);/);
 });
 
 test('xp: a balloon steps aside from the Start menu and from dialogs',()=>{
@@ -505,7 +505,7 @@ test('xp: the lines of the feed, the welcome screen on a low screen, and the rul
  assert.ok(narrow>0&&low>narrow);
  assert.match(css.slice(low),/^[^\n]*\n[^\n]*\n  \.login>div\{flex:1 1 0;max-width:420px;max-height:76%;overflow-y:auto;padding:0 18px\}\n/);
  // The rules say what happens past the limit, as the main client's do.
- const rules={};runInNewContext(between('function renderRules(){','let reportStickerId=null;')+';renderRules();',{$:()=>rules,RARITIES:{},RARITY_NAME:{},charge:null,hours:String,num:String});
+ const rules={};runInNewContext(between('function renderRules(){','let reportStickerId=null;')+';renderRules();',{$:()=>rules,RARITIES:{},RARITY_NAME:{},charge:null,quests:null,hours:String,num:String});
  assert.match(rules.textContent,/Под\nзащитой у одного игрока не больше 30 стикеров: следующий\nклеится без защиты\. Продлевают в свойствах стикера: щёлкни\nсвой стикер на стене\.\n/);
  assert.ok(rules.textContent.split('\n').every(line=>line.length<=61),'No line of the notepad is longer than its longest was');
  assert.match(mainHtml,/не больше 30 стикеров — следующий клеится без щита\./);

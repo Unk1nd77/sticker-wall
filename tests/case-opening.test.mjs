@@ -111,7 +111,7 @@ test('the guarantee is written in the case dialog and nowhere else, when the dia
  // What it says: the counters of this price, or that the free case does not count. Its first word is a piece of its
  // own, which the narrowest screens leave out so that the line stays one line; the whole of it is read out.
  const made=()=>{const attrs={};return {attrs,setAttribute(k,v){attrs[k]=v;}};},boxes={'#caseOdds':made(),'#caseGuarantee':made()};
- const context={$:sel=>boxes[sel],RARITIES,num,esc,currentCase:{id:'pepe-2',cost:249,odds:ODDS},freeNow:()=>false,dailyOdds:DAILY_WEIGHTS,guaranteeText:c=>`Гарантия · до легендарного: 149 · до мифического: ${c.cost}`,GUARANTEE_HINT:'hint'};
+ const context={$:sel=>boxes[sel],RARITIES,num,esc,currentCase:{id:'pepe-2',cost:249,odds:ODDS},freeWay:()=>'',freeOddsOf:()=>context.freeWay()?DAILY_WEIGHTS:null,guaranteeText:c=>`Гарантия · до легендарного: 149 · до мифического: ${c.cost}`,GUARANTEE_HINT:'hint'};
  runInNewContext(piece('const DAILY_ODDS_NOTE=','// What the dialog says in sentences.')+';this.draw=renderCaseOdds;',context);
  context.draw();
  assert.equal(boxes['#caseGuarantee'].innerHTML,'<span class="guarantee-word">Гарантия · </span>до легендарного: 149 · до мифического: 249');
@@ -122,7 +122,7 @@ test('the guarantee is written in the case dialog and nowhere else, when the dia
  assert.equal(boxes['#caseOdds'].innerHTML,Object.entries(ODDS).map(([r,p])=>`<span style="--rarity-color:${RARITIES[r].color}" title="${RARITIES[r].label}: ${num(p)}%"><b>${RARITIES[r].label}</b> ${num(p)}%</span>`).join(''));
  const narrow=css.slice(css.indexOf('@media(max-width:480px){'));
  assert.match(narrow,/\.case-odds b\{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset\(50%\)\}/);assert.ok(!/\.case-odds b\{[^}]*display:none/.test(css));
- context.freeNow=()=>true;context.draw();
+ context.freeWay=()=>'daily';context.draw();
  assert.equal(boxes['#caseGuarantee'].innerHTML,'Кейс дня: легендарные и мифические в 8 раз реже, без гарантии');
  assert.equal(boxes['#caseGuarantee'].title,'Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.');assert.equal(boxes['#caseGuarantee'].attrs['aria-label'],boxes['#caseGuarantee'].title);
  assert.ok(boxes['#caseOdds'].innerHTML.includes(`<b>Legendary</b> ${num(DAILY_WEIGHTS.legendary)}%`));
@@ -158,7 +158,7 @@ test('the strip is made of the case as it drops: every sticker but the prize is 
  // The free case of the day has its own odds, and its strip is drawn by them.
  const free=share(DAILY_WEIGHTS);
  assert.ok(free.legendary<.4&&(free.mythic||0)<.1,'Eight times rarer on the strip too');
- assert.match(app,/layReel\(free&&dailyOdds\|\|currentCase\.odds\);/);assert.match(app,/layReel\(freeNow\(c\)&&dailyOdds\|\|c\.odds\);/);
+ assert.match(app,/layReel\(free&&freeOddsOf\(currentCase\)\|\|currentCase\.odds\);/);assert.match(app,/layReel\(freeOddsOf\(c\)\|\|c\.odds\);/);
  // A strip: as long as the numbers say, the same share of each rarity all along it, next to the prize as anywhere.
  const beside={n:0,top:0},all={n:0,top:0};
  for(let k=0;k<4000;k++){reel.rest(-1);reel.lay(ODDS);const strip=reel.strip();assert.equal(strip.length,REEL_TILES);
@@ -172,7 +172,7 @@ test('the strip is made of the case as it drops: every sticker but the prize is 
  // The page reads those two pages of the case, and its five previews, as the dialog opens; the strip is laid from them.
  assert.match(app,/const \[top,plain\]=await Promise\.all\(\[api\('catalog\?collection='\+encodeURIComponent\(id\)\),api\(`catalog\?collection=\$\{encodeURIComponent\(id\)\}&rarity=common`\)\]\);if\(seq!==caseSerial\|\|!dialog\.open\)return;poolReel\(\[\.\.\.top\.stickers,\.\.\.plain\.stickers,\.\.\.c\.preview\]\);/);
  // The prize is the server's: named before anything moves, put at its place on the strip, and the run ends there.
- assert.match(app,/const d=await asked\(action\(free\?'daily':'open',\{collectionId:currentCase\.id\}\)\);win=d\.sticker;[^\n]*\n[^\n]*\n[^\n]*\n  reel\[REEL_STOP\]=win;track\.children\[REEL_STOP\]\.outerHTML=reelItem\(win\);image\(win\)\?\.decode\(\)\.catch\(\(\)=>\{\}\);/);
+ assert.match(app,/const d=await asked\(action\(free==='daily'\?'daily':free\?'quests\/open':'open',\{collectionId:currentCase\.id\}\)\);win=d\.sticker;[^\n]*\n[^\n]*\n[^\n]*\n  reel\[REEL_STOP\]=win;track\.children\[REEL_STOP\]\.outerHTML=reelItem\(win\);image\(win\)\?\.decode\(\)\.catch\(\(\)=>\{\}\);/);
  assert.ok(app.indexOf('reel[REEL_STOP]=win;')<app.indexOf('spinAnimation=track.animate('),'Before the reel starts');
 });
 
@@ -387,10 +387,12 @@ test('a prize is one line: its rarity, its name, «новый» or the count, th
 test('the buttons say a few words: the price, how many coins are missing, «Забрать»; the sound switch is an icon',()=>{
  // The opening button, before a win.
  const arm=({guest=false,balance=0,free=false})=>{const b={disabled:null,textContent:'',title:'?'};
-  runInNewContext(`let guest=${guest},balance=${balance},currentCase={id:'pepe-1',cost:149};`+piece('function armReveal(){','// The reel. The strip of stickers')+';armReveal();',{$:()=>b,num,freeNow:()=>free,guestNote:()=>'Секунду: проверяем, что ты не робот…'});return b;};
+  runInNewContext(`let guest=${guest},balance=${balance},currentCase={id:'pepe-1',cost:149};`+piece('function armReveal(){','// The reel. The strip of stickers')+';armReveal();',{$:()=>b,num,freeWay:()=>free===true?'daily':free||'',STREAK_CASE:'Бесплатный кейс за серию',guestNote:()=>'Секунду: проверяем, что ты не робот…'});return b;};
  assert.deepEqual(arm({balance:50000}),{disabled:false,textContent:'Открыть за 149 ◎',title:''});
  assert.deepEqual(arm({balance:100}),{disabled:true,textContent:'Не хватает 49 ◎',title:'Недостаточно монет: кейс стоит 149 ◎, у тебя 100 ◎'});
  assert.deepEqual(arm({balance:0,free:true}),{disabled:false,textContent:'Открыть бесплатно',title:'Бесплатный кейс дня'});
+ // The free opening a streak of seven days gives is offered by the same words; the tooltip says which it is.
+ assert.deepEqual(arm({balance:0,free:'streak'}),{disabled:false,textContent:'Открыть бесплатно',title:'Бесплатный кейс за серию'});
  assert.deepEqual(arm({guest:true}),{disabled:true,textContent:'Секунду: проверяем, что ты не робот…',title:''});
  // «Открыть ещё», after a win: the same words; while the reel runs the pressed button keeps «Открываем…».
  const again=(state,balance)=>{const b={disabled:null,textContent:'Открываем…',title:''},coins={textContent:''};

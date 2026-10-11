@@ -12,7 +12,14 @@
  "workers_dev":true, "preview_urls":false,
  // TEST PERIOD ONLY (the owner's decision of 8 October 2026): a new player starts with 50 000 coins instead of 500,
  // so that testers can open many cases. REMOVE THIS LINE before the game is opened to the public.
- "vars":{"START_BALANCE":"50000"},
+ // OVERVIEW: the far view of the wall as pictures the server draws on its own schedule (worker/overview.js). "off":
+ // the schedule below returns at once without reading anything and the pages go on without the pictures. "on" needs
+ // the Workers Paid plan (one run draws for longer than the free plan allows) and migration 0018.
+ // WALL_EPOCH: raised by one with the launch wipe (scripts/wipe-wall.sql), so that no browser and no data centre goes
+ // on showing what it kept of the wall before it.
+ "vars":{"START_BALANCE":"50000","OVERVIEW":"off","WALL_EPOCH":"1"},
+ // Every minute: the overview's run. A change of this line takes up to fifteen minutes to reach Cloudflare's schedule.
+ "triggers":{"crons":["* * * * *"]},
  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
  "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
 }

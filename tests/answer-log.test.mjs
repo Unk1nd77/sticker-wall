@@ -29,7 +29,8 @@ const hand=(db,player,inventory)=>db.prepare('UPDATE accounts SET inventory=?,re
 const answers=(db,player)=>db.prepare('SELECT id,result,length(result) AS bytes FROM actions WHERE owner=? ORDER BY rowid').all(player);
 const storedFor=(db,player,requestId)=>db.prepare('SELECT result FROM actions WHERE id=? AND applied=1').get(player+':'+requestId);
 // The part of an answer that the action itself made: everything but the account's balance and inventory.
-const action=({status,balance,inventory,...rest})=>rest;
+// (quests: the tasks of the day, the streak and the achievements, which come with an answer as the balance does.)
+const action=({status,balance,inventory,quests,...rest})=>rest;
 const catalog=JSON.parse(await readFile('public/catalog.json','utf8')),cases=JSON.parse(await readFile('public/collections.json','utf8')).sort((a,b)=>a.cost-b.cost);
 const cheapest=cases[0],SAD='legacy-peepo-sad',inCases=catalog.filter(s=>!s.caseExcluded);
 const alias=catalog.find(s=>s.visualIdentity&&s.visualIdentity!==s.id&&catalog.some(x=>x.id===s.visualIdentity&&!x.caseExcluded));

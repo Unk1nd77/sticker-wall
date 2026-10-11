@@ -8,7 +8,11 @@ export const accounts = sqliteTable('accounts', {
  blocked: integer('blocked').notNull().default(0),
  // The player's own avatar (worker/avatar.js). avatar: the number of the picture shown, 0 for the cat. avatarMade: how
  // many pictures the account has ever set; above 0 the avatar is bought, and a new picture takes the next number.
- avatar: integer('avatar').notNull().default(0), avatarMade: integer('avatar_made').notNull().default(0)
+ avatar: integer('avatar').notNull().default(0), avatarMade: integer('avatar_made').notNull().default(0),
+ // Tasks of the day, the streak and achievements (worker/quests.js). quests: the account's record of them as JSON,
+ // empty until its first action counts in it. questStood: the longest a sticker of the account is known to have stood
+ // alive, in milliseconds, written by the paste that destroys it.
+ quests: text('quests').notNull().default(''), questStood: integer('quest_stood').notNull().default(0)
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
@@ -18,6 +22,8 @@ export const placements = sqliteTable('placements', {
 // (Migration 0016 also keeps two partial indexes for what a paste reads of the wall, both beginning with the wall
 // square of a sticker's centre, an expression: placements_standing over the stickers with HP, by square, x and y, and
 // placements_fallen over the destroyed ones, by square and layer. See sight in worker/index.js.)
+// (Migration 0017 keeps one more partial index, placements_owner_alive over the stickers with HP, by owner and the
+// time they were pasted: the oldest standing sticker of an account is found in one step. See oldestOf in worker/index.js.)
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()
@@ -39,3 +45,10 @@ export const siteOutages = sqliteTable('site_outages',{startedAt:integer('starte
 export const adminSessions = sqliteTable('admin_sessions',{id:text('id').primaryKey(),expiresAt:integer('expires_at').notNull()});
 // The avatar of an account that shows its own picture: the colours of its 32 by 32 points as base64, under the number the pages ask for it by.
 export const avatars = sqliteTable('avatars',{account:text('account').primaryKey(),revision:integer('revision').notNull(),pixels:text('pixels').notNull()});
+// The overview (worker/overview.js): the wall from far away as 64 pictures the server draws on its schedule.
+// overviewTiles: one row per picture whose part of the wall was ever touched: sig is the sum of its squares' revisions when drawn, v the number in its address, w world.revision at its last check, crc of its pixels, the mark it was drawn under; bytes 0 means nothing shows there and no picture is kept.
+export const overviewTiles = sqliteTable('overview_tiles',{id:integer('id').primaryKey(),sig:integer('sig').notNull(),v:integer('v').notNull(),w:integer('w').notNull(),crc:integer('crc').notNull().default(0),mark:text('mark').notNull(),drawnAt:integer('drawn_at').notNull(),bytes:integer('bytes').notNull().default(0)});
+// The pictures: a PNG as base64 text, apart from the rows that are read every minute.
+export const overviewPng = sqliteTable('overview_png',{id:integer('id').primaryKey(),png:text('png').notNull()});
+// One row (id 1): pass moves with every change of the list of pictures, startedAt is the last run's start and its lock, mark is what the pictures are offered under (empty: not offered).
+export const overviewState = sqliteTable('overview_state',{id:integer('id').primaryKey(),pass:integer('pass').notNull().default(0),startedAt:integer('started_at').notNull().default(0),mark:text('mark').notNull().default('')});

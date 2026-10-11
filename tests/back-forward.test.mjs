@@ -11,7 +11,7 @@ const app=await readFile('public/app.js','utf8'),html=await readFile('public/ind
 const piece=(from,to)=>{const a=app.indexOf(from),b=app.indexOf(to,a+1);assert.ok(a>=0&&b>a,`The page still has the code between «${from}» and «${to}»`);return app.slice(a,b);};
 const line=from=>piece(from,'\n');
 const CODE=[line("function setTab(name){"),line("function wholeCatalog(){"),line("function browseCollection(id){"),line("dialog.addEventListener('close',"),piece("const TABS=[","// The player is looking at this window again")].join('\n');
-const DIALOGS=['caseDialog','rulesDialog','leadersDialog','reportDialog','saveDialog','avatarDialog'],COLLECTIONS=['pepe-1','doge-1'];
+const DIALOGS=['caseDialog','rulesDialog','leadersDialog','reportDialog','saveDialog','questsDialog','avatarDialog'],COLLECTIONS=['pepe-1','doge-1'];
 
 // entries: what the browser already holds when the page loads (a reload, a return from another site); at: where it stands.
 function page({url='/',entries=[{state:null,url}],at=entries.length-1,collections=COLLECTIONS,signIn=true,refuse=false}={}){
@@ -33,9 +33,9 @@ function page({url='/',entries=[{state:null,url}],at=entries.length-1,collection
   { const real=showTab;showTab=(name,fill)=>{activeTab=name;real(name,fill);}; }
   function openCase(id){if(spinState==='spinning'){if(!dialog.open)dialog.showModal();return;}if(!collections.includes(id))return;opened.push('case '+id);showDialog(dialog,id);}
   function showRules(){showDialog($('#rulesDialog'));}function showLeaders(){showDialog($('#leadersDialog'));}
-  function openReport(id){opened.push('report '+id);showDialog($('#reportDialog'),id);}function openSave(){if(!signIn())return;showDialog($('#saveDialog'));}function openAvatar(){showDialog($('#avatarDialog'));}
+  function openReport(id){opened.push('report '+id);showDialog($('#reportDialog'),id);}function openSave(){if(!signIn())return;showDialog($('#saveDialog'));}function openAvatar(){showDialog($('#avatarDialog'));}function openQuests(){showDialog($('#questsDialog'));}
   ${CODE}
-  this.game={setTab,browseCollection,wholeCatalog,mark,openCase,showRules,showLeaders,openReport,openSave,openAvatar,followCatalog,entry,
+  this.game={setTab,browseCollection,wholeCatalog,mark,openCase,showRules,showLeaders,openReport,openSave,openAvatar,openQuests,followCatalog,entry,
    loaded:list=>{collections=list;if(activeTab==='catalog')followCatalog(entry());},spin:s=>{spinState=s;},choose:id=>{$('#catalogCollection').value=id;mark();},
    get tab(){return activeTab;},get page(){return catalogPage;},set page(n){catalogPage=n;}};`,context);
  const game=context.game;
@@ -76,7 +76,7 @@ test('each tab is one step with its own address; Back and Forward walk them one 
  await p.back(3);assert.equal(p.see,'collection');await p.tab('catalog');assert.deepEqual(p.urls,['/?from=ad','/?from=ad#collection','/?from=ad#catalog']);
  assert.deepEqual(p.unpressed,[]);
  // Every move the page makes for the player goes through setTab, and so is a step.
- assert.equal(app.match(/setTab\((?!\))/g).length,8,'The tab press, the menu’s «Каталог», the header search, «Наклеить», a collection browsed, a leader pressed, «Забрать в коллекцию», and setTab itself');
+ assert.equal(app.match(/setTab\((?!\))/g).length,9,'The tab press, the menu’s «Каталог», the header search, «Наклеить», a collection browsed, a leader pressed, «Забрать в коллекцию», the way from the tasks to the streak’s free case, and setTab itself');
  for(const call of ["else setTab(tab.dataset.tab);","catalogPage=0;setTab('catalog');};","selected=null;setTab('wall');","$('#leadersDialog').close();setTab('wall');","{dialog.close();setTab('collection');return;}"])assert.ok(app.includes(call),call);
 });
 
@@ -102,7 +102,7 @@ test('the page starts on the place its address names, writes its mark over the e
 });
 
 test('an open dialog is one entry at its tab’s address: Back closes it, on the first page of a visit too',async()=>{
- const opens={rules:g=>g.showRules(),leaders:g=>g.showLeaders(),save:g=>g.openSave(),avatar:g=>g.openAvatar(),report:g=>g.openReport('7tv:1'),case:g=>g.openCase('pepe-1')};
+ const opens={rules:g=>g.showRules(),leaders:g=>g.showLeaders(),save:g=>g.openSave(),avatar:g=>g.openAvatar(),quests:g=>g.openQuests(),report:g=>g.openReport('7tv:1'),case:g=>g.openCase('pepe-1')};
  for(const [name,open] of Object.entries(opens)){
   const p=await started(),d=p.dialogs[name+'Dialog'];
   // The very first entry of the visit: Back has somewhere of ours to go.
@@ -121,7 +121,7 @@ test('an open dialog is one entry at its tab’s address: Back closes it, on the
  await p.press(g=>g.openReport('7tv:9'));await p.back();await p.forward();assert.deepEqual(p.opened,['report 7tv:9','report 7tv:9']);
  await p.back();await p.press(g=>g.openCase('doge-1'));assert.equal(p.state.arg,'doge-1');await p.back();await p.forward();assert.equal(p.opened.at(-1),'case doge-1');
  // Every dialog the player opens is opened through showDialog; the three other places only put the case dialog back.
- assert.equal(app.match(/\.showModal\(\)/g).length,4);assert.equal(app.match(/showDialog\(/g).length,7,'Six dialogs and showDialog itself');
+ assert.equal(app.match(/\.showModal\(\)/g).length,4);assert.equal(app.match(/showDialog\(/g).length,8,'Seven dialogs and showDialog itself');
  assert.match(app,/function showDialog\(d,arg\)\{if\(d\.open\)return;d\.showModal\(\);/);
  for(const put of ["if(spinState==='spinning'){if(!dialog.open)dialog.showModal();return;}","dialog.addEventListener('close',()=>{if(spinState==='spinning')dialog.showModal();});","sleep(duration+300)]);if(!dialog.open)dialog.showModal();"])assert.ok(app.includes(put),put);
  assert.ok(app.indexOf("dialog.addEventListener('close',")<app.indexOf("d.addEventListener('close',"),'The case dialog is put back before the history hears of its closing');

@@ -72,10 +72,12 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: five small modules without requests in them. Never its server.
+ // What the tools take from the game at build time: six small modules without requests in them. Never its server.
  const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/quests.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
+ // The newest of them, the reader of an account's tasks and streak, brings nothing along but the game's day.
+ assert.deepEqual([...(await readFile('worker/quests.js','utf8')).matchAll(/^import .* from '([^']+)';$/gm)].map(m=>m[1]),['./funnel.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.
  assert.deepEqual(Object.keys(await import('../admin/index.js')),['default']);assert.deepEqual(Object.keys(admin).sort(),['fetch','scheduled']);
  for(const file of ['public/rules.js','worker/avatar.js','worker/funnel.js','worker/rate-limit.js','worker/sweep.js'])assert.ok(!/^import /m.test(await readFile(file,'utf8')),file+' imports nothing');
@@ -442,7 +444,7 @@ test('finding a sticker on the wall: by place, by name, by player, by its id —
  const long='f'.repeat(40)+'0'.repeat(24);w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick) VALUES (?,7,'{}','Долгий')").run(long);
  assert.deepEqual(await found(long.slice(0,12)),[long]);assert.deepEqual(await found(long.slice(0,7)),[]);
  const ann=(await get(w,cookie,'/api/players?q=ann')).players[0];
- assert.deepEqual(ann,{id:'ann',nick:'Аня_Стена',balance:500,blocked:0,since:new Date().toISOString().slice(0,10),onWall:1});
+ assert.deepEqual(ann,{id:'ann',nick:'Аня_Стена',balance:500,blocked:0,since:new Date().toISOString().slice(0,10),onWall:1,streak:0,questCoins:0});
  // Lists stay short however many match.
  const add=w.db.prepare("INSERT INTO accounts (id,balance,inventory,nick) VALUES (?,0,'{}',?)");for(let i=0;i<LIMITS.players+15;i++)add.run('crowd-'+i,'Толпа_'+i);
  assert.equal((await found('Толпа')).length,LIMITS.players);

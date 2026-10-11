@@ -88,7 +88,8 @@ const streakOn=(q,day)=>{const alive=q.sd===day||q.sd===dayBefore(day);return {n
 const doneToday=(key,q,a,day)=>key==='paste'?q.p:key==='destroy'?q.k:key==='win'?q.w:key==='free'?q.f:a.daily_day===day?1:0;
 
 // --- counting, inside the action that earns it ---------------------------------------------------------------------
-// A paste that was not refused. kills: stickers of other players it destroyed; won: it fought one of theirs and stayed.
+// A paste that was not refused. kills: stickers of other players it destroyed; won: it left one of theirs without HP,
+// whether or not it stayed itself (a common against a whole common burns with it, and that is a win all the same).
 export function countPaste(q,kills,won){q.p++;q.P=(q.P||0)+1;q.k+=kills;q.K=(q.K||0)+kills;if(won)q.w++;}
 export function countFree(q){q.f++;}
 // A sticker that came out of a case, any case.

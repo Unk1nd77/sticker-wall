@@ -134,10 +134,10 @@ test('each task counts what its words say, inside the action that earns it',{ski
   // A sticker burned in its fight is a paste made. Over one's own sticker nothing is destroyed for the task and nothing is won.
   const burned=await paste(w,me,COMMON,place);assert.equal(burned.kind,'attack');assert.equal(burned.destroyed,true);assert.deepEqual(counts(burned),[2,0,0]);
   const mine=spot();await paste(w,me,COMMON,mine);const overOwn=await paste(w,me,RARE,mine);assert.equal(overOwn.kind,'conquer');assert.deepEqual(counts(overOwn),[4,0,0]);
-  // Burned against another player's sticker and destroying it: a paste and a destroyed sticker, not a win.
+  // Burned against another player's sticker and destroying it: a paste, a destroyed sticker and a fight won, since theirs is left without HP.
   const theirs=spot();put(w,COMMON,rival,theirs.x,theirs.y);
-  const both=await paste(w,me,COMMON,theirs);assert.equal(both.kind,'attack');assert.equal(both.destroyed,true);assert.deepEqual(counts(both),[5,1,0]);
-  // A rare over another player's common: it is destroyed and the rare stays, which is a win.
+  const both=await paste(w,me,COMMON,theirs);assert.equal(both.kind,'attack');assert.equal(both.destroyed,true);assert.deepEqual(counts(both),[5,1,1]);
+  // A rare over another player's common: it is destroyed and the rare stays, a win as well (the task wants one).
   const won=spot();put(w,COMMON,rival,won.x,won.y);
   const win=await paste(w,me,RARE,won);assert.equal(win.kind,'conquer');assert.deepEqual(counts(win),[5,2,1]);assert.equal(win.quests.waiting>=3,true);
   // Spent against a stronger sticker of another player without destroying it: a paste, and nothing else.
@@ -145,7 +145,7 @@ test('each task counts what its words say, inside the action that earns it',{ski
   const spent=await paste(w,me,COMMON,strong);assert.equal(spent.kind,'attack');assert.equal(spent.destroyed,false);
   // The task shows no more than it asks for; the record goes on counting, for the achievements.
   assert.deepEqual(counts(spent),[5,2,1]);
-  const q=record(w,me);assert.deepEqual([q.p,q.k,q.w,q.P,q.K],[7,2,1,7,2]);
+  const q=record(w,me);assert.deepEqual([q.p,q.k,q.w,q.P,q.K],[7,2,2,7,2]);
   // The answer of an action carries the same view the state gives, and none of it is kept in the stored answer.
   assert.deepEqual(spent.quests,await viewOf(w,me));
   for(const stored of w.db.prepare('SELECT result FROM actions').all())assert.ok(!('quests' in JSON.parse(stored.result)));

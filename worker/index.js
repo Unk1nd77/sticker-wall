@@ -773,11 +773,11 @@ async function handle(request,env,session,ctx){
     const today=a.score_day===day,stays=outcome.kind!=='attack';
     // scored: the columns of the day's scores exist (a database not migrated yet still lets people play).
     const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+theirs,(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
-    // Tasks and achievements (quests.js): the paste is counted, with the stickers of others it destroyed and whether
-    // it fought one of theirs and stayed. And how long each sticker it destroyed had stood, when that is a day or
+    // Tasks and achievements (quests.js): the paste is counted, with the stickers of others it destroyed; destroying
+    // one of theirs is a fight won, whether or not the new sticker stays (the owner's word of 11 October). And how long each sticker it destroyed had stood, when that is a day or
     // more, is written to that sticker's owner, whoever it is: one statement for all of them, only ever raising the
     // number, and none at all in an ordinary fight over fresh stickers.
-    await counting(db,a,cat,now,q=>countPaste(q,theirs,stays&&fights.some(f=>f.target.owner!==owner)));
+    await counting(db,a,cat,now,q=>countPaste(q,theirs,theirs>0));
     const old=quested(a)?down.filter(t=>now-t.placedAt>=STOOD_MIN_MS).map(t=>[t.owner,now-t.placedAt]):[],stood=(g,k)=>old.length?[db.prepare(`UPDATE accounts SET quest_stood=max(quest_stood,(SELECT max(json_extract(value,'$[1]')) FROM json_each(?) WHERE json_extract(value,'$[0]')=accounts.id)) WHERE id IN (SELECT json_extract(value,'$[0]') FROM json_each(?)) AND ${g}`).bind(JSON.stringify(old),JSON.stringify(old),k)]:[];
     // Destroyed stickers nothing of which can be seen any more are erased with the paste (hiddenBelow). `fallen`
     // are the stickers this paste destroys.

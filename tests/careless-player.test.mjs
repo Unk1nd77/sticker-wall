@@ -36,12 +36,12 @@ function wall(){
   hitTest:w=>{picked.push(w);return scene.under?.(w)||null;},place:w=>{pasted.push({x:w.x,y:w.y});context.sent();},
   outcomeAt:w=>{const f=scene.fight?.(w);return f==='shield'?{kind:'shield',target:{}}:f?{kind:'conquer',fights:[{}]}:{kind:'place',fights:[]};},renderPlan(){plans++;},stickers:new Map([['pepe',{size:92}]]),
   document:{addEventListener:(type,fn)=>{on['document '+type]=fn;},get hidden(){return scene.hidden;}}};
- runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null,rotation=0;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
+ runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
   +';this.arm=(id,from=null)=>{armed=id;armedAt=performance.now();armedFrom=from;};this.look=()=>JSON.stringify({gesture:gesture&&{moved:gesture.moved},pinch:!!pinch,touches:touches.size,camera});'
   // What place() does with an answer that put a sticker on the wall (fight-messages.test.mjs holds it to that), and what draw() asks.
   +'this.justPasted=id=>{fresh={id,until:performance.now()+FRESH_GUARD};};this.inHand=()=>inHand();this.guard=FRESH_GUARD;'
   // The pin: where a paste waits for its second tap. sent: what place() does with it the moment a paste goes out.
-  +'this.pin=()=>pin&&pin.x+","+pin.y;this.sent=()=>unpin();this.unpin=unpin;this.onPin=onPin;this.overPin=overPin;this.turn=d=>{rotation=d;};this.pan=(x,y,zoom=1)=>{camera={x,y,zoom};};this.reach=PIN_REACH;',context);
+  +'this.pin=()=>pin&&pin.x+","+pin.y;this.sent=()=>unpin();this.unpin=unpin;this.onPin=onPin;this.overPin=overPin;this.pan=(x,y,zoom=1)=>{camera={x,y,zoom};};this.reach=PIN_REACH;',context);
  context.state=()=>JSON.parse(context.look());
  const event=(o={})=>({pointerId:1,button:0,buttons:1,pointerType:'mouse',clientX:300,clientY:300,prevented:false,preventDefault(){this.prevented=true;},...o});
  const fire=(type,o)=>{const e=event(o);on[type](e);return e;};
@@ -227,8 +227,9 @@ test('under a finger a paste into a fight takes two taps, and the second pastes 
   w.context.screen=p=>({x:p.x+200,y:p.y+200});assert.equal(w.context.overPin(bar),false,'Out to the right of the bar');
   // The wall's canvas does not start at the corner of the screen: the bar and the sticker are compared in the same frame.
   w.context.canvas.getBoundingClientRect=()=>({left:0,top:99});w.context.screen=p=>({x:p.x,y:p.y});assert.equal(w.context.overPin(bar),true,'310,290 of the canvas is 389 on the screen');}
- // A turned sticker is a turned target.
- w.context.turn(45);assert.equal(w.context.onPin({x:310+45,y:290+45}),false);assert.equal(w.context.onPin({x:310+60,y:290}),true);w.context.turn(0);
+ // The sticker waits straight, as every sticker lies since 10 October 2026, and the target is its square: a corner of
+ // it is on it, a place past its side is not. (Turned by 45°, as a sticker in hand could be before, it was the other way round.)
+ assert.equal(w.context.onPin({x:310+45,y:290+45}),true);assert.equal(w.context.onPin({x:310+60,y:290}),false);
  // A finger down on the waiting sticker: it is drawn once, where it waits. Down anywhere else: there too, as always.
  w.fire('pointerdown',{pointerType:'touch',clientX:315,clientY:295});assert.equal(w.context.inHand(),false);w.fire('pointercancel',{pointerType:'touch'});
  w.fire('pointerdown',{pointerType:'touch',clientX:100,clientY:500});assert.equal(w.context.inHand(),true);w.fire('pointercancel',{pointerType:'touch'});
@@ -246,15 +247,57 @@ test('under a finger a paste into a fight takes two taps, and the second pastes 
  assert.match(app,/function disarm\(\)\{armed=null;pin=null;renderPlan\(\);/);
  assert.match(app,/function armSticker\(id,from=null\)\{[^\n]*\$\('#placementTools'\)\.hidden=false;pin=null;renderPlan\(\);/);
  assert.match(app,/function showTab\(name,fill=true\)\{[^\n]*featuredAutoplay\.refresh\(\);if\(name!=='wall'\)unpin\(\);\}\n/);
- // The wait is drawn on the wall as the sticker in hand is, and said in the bar, which a turn of the sticker redraws.
+ // The wait is drawn on the wall as the sticker in hand is, and said in the bar. The bar holds the sticker, its name
+ // and numbers, the one button that puts it down, and that row: nothing in it turns the sticker.
  assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
- assert.match(app,/\$\('#rotateDraft'\)\.onclick=\(\)=>\{rotation=\(rotation\+15\)%360;renderPlan\(\);drawSoon\(\);\};/);
- assert.match(html,/<button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
+ assert.match(html,/<div id="placementTools" class="placement-tools" hidden><img id="armedImage" alt=""><div><strong id="armedName"><\/strong><small id="armedStats"><\/small><\/div><button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
  // The row is as wide as the bar and under its first row; the bar is given a width to hold it. On a phone held
  // sideways, where the bar is narrow and stands beside the map, it takes the map's place for as long as it says this.
  assert.match(css,/\.placement-plan\{flex:1 1 100%;margin:0;/);assert.match(css,/\.placement-tools\.pinned\{flex-wrap:wrap;width:420px\}/);
  assert.match(css,/#view-wall \.placement-tools\.pinned\.aloft\{top:10px;bottom:auto!important\}/);
  assert.match(css,/#view-wall \.wall-viewport:has\(\.placement-tools\.pinned\) \.minimap-wrap\{display:none\}\n  #view-wall \.placement-tools\.pinned\{left:62px;max-width:calc\(100% - var\(--side\) - 86px\);width:auto;flex-wrap:nowrap\}\n  #view-wall \.placement-tools\.pinned>div,#view-wall \.placement-tools\.pinned>img\{display:none\}\n  #view-wall \.placement-tools\.pinned \.placement-plan\{flex:1 1 0;min-width:0;order:-1\}/);
+});
+
+// The owner's decision of 10 October 2026: stickers are not turned. Pasted at every angle they made a mess of the wall
+// and left white gaps between them. The bar of the sticker in hand had a button «↻» in both clients, 15° a press, and
+// nothing else ever turned one. Now nothing does: every sticker goes up straight, and the server refuses a paste that
+// asks for a turn (refusals.test.mjs). A sticker on the wall still has its `rotation`, 0 for every new one: one pasted
+// before may lie turned, and the drawing, hitTest and the rules read the field (mechanics.test.mjs).
+test('stickers are not turned: neither client has a button, a key, a wheel or a gesture that turns the sticker in hand, neither sends a turn or speaks of one',async()=>{
+ const xp=await readFile('public/xp.js','utf8'),xpHtml=await readFile('public/xp.html','utf8'),xpCss=await readFile('public/xp.css','utf8');
+ // No control, by its name or by its sign, in the markup, the scripts or the styles of either client.
+ for(const [name,text] of Object.entries({'index.html':html,'app.js':app,'wallfirst.css':css,'xp.html':xpHtml,'xp.js':xp,'xp.css':xpCss}))assert.ok(!/rotateDraft|[↻↺⟳⟲⤾⤿]|🔄|🔃/u.test(text),name);
+ // The bar of the sticker in hand holds one button, the one that puts the sticker down.
+ const bar=/<div id="placementTools"[^>]*>(.*?)<\/p><\/div>/.exec(html)[1],box=/<span id="armedBox"[^>]*>(.*?)<\/span>/.exec(xpHtml)[1];
+ assert.deepEqual(bar.match(/<button[^>]*>/g),['<button id="cancelDraft" aria-label="Отменить наклейку">']);assert.deepEqual(box.match(/<button[^>]*>/g),['<button class="btn" id="cancelDraft" title="Отмена (Esc)">']);
+ // The scripts, without their comments. There is no variable for a turn: `rotation` is read off a sticker (p.rotation)
+ // and written once, as the 0 of the sticker in hand; the canvas is turned only to draw a sticker as it lies.
+ for(const [name,text] of [['app.js',app],['xp.js',xp]]){
+  const code=text.split('\n').filter(line=>!/^\s*\/\//.test(line)).join('\n');
+  for(const m of code.matchAll(/(.?)\brotation\b(.{0,2})/g))assert.ok(m[1]==='.'||m[2]===':0',`${name}: «${m[0]}»`);
+  assert.deepEqual([...new Set(code.match(/\w*rotat\w*/gi))].sort(),['rotate','rotation'],name);
+  for(const m of code.matchAll(/\brotate\b.{0,30}/g))assert.ok(m[0].startsWith('rotate((p.rotation||0)*Math.PI/180)'),`${name}: «${m[0]}»`);
+  assert.equal(code.split('rotation:0').length,2,name+': the sticker in hand, and nothing else');assert.ok(code.includes('rotation:0,stickerId:armed};'),name);
+  assert.ok(!/\bdeg\b|Math\.atan2|\bangle\b/.test(code),name+': nothing measures a twist of two fingers or of the wheel');
+ }
+ // What a paste sends: the sticker and the place. One request in each client, and no turn in it.
+ assert.ok(app.includes("action('place',{stickerId:id,x:p.x,y:p.y})"));assert.ok(xp.includes("action('place',{stickerId:id,x:w.x,y:w.y})"));
+ for(const [name,text] of [['app.js',app],['xp.js',xp]])assert.equal(text.split("action('place',").length,2,name);
+ // The wall's own listeners, run: every key a player might try, the wheel, two fingers twisted about a point. The
+ // page keeps nothing called rotation, and nothing but Enter pasted.
+ const w=wall();w.context.arm('pepe');w.pass(5000);
+ for(const key of ['r','R','к','К','q','e','[',']','<','>',',','.','Tab',' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','+','-'])for(const extra of [{},{shiftKey:true},{ctrlKey:true},{altKey:true}])w.fire('keydown',{key,...extra});
+ assert.deepEqual(w.pasted,[]);
+ if(w.on.wheel)for(const extra of [{},{shiftKey:true},{ctrlKey:true},{altKey:true}])w.fire('wheel',{deltaY:120,deltaX:40,...extra});
+ w.fire('pointerdown',{pointerType:'touch',pointerId:1,clientX:250,clientY:300});w.fire('pointerdown',{pointerType:'touch',pointerId:2,clientX:350,clientY:300});
+ for(let a=0;a<=Math.PI/2;a+=Math.PI/12){w.fire('pointermove',{pointerType:'touch',pointerId:1,clientX:300-50*Math.cos(a),clientY:300-50*Math.sin(a)});w.fire('pointermove',{pointerType:'touch',pointerId:2,clientX:300+50*Math.cos(a),clientY:300+50*Math.sin(a)});}
+ w.fire('pointerup',{pointerType:'touch',pointerId:1,buttons:0});w.fire('pointerup',{pointerType:'touch',pointerId:2,buttons:0});
+ assert.deepEqual(w.pasted,[]);assert.ok(!('rotation' in w.context),'A turn written by a listener would have been left here');
+ w.fire('keydown',{key:'Enter'});assert.equal(w.pasted.length,1);
+ // The words. Nothing a player reads in either client speaks of turning a sticker; the XP rules ended on a sentence
+ // about it, and say what is left of that sentence.
+ for(const [name,text] of Object.entries({'index.html':html,'app.js':app,'xp.html':xpHtml,'xp.js':xp}))assert.ok(!/поверн|повёрн|поворо|поворач|\d\s*°/i.test(text),name);
+ assert.ok(xp.includes('\nПосле наклейки стикер не передвинуть.\n`;'));
 });
 
 test('after an extension the button stands switched off with the next price for a second and a half: three quick presses buy one',async()=>{
@@ -399,7 +442,7 @@ test('account answers are shown in the order their requests started: a slow answ
  assert.equal(a.see().accountStale,true);assert.equal(a.reads.length,3);
  assert.match(app,/if\(accountStale\)refreshState\(\)\.catch\(\(\)=>\{\}\);/);
  // Every action of the page goes through this order, and nothing accepts an account answer past it.
- for(const call of ["asked(action('place',{stickerId:id,x:p.x,y:p.y,rotation}))","asked(action('extend',{placementId:extending}))","asked(action('charge',{}))","asked(action(free?'daily':'open',{collectionId:currentCase.id}))","asked(api('nick',{nick:next}))"])assert.ok(app.includes(call),call);
+ for(const call of ["asked(action('place',{stickerId:id,x:p.x,y:p.y}))","asked(action('extend',{placementId:extending}))","asked(action('charge',{}))","asked(action(free?'daily':'open',{collectionId:currentCase.id}))","asked(api('nick',{nick:next}))"])assert.ok(app.includes(call),call);
  // Nothing shows an account answer past this order: besides asked() and the state read, only start-up, sign-in and the
  // «не робот» step call acceptAccount, each with the newest thing known about this browser.
  const calls=[...app.matchAll(/acceptAccount\(([^)]*)\)/g)].map(m=>m[1]).filter(arg=>arg&&arg!=='d,seq=++accountSeq').sort();

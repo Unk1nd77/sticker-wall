@@ -636,8 +636,17 @@ async function handle(request,env,session,ctx){
    const sticker=cat.byId.get(body.stickerId);if(!sticker)fail('Стикер не найден');
    // Local load tests only: lets stickers be stacked without waiting out shields. Never on in production.
    const shieldsOff=env.DISABLE_SHIELDS==='true'&&env.LOCAL_PREVIEW==='true';
-   const proposal={x:numberField(body.x),y:numberField(body.y),size:sticker.size,...footprintSize(sticker,sticker.size),rotation:numberField(body.rotation,0)};
-   if(!Number.isFinite(proposal.x)||!Number.isFinite(proposal.y)||!Number.isFinite(proposal.rotation)||Math.abs(proposal.rotation)>360||corners(proposal).some(([x,y])=>x<0||y<0||x>WORLD_SIZE||y>WORLD_SIZE))fail('Наклей стикер внутри границ стены');
+   // Every sticker is pasted straight (the owner's decision of 10 October 2026: pasted at every angle they made a mess
+   // of the wall and left white gaps between them), and neither page offers a turn any more. Only a page left open
+   // since before that, or a script, still asks for one (`rotation` other than 0). It is refused in so many words and
+   // never pasted straight instead: that page drew the sticker turned and said what the turned one would fight, and
+   // a straight one may fight others. The refusal is made inside the action (below), after the look for a stored
+   // answer: a paste such a page made in time and only asks about again (the answer was lost) gets that answer.
+   // The column and the field of the answer stay, 0 for every new sticker: one pasted before may lie turned, and the
+   // geometry (rules.js) and both pages read the field.
+   const turned=numberField(body.rotation,0)!==0;
+   const proposal={x:numberField(body.x),y:numberField(body.y),size:sticker.size,...footprintSize(sticker,sticker.size),rotation:0};
+   if(!Number.isFinite(proposal.x)||!Number.isFinite(proposal.y)||corners(proposal).some(([x,y])=>x<0||y<0||x>WORLD_SIZE||y>WORLD_SIZE))fail('Наклей стикер внутри границ стены');
    // The outcome is decided from the stickers within NEIGHBOUR_REACH, so every region that box touches is guarded.
    // Each sticker written or removed bumps the region its centre is in: the new one, every one it fought, every one
    // erased. Two stickers that can overlap are within reach of each other, so each one's centre region is among the
@@ -645,6 +654,7 @@ async function handle(request,env,session,ctx){
    // commit sees a changed region and is decided again from the fresh wall.
    const guarded=regionsAround(proposal.x,proposal.y),touch=(...list)=>[...new Set(list.map(p=>regionOf(p.x,p.y)))];
    return json(await mutate(db,owner,body,cat,async a=>{
+    if(turned)fail('Стикеры больше не поворачиваются. Обнови страницу и наклей ещё раз.');
     if(!(a.inventory[sticker.id]>0))fail('Этого стикера больше нет в инвентаре');
     const now=clock(),placed=(await sight(db,guarded,proposal)).results.map(r=>mapPlacement(r,cat)),mine=reachOf(proposal);
     // The fights and the refusal are decided from what can decide them: a sticker that stands or shields and is near

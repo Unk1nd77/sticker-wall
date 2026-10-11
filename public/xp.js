@@ -398,7 +398,7 @@ async function takeCharge(){
 /* ---------- the wall ---------- */
 const canvas=$('#wallCanvas'),ctx=canvas.getContext('2d'),images=new Map(),fx=[];
 let placements=[],camera={x:16000,y:16000,zoom:1},viewWidth=800,viewHeight=600,pointer=null,hover=null;
-let armed=null,rotation=0,busy=false,renderFrame,wallTimer,wallSerial=0,wallGood=0,wallLoading=0,seenPlacements=null,spotlight=null;
+let armed=null,busy=false,renderFrame,wallTimer,wallSerial=0,wallGood=0,wallLoading=0,seenPlacements=null,spotlight=null;
 function image(s){
  if(!s)return null;
  if(!images.has(s.id)){const im=new Image();im.decoding='async';im.src=s.url;im.onload=drawSoon;im.onerror=()=>{im.failed=true;drawSoon();};images.set(s.id,im);}
@@ -436,7 +436,11 @@ function outline(p,stroke,fill=false){
  ctx.stroke();
 }
 const OUTCOME_COLOR={shield:'#9a4fe0',attack:'#e8641b',conquer:'#e8641b',place:'#2c9a55',club:'#c9a227',outside:'#777777'};
-function proposal(w){const s=stickers.get(armed);return {...w,size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};}
+// The sticker in hand as it would lie at a place of the wall. It lies straight, always: stickers are not turned (the
+// owner's decision of 10 October 2026: pasted at every angle they made a mess of the wall and left white gaps), nothing
+// here turns one, and the server refuses a paste that asks for a turn. `rotation` stays a field of a sticker on the
+// wall, 0 for every new one: one pasted before may lie turned, and the drawing, hitTest and rules.js read it.
+function proposal(w){const s=stickers.get(armed);return {...w,size:s.size,...footprintSize(s,s.size),rotation:0,stickerId:armed};}
 // The club quarter: everyone looks, only members paste. The server decides and says so in these words; a player this
 // page knows as a non-member is told the same without a request that could only be refused.
 const barred=p=>!club&&inClubZone(p);
@@ -636,8 +640,8 @@ function pastedJust(w){
 const PIN_REACH=56,PIN_CALL='Коснись стикера ещё раз, чтобы наклеить.';let pin=null;
 function onPin(w){
  if(!pin||!armed)return false;
- const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2,a=-rotation*Math.PI/180,dx=w.x-pin.x,dy=w.y-pin.y;
- return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=half&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=half;
+ const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2;
+ return Math.abs(w.x-pin.x)<=half&&Math.abs(w.y-pin.y)<=half;
 }
 function pinStatus(){status(`${forecast({x:pin.x,y:pin.y})} ${PIN_CALL}`);}
 function unpin(){if(!pin)return;pin=null;if(armed)status(ARMED_STATUS);drawSoon();}
@@ -726,7 +730,7 @@ function armedStats(s){return `сила ${num(s.hp)} · ${num(inventory[s.id])} 
 function armSticker(id){
  const s=stickers.get(id);
  if(!s||!(inventory[id]>0))return fail('Стикера нет в инвентаре','Сначала получи его из кейса.');
- armed=id;rotation=0;enterArmed=enterHeld;
+ armed=id;enterArmed=enterHeld;
  pin=null;
  $('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=armedStats(s);
  $('#armedBox').hidden=false;canvas.classList.add('armed');
@@ -739,7 +743,6 @@ function armSticker(id){
 }
 function disarm(){armed=null;pin=null;$('#armedBox').hidden=true;canvas.classList.remove('armed');status(IDLE_STATUS);renderClippy();drawSoon();}
 $('#cancelDraft').onclick=disarm;
-$('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;if(pin)pinStatus();drawSoon();};
 // What destroying other players' stickers earned; empty when only one's own fell, or nothing did.
 // paid: how many of theirs one paste destroyed. Each pays until the day's limit, so the last coins may be fewer.
 const rewardText=(d,paid=1)=>d.bounty>0?` +${num(d.bounty)} ◎ за ${paid>1?'уничтоженные чужие стикеры':'уничтоженный чужой стикер'}.${d.bountyToday>=d.bountyCap?' Дневной лимит наград исчерпан.':''}`:d.bounty===0?' Дневной лимит наград за уничтожение исчерпан.':'';
@@ -755,7 +758,7 @@ async function place(w){
   if(outside(spot)){status(OUTSIDE_STATUS);return fail('За краем стены','Наклей стикер внутри границ стены. Стикер не потрачен.');}
   // Membership may have changed since this page last heard of it: ask before turning the player away.
   if(barred(spot)){await refreshState().catch(()=>{});if(barred(spot))return refused(w,CLUB_REFUSAL);}
-  const d=await action('place',{stickerId:id,x:w.x,y:w.y,rotation});
+  const d=await action('place',{stickerId:id,x:w.x,y:w.y});
   acceptAccount(d);
   // One paste fights every live sticker under it. fallen: how many it destroyed; paid: how many of those were another
   // player's; dealt: the strength it took off all of them together.
@@ -1147,7 +1150,7 @@ ${chargeRules}КВАРТАЛ КЛУБА
 Золотой пунктир на стене — квартал клуба: смотреть можно
 всем, клеят только участники. Ник участника помечен «★ клуб».
 
-Поворот выбирается до наклейки, потом положение не меняется.
+После наклейки стикер не передвинуть.
 `;
 }
 let reportStickerId=null;

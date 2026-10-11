@@ -53,7 +53,7 @@ function wall(){
   placementOutcome:p=>{const f=scene.fight?.(p);return f==='shield'?{kind:'shield',target:{}}:f?{kind:'conquer',fights:[{}]}:{kind:'place',fights:[]};},
   status:t=>said.push(t),forecast:w=>`Прогноз для ${w.x},${w.y}.`,narrow:{get matches(){return scene.narrow;}}};
  context.zoomTo=z=>{context.camera.zoom=z;};context.world=(x,y)=>({x:x+context.camera.x,y:y+context.camera.y});
- runInNewContext("let pointer=null,hover=null,armed=null,rotation=0,placements=[];const ARMED_STATUS='Щёлкни по стене, куда клеить.';"+between('let gesture=null,pinch=null;',"canvas.addEventListener('pointerleave'")
+ runInNewContext("let pointer=null,hover=null,armed=null,placements=[];const ARMED_STATUS='Щёлкни по стене, куда клеить.';"+between('let gesture=null,pinch=null;',"canvas.addEventListener('pointerleave'")
   +';this.arm=v=>{armed=v;};this.busy=()=>!!gesture||!!pinch||touches.size>0;'
   // What place() does with an answer that put a sticker on the wall, and with a paste the moment it is sent (fight-messages.test.mjs).
   +'this.justPasted=id=>{fresh={id,until:performance.now()+FRESH_GUARD};};this.guard=FRESH_GUARD;this.sent=()=>{pin=null;};this.pin=()=>pin&&pin.x+","+pin.y;this.unpin=unpin;this.call=PIN_CALL;',context);
@@ -184,15 +184,17 @@ test('xp: under a finger a paste into a fight takes two taps and the status bar 
  // away, and when the page is hidden.
  assert.match(xp,/async function place\(w\)\{\n if\(busy\|\|!armed\)return;\n busy=true;pin=null;\n/);
  assert.match(xp,/function disarm\(\)\{armed=null;pin=null;/);
- assert.match(xp,/\n armed=id;rotation=0;enterArmed=enterHeld;\n pin=null;\n/);
+ assert.match(xp,/\n armed=id;enterArmed=enterHeld;\n pin=null;\n/);
  assert.match(xp,/\n if\(id!=='wall'&&\(!narrow\.matches\|\|el\.classList\.contains\('dialog'\)\)\)unpin\(\);\n/);
  for(const fn of ['closeWin','minWin'])assert.match(xp,new RegExp(`function ${fn}\\(id\\)\\{[^\\n]*if\\(id==='wall'\\)unpin\\(\\);placeBalloon\\(\\);\\}`),fn);
  assert.match(xp,/\ndocument\.addEventListener\('visibilitychange',\(\)=>\{if\(document\.hidden\)unpin\(\);\}\);\n/);
  // The wait is drawn on the wall as the sticker in hand is: at the pin, and under the pointer unless a finger is down on the pin itself.
  assert.match(xp,/\n if\(armed&&pin\)inked\(\{x:pin\.x,y:pin\.y\}\);\n if\(armed&&pointer&&!\(gesture&&!gesture\.mouse&&onPin\(world\(pointer\.x,pointer\.y\)\)\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
- // What the bar says of it is said again from the wall as each read brings it, and when the sticker is turned.
+ // What the bar says of it is said again from the wall as each read brings it. (A turn of the sticker in hand used to
+ // say it again too: stickers are not turned any more, and the box of the sticker in hand has one button, the one
+ // that puts it down.)
  assert.match(xp,/\n  if\(pin&&!gesture\)pinStatus\(\);\n/);
- assert.match(xp,/\$\('#rotateDraft'\)\.onclick=\(\)=>\{rotation=\(rotation\+15\)%360;if\(pin\)pinStatus\(\);drawSoon\(\);\};/);
+ assert.match(html,/<span id="armedBox" class="armed" hidden><img id="armedImage" alt=""><b id="armedName"><\/b><small id="armedStats"><\/small><button class="btn" id="cancelDraft" title="Отмена \(Esc\)">✕<\/button><\/span>/);
  assert.match(xp,/\nfunction pinStatus\(\)\{status\(`\$\{forecast\(\{x:pin\.x,y:pin\.y\}\)\} \$\{PIN_CALL\}`\);\}\n/);
 });
 
@@ -397,7 +399,7 @@ test('xp: Enter pastes once per press, and never with the press that took the st
  guarded=true;key('keydown','canvas');key('keyup','canvas');assert.equal(placed.length,5);guarded=false;
  // The arrows and the zoom keys are free to repeat.
  const at=context.camera.x;key('keydown','canvas',{key:'ArrowRight',repeat:true});assert.equal(context.camera.x,at+160);
- assert.match(xp,/function armSticker\(id\)\{[\s\S]*?\n armed=id;rotation=0;enterArmed=enterHeld;\n/);
+ assert.match(xp,/function armSticker\(id\)\{[\s\S]*?\n armed=id;enterArmed=enterHeld;\n/);
 });
 
 test('xp: the window that says «не вышло» takes the keyboard, Enter presses its button, and the wall pastes nothing from behind it',()=>{
@@ -551,7 +553,8 @@ test('xp: past the edge of the wall the page says so and asks the server for not
  const at=(x,y,rotation=0)=>context.outside({x,y,size:92,w:92,h:92,rotation});
  assert.equal(at(16000,16000),false);assert.equal(at(46,46),false);assert.equal(at(WORLD_SIZE-46,WORLD_SIZE-46),false);
  assert.equal(at(-200,-150),true);assert.equal(at(WORLD_SIZE+1,16000),true);
- // Sticking out by a corner is outside too, as the server has it; a turn can do that.
+ // Sticking out by a corner is outside too, as the server has it. (The check goes by the corners, whatever lies there:
+ // nothing is pasted turned any more, and a rectangle that lies turned is still judged as it lies.)
  assert.equal(at(45,16000),true);assert.equal(at(16000,WORLD_SIZE-45),true);
  assert.equal(at(50,50),false);assert.equal(at(50,50,45),true);
  // The same rule as the server's refusal «Наклей стикер внутри границ стены».

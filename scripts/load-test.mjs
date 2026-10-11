@@ -61,7 +61,7 @@ const committed=r=>r.status===200&&['place','attack','conquer'].includes(r.data.
 
 async function spread(n){
  const list=await players(n,'spread');
- const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
+ const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800)})));
  const s=summary(`Разные места (${n} игроков)`,results);
  return s.nonJson+await audit(list,results,r=>committed(r)?1:0);
 }
@@ -69,7 +69,7 @@ async function spot(n){
  // Every sticker of a kit is a common: the same HP whoever pastes. The model below replays the footprint of the first.
  const list=await players(n,'spot'),sticker=list[0].before.stickers[0];
  let x,y;do{x=1000+Math.round(Math.random()*(WORLD_SIZE-2000));y=1000+Math.round(Math.random()*(WORLD_SIZE-2000));}while((await wallAt(x,y)).length);
- const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x,y,rotation:0})));
+ const results=await Promise.all(list.map(p=>call(p.id,'place',{requestId:crypto.randomUUID(),stickerId:p.stickerId,x,y})));
  const s=summary(`Одна точка ${x},${y} (${n} игроков, у каждого свой обычный стикер, HP ${sticker.hp})`,results);
  let problems=s.nonJson+await audit(list,results,r=>committed(r)?1:0);const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
  // What the server says happened: every sticker it placed, minus every sticker it reported destroyed, must be exactly what is on the wall.
@@ -109,7 +109,7 @@ async function open(n){
 // One requestId sent ten times at once and once more later: applied once, the same answer every time.
 async function idem(){
  const [p,q]=await players(2,'idem'),stickerId=p.stickerId,cat=(await call(p.id,'catalog')).data,c=cat.collections.sort((a,b)=>a.cost-b.cost)[0];let problems=0;const bad=m=>{problems++;console.log('  ОШИБКА:',m);};
- const place={requestId:crypto.randomUUID(),stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0};
+ const place={requestId:crypto.randomUUID(),stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800)};
  const a=[...await Promise.all(Array.from({length:10},()=>call(p.id,'place',place))),await call(p.id,'place',place)].filter(r=>r.status!==409);
  if(!a.length||a.some(r=>r.status!==200||r.data.kind!=='place'||r.data.placement.id!==a[0].data.placement.id||r.data.placement.layer!==a[0].data.placement.layer))bad('повтор наклейки дал разные ответы: '+JSON.stringify(a.map(r=>[r.status,r.data?.placement?.id])));
  const state=(await call(p.id,'state')).data;if(state.inventory[stickerId]!==p.before.inventory[stickerId]-1)bad(`наклейка списана ${p.before.inventory[stickerId]-state.inventory[stickerId]} раз`);
@@ -120,7 +120,7 @@ async function idem(){
  const paid=q.before.balance-(await call(q.id,'state')).data.balance;if(paid!==c.cost)bad(`кейс за ${c.cost} списан на ${paid}`);
  // Spending more than there is: four times as many simultaneous placements of one sticker as the player has copies of it.
  const [r]=await players(1,'spend'),copies=r.before.inventory[r.stickerId];
- const many=await Promise.all(Array.from({length:copies*4},()=>call(r.id,'place',{requestId:crypto.randomUUID(),stickerId:r.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800),rotation:0})));
+ const many=await Promise.all(Array.from({length:copies*4},()=>call(r.id,'place',{requestId:crypto.randomUUID(),stickerId:r.stickerId,x:400+Math.random()*(WORLD_SIZE-800),y:400+Math.random()*(WORLD_SIZE-800)})));
  const ok=many.filter(committed).length,left=(await call(r.id,'state')).data.inventory[r.stickerId]||0;
  if(ok>copies||left!==copies-ok||left<0)bad(`из ${copies} копий наклеено ${ok}, осталось ${left}`);
  console.log(`Повторы и перерасход: наклейка x11 с одним requestId — ${a.length} одинаковых ответов; кейс x11 — списано ${paid}; ${copies*4} наклеек при ${copies} копиях — прошло ${ok}, осталось ${left} — ${problems?'ОШИБКА':'верно'}`);

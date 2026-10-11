@@ -4,6 +4,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createHash,createHmac} from 'node:crypto';
 import worker from '../worker/index.js';
 import {RATE_BURST,IP_ACTION_LIMITS,IP_ACCOUNT_LIMITS,ipBlock,firstToday,rateLimit,addressKey,readLimit,memoryLimit,signLimit,forgetSigns,READ_LIMIT,READ_WINDOW_MS,READ_KEYS,SIGN_LIMIT,REPORTS_PER_DAY} from '../worker/rate-limit.js';
+import {forgetWall} from '../worker/wall-read.js';
 
 // The production shape: no local preview, players are cookies, addresses come in CF-Connecting-IP. The worker's
 // real SQL on a real SQLite with every migration applied.
@@ -12,10 +13,12 @@ async function wall(extra={}){
  const {DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');
  for(const file of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec((await readFile('drizzle/'+file,'utf8')).replaceAll('--> statement-breakpoint',''));
  const statement=(sql,args=[])=>({sql,args,bind:(...a)=>statement(sql,a),async first(){return db.prepare(sql).get(...args)??null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return db.prepare(sql).run(...args);}});
- const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{for(const s of list)db.prepare(s.sql).run(...s.args);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}};
+ // A batch answers with one result per statement, as D1's does: the reads of the wall by squares go by them.
+ const DB={prepare:sql=>statement(sql),async batch(list){db.exec('BEGIN');try{const out=list.map(s=>/^\s*SELECT/i.test(s.sql)?{results:db.prepare(s.sql).all(...s.args)}:(db.prepare(s.sql).run(...s.args),{results:[]}));db.exec('COMMIT');return out;}catch(e){db.exec('ROLLBACK');throw e;}}};
  const pending=[];
- // A new wall is a new minute for the sign-in ceiling the server keeps in memory.
- forgetSigns();
+ // A new wall is a new minute for the sign-in ceiling the server keeps in memory, and nothing is remembered of the
+ // wall before it.
+ forgetSigns();forgetWall();
  return {db,pending,ctx:{waitUntil:p=>pending.push(p)},env:{ASSETS:{fetch:asset},DB,...extra}};
 }
 const sqlite=await import('node:sqlite').then(()=>true,()=>false);
@@ -130,16 +133,18 @@ test('a link followed from another site keeps the player\'s cookie, and a reques
  // Lax, not Strict: the browser sends it with a link clicked on another site. Still not readable by scripts, https only.
  assert.match(first.headers.get('Set-Cookie'),/^sw_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000$/);
  const link={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document','Sec-Fetch-User':'?1'};
- for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all']){const r=await ask(w,ip,route,null,cookie,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
+ for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all','api/wall/rev']){const r=await ask(w,ip,route,null,cookie,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
  assert.equal((await (await ask(w,ip,'api/state',null,cookie,link)).json()).owner,me);
  // The same requests without the cookie: a browser still holding one issued as Strict, or a picture, a frame, a form
  // on somebody's page. The answer offers no cookie, so there is nothing for the browser to put in place of its own.
- for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all']){const r=await ask(w,ip,route,null,undefined,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
+ for(const route of ['api/wall?x=16000&y=16000','api/state','api/anything-at-all','api/wall/rev']){const r=await ask(w,ip,route,null,undefined,link);assert.equal(r.headers.get('Set-Cookie'),null,route);}
  for(const headers of [{...link,Origin:'https://evil.example'},{Origin:'https://evil.example'},{Origin:'null'}]){
   const r=await ask(w,ip,'api/logout',{},undefined,headers);assert.equal(r.status,403);assert.equal(r.headers.get('Set-Cookie'),null,JSON.stringify(headers));
  }
  // The site's own page, and an address typed by hand, get their cookie as before; so does a client that says nothing.
  for(const headers of [{'Sec-Fetch-Site':'same-origin'},{'Sec-Fetch-Site':'none'},{},{Origin:'https://wall.example'}])assert.ok(issued(await ask(w,ip,'api/wall',null,undefined,headers)),JSON.stringify(headers));
+ // The reads of the wall by squares have no player behind them: they offer no cookie to anyone, the site's own page included.
+ for(const route of ['api/wall/rev','api/wall/sq?q=0.0','api/wall/who?o=nobody','api/wall/ov/1/0','api/wall/nothing'])for(const headers of [{'Sec-Fetch-Site':'same-origin'},{}]){const r=await ask(w,ip,route,null,undefined,headers);assert.equal(r.headers.get('Set-Cookie'),null,route);}
  assert.equal((await (await ask(w,ip,'api/state',null,cookie)).json()).owner,me);
 });
 
@@ -147,7 +152,9 @@ test('every action is a POST with JSON from the site\'s own pages; another origi
  const w=await wall({GOOGLE_CLIENT_ID:'client.apps.googleusercontent.com'}),ip='198.51.100.21',cookie=issued(await ask(w,ip,'api/state'));
  // Every address the server knows, read from its own source: one added later is checked here without anyone remembering to.
  const source=await readFile('worker/index.js','utf8'),routes=[...new Set([...source.matchAll(/u\.pathname==='\/(api\/[\w\/-]+)'/g)].map(m=>m[1]))];
- const reads=['api/catalog','api/alive','api/state','api/wall'],actions=routes.filter(r=>!reads.includes(r));
+ // (The reads of the wall by squares are answered in worker/wall-read.js; a POST to one of them finds nothing.)
+ const reads=['api/catalog','api/alive','api/state','api/wall','api/wall/rev','api/wall/sq','api/wall/who'],actions=routes.filter(r=>!reads.includes(r));
+ for(const read of reads.filter(r=>r.startsWith('api/wall/')))assert.equal((await worker.fetch(new Request('https://wall.example/'+read,{method:'POST',headers:{'CF-Connecting-IP':ip,'Content-Type':'application/json',Origin:'https://wall.example',Cookie:'sw_session='+cookie},body:'{}'}),w.env,w.ctx)).status,404,read);
  for(const known of ['api/join','api/nick','api/report','api/open','api/daily','api/charge','api/extend','api/place','api/leaders','api/login/google','api/logout','api/sim-grant'])assert.ok(actions.includes(known),known);
  const body={requestId:crypto.randomUUID(),nick:'Чужой',stickerId:'legacy-peepo-sad',reason:'duplicate',collectionId:'pepe-1',x:16000,y:16000,placementId:'x',coins:5,token:'t',credential:'a.b.c',everywhere:true};
  const snapshot=()=>JSON.stringify(['accounts','placements','sticker_reports','actions','rate_limits','session_links','identities','collected'].map(t=>w.db.prepare(`SELECT * FROM ${t}`).all())),before=snapshot();
@@ -175,8 +182,9 @@ test('every answer of the API says it is JSON and must not be taken for anything
  const w=await wall(),ip='198.51.100.22',cookie=issued(await ask(w,ip,'api/state'));
  const answers=[await ask(w,ip,'api/catalog'),await ask(w,ip,'api/state'),await ask(w,ip,'api/state',null,cookie),await ask(w,ip,'api/wall'),await ask(w,ip,'api/nothing'),await ask(w,ip,'api/nick',{nick:'x'},cookie),
   await ask(w,ip,'api/nick',{nick:'Сосед'},cookie),await ask(w,ip,'api/place',place()),await ask(w,ip,'api/nick',{nick:'Сосед'},cookie,{Origin:'https://evil.example'}),
-  await worker.fetch(new Request('https://wall.example/api/nick',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':ip},body:'{"nick":'}),w.env,w.ctx)];
- assert.deepEqual(answers.map(r=>r.status),[200,200,200,200,404,400,200,401,403,400]);
+  await worker.fetch(new Request('https://wall.example/api/nick',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':ip},body:'{"nick":'}),w.env,w.ctx),
+  await ask(w,ip,'api/wall/rev'),await ask(w,ip,'api/wall/sq?q=0.0'),await ask(w,ip,'api/wall/who?o=nobody'),await ask(w,ip,'api/wall/sq?q=wrong'),await ask(w,ip,'api/wall/nothing')];
+ assert.deepEqual(answers.map(r=>r.status),[200,200,200,200,404,400,200,401,403,400,200,200,200,400,404]);
  for(const r of answers){assert.equal(r.headers.get('X-Content-Type-Options'),'nosniff',String(r.status));assert.match(r.headers.get('Content-Type'),/^application\/json/);assert.equal(r.headers.get('Cache-Control'),'no-store');
   // Whether the wall may be shown inside another site's page is the owner's decision: nothing here decides it.
   assert.equal(r.headers.get('X-Frame-Options'),null);assert.equal(r.headers.get('Content-Security-Policy'),null);}

@@ -6,6 +6,8 @@ import {funnelDay,funnelBump,funnelMark,funnelDue,counted,FUNNEL_STEPS} from './
 import {googleSubject,GOOGLE_CERTS} from './google.js';
 import {AVATAR_PRICE,AVATAR_PER_DAY,avatarPixels,avatarBmp,avatarView} from './avatar.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
+import {squareRead} from './wall-read.js';
+import {overviewTick} from './overview.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -362,6 +364,10 @@ async function handle(request,env,session,ctx){
   // A page over it keeps what it has on screen and asks again on its next refresh.
   const ceiling=wait=>{if(wait)fail('Слишком много запросов с этого адреса. Попробуй через минуту.',429,{'Retry-After':String(Math.ceil(wait/1000))});};
   if(client&&(stateRead||wallRead))ceiling(readLimit(client,Date.now()));
+  // The wall by squares (wall-read.js): what has changed, the squares themselves, who pasted, the overview picture.
+  // The same answer for everyone: no session, no cookie, no account, nothing written. Each request counts against
+  // the same ceiling per address as the two reads above, before the database is asked anything.
+  if(u.pathname.startsWith('/api/wall/')){if(client)ceiling(readLimit(client,Date.now()));return await squareRead(request,env,ctx,{cat,clock});}
   // A player's own avatar as a picture (see avatar.js): the file is written here from the colours kept for the account.
   // The pages ask for it by the account and the number of its picture, both of which the wall and the lists give
   // them. Only the picture that is shown now is kept, so any other number, an account with the cat, an account that
@@ -721,7 +727,13 @@ export default {async fetch(request,env,ctx){
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}
   // The catalog and the check that the site is alive have no player behind them: no session, no cookie.
   if(['/api/catalog','/api/alive'].includes(new URL(request.url).pathname))return await handle(request,env,null,ctx);
+  // Nor have the reads of the wall by squares (wall-read.js): everything under /api/wall/ is the same for everyone.
+  // All that is said of who asks is whether this is a local preview, which has no addresses to count reads by.
+  if(new URL(request.url).pathname.startsWith('/api/wall/'))return await handle(request,env,{preview:env.LOCAL_PREVIEW==='true'&&['localhost','127.0.0.1'].includes(new URL(request.url).hostname)},ctx);
   const session=await userSession(request,env);const response=await handle(request,env,session,ctx);
   if(session.cookie&&!foreign(request)){const headers=new Headers(response.headers);headers.set('Set-Cookie',session.cookie);return new Response(response.body,{status:response.status,headers});}return response;
  }catch(e){let where='';try{where=new URL(request.url).pathname;}catch{}return errorResponse(e,where);}
-}};
+},
+// The cron of the overview picture (overview.js). A run that fails is logged and the next one starts anew.
+async scheduled(event,env,ctx){try{setClock(env);await overviewTick(env,ctx);}catch(e){trace('overview',e);}}
+};

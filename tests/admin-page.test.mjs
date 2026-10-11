@@ -114,7 +114,7 @@ test('the owner\'s page end to end: complaints, the wall, a player, the steps, t
  button($('wallList'),'Боб_2').click();await settle();
  assert.equal($('tab-players').hidden,false);assert.equal($('playersQuery').value,'bob');assert.equal($('playersNote').textContent,'Найдено: 1.');
  const player=()=>$('playersList').children[0];
- assert.match(plainNumbers(player().textContent),/^Боб_2Номер игрока: bobМонеты: 500 · стикеров на стене: 1 · в игре с \d+ \S+ \d{4} г\.Аватарка: кот, как у всех\.Заблокировать/);
+ assert.match(plainNumbers(player().textContent),/^Боб_2Номер игрока: bobМонеты: 500 · стикеров на стене: 1 · в игре с \d+ \S+ \d{4} г\.Аватарка: кот, как у всех\.Серия дней: 0 · монет за задания, серию и достижения: 0Заблокировать/);
 
  // Blocking asks first, then the game refuses the player; unblocking lets them back.
  button(player(),'Заблокировать').click();await settle();
@@ -311,14 +311,14 @@ test('on the page: a player\'s avatar stands where the player is shown, and «С
  // A player with a picture of their own: the picture, from the tools' own address, and the way to take it off.
  let card=await find('bob');
  assert.deepEqual(faces(card).map(f=>[f.getAttribute('src'),f.className]),[['/api/avatar?id=bob&v=1','pic face own']]);
- assert.match(card.textContent,/Аватарка: своя картинка\.ЗаблокироватьСбросить аватарку$/);
+ assert.match(card.textContent,/Аватарка: своя картинка\.Серия дней: 0 · монет за задания, серию и достижения: 0ЗаблокироватьСбросить аватарку$/);
  // The picture the page asks for is the one the tools give the signed-in owner, and it fits the page's own policy for pictures.
  const seen=await admin.fetch(new Request(ORIGIN+faces(card)[0].getAttribute('src'),{headers:{Cookie:cookie}}),w.admin);
  assert.equal(seen.status,200);assert.equal(seen.headers.get('Content-Type'),'image/bmp');assert.match((await admin.fetch(new Request(ORIGIN+'/',{headers:{Cookie:cookie}}),w.admin)).headers.get('Content-Security-Policy'),/img-src 'self'/);
  // A player with the cat: the cat, from the tools' own copy of the game's pictures, and nothing to take off.
  const plain=await find('ann');
  assert.deepEqual(faces(plain).map(f=>[f.getAttribute('src'),f.className]),[['/assets/stickers/cat-0.png','pic face']]);
- assert.match(plain.textContent,/Аватарка: кот, как у всех\.Заблокировать$/);assert.ok(!plain.textContent.includes('Сбросить аватарку'));
+ assert.match(plain.textContent,/Аватарка: кот, как у всех\.Серия дней: 0 · монет за задания, серию и достижения: 0Заблокировать$/);assert.ok(!plain.textContent.includes('Сбросить аватарку'));
  assert.equal((await admin.fetch(new Request(ORIGIN+'/assets/stickers/cat-0.png',{headers:{Cookie:cookie}}),w.admin)).status,200);
  // The press asks first; «Отмена» changes nothing.
  card=await find('bob');button(card,'Сбросить аватарку').click();await settle();
@@ -329,7 +329,7 @@ test('on the page: a player\'s avatar stands where the player is shown, and «С
  button($('playersList').children[0],'Сбросить аватарку').click();await settle();$('confirmYes').click();await settle();
  assert.deepEqual(sent,[['/api/avatar/reset',{account:'bob'}]]);assert.equal(kept(),null);assert.equal($('toast').textContent,'Аватарка игрока Боб_2 сброшена: теперь у него кот.');
  card=$('playersList').children[0];
- assert.deepEqual(faces(card).map(f=>f.getAttribute('src')),['/assets/stickers/cat-0.png']);assert.match(card.textContent,/Аватарка: кот\. Своя куплена, но сейчас не стоит\.Заблокировать$/);
+ assert.deepEqual(faces(card).map(f=>f.getAttribute('src')),['/assets/stickers/cat-0.png']);assert.match(card.textContent,/Аватарка: кот\. Своя куплена, но сейчас не стоит\.Серия дней: 0 · монет за задания, серию и достижения: 0Заблокировать$/);
  assert.deepEqual((await (await play(w,'bob','api/state')).json()).avatar,{rev:0,bought:true,price:2000});
  // Where a complainer is shown with the way to block: the avatar and the way to take it off are there too.
  assert.equal(await set(2),2);

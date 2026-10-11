@@ -392,7 +392,7 @@ test('a finger may drift 10px and still tap, a mouse 5px; further is a drag; a p
 // The account code of the page with the rest of the page as stand-ins. Requests to api('state') wait until the test answers.
 function account(){
  const nodes={},$=id=>nodes[id]??={hidden:true,disabled:false,textContent:''},reads=[],calls=[];
- const context={$,Date,Promise,TypeError,Error,Map,Object,dialog:{open:false},savePane:{update(){}},avatarPane:{update(){}},
+ const context={$,Date,Promise,TypeError,Error,Map,Object,dialog:{open:false},savePane:{update(){}},avatarPane:{update(){}},questsPane:{update(){}},
   api:path=>{const h=held();reads.push({path,...h});return h.promise;},
   remember(){},renderNick(){},renderCases(){},renderCharge(){},renderRetention(){},updateStats(){},renderFavorites(){},renderInventory(){},toastHome:()=>calls.push('toastHome'),
   disarm:()=>{calls.push('disarm');context.set('armed',null);},armReveal:()=>calls.push('armReveal')};
@@ -442,7 +442,7 @@ test('account answers are shown in the order their requests started: a slow answ
  assert.equal(a.see().accountStale,true);assert.equal(a.reads.length,3);
  assert.match(app,/if\(accountStale\)refreshState\(\)\.catch\(\(\)=>\{\}\);/);
  // Every action of the page goes through this order, and nothing accepts an account answer past it.
- for(const call of ["asked(action('place',{stickerId:id,x:p.x,y:p.y}))","asked(action('extend',{placementId:extending}))","asked(action('charge',{}))","asked(action(free?'daily':'open',{collectionId:currentCase.id}))","asked(api('nick',{nick:next}))"])assert.ok(app.includes(call),call);
+ for(const call of ["asked(action('place',{stickerId:id,x:p.x,y:p.y}))","asked(action('extend',{placementId:extending}))","asked(action('charge',{}))","asked(action(free==='daily'?'daily':free?'quests/open':'open',{collectionId:currentCase.id}))","asked(action('quests/claim',body))","asked(api('nick',{nick:next}))"])assert.ok(app.includes(call),call);
  // Nothing shows an account answer past this order: besides asked() and the state read, only start-up, sign-in and the
  // «не робот» step call acceptAccount, each with the newest thing known about this browser.
  const calls=[...app.matchAll(/acceptAccount\(([^)]*)\)/g)].map(m=>m[1]).filter(arg=>arg&&arg!=='d,seq=++accountSeq').sort();
@@ -532,13 +532,13 @@ test('the open case dialog follows the account: coins that arrive switch its but
  assert.deepEqual(a.calls,['armReveal']);
  // The button itself: a guest is told what it waits for, a player sees the price or that coins are short.
  const button={disabled:false,textContent:'',title:''};
- const context={$:()=>button,num:String,freeNow:()=>false,guestNote:()=>'Секунду: проверяем, что ты не робот…'};
+ const context={$:()=>button,num:String,freeWay:()=>'',guestNote:()=>'Секунду: проверяем, что ты не робот…'};
  runInNewContext("let guest=true,balance=0,currentCase={id:'pepe-1',cost:149};"+piece('function armReveal(){','// The reel. The strip of stickers')+";this.arm=(g,b)=>{guest=g;balance=b;armReveal();};",context);
  context.arm(true,0);assert.deepEqual({...button},{disabled:true,textContent:'Секунду: проверяем, что ты не робот…',title:''});
  context.arm(false,50000);assert.deepEqual({...button},{disabled:false,textContent:'Открыть за 149 ◎',title:''});
  // Short of coins it says how many are missing, in words that fit a phone; the sentence is its tooltip.
  context.arm(false,100);assert.deepEqual({...button},{disabled:true,textContent:'Не хватает 49 ◎',title:'Недостаточно монет: кейс стоит 149 ◎, у тебя 100 ◎'});
- assert.match(app,/if\(spinState==='idle'&&\(guest\|\|!freeNow\(currentCase\)&&balance<currentCase\.cost\)\)return armReveal\(\);/);
+ assert.match(app,/if\(spinState==='idle'&&\(guest\|\|!freeWay\(currentCase\)&&balance<currentCase\.cost\)\)return armReveal\(\);/);
 });
 
 test('a browser that keeps no cookies is told so once, instead of «Готово!» and then a refusal of every action',async()=>{
@@ -605,7 +605,7 @@ test('a browser that keeps no cookies is told so once, instead of «Готово
 test('leaders opened by a guest show one plain line, not a refusal under empty headings',async()=>{
  const nodes={},$=id=>nodes[id]??={innerHTML:'',open:false,showModal(){this.open=true;},classList:{list:new Set(),add(c){this.list.add(c);},remove(c){this.list.delete(c);}}};
  const asked=[];let answer;
- const context={$,showDialog:d=>{if(!d.open)d.showModal();},esc:String,num:String,remember(){},avatarTag:()=>'',standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
+ const context={$,showDialog:d=>{if(!d.open)d.showModal();},esc:String,num:String,remember(){},avatarTag:()=>'',badgeTag:()=>'',standing:()=>'1 ч',stickers:new Map(),api:(path)=>{asked.push(path);return answer;},guestNote:()=>'Нужны cookie: разреши их для этого сайта и обнови страницу.'};
  runInNewContext("let guest=true,cookieless=false,joinFailed=false;"+piece('async function showLeaders(){',"$('#chargeButton').onclick")+";this.showLeaders=showLeaders;this.be=(g,c)=>{guest=g;cookieless=!!c;};",context);
  await context.showLeaders();
  assert.equal($('#leadersDialog').open,true);assert.deepEqual(asked,[],'Nothing is asked that the server would refuse');

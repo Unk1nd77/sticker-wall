@@ -1,12 +1,13 @@
 // The owner's tools: a separate worker with its own address, on the same database as the game. It never calls the
-// game's server for its own work and shares none of its request code: five small pure modules come along at build
+// game's server for its own work and shares none of its request code: six small pure modules come along at build
 // time (the size of a wall region, the limiter's statements, the funnel report, the statement that trims the log of
-// answers, the writer of an avatar's picture), and the catalog files are this worker's own copy, deployed with it. If
-// the game is down, this still opens.
+// answers, the writer of an avatar's picture, the reader of an account's record of tasks and streak), and the catalog
+// files are this worker's own copy, deployed with it. If the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
 import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {avatarPixels,avatarBmp} from '../worker/avatar.js';
+import {questTotals} from '../worker/quests.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {sweepTick} from './sweep.js';
 import {signInPage,appPage} from './page.js';
@@ -125,8 +126,10 @@ const PLACED='SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.hp,p.max_hp,p.shield_un
 const placedView=(p,book)=>({id:p.id,...describe(book,p.sticker_id),owner:p.owner,ownerNick:p.owner_nick||'',ownerBlocked:!!p.owner_blocked,x:Math.round(p.x),y:Math.round(p.y),hp:p.hp,maxHp:p.max_hp,shieldUntil:p.shield_until,placedAt:p.placed_at});
 // avatar: the number of the picture the player shows now; a player with the cat everyone starts with has none.
 // avatarBought: the price of an avatar is paid (it stays paid when the picture is taken off).
-const PLAYER='SELECT a.id,a.nick,a.balance,a.blocked,a.created_day,a.avatar,a.avatar_made,(SELECT count(*) FROM placements p WHERE p.owner=a.id) AS on_wall FROM accounts a';
-const playerView=a=>({id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocked||0,since:a.created_day||'',onWall:a.on_wall,...(a.avatar?{avatar:a.avatar}:{}),...(a.avatar_made>0?{avatarBought:true}:{})});
+// streak: the days in a row the player is on now (tasks of the day, worker/quests.js); questCoins: the coins the
+// tasks, the streak and the achievements have paid the account in all.
+const PLAYER='SELECT a.id,a.nick,a.balance,a.blocked,a.created_day,a.avatar,a.avatar_made,a.quests,(SELECT count(*) FROM placements p WHERE p.owner=a.id) AS on_wall FROM accounts a';
+const playerView=a=>{const quests=questTotals(a.quests,Date.now());return {id:a.id,nick:a.nick||'',balance:a.balance,blocked:a.blocked||0,since:a.created_day||'',onWall:a.on_wall,streak:quests.streak,questCoins:quests.coins,...(a.avatar?{avatar:a.avatar}:{}),...(a.avatar_made>0?{avatarBought:true}:{})};};
 // Where a page of the complaints list ended: the count, the latest complaint and the id of its last sticker, as the
 // page got them from here and sends them back. Read as three plain values of the right kind, or refused.
 function pageMark(raw){

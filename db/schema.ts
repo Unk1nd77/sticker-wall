@@ -8,7 +8,11 @@ export const accounts = sqliteTable('accounts', {
  blocked: integer('blocked').notNull().default(0),
  // The player's own avatar (worker/avatar.js). avatar: the number of the picture shown, 0 for the cat. avatarMade: how
  // many pictures the account has ever set; above 0 the avatar is bought, and a new picture takes the next number.
- avatar: integer('avatar').notNull().default(0), avatarMade: integer('avatar_made').notNull().default(0)
+ avatar: integer('avatar').notNull().default(0), avatarMade: integer('avatar_made').notNull().default(0),
+ // Tasks of the day, the streak and achievements (worker/quests.js). quests: the account's record of them as JSON,
+ // empty until its first action counts in it. questStood: the longest a sticker of the account is known to have stood
+ // alive, in milliseconds, written by the paste that destroys it.
+ quests: text('quests').notNull().default(''), questStood: integer('quest_stood').notNull().default(0)
 });
 export const world = sqliteTable('world', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
 export const regions = sqliteTable('regions', {id:integer('id').primaryKey(),revision:integer('revision').notNull().default(0)});
@@ -18,6 +22,8 @@ export const placements = sqliteTable('placements', {
 // (Migration 0016 also keeps two partial indexes for what a paste reads of the wall, both beginning with the wall
 // square of a sticker's centre, an expression: placements_standing over the stickers with HP, by square, x and y, and
 // placements_fallen over the destroyed ones, by square and layer. See sight in worker/index.js.)
+// (Migration 0017 keeps one more partial index, placements_owner_alive over the stickers with HP, by owner and the
+// time they were pasted: the oldest standing sticker of an account is found in one step. See oldestOf in worker/index.js.)
 export const actions = sqliteTable('actions',{id:text('id').primaryKey(),owner:text('owner').notNull(),result:text('result').notNull(),applied:integer('applied').notNull().default(0),createdAt:integer('created_at').notNull()});
 export const stickerReports = sqliteTable('sticker_reports',{
  id:text('id').primaryKey(),stickerId:text('sticker_id').notNull(),owner:text('owner').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull()

@@ -8,6 +8,7 @@ import {AVATAR_PRICE,AVATAR_PER_DAY,avatarPixels,avatarBmp,avatarView} from './a
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 import {squareRead} from './wall-read.js';
 import {overviewTick} from './overview.js';
+import {QUEST_WORDS,STOOD_MIN_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf} from './quests.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -62,6 +63,8 @@ async function catalog(env,request){
   // Commons by the price of their case, lowest price first: all of one step are equal in strength and in shield.
   const steps=[...new Set(live.map(c=>c.cost))].sort((a,b)=>a-b),commonsAt=cost=>live.filter(c=>c.cost===cost).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common');
   return {stickers,available,collections:live,byId,names,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
+   // The free opening a streak of seven days gives is for any case of the second price (quests.js); with one price only, of that one.
+   streakCost:steps[1]??steps[0],
    // The charge draws a common sticker from every case of the lowest price: same strength and shield, more variety.
    // The free kit of a new player (see freeKit) is drawn from the same commons and from those of the next price.
    // An alias of another picture is left out of the kit: in the inventory it would fold into the picture it stands for.
@@ -147,12 +150,44 @@ async function seeded(db,a,cat){
 // from the database the next time the account is written. One case keeps them: an account whose collection record is
 // not made yet (a database waiting for its migrations), because seeded() makes that record from these very entries.
 const inventoryOf=(a,cat)=>{const all=canonicalInventory(JSON.parse(a.inventory),cat.byId);if(a.collection_seeded)for(const id of Object.keys(all))if(!(all[id]>0))delete all[id];return all;};
-// How many stickers of each case the account has ever obtained. Nothing while the record's table is not there yet.
-async function collectedCounts(db,id,cat){
- const rows=await db.prepare('SELECT sticker_id FROM collected WHERE account=?').bind(id).all().catch(()=>({results:[]})),counts={};
- for(const r of rows.results)for(const c of cat.collectionsOf.get(r.sticker_id)||[])counts[c]=(counts[c]||0)+1;
+// Every sticker the account has ever obtained. Nothing while the record's table is not there yet.
+const collectedIds=(db,id)=>db.prepare('SELECT sticker_id FROM collected WHERE account=?').bind(id).all().then(rows=>rows.results.map(r=>r.sticker_id),()=>[]);
+// How many of them each case has.
+function collectedCounts(ids,cat){
+ const counts={};
+ for(const id of ids)for(const c of cat.collectionsOf.get(id)||[])counts[c]=(counts[c]||0)+1;
  return counts;
 }
+// Tasks of the day, the streak and achievements (quests.js). The account's row holds its record of them; the three
+// things the record does not hold are read here: how many different stickers the account has ever obtained, when the
+// oldest of its stickers that still stands was pasted, and whether its progress is saved with Google.
+// signInOn: the server offers sign-in. Set with the clock, once a request.
+let signInOn=false;
+const setSignIn=env=>{signInOn=!!env.GOOGLE_CLIENT_ID;};
+// 0 when none of the account's stickers stands. Migration 0017 has an index that finds the row in one step.
+const oldestOf=(db,id)=>db.prepare('SELECT placed_at FROM placements WHERE owner=? AND hp>0 ORDER BY placed_at LIMIT 1').bind(id).first().then(r=>r?.placed_at||0);
+const rarityIn=cat=>id=>cat.wallById.get(id)?.rarity;
+// What the pages are shown, or nothing for a database that has not had the migration. x: {got,oldest,saved,signIn}.
+// A record that is not begun says nothing of luck yet, and the collection record does: `ids` when the caller has
+// read it, otherwise it is read here (once in an account's life: its first action that counts begins the record).
+async function questsOf(db,a,cat,now,x,ids){
+ if(!quested(a))return null;
+ const luck=questRecord(a,funnelDay(now)).v?0:luckOf(ids||await collectedIds(db,a.id),rarityIn(cat));
+ return questView(a,now,{...x,luck,cost:cat.streakCost});
+}
+// A handler counts in the account's record through this, inside its own action: what is left in a.quests is written
+// by mutate together with the balance and the inventory, under the same guard, so a repeated request counts nothing
+// twice and a request decided again counts from the account as it then is. Returns what `count` returns.
+async function counting(db,a,cat,now,count){
+ if(!quested(a))return null;
+ const q=questRecord(a,funnelDay(now));
+ if(!q.v){q.l=(q.l||0)|luckOf(await collectedIds(db,a.id),rarityIn(cat));q.v=1;}
+ const out=count(q);a.quests=JSON.stringify(q);
+ return out;
+}
+// The same three things in one statement, for the handler that pays.
+const QUEST_FACTS="(SELECT count(*) FROM collected WHERE account=a.id) AS quest_got,(SELECT placed_at FROM placements WHERE owner=a.id AND hp>0 ORDER BY placed_at LIMIT 1) AS quest_oldest,(SELECT count(*) FROM identities WHERE provider='google' AND account=a.id) AS quest_saved";
+const factsIn=row=>({got:row?.quest_got||0,oldest:row?.quest_oldest||0,saved:signInOn&&row?.quest_saved>0,signIn:signInOn});
 const isCollected=(db,id,sticker)=>db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').bind(id,sticker).first();
 // For each case price already counted: how many paid cases are left before a legendary and a mythic are certain.
 const guaranteeView=pity=>{let runs={};try{runs=JSON.parse(pity||'{}');}catch{}return Object.fromEntries(Object.entries(runs).map(([cost,[dry,drier]])=>[cost,{legendary:GUARANTEE.legendary-dry,mythic:GUARANTEE.mythic-drier}]));};
@@ -169,10 +204,13 @@ async function purchase(db,owner,cat,coins,starter){
  }
  fail('Не удалось зачислить покупку. Повтори попытку.',409);
 }
-// The free daily case, coins earned for kills today, collection progress. needsSignIn: sign-in is on and this account has no identity.
-async function retentionView(db,a,cat,needsSignIn){
- const now=clock(),day=funnelDay(now),free=a.daily_day!==day;
- return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:await collectedCounts(db,a.id,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter};
+// The free daily case, coins earned for kills today, collection progress, and the tasks of the day with the streak and
+// the achievements (quests: not there until the database has had migration 0017).
+// signIn: sign-in is on; saved: this account has an identity. Without one, with sign-in on, the case of the day needs it.
+async function retentionView(db,a,cat,signIn,saved){
+ const now=clock(),day=funnelDay(now),free=a.daily_day!==day,needsSignIn=signIn&&!saved;
+ const [ids,oldest]=await Promise.all([collectedIds(db,a.id),quested(a)?oldestOf(db,a.id):0]),quests=await questsOf(db,a,cat,now,{got:ids.length,oldest,saved:signIn&&saved,signIn},ids);
+ return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:collectedCounts(ids,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter,...(quests?{quests}:{})};
 }
 async function findAccount(db,id,cat){
  const a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
@@ -299,11 +337,16 @@ function hiddenBelow(proposal,placed,fallen,cover){
 // it, never as its own unused plan would have. A refusal and an answer that changed nothing (a shield) are not
 // stored: a repeat of such a request is decided anew, and still acts once at most.
 // Answers stored before this carried both inside. They are read the same way and the account's own replace them.
+// The tasks of the day, the streak and the achievements (quests) come with the answer the same way, as the account
+// has them at that moment: an action that finished a task says so, and no handler stores a word about them. What the
+// account's row does not hold of them is read by the same statement (QUEST_FACTS), and only when there is an answer
+// to give. A database without the tables that statement names gets its answers as before, without them.
 const REQUEST_ID=/^[a-zA-Z0-9-]{12,80}$/;
 async function mutate(db,owner,body,cat,operation,guarded=[]){
  if(typeof body.requestId!=='string'||!REQUEST_ID.test(body.requestId))fail('Не удалось подтвердить действие. Повтори попытку.');
  const key=owner+':'+body.requestId,marks=guarded.map(()=>'?').join(',');
- const stored=async()=>{const row=await db.prepare('SELECT s.result,a.balance,a.inventory FROM actions s LEFT JOIN accounts a ON a.id=s.owner WHERE s.id=? AND s.owner=? AND s.applied=1').bind(key,owner).first();return row?{...JSON.parse(row.result),balance:row.balance??0,inventory:visibleInventory(canonicalInventory(JSON.parse(row.inventory||'{}'),cat.byId),cat)}:null;};
+ const answered=facts=>db.prepare(`SELECT s.result,a.*${facts} FROM actions s LEFT JOIN accounts a ON a.id=s.owner WHERE s.id=? AND s.owner=? AND s.applied=1`).bind(key,owner).first();
+ const stored=async()=>{const row=await answered(','+QUEST_FACTS).catch(()=>answered(''));if(!row)return null;const quests=await questsOf(db,row,cat,clock(),factsIn(row));return {...JSON.parse(row.result),balance:row.balance??0,inventory:visibleInventory(canonicalInventory(JSON.parse(row.inventory||'{}'),cat.byId),cat),...(quests?{quests}:{})};};
  for(let attempt=0;attempt<6;attempt++){
   if(attempt)await sleep(Math.random()*15*attempt);
   const saved=await stored();if(saved)return saved;
@@ -322,7 +365,8 @@ async function mutate(db,owner,body,cat,operation,guarded=[]){
   const answer=plan.layerPath?`json_set(?,'${plan.layerPath}',${NEXT_LAYER})`:'?';
   // plan.require: one more condition decided by the committing statement itself (a limit shared by several accounts).
   const batch=[db.prepare(`INSERT OR IGNORE INTO actions (id,owner,result,created_at,applied) SELECT ?,?,${answer},?,0 WHERE (SELECT revision FROM accounts WHERE id=?)=?${guarded.length?` AND (SELECT coalesce(sum(revision),0) FROM regions WHERE id IN (${marks}))=?`:''}${plan.require?` AND ${plan.require.sql}`:''}`).bind(key,owner,JSON.stringify(plan.result),clock(),owner,a.revision,...(guarded.length?[...guarded,seen]:[]),...(plan.require?.binds||[])),
-   db.prepare(`UPDATE accounts SET balance=?,inventory=?,revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),owner,key),
+   // The account's record of tasks, streak and achievements is written with them, as the operation left it (counting).
+   db.prepare(`UPDATE accounts SET balance=?,inventory=?${quested(a)?',quests=?':''},revision=revision+1 WHERE id=? AND ${guard}`).bind(a.balance,JSON.stringify(a.inventory),...(quested(a)?[a.quests]:[]),owner,key),
    ...plan.statements(guard,key),
    ...(plan.touched||[]).map(id=>db.prepare(`INSERT INTO regions (id,revision) SELECT ?,1 WHERE ${guard} ON CONFLICT(id) DO UPDATE SET revision=revision+1`).bind(id,key)),
    // world.revision is no longer a lock, only a counter of wall changes: it numbers the layers.
@@ -417,7 +461,7 @@ async function handle(request,env,session,ctx){
    const mine=a?(await db.prepare('SELECT count(*) AS mine FROM placements WHERE owner=?').bind(owner).first()).mine:0;
    const sign=await signView(db,google,a,self);
    if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,avatar:avatarView(),inventory:{},stickers:[],owner,serverNow:clock(),mine,...sign});
-   return json({...accountView(a,cat),owner,serverNow:clock(),mine,...sign,...await retentionView(db,a,cat,!!google&&!sign.linked)});
+   return json({...accountView(a,cat),owner,serverNow:clock(),mine,...sign,...await retentionView(db,a,cat,!!google,!!sign.linked)});
   }
   if(wallRead){
    const number=(k,d)=>Number.isFinite(Number(u.searchParams.get(k)))&&u.searchParams.has(k)?Number(u.searchParams.get(k)):d;
@@ -436,7 +480,7 @@ async function handle(request,env,session,ctx){
   if(u.pathname==='/api/join'){
    if(!a&&gated)await verifyHuman(env,body.token,request);
    const b=await account(db,owner,cat,session.preview,client);
-   return json({...accountView(b,cat),owner,serverNow:clock(),...await retentionView(db,b,cat,!!google&&!await identityOf(db,b.id))});
+   return json({...accountView(b,cat),owner,serverNow:clock(),...await retentionView(db,b,cat,!!google,!!google&&!!await identityOf(db,b.id))});
   }
   // Both counters move on every action: per account, and per address for scripts that keep changing accounts.
   const limited=async owner=>{const wait=Math.max(await rateLimit(db,owner,clock(),clockScale),client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
@@ -475,7 +519,7 @@ async function handle(request,env,session,ctx){
     await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run():db.batch([point,db.prepare('DELETE FROM session_links WHERE account=? AND session NOT IN (SELECT session FROM session_links WHERE account=? ORDER BY since DESC,rowid DESC LIMIT ?)').bind(found.account,found.account,SESSIONS_PER_ACCOUNT)]));
    }
    const b=await findAccount(db,found.account,cat),sign=await signView(db,google,b,self);
-   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,!sign.linked)});
+   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,true,!!sign.linked)});
   }
   if(google&&u.pathname==='/api/logout'){
    // The saved account is untouched and one sign-in away. A browser that came in by signing in goes back to its own
@@ -540,6 +584,7 @@ async function handle(request,env,session,ctx){
     a.balance-=c.cost;const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     // fresh: the first copy this account has ever had, so the collection count goes up by one.
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
+    await counting(db,a,cat,clock(),q=>countDrop(q,s.rarity));
     return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{cost:c.cost,legendary:GUARANTEE.legendary-runs[c.cost][0],mythic:GUARANTEE.mythic-runs[c.cost][1]}},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify(runs),owner,k)]};
    }));
   }
@@ -558,6 +603,7 @@ async function handle(request,env,session,ctx){
     const s=weightedPick(cat.byCollection.get(c.id),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,DAILY_WEIGHTS);
     const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
+    await counting(db,a,cat,now,q=>countDrop(q,s.rarity));
     return {funnel:'daily_claimed',require:capped?dailyRoom(capped,day):null,result:{kind:'drop',sticker:s,collectionId:c.id,fresh,free:true,daily:{collectionId:c.id,available:false,needsSignIn:false,nextAt:nextDayAt(now)}},statements:(g,k)=>[
      db.prepare(`UPDATE accounts SET daily_day=? WHERE id=? AND ${g}`).bind(day,owner,k),collect(db,owner,[kept],now,g,[k]),...(capped?[dailyCount(db,capped,day,g,[k])]:[])]};
    }));
@@ -572,11 +618,13 @@ async function handle(request,env,session,ctx){
    // A player who shows a picture of their own is listed with the account and the number of the picture, which is
    // what the page asks for it by; everyone else is listed as before, and the page draws the cat. The number is a
    // column of a later migration: a database not migrated yet still gives the lists, with the cat for everyone.
-   const picture=(owner,avatar)=>avatar?{owner,avatar}:{};
-   const longest=extra=>db.prepare(`SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased${extra} FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at`).all(),rows=await longest(',a.avatar').catch(()=>longest(''));
-   const now=clock(),day=funnelDay(now),list=(column,extra)=>db.prepare(`SELECT id,nick,purchased,${column} AS n${extra} FROM accounts WHERE score_day=? AND ${column}>0 ORDER BY ${column} DESC LIMIT 10`).bind(day).all(),top=column=>list(column,',avatar').catch(()=>list(column,'')).then(r=>r.results.map(a=>({nick:a.nick||'',club:(a.purchased||0)>=CLUB_COINS,...picture(a.id,a.avatar),n:a.n})));
+   // A player who has taken achievements (quests.js) is listed with their number, the mark by the nick; that too is
+   // a column of a later migration, and a database without it gives the lists without the mark.
+   const picture=(owner,avatar)=>avatar?{owner,avatar}:{},marked=quests=>{const badge=questBadge(quests);return badge?{badge}:{};};
+   const longest=extra=>db.prepare(`SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.placed_at,p.shield_until,a.nick,a.purchased${extra} FROM (SELECT * FROM placements WHERE hp>0 ORDER BY placed_at LIMIT 20) p LEFT JOIN accounts a ON a.id=p.owner ORDER BY p.placed_at`).all(),rows=await longest(',a.avatar,a.quests').catch(()=>longest(',a.avatar')).catch(()=>longest(''));
+   const now=clock(),day=funnelDay(now),list=(column,extra)=>db.prepare(`SELECT id,nick,purchased,${column} AS n${extra} FROM accounts WHERE score_day=? AND ${column}>0 ORDER BY ${column} DESC LIMIT 10`).bind(day).all(),top=column=>list(column,',avatar,quests').catch(()=>list(column,',avatar')).catch(()=>list(column,'')).then(r=>r.results.map(a=>({nick:a.nick||'',club:(a.purchased||0)>=CLUB_COINS,...picture(a.id,a.avatar),...marked(a.quests),n:a.n})));
    const today={killers:await top('kills_today'),pasters:await top('placed_today')};
-   return json({today,leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,...picture(r.owner,r.avatar),hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
+   return json({today,leaders:rows.results.map(r=>({id:r.id,stickerId:r.sticker_id,x:r.x,y:r.y,nick:r.nick||'',club:(r.purchased||0)>=CLUB_COINS,...picture(r.owner,r.avatar),...marked(r.quests),hours:(now-r.placed_at)/3600000,shielded:r.shield_until>now})),stickers:[...new Set(rows.results.map(r=>r.sticker_id))].map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:now});
   }
   // The player's own avatar (see avatar.js). A new picture: the first one is bought, AVATAR_PRICE coins once; every
   // later one is free, and so is one set after a return to the cat. {reset:true} is that return: free, and what was
@@ -614,7 +662,51 @@ async function handle(request,env,session,ctx){
     const pool=cat.chargePool,got=[];
     for(let i=0;i<c.ready;i++){const s=pool[Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*pool.length)];a.inventory[s.id]=(a.inventory[s.id]||0)+1;got.push(s);}
     const left=chargeView(c.from,now);
+    await counting(db,a,cat,now,countFree);
     return {result:{kind:'charge',stickers:got,charge:{ready:left.ready,max:left.max,every:left.every,nextAt:left.nextAt},serverNow:now},statements:(g,k)=>[db.prepare(`UPDATE accounts SET charge_at=? WHERE id=? AND ${g}`).bind(c.from,owner,k),collect(db,owner,[...new Set(got.map(s=>cat.canon(s.id)))],now,g,[k])]};
+   }));
+  }
+  // Tasks of the day, the streak and achievements (quests.js): paying. The player presses «Забрать» on a finished task,
+  // on the streak's prize or on an achievement, and this one action pays for any of the three. The body names what
+  // is claimed and nothing else: {kind:'task',key} · {kind:'streak'} · {kind:'achievement',key,of}.
+  // The same commit path as every action that moves coins: the coins arrive and the claim is marked in one batch,
+  // under the account's version. A repeat of the request gets the stored answer and is paid nothing; of two different
+  // requests for the same thing sent at once, the second is decided again from the account the first one left and is
+  // refused. A claim for something not finished, not of today, or paid already is refused in plain words, and nothing
+  // is stored for it. The stored answer is what the claim did (which thing, how many coins); how things stand now
+  // comes with the answer, as with every action (see mutate). A guest without an account never gets this far, nor does
+  // an account the owner has shut out. Until the database has had migration 0017 there is nothing to claim: a plain
+  // «ещё не включены».
+  if(u.pathname==='/api/quests/claim'){
+   const kind=body.kind,shape={task:'key,kind,requestId',streak:'kind,requestId',achievement:'key,kind,of,requestId'};
+   if(typeof kind!=='string'||!Object.hasOwn(shape,kind)||Object.keys(body).sort().join()!==shape[kind]||kind!=='streak'&&typeof body.key!=='string'||kind==='achievement'&&!['number','string'].includes(typeof body.of))fail('Неверный запрос');
+   return json(await mutate(db,owner,body,cat,async a=>{
+    if(!quested(a))fail(QUEST_WORDS.later,503);
+    // Only an achievement is measured by more than the account's own row (the statement needs nothing of that row but its id).
+    const now=clock(),facts=factsIn(kind==='achievement'?await db.prepare(`SELECT ${QUEST_FACTS} FROM (SELECT ? AS id) a`).bind(owner).first():null);
+    const done=await counting(db,a,cat,now,q=>questClaim(a,q,now,body,facts));
+    if(done.refuse)fail(...done.refuse);
+    a.balance+=done.coins;
+    return {result:done,statements:()=>[]};
+   }));
+  }
+  // The free opening a streak of seven days gives: any case of the second price, with the odds of the free case of the
+  // day and outside the guarantee, as the case of the day is (the guarantee's counts are not touched). It waits for as
+  // long as it takes, whatever becomes of the streak, and is spent in the batch that gives the sticker: of two
+  // requests sent at once for the only one, the second is decided again and finds none. The answer is a drop like
+  // the case of the day's, marked streak.
+  if(u.pathname==='/api/quests/open'){
+   const c=cat.collections.find(c=>c.id===body.collectionId);if(!c)fail('Коллекция не найдена');
+   return json(await mutate(db,owner,body,cat,async a=>{
+    if(!quested(a))fail(QUEST_WORDS.later,503);
+    const now=clock();
+    if(!(questRecord(a,funnelDay(now)).t>0))fail(QUEST_WORDS.noFree,409);
+    if(c.cost!==cat.streakCost)fail(QUEST_WORDS.wrongCase(cat.streakCost),409);
+    const s=weightedPick(cat.byCollection.get(c.id),()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,DAILY_WEIGHTS);
+    const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
+    const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
+    await counting(db,a,cat,now,q=>{q.t--;countDrop(q,s.rarity);});
+    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,free:true,streak:true},statements:(g,k)=>[collect(db,owner,[kept],now,g,[k])]};
    }));
   }
   // Extending the shield of one's own sticker while the shield is still on. The price doubles with each extension.
@@ -681,6 +773,12 @@ async function handle(request,env,session,ctx){
     const today=a.score_day===day,stays=outcome.kind!=='attack';
     // scored: the columns of the day's scores exist (a database not migrated yet still lets people play).
     const scored='score_day' in a,paid=(g,k)=>scored?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=?,score_day=?,kills_today=?,placed_today=? WHERE id=? AND ${g}`).bind(day,before+bounty,day,(today?a.kills_today:0)+theirs,(today?a.placed_today:0)+(stays?1:0),owner,k)]:bounty?[db.prepare(`UPDATE accounts SET bounty_day=?,bounty_earned=? WHERE id=? AND ${g}`).bind(day,before+bounty,owner,k)]:[],steps=['first_sticker',bounty>0&&'first_bounty'];
+    // Tasks and achievements (quests.js): the paste is counted, with the stickers of others it destroyed and whether
+    // it fought one of theirs and stayed. And how long each sticker it destroyed had stood, when that is a day or
+    // more, is written to that sticker's owner, whoever it is: one statement for all of them, only ever raising the
+    // number, and none at all in an ordinary fight over fresh stickers.
+    await counting(db,a,cat,now,q=>countPaste(q,theirs,stays&&fights.some(f=>f.target.owner!==owner)));
+    const old=quested(a)?down.filter(t=>now-t.placedAt>=STOOD_MIN_MS).map(t=>[t.owner,now-t.placedAt]):[],stood=(g,k)=>old.length?[db.prepare(`UPDATE accounts SET quest_stood=max(quest_stood,(SELECT max(json_extract(value,'$[1]')) FROM json_each(?) WHERE json_extract(value,'$[0]')=accounts.id)) WHERE id IN (SELECT json_extract(value,'$[0]') FROM json_each(?)) AND ${g}`).bind(JSON.stringify(old),JSON.stringify(old),k)]:[];
     // Destroyed stickers nothing of which can be seen any more are erased with the paste (hiddenBelow). `fallen`
     // are the stickers this paste destroys.
     const fallen=new Set(down.map(t=>t.id)),hiddenNow=(cover=[])=>hiddenBelow(proposal,placed,fallen,cover);
@@ -696,7 +794,7 @@ async function handle(request,env,session,ctx){
     // before there could be several fights). untouched: live stickers under the footprint it never reached.
     if(outcome.kind==='attack'){
      const gone=hiddenNow();
-     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,fights:told,untouched:outcome.untouched.length,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(...fights.map(f=>f.target),...gone),statements:(g,k)=>[...paid(g,k),...wounds(g,k),...erase(gone,g,k)]};
+     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,fights:told,untouched:outcome.untouched.length,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(...fights.map(f=>f.target),...gone),statements:(g,k)=>[...paid(g,k),...wounds(g,k),...erase(gone,g,k),...stood(g,k)]};
     }
     // Past the limit of shielded stickers the new one goes up without a shield.
     const shielded=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=? AND shield_until>? AND hp>0').bind(owner,now).first()).n,bare=shieldsOff||shielded>=SHIELDED_LIMIT;
@@ -708,7 +806,7 @@ async function handle(request,env,session,ctx){
     // The new sticker is one more cover: whatever it hides completely, together with everything above, is removed.
     const hidden=hiddenNow([p]);
     return {funnel:steps,result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,fights:told,removed:hidden.map(d=>d.id),...reward,serverNow:now},layerPath:'$.placement.layer',touched:touch(p,...hidden,...down),statements:(g,k)=>[
-     ...paid(g,k),...wounds(g,k),
+     ...paid(g,k),...wounds(g,k),...stood(g,k),
      ...erase(hidden,g,k),
      db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};
@@ -721,7 +819,7 @@ async function handle(request,env,session,ctx){
 // clients read every answer as JSON. This covers what runs outside handle()'s own try (session, static files, cookie).
 export default {async fetch(request,env,ctx){
  try{
-  setClock(env);setStart(env);
+  setClock(env);setStart(env);setSignIn(env);
   // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
   // would otherwise keep the 404 in a browser after the picture has been added.
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}

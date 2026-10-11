@@ -233,7 +233,7 @@ test('ordinary play: a paste erases exactly what the rule as it was written eras
 
 test('migration 0016 only adds two indexes; the read goes by them, and without them answers the same',{skip:!sqlite},async()=>{
  const sql=(await readFile('drizzle/'+MIGRATION,'utf8')).replace(/^--.*$/gm,''),made=sql.split('\n').map(l=>l.trim()).filter(Boolean);
- assert.equal((await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort().at(-1),MIGRATION);
+ assert.ok((await readdir('drizzle')).includes(MIGRATION));
  assert.equal(made.length,2);for(const line of made)assert.match(line,/^CREATE INDEX placements_(standing|fallen) ON placements \(.+\) WHERE hp(>|<=)0;$/);
  const schema=await readFile('db/schema.ts','utf8');for(const name of ['placements_standing','placements_fallen'])assert.ok(schema.includes(name),name);
  // Both begin with the wall square of a sticker's centre, and that expression is regionOf: inside the wall, on its

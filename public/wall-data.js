@@ -25,7 +25,7 @@ export const OV_LEVEL=1,OV_WORLD=4000,OV_SPAN=WORLD_SIZE/OV_WORLD;
 // OWN_MS: how long a page remembers what its own pastes changed. CARD_MS: how long an owner's card is taken as read
 // (the server keeps it as long again). LEGACY_MS: how long after a 404 the poll is not tried again. POLL_GAP: a poll
 // answered less than this ago is the answer (the server's own picture of the versions is two seconds old at most).
-export const OWN_MS=180000,CARD_MS=30000,LEGACY_MS=30000,POLL_GAP=1000,PICTURE_RETRY_MS=5000;
+export const OWN_MS=180000,CARD_MS=30000,LEGACY_MS=30000,POLL_GAP=1000,PICTURE_RETRY_MS=5000,PICTURE_REST_MS=15000,PICTURE_REST_MAX=300000;
 const SQUARES=REGION_SPAN*REGION_SPAN,CARDS_KEPT=2000,OWNER=/^[\w.:@-]{1,80}$/;
 
 export const nearView=(zoom,width,height)=>zoom>=NEAR_MIN_ZOOM&&(width/(zoom*REGION_SIZE)+1)*(height/(zoom*REGION_SIZE)+1)<=NEAR_SQUARES;
@@ -217,11 +217,16 @@ export function createWall({fetch,now=Date.now,cap=150,pictures=24,picture=null,
  // given: the key each picture was last handed to the page under (pictured). A view of more pictures than are kept
  // is not held whole: each picture is fetched, handed over once and let go, and the page draws from its own copy.
  const pics=new Map(),coming=new Map(),given=new Map(),missed=new Map();let fixed=new Set();
+ // When the pictures do not come (the address refuses, or the connection to it is gone) a page must neither show a
+ // grey wall for good nor ask again at every poll. strikes: looks in a row from which not one picture came. From the
+ // second on the overview is not offered until `rest`, so the page draws the far wall the old way meanwhile; the wait
+ // doubles from a quarter of a minute to five minutes, and the first picture that comes ends it.
+ let strikes=0,rest=0;
  // The pictures `ids` are wanted, nearest first. once: only those the page has never been handed, at any version
  // (pictures around a near view, for the page's small copy of the wall). Resolves when the ones asked for have come.
  function see(ids,once=false){
-  if(!ov||!picture||legacy)return Promise.resolve();
-  const whole=!once&&ids.length<=pictures,jobs=[];
+  if(!ov||!picture||legacy||now()<rest)return Promise.resolve();
+  const whole=!once&&ids.length<=pictures,jobs=[];let came=0,lost=0;
   if(!once)fixed=whole?new Set(ids):new Set();
   for(const id of ids){
    const t=ov.tiles.get(id);if(!t)continue;
@@ -232,13 +237,16 @@ export function createWall({fetch,now=Date.now,cap=150,pictures=24,picture=null,
    coming.set(id,key);
    const over=()=>{if(coming.get(id)===key)coming.delete(id);};
    const job=picture(`/api/wall/ov/${OV_LEVEL}/${id}?v=${t.v}&m=${ov.m}`).then(pic=>{
-    pics.set(id,{key,pic,used:++tick});given.set(id,key);
+    came++;pics.set(id,{key,pic,used:++tick});given.set(id,key);
     if(pics.size>pictures)for(const [old] of [...pics].sort((a,b)=>a[1].used-b[1].used)){if(pics.size<=pictures)break;if(!fixed.has(old))pics.delete(old);}
     touch();pictured(id,pic,key);changed();
-   },()=>{missed.set(id,{key,at:now()});});
+   },()=>{lost++;missed.set(id,{key,at:now()});});
    job.then(over,over);jobs.push(job);
   }
-  return Promise.all(jobs).then(()=>{});
+  return Promise.all(jobs).then(()=>{
+   if(came){strikes=0;rest=0;}
+   else if(lost&&++strikes>1){rest=now()+Math.min(PICTURE_REST_MS*2**(strikes-2),PICTURE_REST_MAX);touch();changed();}
+  });
  }
 
  return {
@@ -251,7 +259,7 @@ export function createWall({fetch,now=Date.now,cap=150,pictures=24,picture=null,
   get mark(){return mark;},get w(){return w;},get offset(){return offset;},
   // heard: a poll has been answered. legacy: the server has no squares, read /api/wall. overview: the far view has
   // pictures; without them, read /api/wall when far out.
-  get heard(){return heard;},get legacy(){return legacy;},get overview(){return !!ov&&!legacy;},
+  get heard(){return heard;},get legacy(){return legacy;},get overview(){return !!ov&&!legacy&&now()>=rest;},
   rev:id=>revs[id],
   // The squares kept, for the tests and for a page's own count.
   get size(){return held.size;},square:id=>held.get(id)||null,

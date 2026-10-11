@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {forgetWall} from '../worker/wall-read.js';
-import {createWall,patched,nearView,nearZoom,cellsOver,cellIds,NEAR_MIN_ZOOM,NEAR_SQUARES,BATCH,REACH,OWN_MS,CARD_MS,LEGACY_MS,POLL_GAP,PICTURE_RETRY_MS} from '../public/wall-data.js';
+import {createWall,patched,nearView,nearZoom,cellsOver,cellIds,NEAR_MIN_ZOOM,NEAR_SQUARES,BATCH,REACH,OWN_MS,CARD_MS,LEGACY_MS,POLL_GAP,PICTURE_RETRY_MS,PICTURE_REST_MS,PICTURE_REST_MAX} from '../public/wall-data.js';
 import {REGION_SIZE,REGION_SPAN,regionOf,footprintSize} from '../public/rules.js';
 
 // What a page knows of the wall (public/wall-data.js), driven the way a page drives it: a clock moved by hand and a
@@ -316,6 +316,27 @@ test('with no overview the far view is read the old way; with one, its pictures 
  await wall.see([4,20],true);assert.equal(made.length,1);
  // The overview stops (its run has not come for ten minutes): the list goes, and the far view is read the old way again.
  s.ov=null;s.p=0;s.pass(7000);await wall.poll();assert.equal(wall.overview,false);assert.equal(wall.tile(0),null);
+});
+
+test('pictures that do not come: after two looks in a row with none the overview is not offered for a while, the wait doubles to five minutes, and one picture ends it',async()=>{
+ const s=server().put(row('a',500,500,1)),made=[],picture=url=>{made.push(url);return s.broken?Promise.reject(Error('no picture')):Promise.resolve({url});};
+ const {wall,told}=page(s,{picture,pictures:9});
+ s.ov={m:'e5f6a7b8',t:Array.from({length:9},(_,id)=>[id,5,5])};s.p=1;await wall.poll();assert.equal(wall.overview,true);
+ const ids=[0,1,2,3,4,5,6,7,8];s.broken=true;
+ // One look without a picture is not yet a reason: a picture redrawn a moment ago answers 404 until the next poll.
+ await wall.see(ids);assert.equal(made.length,9);assert.equal(wall.overview,true);
+ // The second in a row is: the overview is not offered, the page is told (it draws the far wall the old way), and nothing is asked.
+ s.pass(7000);const before=told.changed;await wall.see(ids);assert.equal(made.length,18);assert.equal(wall.overview,false);assert.equal(told.changed,before+1);
+ await wall.see(ids);await wall.see(ids,true);assert.equal(made.length,18,'Resting: not asked at all');
+ s.pass(PICTURE_REST_MS-1);assert.equal(wall.overview,false);s.pass(1);assert.equal(wall.overview,true,'Offered again after a quarter of a minute');
+ // Ten minutes of a page polling every 7 s while the address stays broken: a handful of tries, not one per poll.
+ made.length=0;let tries=0;for(let t=0;t<600000;t+=7000){const n=made.length;if(wall.overview)await wall.see(ids);if(made.length>n)tries++;s.pass(7000);}
+ assert.ok(tries<=6,`${tries} tries in ten minutes`);assert.ok(made.length<=tries*9);
+ // The wait never grows past five minutes.
+ for(let i=0;i<8;i++){s.pass(PICTURE_REST_MAX);await wall.see(ids);}s.pass(PICTURE_REST_MAX-1);assert.equal(wall.overview,false);s.pass(1);assert.equal(wall.overview,true);
+ // One picture that comes ends it at once: the next failure starts from the beginning.
+ s.broken=false;await wall.see([0]);assert.equal(wall.overview,true);assert.equal(wall.pic(0).key,'e5f6a7b8.5');
+ s.broken=true;s.pass(7000);await wall.see([1,2]);assert.equal(wall.overview,true,'A first look without a picture again');
 });
 
 test('a server without the squares (404 from the poll) means the old way for everything, and the squares come back when the poll does',async()=>{

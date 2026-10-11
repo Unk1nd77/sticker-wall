@@ -338,33 +338,42 @@ test('the club: coins bought open it at 100 $, its quarter is closed to everyone
  const closed=await wall();await get(closed,me,'api/state');assert.equal((await get(closed,me,'api/sim-grant',{coins:5})).status,404);
 });
 
-test('the border of the club quarter: a turned sticker reaching over it is refused, one just outside is placed',{skip:!sqlite},async()=>{
+test('the border of the club quarter: a sticker reaching over it is refused, one just outside is placed; a turned one is refused as turned, a member\'s too',{skip:!sqlite},async()=>{
  const {CLUB_COINS,CLUB_ZONE:Z,corners,footprintSize}=await import('../public/rules.js');
  const w=await wall({SIM_GRANT:'true'}),guest='border-guest',member='border-member';await get(w,guest,'api/state');await get(w,member,'api/state');
  const mythic=catalog.find(s=>s.rarity==='mythic'&&!s.caseExcluded),common=catalog.find(s=>s.id==='7tv:01GAFPT5TR00093AHD0CWB4A5B'),sad=catalog.find(s=>s.id===SAD);
  assert.equal(mythic.id,'7tv:01EZPG1FN80001SNAW00ADK2DY');assert.ok(!mythic.visualIdentity&&!common.visualIdentity&&!common.caseExcluded);
- for(const player of [guest,member]){give(w.db,player,SAD,200);give(w.db,player,mythic.id,20);give(w.db,player,common.id,10);}
- const put=(player,sticker,x,y,rotation)=>get(w,player,'api/place',{requestId:id(),stickerId:sticker.id,x,y,rotation});
+ for(const player of [guest,member]){give(w.db,player,SAD,200);give(w.db,player,mythic.id,20);give(w.db,player,common.id,20);}
+ // rotation: what a page from before 10 October 2026 sent with a turned sticker. Nothing sends it any more.
+ const put=(player,sticker,x,y,rotation)=>get(w,player,'api/place',{requestId:id(),stickerId:sticker.id,x,y,...(rotation===undefined?{}:{rotation})});
  const held=player=>copies((JSON.parse(row(w.db,player).inventory)));
- // The places the review found: over a corner of the quarter, every corner of the sticker outside, a third of it inside.
+ // The places the review found while stickers could be turned: over a corner of the quarter, every corner of the
+ // sticker outside, a third of it inside (mechanics.test.mjs holds the rule itself to them, and to every turn).
+ // Stickers are not turned any more: a paste that asks for such a turn is refused as every turned paste is, before the
+ // quarter is looked at; the same sticker straight at the same place is in the quarter, and is refused as that.
  const astride=[[sad,14510,11010,135],[common,14510,11010,-45],[mythic,14530,11030,135]],before=held(guest);
  for(const [s,x,y,rotation] of astride){
   const p={x,y,size:s.size,...footprintSize(s,s.size),rotation};assert.ok(corners(p).every(([cx,cy])=>!(cx>Z.x0&&cx<Z.x1&&cy>Z.y0&&cy<Z.y1)),'no corner inside');
-  const refused=await put(guest,s,x,y,rotation);assert.equal(refused.status,403,`${s.id} ${x} ${y} ${rotation}`);assert.match(refused.error,/квартал клуба/);
+  const turned=await put(guest,s,x,y,rotation);assert.equal(turned.status,400,`${s.id} ${x} ${y} ${rotation}`);assert.match(turned.error,/больше не поворачиваются/);
+  const refused=await put(guest,s,x,y);assert.equal(refused.status,403,`${s.id} ${x} ${y}`);assert.match(refused.error,/квартал клуба/);
  }
- assert.equal(held(guest),before);assert.equal(w.db.prepare('SELECT count(*) AS n FROM placements').get().n,0);
- // Just outside each side, turned every way: placed. The same sticker two pixels further, over the border: refused.
- // (The wall is cleared after each, so the stickers do not meet each other, and so is the count of actions per second.)
- for(const rotation of [0,15,30,45,90,135,200,-45,-90,330])for(const s of rotation%90?[sad]:[sad,mythic]){
-  const c=corners({x:0,y:0,size:s.size,...footprintSize(s,s.size),rotation}),xs=c.map(q=>q[0]),ys=c.map(q=>q[1]),along=700+rotation;
+ assert.equal(held(guest),before);assert.equal(w.db.prepare('SELECT count(*) AS n FROM placements').get().n,0);assert.equal(w.db.prepare('SELECT count(*) AS n FROM actions').get().n,0);
+ // Just outside each side, at several places along it: placed. The same sticker two pixels further, over the border:
+ // refused. (The wall is cleared after each, so the stickers do not meet each other, and so is the count of actions per second.)
+ for(const s of [sad,common,mythic])for(const along of [60,700,1500,2940]){
+  const c=corners({x:0,y:0,size:s.size,...footprintSize(s,s.size),rotation:0}),xs=c.map(q=>q[0]),ys=c.map(q=>q[1]);
   for(const [x,y,dx,dy] of [[Z.x0-Math.max(...xs)-1,Z.y0+along,2,0],[Z.x1-Math.min(...xs)+1,Z.y0+along,-2,0],[Z.x0+along,Z.y0-Math.max(...ys)-1,0,2],[Z.x0+along,Z.y1-Math.min(...ys)+1,0,-2]]){
-   const placed=await put(guest,s,x,y,rotation);assert.equal(placed.status,200,`${s.id} ${x} ${y} ${rotation}: ${placed.error}`);assert.equal(placed.kind,'place');
-   const over=await put(guest,s,x+dx,y+dy,rotation);assert.equal(over.status,403,`${s.id} ${rotation} over the border`);
+   const placed=await put(guest,s,x,y);assert.equal(placed.status,200,`${s.id} ${x} ${y}: ${placed.error}`);assert.equal(placed.kind,'place');assert.equal(placed.placement.rotation,0);
+   const over=await put(guest,s,x+dx,y+dy);assert.equal(over.status,403,`${s.id} ${x+dx} ${y+dy} over the border`);
    w.db.exec('DELETE FROM placements;DELETE FROM rate_limits');
   }
  }
- // A member pastes where the guest could not, and anyone still pastes far from the quarter.
+ // A member pastes where the guest could not, straight; turned, a member is refused like anyone. And anyone still
+ // pastes far from the quarter.
  assert.equal((await get(w,member,'api/sim-grant',{coins:CLUB_COINS})).club,true);
- for(const [s,x,y,rotation] of astride.slice(0,2)){const placed=await put(member,s,x,y,rotation);assert.equal(placed.status,200,placed.error);}
- assert.equal((await put(guest,sad,3000,3000,45)).kind,'place');
+ for(const [s,x,y,rotation] of astride.slice(0,2)){
+  const turned=await put(member,s,x,y,rotation);assert.equal(turned.status,400);assert.match(turned.error,/больше не поворачиваются/);
+  const placed=await put(member,s,x,y);assert.equal(placed.status,200,placed.error);
+ }
+ assert.equal((await put(guest,sad,3000,3000)).kind,'place');
 });

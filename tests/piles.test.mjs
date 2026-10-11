@@ -47,8 +47,12 @@ const calm=w=>w.db.prepare('DELETE FROM rate_limits').run();
 const count=(w,where='1',...args)=>w.db.prepare(`SELECT count(*) AS n FROM placements WHERE ${where}`).get(...args).n;
 // Every sticker that stands with its centre within reach of a paste, by the database itself.
 const standing=(w,x,y)=>w.db.prepare('SELECT id FROM placements WHERE hp>0 AND x BETWEEN ? AND ? AND y BETWEEN ? AND ?').all(x-NEIGHBOUR_REACH,x+NEIGHBOUR_REACH,y-NEIGHBOUR_REACH,y+NEIGHBOUR_REACH).map(r=>r.id).sort();
-// A paste, with what stood within its reach the moment before it (w.stood).
-const paste=(w,player,sticker,x,y,rotation=0)=>{calm(w);w.reads.length=0;w.stood=standing(w,x,y);return get(w,player,'api/place',{requestId:id(),stickerId:sticker.id,x,y,rotation});};
+// A paste, with what stood within its reach the moment before it (w.stood). It goes up straight, as every paste does
+// since 10 October 2026.
+const paste=(w,player,sticker,x,y)=>{calm(w);w.reads.length=0;w.stood=standing(w,x,y);return get(w,player,'api/place',{requestId:id(),stickerId:sticker.id,x,y});};
+// A sticker pasted before that day may lie turned, and what is pasted now is decided against it as it lies. The server
+// no longer pastes one turned, so a sticker it has just put up is turned by hand, in the database.
+const turn=(w,key,rotation)=>w.db.prepare('UPDATE placements SET rotation=? WHERE id=?').run(rotation,key);
 // The most destroyed stickers a paste is handed, and the most one paste erases (FALLEN_NEAR, ERASED_AT_ONCE in the worker).
 const FALLEN_NEAR=600,ERASED_AT_ONCE=50;
 const AT={x:9000,y:20000};   // the corner of four wall squares, clear of the club quarter
@@ -136,17 +140,22 @@ test('under and beside piles of thousands of destroyed stickers a shield still r
  assert.equal(middle.kind,'place');assert.deepEqual(middle.removed,[]);assert.equal(seen.down.length,FALLEN_NEAR);
  for(const key of marks.edges)assert.ok(seen.up.some(r=>r.id===key),'on the edge of reach');for(const key of marks.outside)assert.ok(!seen.rows.some(r=>r.id===key),'outside reach');
  assert.equal(seen.up.length,48+4);
- // Pastes all over the place, of every size and turned. Each is decided as the rule decides it from the whole wall
- // near it, every destroyed sticker counted in: the same refusal by the same sticker, the same fights in the same
- // order with the same numbers. Whatever a paste touches, it was handed all that stands.
- const rand=rng(7);await players(w,{c:{[COMMON.id]:40,[RARE.id]:40,[EPIC.id]:40,[MYTHIC.id]:40}});const kinds={};
+ // Pastes all over the place, of every size, onto a wall whose stickers lie turned: every one that stands is turned
+ // first, and so is every one a paste puts up (turn). Each paste is decided as the rule decides it from the whole
+ // wall near it, every destroyed sticker counted in: the same refusal by the same sticker, the same fights in the
+ // same order with the same numbers. Whatever a paste touches, it was handed all that stands.
+ const rand=rng(7),angle=rng(8);await players(w,{c:{[COMMON.id]:40,[RARE.id]:40,[EPIC.id]:40,[MYTHIC.id]:40}});const kinds={};let met=0;
+ for(const r of w.db.prepare('SELECT id FROM placements WHERE hp>0').all())turn(w,r.id,Math.round(angle()*90-45));
  for(let i=0;i<80;i++){
   const s=[COMMON,RARE,EPIC,MYTHIC][i%4],x=AT.x+Math.round(rand()*900-450),y=AT.y+Math.round(rand()*900-450),rotation=Math.round(rand()*90-45);
-  const due=placementOutcome(shape(s,x,y,rotation),around(w,x,y),{hp:RARITIES[s.rarity].hp,rarity:s.rarity},Date.now()),d=await paste(w,'c',s,x,y,rotation);
+  const near=around(w,x,y),due=placementOutcome(shape(s,x,y),near,{hp:RARITIES[s.rarity].hp,rarity:s.rarity},Date.now()),d=await paste(w,'c',s,x,y);
   assert.equal(d.status,200,JSON.stringify(d).slice(0,200));handed(w);kinds[d.kind]=(kinds[d.kind]||0)+1;
   assert.equal(d.kind,due.kind,'paste '+i);
   if(due.kind==='shield')assert.equal(d.target.id,due.target.id);else assert.deepEqual(d.fights.map(f=>[f.id,f.damage,f.hp]),due.fights.map(f=>[f.target.id,f.damage,f.hp]),'paste '+i);
+  met+=near.some(c=>c.hp>0&&c.rotation&&overlaps(shape(s,x,y),c));
+  if(d.placement){assert.equal(d.placement.rotation,0);turn(w,d.placement.id,rotation);}
  }
+ assert.ok(met>40,`${met} of the 80 pastes landed on a live sticker that lay turned`);
  assert.ok(kinds.shield>3&&kinds.place>0&&kinds.attack>3&&kinds.conquer>3,JSON.stringify(kinds));
 });
 
@@ -159,7 +168,9 @@ test('what one paste costs does not grow with the pile: rows, statements and tim
   for(let run=0;run<6;run++){
    w.batches.length=0;const t=performance.now();last=await paste(w,'a',COMMON,AT.x+200,AT.y+200);times.push(performance.now()-t);
    assert.equal(last.kind,'place');assert.deepEqual(last.removed,[]);
-   last.read=handed(w);last.statements=w.batches.at(-1).length;
+   // The paste's own batch, the one that stores its answer: one time in fifty a small batch of housekeeping follows
+   // it (the spare sweep at the end of mutate), and that one is not the paste's.
+   last.read=handed(w);last.statements=w.batches.findLast(b=>b.some(sql=>sql.startsWith('INSERT OR IGNORE INTO actions'))).length;
    // The wall is put back, so that every run meets the same pile.
    w.db.prepare('DELETE FROM placements WHERE id=?').run(last.placement.id);
   }
@@ -197,23 +208,26 @@ test('a pile goes fifty at a time under stickers that cover it; a destroyed stic
 });
 
 test('ordinary play: a paste erases exactly what the rule as it was written erases',{skip:!sqlite},async()=>{
- // One hot place, a thousand pastes one after another with no shields, every rarity, some turned, a third on spots
- // already fought over. Before each paste the wall near it is read; after it, the rule's old text says what must
- // have gone: every destroyed sticker under the footprint that lies completely under the stickers above it.
+ // One hot place, a thousand pastes one after another with no shields, every rarity, a third on spots already fought
+ // over; half of the stickers they put up are left turned (turn), as ones pasted before 10 October 2026 may lie.
+ // Before each paste the wall near it is read; after it, the rule's old text says what must have gone: every
+ // destroyed sticker under the footprint that lies completely under the stickers above it.
  const w=await wall({DISABLE_SHIELDS:'true'}),rand=rng(99),pick=a=>a[Math.floor(rand()*a.length)],kit={common:[],rare:[],epic:[],legendary:[],mythic:[]};
  for(const r of Object.keys(kit))for(const s of catalog.filter(s=>!s.caseExcluded&&s.rarity===r&&!s.visualIdentity).slice(0,6))kit[r].push(s);
  await players(w,Object.fromEntries(['p0','p1','p2'].map(p=>[p,Object.fromEntries(Object.values(kit).flat().map(s=>[s.id,9999]))])));
  const rarity=()=>{const roll=rand()*100;return roll<70?'common':roll<90?'rare':roll<98?'epic':roll<99.8?'legendary':'mythic';},spots=[];
- let erased=0,most=0,fights=0;
+ let erased=0,most=0,fights=0,under=0;
  for(let i=0;i<1000;i++){
   const s=pick(kit[rarity()]),[x,y]=rand()<.3&&spots.length?pick(spots).map(v=>v+Math.round(rand()*40-20)):[AT.x+250+Math.round(rand()*360),AT.y+250+Math.round(rand()*360)],rotation=rand()<.5?0:Math.round(rand()*60-30);spots.push([x,y]);
   const rows=w.db.prepare('SELECT * FROM placements WHERE x BETWEEN ? AND ? AND y BETWEEN ? AND ?').all(x-NEIGHBOUR_REACH,x+NEIGHBOUR_REACH,y-NEIGHBOUR_REACH,y+NEIGHBOUR_REACH).map(weighed);
-  const d=await paste(w,pick(['p0','p1','p2']),s,x,y,rotation);assert.equal(d.status,200,JSON.stringify(d).slice(0,200));handed(w);
-  const proposal=shape(s,x,y,rotation),fallen=new Set(d.fights.filter(f=>f.destroyed).map(f=>f.id)),cover=d.placement?[shape(s,x,y,rotation)]:[];
+  const d=await paste(w,pick(['p0','p1','p2']),s,x,y);assert.equal(d.status,200,JSON.stringify(d).slice(0,200));handed(w);
+  const proposal=shape(s,x,y),fallen=new Set(d.fights.filter(f=>f.destroyed).map(f=>f.id)),cover=d.placement?[shape(s,x,y)]:[];
   const due=rows.filter(c=>(c.hp<=0||fallen.has(c.id))&&overlaps(proposal,c)&&hiddenUnderWas(c,[...cover,...rows.filter(o=>o.layer>c.layer)])).map(c=>c.id);
   assert.ok(due.length<ERASED_AT_ONCE);assert.deepEqual([...d.removed].sort(),due.sort(),'paste '+i);
-  erased+=due.length;most=Math.max(most,rows.filter(c=>c.hp<=0).length);fights+=d.fights.length;
+  erased+=due.length;most=Math.max(most,rows.filter(c=>c.hp<=0).length);fights+=d.fights.length;under+=rows.some(c=>c.rotation&&overlaps(proposal,c));
+  if(d.placement&&rotation)turn(w,d.placement.id,rotation);
  }
+ assert.ok(under>300,`${under} pastes landed on a sticker that lay turned`);
  assert.ok(erased>120&&most>60&&fights>600,`the run fought, piled up and erased: ${fights} fights, ${most} destroyed near one paste, ${erased} erased`);
 });
 

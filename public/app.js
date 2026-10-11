@@ -16,7 +16,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // What the card of a sticker says of its shield. One pasted past the limit of shielded stickers never had one (its
 // shield ends at the moment it was pasted): «закончился» was untrue of it.
 const shieldLine=p=>p.shieldUntil>now()?`Щит ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?`${p.placedAt>=p.shieldUntil?'Без щита':'Щит закончился'} · можно атаковать`:'Открыт для переклейки';
-let collections=[],inventory={},stickers=new Map(),balance=0,owner='',nick='',placements=[],serverOffset=0,activeTab='wall',armed=null,rotation=0,hover=null,selected=null,busy=false;
+let collections=[],inventory={},stickers=new Map(),balance=0,owner='',nick='',placements=[],serverOffset=0,activeTab='wall',armed=null,hover=null,selected=null,busy=false;
 let camera={x:16000,y:16000,zoom:1},pointer=null,viewWidth=800,viewHeight=600,inventoryPage=0,catalogPage=0,catalogSerial=0,wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,wallTimer,toastTimer,renderFrame;
 let currentCase=null,casePool={},caseSerial=0,spinState='idle',win=null,spinAnimation=null,sound=false,audioContext;
 let reportStickerId=null;
@@ -400,7 +400,7 @@ const FRESH_GUARD=700;let fresh=null;
 // finger gets PIN_REACH points of the screen). It goes when its paste is sent, when the sticker leaves the hand or
 // another is taken, when another tab is opened and when the page is hidden.
 const PIN_REACH=56;let pin=null;
-function onPin(w){if(!pin||!armed)return false;const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2,a=-rotation*Math.PI/180,dx=w.x-pin.x,dy=w.y-pin.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=half&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=half;}
+function onPin(w){if(!pin||!armed)return false;const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2;return Math.abs(w.x-pin.x)<=half&&Math.abs(w.y-pin.y)<=half;}
 // Whether the bar of the sticker in hand lies over the sticker that waits (a few points around it too): then the bar
 // stands aside (renderPlan), or the words about a paste would hide the paste, and the tap that confirms it could not land.
 function overPin(bar){const half=Math.max(stickers.get(armed).size*camera.zoom,PIN_REACH)/2+6,q=screen(pin),c=canvas.getBoundingClientRect(),r=bar.getBoundingClientRect();return q.x+half>r.left-c.left&&q.x-half<r.right-c.left&&q.y+half>r.top-c.top&&q.y-half<r.bottom-c.top;}
@@ -429,11 +429,15 @@ function hitTest(p){return [...placements].reverse().find(s=>{const a=-(s.rotati
 const EXTEND_PAUSE=1500;let targetHtml='',extending=null,extendFree=0;
 function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;return;}const s=stickers.get(p.stickerId);box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:p.ownerNick?`Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${shieldLine(p)}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id||performance.now()<extendFree?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
 $('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending||performance.now()<extendFree)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}extendFree=performance.now()+EXTEND_PAUSE;setTimeout(showTarget,EXTEND_PAUSE+30);toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
-function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;rotation=0;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;pin=null;renderPlan();canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
+function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;pin=null;renderPlan();canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
 function disarm(){armed=null;pin=null;renderPlan();$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
-$('#cancelDraft').onclick=disarm;$('#rotateDraft').onclick=()=>{rotation=(rotation+15)%360;renderPlan();drawSoon();};
+$('#cancelDraft').onclick=disarm;
 // The sticker in hand as it would lie at a place of the wall, and what pasting it there would do (rules.js).
-const proposal=at=>{const s=stickers.get(armed);return {x:at.x,y:at.y,size:s.size,...footprintSize(s,s.size),rotation,stickerId:armed};};
+// It lies straight, always: stickers are not turned (the owner's decision of 10 October 2026: pasted at every angle
+// they made a mess of the wall and left white gaps), nothing here turns one, and the server refuses a paste that asks
+// for a turn. `rotation` stays a field of a sticker on the wall, 0 for every new one: one pasted before may lie turned,
+// and the drawing, hitTest and rules.js read it.
+const proposal=at=>{const s=stickers.get(armed);return {x:at.x,y:at.y,size:s.size,...footprintSize(s,s.size),rotation:0,stickerId:armed};};
 const outcomeAt=at=>placementOutcome(proposal(at),placements,stickers.get(armed),now());
 // What a paste will do, said before it in the words the toast says it in afterwards (place): the same sentences in
 // the future tense, without the reward, which only the server can count.
@@ -455,7 +459,7 @@ async function place(p){
  busy=true;unpin();
  const id=armed,s=stickers.get(id);
  try{
-  const d=await asked(action('place',{stickerId:id,x:p.x,y:p.y,rotation}));
+  const d=await asked(action('place',{stickerId:id,x:p.x,y:p.y}));
   // One paste fights every live sticker under it. fallen: how many it destroyed; paid: how many of those were another
   // player's; dealt: the HP it took off all of them together.
   const fought=foughtIn(d),fallen=fought.filter(f=>f.destroyed).length,paid=fought.filter(f=>f.destroyed&&!f.own).length,dealt=fought.reduce((n,f)=>n+f.damage,0),reward=rewardText(d,paid);

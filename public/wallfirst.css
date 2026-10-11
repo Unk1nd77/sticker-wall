@@ -322,8 +322,8 @@ body.modal-open{overflow:hidden}
   #view-wall .placement-tools{left:178px;transform:none;bottom:calc(var(--strip) + 22px);max-width:calc(100% - var(--side) - 202px)}
   #view-wall .placement-tools>div{min-width:0}
   /* a paste waits for its second tap: the wall here is too low for a taller bar, so the bar grows sideways, into the
-     map's place, and holds one row: what the paste will do, then its two buttons. The name of the sticker gives its
-     room to that: the sticker itself is on the wall. */
+     map's place, and holds one row: what the paste will do, then the button that puts the sticker down. The name of
+     the sticker gives its room to that: the sticker itself is on the wall. */
   #view-wall .wall-viewport:has(.placement-tools.pinned) .minimap-wrap{display:none}
   #view-wall .placement-tools.pinned{left:62px;max-width:calc(100% - var(--side) - 86px);width:auto;flex-wrap:nowrap}
   #view-wall .placement-tools.pinned>div,#view-wall .placement-tools.pinned>img{display:none}

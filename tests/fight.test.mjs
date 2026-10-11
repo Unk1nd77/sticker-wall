@@ -294,7 +294,7 @@ test('a storm of pastes over one small place, replays among them: HP, coins, sti
    // One time in five an earlier request of this player is sent again as it was.
    const old=sent.filter(s=>s.player===player),again=old.length&&Math.random()<.2?pick(old):null;
    const have=JSON.parse(row(w,player).inventory),sticker=pick(kit.filter(s=>have[s.id]>0));if(!again&&!sticker)continue;
-   const body=again?.body||{requestId:id(),stickerId:sticker.id,x:ARENA.x+Math.round(Math.random()*360-180),y:ARENA.y+Math.round(Math.random()*360-180),rotation:Math.floor(Math.random()*24)*15};
+   const body=again?.body||{requestId:id(),stickerId:sticker.id,x:ARENA.x+Math.round(Math.random()*360-180),y:ARENA.y+Math.round(Math.random()*360-180)};
    if(!again)sent.push({player,body});
    burst.push(get(w,player,'api/place',body).then(d=>answers.push({player,body,d})));
   }

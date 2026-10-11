@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import worker from '../worker/index.js';
-import {RARITIES,extendPrice,shieldHoursFor,footprintSize,hiddenUnder,overlaps,regionOf} from '../public/rules.js';
+import {RARITIES,extendPrice,shieldHoursFor,footprintSize,hiddenUnder,overlaps,regionOf,corners} from '../public/rules.js';
 import {RATE_BURST} from '../worker/rate-limit.js';
 
 // What a player with developer tools found besides the log of answers: values in a body that cannot be turned into a
@@ -58,12 +58,18 @@ test('a value that cannot be turned into a number or a text is an ordinary refus
 test('numbers sent as text keep working; a request id is a text and nothing else',{skip:!sqlite},async()=>{
  const w=await wall({DISABLE_SHIELDS:'true'}),me='lenient';await get(w,me,'api/state');hand(w.db,me,{[SAD]:9});
  const put=async(extra,requestId=id())=>get(w,me,'api/place',{requestId,stickerId:SAD,...extra});
- let p=await put({x:'16000',y:' 3000 ',rotation:'90'});assert.equal(p.kind,'place');assert.deepEqual([p.placement.x,p.placement.y,p.placement.rotation],[16000,3000,90]);
+ // Stickers are no longer turned, and a paste that asks for a turn is refused (the test after this one). What asks for
+ // none: a zero in any writing, no field at all, null, a text that is no number.
+ let p=await put({x:'16000',y:' 3000 ',rotation:'0.0'});assert.equal(p.kind,'place');assert.deepEqual([p.placement.x,p.placement.y,p.placement.rotation],[16000,3000,0]);
  p=await put({x:'1.8e4',y:3000});assert.deepEqual([p.placement.x,p.placement.rotation],[18000,0],'No rotation is no turn');
  p=await put({x:20000,y:3000,rotation:null});assert.equal(p.placement.rotation,0);
  p=await put({x:22000,y:3000,rotation:'sideways'});assert.equal(p.placement.rotation,0,'A text that is no number is no turn, as before');
- for(const bad of [{x:'here',y:3000},{x:24000},{x:null,y:3000},{x:24000,y:3000,rotation:361},{x:24000,y:3000,rotation:'1e9'},{x:'Infinity',y:3000}]){const r=await put(bad);assert.equal(r.status,400,JSON.stringify(bad));assert.match(r.error,/внутри границ стены/);}
- // The id of a request: 12 to 80 letters, digits and hyphens, as a text.
+ for(const bad of [{x:'here',y:3000},{x:24000},{x:null,y:3000},{x:'Infinity',y:3000},{x:24000,y:'1e9',rotation:0}]){const r=await put(bad);assert.equal(r.status,400,JSON.stringify(bad));assert.match(r.error,/внутри границ стены/);}
+ // A turn written as a text is a turn all the same, and so is one no sticker could ever be given: none of them is
+ // said to be outside the wall any more.
+ for(const turn of ['90',' 15 ',361,'1e9','Infinity',-.5]){const r=await put({x:24000,y:3000,rotation:turn});assert.equal(r.status,400,JSON.stringify(turn));assert.match(r.error,/больше не поворачиваются/);}
+ // The id of a request: 12 to 80 letters, digits and hyphens, as a text. (The limit on actions is not what is looked at here.)
+ w.db.prepare('DELETE FROM rate_limits').run();
  for(const bad of [123456789012345,['a'.repeat(20)],null,undefined,true,'short','with space 1234567','x'.repeat(81)]){const r=await get(w,me,'api/place',{stickerId:SAD,x:26000,y:3000,requestId:bad});assert.equal(r.status,400,JSON.stringify(bad));assert.match(r.error,/Не удалось подтвердить действие/);}
  assert.equal((await put({x:26000,y:3000},'x'.repeat(80))).kind,'place');
  assert.equal(w.db.prepare('SELECT count(*) AS n FROM placements').get().n,5);assert.equal(JSON.parse(w.db.prepare('SELECT inventory FROM accounts WHERE id=?').get(me).inventory)[SAD],4);
@@ -71,6 +77,63 @@ test('numbers sent as text keep working; a request id is a text and nothing else
  w.db.prepare('DELETE FROM rate_limits').run();
  const start=w.db.prepare('SELECT balance FROM accounts WHERE id=?').get(me).balance;
  assert.equal((await get(w,me,'api/sim-grant',{coins:'25'})).balance,start+25);assert.equal((await get(w,me,'api/sim-grant',{coins:10})).balance,start+35);assert.equal((await get(w,me,'api/sim-grant',{})).balance,start+35);
+});
+
+// The owner's decision of 10 October 2026: stickers are not turned. Pasted at every angle they made a mess of the wall
+// and left white gaps. Neither page sends a turn any more (careless-player.test.mjs); a page left open since before, or
+// a script, may.
+const TURN_REFUSAL='Стикеры больше не поворачиваются. Обнови страницу и наклей ещё раз.';
+test('a paste that asks for a turn is refused in plain words: nothing is pasted straight instead, nothing is spent or stored; straight, the same request is a paste',{skip:!sqlite},async()=>{
+ const w=await wall(),me='old-page',other='stands-there';await get(w,me,'api/state');await get(w,other,'api/state');hand(w.db,me,{[SAD]:4});
+ const sad=catalog.find(s=>s.id===SAD),at={x:9000,y:9000};
+ // Two stickers of another player stand near: one open to a blow (a paste on it would be spent), one under a shield.
+ const row=w.db.prepare("INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) VALUES (?,?,?,?,?,92,0,30,30,?,1,?)");
+ row.run('open',SAD,other,at.x+400,at.y,1,1);row.run('shielded',SAD,other,at.x+800,at.y,Date.now()+9e8,2);
+ w.db.prepare('INSERT INTO world (id,revision) VALUES (1,2) ON CONFLICT(id) DO UPDATE SET revision=2').run();
+ const all=()=>JSON.stringify({account:w.db.prepare('SELECT * FROM accounts WHERE id=?').get(me),wall:w.db.prepare('SELECT * FROM placements ORDER BY id').all(),actions:w.db.prepare('SELECT * FROM actions').all(),regions:w.db.prepare('SELECT * FROM regions ORDER BY id').all(),world:w.db.prepare('SELECT * FROM world').all(),funnel:w.db.prepare('SELECT * FROM funnel ORDER BY day,step').all(),collected:w.db.prepare('SELECT * FROM collected ORDER BY account,sticker_id').all()});
+ const before=all(),put=(body,requestId=id())=>{w.db.prepare('DELETE FROM rate_limits').run();return get(w,me,'api/place',{requestId,stickerId:SAD,...body});};
+ // Every turn a page could send (steps of 15°), and what only a script would: a full circle, a fraction, a turn as
+ // a text. On a free place, on a sticker it would have fought, on a shield: the answer is the same, and it is not
+ // «не удалось сохранить». The sticker is not put up straight instead.
+ const asked=[],lines=await logged(async()=>{
+  for(const [rotation,dx] of [[15,0],[345,0],[90,0],[180,0],[-15,0],[360,0],[720,0],[.5,0],[1e-9,0],['45',0],[15,400],[90,800]]){
+   const key=id(),r=await put({x:at.x+dx,y:at.y,rotation},key);asked.push(key);
+   assert.deepEqual(r,{status:400,error:TURN_REFUSAL},JSON.stringify([rotation,dx]));
+  }
+ });
+ assert.deepEqual(lines,[],'A refusal written for the player is not a fault');assert.equal(all(),before,'Nothing was spent, pasted, fought, counted or stored');
+ // What is said first. A place outside the wall is outside for a straight sticker too, and that is still the answer.
+ // At 50,50 this sticker lies inside the wall straight, and turned by 45° it did not: the turn is what is refused.
+ assert.deepEqual(await put({x:10,y:10,rotation:45}),{status:400,error:'Наклей стикер внутри границ стены'});
+ assert.ok(corners({...at,...footprintSize(sad,sad.size),x:50,y:50,size:sad.size,rotation:45}).some(([x,y])=>x<0||y<0));
+ assert.deepEqual(await put({x:50,y:50,rotation:45}),{status:400,error:TURN_REFUSAL});
+ // A value that is no number at all is a wrong request, as it was.
+ assert.equal((await get(w,me,'api/place',null,JSON.stringify({requestId:id(),stickerId:SAD,...at}).replace('}',',"rotation":[15]}'))).error,'Неверный запрос');
+ assert.equal(all(),before);
+ // The refused request sent again without the turn (the player took the sticker in hand anew, or reloaded the page:
+ // the id is not kept by a refusal) is an ordinary paste: with `rotation` 0, and with no `rotation` at all.
+ const first=await put({...at,rotation:0},asked[0]);
+ assert.deepEqual([first.status,first.kind,first.placement.rotation,first.inventory[SAD]],[200,'place',0,3]);
+ const second=await put({x:at.x,y:at.y+400},asked[1]);
+ assert.deepEqual([second.status,second.kind,second.placement.rotation,second.inventory[SAD]],[200,'place',0,2]);
+ assert.deepEqual(w.db.prepare('SELECT x,y,rotation FROM placements WHERE owner=? ORDER BY y').all(me).map(r=>[r.x,r.y,r.rotation]),[[at.x,at.y,0],[at.x,at.y+400,0]]);
+ // And on the sticker the turned paste would have fought it fights now, as any paste does.
+ const blow=await put({x:at.x+400,y:at.y},asked[10]);assert.equal(blow.kind,'attack');assert.deepEqual(blow.fights.map(f=>[f.id,f.destroyed]),[['open',true]]);assert.equal(blow.inventory[SAD],1);
+ const guarded=await put({x:at.x+800,y:at.y},asked[11]);assert.deepEqual([guarded.kind,guarded.target.id,guarded.inventory[SAD]],['shield','shielded',1]);
+ assert.equal(w.db.prepare('SELECT count(*) AS n FROM actions WHERE applied=1').get().n,3);
+ // A request that was answered is answered the same way whatever is sent under its id afterwards (that is what the id
+ // is for): a page from before the change that made its turned paste in time and lost the answer asks again with the
+ // turn in the body, and gets the answer of the paste it made, not a refusal.
+ const again=await put({...at,rotation:15},asked[0]);assert.equal(again.status,200);assert.equal(again.placement.id,first.placement.id);assert.equal(again.inventory[SAD],1);
+ assert.equal(w.db.prepare('SELECT count(*) AS n FROM placements WHERE owner=?').get(me).n,2);
+ // The wall says how each sticker lies: every new one straight, and one that lay turned before the change as it lies.
+ // The geometry still weighs it turned (mechanics.test.mjs, piles.test.mjs).
+ w.db.prepare("INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) VALUES ('turned-before',?,?,?,?,92,30,30,30,1,1,9)").run(SAD,other,at.x-400,at.y);
+ const seen=(await get(w,me,`api/wall?x=${at.x}&y=${at.y}`)).placements,lies=Object.fromEntries(seen.map(p=>[p.id,p.rotation]));
+ assert.deepEqual(lies,{[first.placement.id]:0,[second.placement.id]:0,open:0,shielded:0,'turned-before':30});
+ // The words, as the player reads them: what happened and what to do, with no word of the other client's («щит»), so
+ // the XP page shows them as written and adds its own «Стикер не списан.»
+ assert.ok(source.includes(`if(turned)fail('${TURN_REFUSAL}');`));assert.ok(!/щит|HP/i.test(TURN_REFUSAL));
 });
 
 test('the error log is for faults: a refusal written for the player leaves no line in it',{skip:!sqlite},async()=>{
@@ -89,6 +152,7 @@ test('the error log is for faults: a refusal written for the player leaves no li
   await refuse(409,/Бесплатный стикер ещё копится/,me,'api/charge',{requestId:id()});
   await refuse(400,/Стикер не найден/,me,'api/place',{requestId:id(),stickerId:'no-such-sticker',x:1,y:1});
   await refuse(400,/внутри границ стены/,me,'api/place',{requestId:id(),stickerId:sticker,x:-5,y:1});
+  await refuse(400,/больше не поворачиваются/,me,'api/place',{requestId:id(),stickerId:sticker,x:12000,y:9000,rotation:15});
   await refuse(403,/только щит своего стикера/,me,'api/extend',{requestId:id(),placementId:theirs.placement.id});
   await refuse(400,/Ник/,me,'api/nick',{nick:'<b>'});
   await refuse(400,/Неверный запрос/,me,'api/open',null,'{"collectionId":');

@@ -21,7 +21,7 @@ async function main(answer,wall=[]){
  const said={toasts:[],log:[],reads:0};
  const context={num,Map,Set,performance:{now:()=>0},asked:p=>p,action:async()=>answer,toast:m=>said.toasts.push(m),eventLog:m=>said.log.push(m),
   stickersCount:n=>`${n} стикеров`,SHIELDED_LIMIT:30,timeLeft:()=>'5 мин',now:()=>1000,disarm(){},unpin(){},updateStats(){},showTarget(){},loadWall(){said.reads++;},refused(){},drawSoon(){},$:()=>({})};
- runInNewContext("let busy=false,armed='s',rotation=0,selected=null,club=false,placementsVersion=0,inventory={s:1},placements=[],fresh=null;const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]);"
+ runInNewContext("let busy=false,armed='s',selected=null,club=false,placementsVersion=0,inventory={s:1},placements=[],fresh=null;const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]);"
   +cut(app,'const rewardText=','const images=')+cut(app,'async function place(p){','function card(s,owned)')
   +';this.run=async list=>{placements=list;await place({x:1,y:2});return {wall:Object.fromEntries(placements.map(p=>[p.id,p.hp])),version:placementsVersion,selected,fx:fx.map(f=>f.text),fresh};};',context);
  const out=plain(await context.run(wall.map(p=>({...p}))));return {...said,...out};
@@ -32,7 +32,7 @@ async function desk(answer,wall=[]){
  const context={num,Map,Set,TypeError,performance:{now:()=>0},action:async()=>answer,acceptAccount(){},proposal:w=>w,status(){},outside:()=>false,barred:()=>false,refreshState:async()=>{},refused(){},inClubZone:()=>false,
   fail:(title,text)=>said.errors.push([title,text]),failTitle:(e,title)=>title,timeLeft:()=>'5 мин',now:()=>1000,balloon:(title,text)=>said.balloons.push([title,text]),say:(who,text)=>said.log.push(text),esc:s=>s,
   disarm(){},$:()=>({}),armedStats:()=>'',drawSoon(){},loadWall:async()=>{},previewStatus(){},renderClippy(){}};
- runInNewContext("let busy=false,armed='s',rotation=0,club=false,myPlaced=5,lastBare=false,inventory={s:1},placements=[],fresh=null,pin=null;const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]),OUTCOME_COLOR={},CLUB_REFUSAL='',OUTSIDE_STATUS='',BARE_NOTE='Без защиты.';"
+ runInNewContext("let busy=false,armed='s',club=false,myPlaced=5,lastBare=false,inventory={s:1},placements=[],fresh=null,pin=null;const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]),OUTCOME_COLOR={},CLUB_REFUSAL='',OUTSIDE_STATUS='',BARE_NOTE='Без защиты.';"
   +cut(xp,'const rewardText=','async function place(w){')+cut(xp,'async function place(w){',"$('#caption button').onclick")
   +';this.run=async list=>{placements=list;await place({x:1,y:2});return {wall:Object.fromEntries(placements.map(p=>[p.id,p.hp])),fx:fx.map(f=>f.text),fresh};};',context);
  const out=plain(await context.run(wall.map(p=>({...p}))));return {...said,...out};

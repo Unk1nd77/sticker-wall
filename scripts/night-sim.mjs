@@ -123,7 +123,8 @@ const classOf=id=>String(id).split('-')[1]||'free';
 const rank=r=>rarities.indexOf(r||'common');
 const owned=bot=>Object.keys(bot.inventory).filter(id=>bot.inventory[id]>0&&stickers.has(id)).map(id=>stickers.get(id));
 function accept(bot,d){if(d.balance!==undefined)bot.balance=d.balance;if(d.inventory)bot.inventory=d.inventory;if(d.charge)bot.charge=d.charge;if(d.bountyToday!==undefined)bot.bounty=d.bountyToday;learn(d.stickers);}
-const proposal=(s,x,y)=>({x,y,size:s.size,...footprintSize(s,s.size),rotation:Math.floor(Math.random()*24)*15});
+// Every sticker lies straight: stickers are no longer turned, and the server refuses a paste that asks for a turn.
+const proposal=(s,x,y)=>({x,y,size:s.size,...footprintSize(s,s.size),rotation:0});
 const drop=(bot,d,paid)=>{accept(bot,d);learn([d.sticker]);const rar=d.sticker.rarity;metrics.drops[rar]=(metrics.drops[rar]||0)+1;per('dropsBy',bot.cls,rar);if(d.guaranteed)per('classes',bot.cls,'guaranteed');per('classes',bot.cls,paid?'paid':'daily');};
 const chance=r=>RARITIES[r].weight/100;
 const chargeReady=(bot,now)=>!bot.charge?0:Math.min(bot.charge.max,bot.charge.ready+(bot.charge.nextAt&&now>=bot.charge.nextAt?1+Math.floor((now-bot.charge.nextAt)/bot.charge.every):0));
@@ -222,7 +223,7 @@ async function step(bot,level){
   if(!q){if(!move)per('classes',bot.cls,'idle');return;}
   const expected=placementOutcome(q,around(q.x,q.y),s,now);
   if(expected.kind==='shield'){metrics.skippedShield=(metrics.skippedShield||0)+1;return;}
-  const r=await call(bot,'place',{stickerId:s.id,x:q.x,y:q.y,rotation:q.rotation});
+  const r=await call(bot,'place',{stickerId:s.id,x:q.x,y:q.y});
   if(!done(r,r.data.kind||'place'))return;
   accept(bot,r.data);
   const put=r.data.placement;
@@ -346,7 +347,7 @@ collections=(await (await fetch(BASE+'/api/catalog')).json()).collections;
 // Self-check: the experiment is meaningless if the clock is not fast or shields are off.
 {const a=await call(observer,'state');metrics.day0=a.data.serverNow/86400000;await sleep(1000);const b=await call(observer,'state');const ratio=(b.data.serverNow-a.data.serverNow)/1000/((b.ms+1000)/1000);
  if(!(ratio>SCALE*.6))throw (stopServer(),Error(`Часы сервера не ускорены (×${ratio.toFixed(1)} вместо ×${SCALE}).`));
- learn(a.data.stickers);const s=stickers.get(Object.keys(a.data.inventory)[0]);const p=await call(observer,'place',{stickerId:s.id,x:400,y:400,rotation:0});
+ learn(a.data.stickers);const s=stickers.get(Object.keys(a.data.inventory)[0]);const p=await call(observer,'place',{stickerId:s.id,x:400,y:400});
  if(!(p.data.placement?.shieldUntil>p.data.serverNow))throw (stopServer(),Error('Щиты выключены — симуляция шла бы не по настоящим правилам.'));}
 console.log(`Симуляция идёт: ${MINUTES} мин, ${BOTS} ботов, часы ×${SCALE}, темп ×${PACE}. Отчёт: ${path.relative(ROOT,OUT)}/report.md`);
 

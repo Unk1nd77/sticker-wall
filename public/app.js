@@ -1,4 +1,4 @@
-import {WORLD_SIZE,RARITIES,GUARANTEE,CLUB_ZONE,SHIELDED_LIMIT,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
+import {WORLD_SIZE,REGION_SIZE,REGION_SPAN,RARITIES,GUARANTEE,CLUB_ZONE,SHIELDED_LIMIT,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
 import {caseArtwork,caseAccent,caseArtUrl} from './case-art.js?v=4';
 import {createCarouselAutoplay,CASE_CAROUSEL_INTERVAL} from './carousel-autoplay.js';
 import {joinAsHuman} from './join.js';
@@ -6,6 +6,7 @@ import {createRetry} from './retry.js';
 import {savePanel,hintDue,worthSaving} from './save.js';
 import {avatarPanel,showAvatar,avatarTag} from './avatar.js';
 import {QUEST_WORDS,questsPanel,questsStale,streakFree,freeOdds,taskDone,tasksDone,badgeTag} from './quests.js';
+import {createWall,patched,nearView,nearZoom,cellsOver,cellIds,REACH,RING,OV_WORLD,OV_SPAN} from './wall-data.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n||0).toLocaleString('ru-RU');
 // Russian plural: 1 стикер, 2 стикера, 5 стикеров (and 11–14 стикеров, 21 стикер).
@@ -14,6 +15,8 @@ const stickersCount=n=>`${num(n)} ${plural(n,['стикер','стикера','�
 const hours=h=>h<1?`${Math.round(h*60)} мин`:h<48?`${num(Math.round(h*10)/10)} ч`:`${num(Math.round(h/24*10)/10)} сут`;
 const timeLeft=ms=>{if(ms<=0)return 'Щит закончился';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// A phone or a tablet: less of the wall is kept in memory there (squares, decoded pictures, the overview's pictures).
+const SMALL=matchMedia('(pointer:coarse)').matches;
 // What the card of a sticker says of its shield. One pasted past the limit of shielded stickers never had one (its
 // shield ends at the moment it was pasted): «закончился» was untrue of it.
 const shieldLine=p=>p.shieldUntil>now()?`Щит ещё ${timeLeft(p.shieldUntil-now())}`:p.hp>0?`${p.placedAt>=p.shieldUntil?'Без щита':'Щит закончился'} · можно атаковать`:'Открыт для переклейки';
@@ -90,9 +93,14 @@ $('#toast').onclick=()=>{const act=toastAction;toastAction=null;$('#toast').clas
 // same: its repeat carries the same requestId, and the server answers that id once. When the repeat is lost too, nobody
 // here knows whether the action happened: accountStale asks for the account again with the wall's next good read.
 const OFFLINE='Нет связи с сервером. Проверь интернет и попробуй ещё раз.',UNSURE='Связь пропала, и неизвестно, выполнилось ли действие. Проверь монеты и стикеры, прежде чем повторять.',NO_ANSWER='Сервер сейчас не отвечает. Попробуй ещё раз чуть позже.',READ_LIMIT=10000,SEND_LIMIT=15000;
-async function api(path,body){let r,data;const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),body?SEND_LIMIT:READ_LIMIT);try{try{r=await fetch('/api/'+path,{...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),signal:stop.signal});}catch{throw new TypeError(OFFLINE);}try{data=await r.json();}catch(e){throw e instanceof TypeError||stop.signal.aborted?new TypeError(OFFLINE):Error(NO_ANSWER);}}finally{clearTimeout(limit);}if(!r.ok)throw Error(data?.error||'Не удалось загрузить данные');return data;}
+async function api(path,body){let r,data;const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),body?SEND_LIMIT:READ_LIMIT);try{try{r=await fetch('/api/'+path,{...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),signal:stop.signal});}catch{throw new TypeError(OFFLINE);}try{data=await r.json();}catch(e){throw e instanceof TypeError||stop.signal.aborted?new TypeError(OFFLINE):Error(NO_ANSWER);}}finally{clearTimeout(limit);}if(!r.ok)throw Object.assign(Error(data?.error||'Не удалось загрузить данные'),{status:r.status});return data;}
 async function action(path,body){const payload={...body,requestId:crypto.randomUUID()};try{return await api(path,payload);}catch(e){if(e instanceof TypeError){await sleep(400);try{return await api(path,payload);}catch(again){if(again instanceof TypeError){accountStale=true;throw new TypeError(UNSURE);}throw again;}}throw e;}}
 function remember(list){for(const s of list||[])if(s)stickers.set(s.id,s);}
+// The wall as this page knows it (wall-data.js): the squares, the owners' cards, the overview's pictures and what this
+// page's own pastes changed. A sticker a square names in the short form is kept only while nothing fuller is known.
+const PICTURES=SMALL?12:24;
+const wall=createWall({fetch:path=>api(path),cap:SMALL?80:150,pictures:PICTURES,picture:url=>new Promise((done,failed)=>{const im=new Image();im.decoding='async';im.onload=()=>done(im);im.onerror=failed;im.src=url;}),
+ learn:list=>{for(const s of list)if(!stickers.has(s.id))stickers.set(s.id,s);},changed:()=>wallChanged(),carded:()=>showTarget(),pictured:(id,pic)=>stampPicture(id,pic)});
 // The account on the page is what the newest answer says. The answers do not carry the account's version, so the page
 // keeps the order itself: every request whose answer describes the account takes a number when it starts, and the
 // answer of a request that started before the one already shown changes nothing (a slow «наклеить» coming back after
@@ -127,7 +135,7 @@ let save={clientId:'',linked:false,signedIn:false};
 // sign is drawn. brief: the word is one of the two short ones, which the header has room for almost everywhere
 // (wallfirst.css).
 const savePane=savePanel($('#savePanel'),{api,close:()=>$('#saveDialog').close(),state:s=>{save=s;const b=$('#saveButton'),words=s.linked?'Выйти':s.known?'Войти':'Сохранить прогресс';b.hidden=!s.clientId;b.classList.toggle('saved',s.linked);b.classList.toggle('brief',s.linked||s.known);$('#saveLabel').textContent=words;b.setAttribute('aria-label',words);b.title=s.linked?'Прогресс сохранён в аккаунте Google. Здесь можно выйти из него':s.known?'Войти в сохранённый аккаунт через Google':'Сохранить прогресс через Google';},
- changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});loadWall();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
+ changed:async(d,how)=>{if(d)acceptAccount(d);await refreshState().catch(()=>{});sync();if(how==='out')$('#saveDialog').close();toast(how==='out'?'Ты вышел. В этом браузере теперь гостевой прогресс.':d.signedIn?'С возвращением! Это твой сохранённый прогресс.':'Прогресс сохранён. Войди через Google на другом устройстве, чтобы продолжить там.');}});
 function openSave(){if(!save.clientId)return;showDialog($('#saveDialog'));savePane.show();}
 $('#saveButton').onclick=openSave;$('#saveClose').onclick=()=>$('#saveDialog').close();
 // The player's own avatar (avatar.js): the picture in the header, at every width, opens the dialog where it is chosen,
@@ -196,19 +204,55 @@ $('#reportClose').onclick=()=>$('#reportDialog').close();
 const SEARCH_MAX=100,query=el=>el.value.trim().replace(/\s+/g,' ').slice(0,SEARCH_MAX).trim();
 $('#headerSearchForm').onsubmit=e=>{e.preventDefault();$('#catalogSearch').value=query($('#headerSearch'));$('#catalogCollection').value='';$('#catalogRarity').value='';catalogPage=0;setTab('catalog');};
 // A picture that did not load is asked for again, by a new Image: 4 seconds after the first failure, 15 after the
-// second, then once a minute and once in two, for as long as a sticker with it is on the loaded part of the wall. Its
-// square on the wall stays blank meanwhile, and the sign over the wall says why (pictureWatch).
-const PICTURE_RETRY=[4000,15000,60000,120000],PICTURE_SLOW=3000;
-function image(s){if(!s)return null;let im=images.get(s.id);if(!im||im.failed&&performance.now()>=im.retryAt){const tries=im?.tries||0;im=new Image();im.decoding='async';im.tries=tries;im.since=performance.now();const made=im;im.onload=()=>{imageArrived();drawSoon();};im.onerror=()=>{made.failed=true;made.tries=tries+1;made.retryAt=performance.now()+PICTURE_RETRY[Math.min(tries,PICTURE_RETRY.length-1)];imageArrived();drawSoon();};im.src=s.url;images.set(s.id,im);}return im;}
-// Once a second, while the wall is looked at: the pictures of the stickers on the loaded part of the wall that failed
-// and whose pause is over are asked for again, and a sign over the wall says so while any is missing or slow to come,
-// so that blank squares do not look like a broken game. The sign goes when the pictures are there.
-function pictureWatch(){const t=performance.now(),seen=new Set();let failed=0,slow=0;for(const p of placements){if(seen.has(p.stickerId))continue;seen.add(p.stickerId);const im=images.get(p.stickerId);if(!im)continue;if(im.failed){failed++;if(t>=im.retryAt)image(stickers.get(p.stickerId));}else if(!im.complete){if(im.tries)failed++;else if(t-im.since>PICTURE_SLOW)slow++;}}const sign=$('#picturesState');sign.hidden=!failed&&!slow;if(failed||slow)sign.textContent=failed?'Не все картинки загрузились. Пробую ещё раз…':'Картинки стикеров загружаются…';}
+// second, then once a minute and once in two, for as long as a sticker with it is on a tile in view. Its square on
+// the wall stays blank meanwhile, and the sign over the wall says why (pictureWatch).
+// Pictures are fetched PICTURES_AT_ONCE at a time, the ones nearest the middle of the view first (the sticker in hand
+// before any): a crowded wall seen from a middle distance shows thousands of different stickers, and asked for all
+// at once they came in no order at all, and went on coming for a place the wall had been dragged away from. One
+// that waits its turn is an Image without an address (waiting); it loses its turn when no tile in view shows its
+// sticker any more (inView, gathered by ensureTiles). PICTURES_KEPT pictures are kept, the ones drawn longest ago
+// going first and never one a tile in view shows: the browser's own cache gives a dropped one back without the network.
+// 96 at a time, about as many as a browser itself runs at once on one connection, and not the 12 first planned:
+// measured on a first view of 594 different stickers with every picture taking 150 ms to come, twelve at a time
+// filled the view in 7.6 s, 24 in 3.9 s, 48 in 2.2 s, 96 in 1.0 s; asked for all at once, as before this queue, they
+// took a third of a second.
+const PICTURE_RETRY=[4000,15000,60000,120000],PICTURE_SLOW=3000,PICTURES_AT_ONCE=96,PICTURES_KEPT=SMALL?600:1500,pictureQueue=[];
+let picturesOut=0,inView=new Set();
+function image(s,at){
+ if(!s)return null;let im=images.get(s.id);
+ if(!im||im.failed&&performance.now()>=im.retryAt){const tries=im?.tries||0;im=new Image();im.decoding='async';im.tries=tries;im.sticker=s;im.waiting=true;pictureQueue.push(im);}
+ // Drawn just now: the last to be dropped. away: how far from the middle of the view the nearest sticker with it is.
+ images.delete(s.id);images.set(s.id,im);
+ if(at&&im.waiting){const d=(at.x-camera.x)**2+(at.y-camera.y)**2;if(!(im.away<=d))im.away=d;}
+ return im;
+}
+function pumpPictures(){
+ if(images.size>PICTURES_KEPT)for(const [id,im] of images){if(images.size<=PICTURES_KEPT)break;if(!im.waiting&&(im.complete||im.failed)&&!inView.has(id)&&id!==armed)images.delete(id);}
+ const rank=im=>im.sticker.id===armed?-1:im.away??Infinity;
+ while(picturesOut<PICTURES_AT_ONCE&&pictureQueue.length){
+  let best=-1;
+  for(let i=pictureQueue.length-1;i>=0;i--){
+   const im=pictureQueue[i],id=im.sticker.id;
+   if(id!==armed&&!inView.has(id)){pictureQueue.splice(i,1);if(images.get(id)===im)images.delete(id);if(best>i)best--;continue;}
+   if(best<0||rank(im)<=rank(pictureQueue[best]))best=i;
+  }
+  if(best<0)break;
+  // since: when its download started. The sign over the wall counts a picture slow from then, not from its place in the queue.
+  const im=pictureQueue.splice(best,1)[0],done=()=>{picturesOut--;imageArrived();pumpPictures();drawSoon();};
+  im.waiting=false;im.since=performance.now();picturesOut++;
+  im.onload=done;im.onerror=()=>{im.failed=true;im.tries++;im.retryAt=performance.now()+PICTURE_RETRY[Math.min(im.tries-1,PICTURE_RETRY.length-1)];done();};
+  im.src=im.sticker.url;
+ }
+}
+// Once a second, while the wall is looked at: the pictures of the stickers on the tiles in view that failed and whose
+// pause is over are asked for again, and a sign over the wall says so while any is missing or slow to come, so that
+// blank squares do not look like a broken game. The sign goes when the pictures are there.
+function pictureWatch(){const t=performance.now();let failed=0,slow=0;for(const id of inView){const im=images.get(id);if(!im)continue;if(im.waiting){if(im.tries)failed++;}else if(im.failed){failed++;if(t>=im.retryAt)image(stickers.get(id));}else if(!im.complete){if(im.tries)failed++;else if(t-im.since>PICTURE_SLOW)slow++;}}pumpPictures();const sign=$('#picturesState');sign.hidden=!failed&&!slow;if(failed||slow)sign.textContent=failed?'Не все картинки загрузились. Пробую ещё раз…':'Картинки стикеров загружаются…';}
 window.addEventListener('online',()=>{for(const im of images.values())if(im.failed)im.retryAt=0;});
 function drawSoon(){if(!renderFrame)renderFrame=requestAnimationFrame(()=>{renderFrame=null;draw();});}
 // Setting the size of a canvas wipes it, and the browser paints once before the next animation frame: so the wall is
 // drawn again here, at once, not a frame later. A new pixel ratio means new tiles; what the old ones show is kept first.
-function resize(){const r=canvas.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);if(dpr!==bakedDpr){keepPicture();bakedDpr=dpr;resetTiles();}viewWidth=r.width;viewHeight=r.height;canvas.width=Math.round(viewWidth*dpr);canvas.height=Math.round(viewHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';draw();}
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);if(dpr!==bakedDpr){keepPicture();bakedDpr=dpr;resetTiles();}viewWidth=r.width;viewHeight=r.height;canvas.width=Math.round(viewWidth*dpr);canvas.height=Math.round(viewHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';setMode();draw();}
 new ResizeObserver(()=>{resize();queueWall();}).observe($('#wallViewport'));
 const screen=p=>({x:(p.x-camera.x)*camera.zoom+viewWidth/2,y:(p.y-camera.y)*camera.zoom+viewHeight/2});
 const world=(x,y)=>({x:(x-viewWidth/2)/camera.zoom+camera.x,y:(y-viewHeight/2)/camera.zoom+camera.y});
@@ -223,10 +267,22 @@ function footprint(p,color,fill=false){ctx.beginPath();corners(p).forEach(([x,y]
 // Tiles are sharp at one zoom only, so a new zoom means new tiles, and until they are painted the wall is never bare.
 // kept: what the old tiles showed, frozen into one canvas the size of the screen and stretched to where that piece of
 // wall is now. memo: a small picture of the whole wall that every finished tile is stamped into, so a place seen before
-// comes back soft at once. UNSEEN: the quiet colour of a place nobody has loaded yet, not the white of an empty wall.
+// comes back soft at once (and, when the server draws an overview of the wall, its pictures: see memoTile). UNSEEN:
+// the quiet colour of a place nobody has loaded yet, not the white of an empty wall.
 const TILE=512,TILE_CAP=28,BAKE_MS=9,MEMO=2048,UNSEEN='#f4f6f9',tiles=new Map(),bakeQueue=[];
 let bakedZoom=1,bakedDpr=1,zoomTimer,kept=null,keptCanvas=null,memo=null,loadedRect=null,placementsVersion=0,imagesEpoch=0,imagesTimer,ensureStamp='';
-function imageArrived(){clearTimeout(imagesTimer);imagesTimer=setTimeout(()=>{imagesEpoch++;drawSoon();},250);}
+// The wall is read in one of three ways (wallMode), and the tiles are painted from what that way gives.
+//  near: real stickers, by squares (wall-data.js): the window takes few enough squares and a sticker is large enough;
+//  far:  the pictures the server draws of the wall seen from far away, while it offers them (wall.overview);
+//  old:  /api/wall, the read of before: far out while the server offers no pictures, and at every zoom while it has
+//        no squares at all (an older server in the middle of a deploy: wall.legacy). Brought near out of such a far
+//        view, the tiles stay on it until the squares have come (setMode).
+// memoStamp: raised whenever the small picture of the whole wall changes. whites: the parts of it the overview's list
+// says are empty, already painted white. nearSeen: the piece of wall a near view last had whole, and its squares.
+let wallMode='near',memoStamp=0,hereKey='',hereRect=null,nearSeen=null;const whites=new Set();
+// Pictures come PICTURES_AT_ONCE at a time, for seconds on end on a crowded wall: the tiles that wait for them are
+// painted again every quarter of a second while they come, not once after the last of them.
+function imageArrived(){if(imagesTimer)return;imagesTimer=setTimeout(()=>{imagesTimer=0;imagesEpoch++;drawSoon();},250);}
 function visibleTiles(){const span=TILE/bakedZoom,a=world(0,0),b=world(viewWidth,viewHeight);return {span,x0:Math.floor(a.x/span),y0:Math.floor(a.y/span),x1:Math.floor(b.x/span),y1:Math.floor(b.y/span)};}
 function resetTiles(){tiles.clear();sprites.clear();bakeQueue.length=0;ensureStamp='';}
 function paintTileBackground(t,wx,wy,span){
@@ -252,7 +308,7 @@ function sprite(s,im,size){
  return {canvas,dx,dy,dw,dh};
 }
 function paintSticker(t,p){
- const s=stickers.get(p.stickerId),im=image(s);
+ const s=stickers.get(p.stickerId),im=image(s,p);
  t.save();t.translate(p.x,p.y);t.rotate((p.rotation||0)*Math.PI/180);
  let loaded=true;
  if(im?.complete&&im.naturalWidth){const ready=sprite(s,im,p.size);if(ready)t.drawImage(ready.canvas,ready.dx,ready.dy,ready.dw,ready.dh);else t.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,p.size));}
@@ -260,46 +316,124 @@ function paintSticker(t,p){
  t.restore();
  return loaded;
 }
-// The piece of a tile for which the stickers of the last read are complete, in the tile's own pixels: [x0,y0,x1,y1],
-// or null when there is none. The read is a rectangle of wall, whatever zoom it was asked at. A hundredth of a pixel
-// is forgiven at its edges: tile edges do not survive float rounding at odd zooms. Where the read reaches the edge
-// of the world, nothing lies beyond it to wait for.
+const modeAt=zoom=>wall.legacy?'old':nearView(zoom,viewWidth,viewHeight)?'near':wall.overview?'far':'old',farNow=()=>!nearView(camera.zoom,viewWidth,viewHeight);
+// The way follows the zoom the tiles are baked at, so a change of it is a rebuild of the tiles like any zoom: what
+// the old tiles show is kept on screen until the new ones are painted. Called wherever the zoom, the window or what
+// the server offers may have changed.
+function setMode(){
+ const mode=modeAt(bakedZoom);if(mode===wallMode)return;
+ // Brought near out of a far view that was read the old way, the stickers of the place are all here already: the
+ // tiles go on being painted from them, sharp at once as they always were, until the squares of the view have come.
+ if(wallMode==='old'&&mode==='near'&&covered(loadedRect)&&!squaresInView())return;
+ // From near to old the stickers the squares hold are shown at once where the near view had them whole (if those
+ // squares are all still here), as after any zoom out; the old read replaces them when it comes. Far out, on the
+ // server's pictures, nothing lies under the pointer: the list is empty.
+ const seed=wallMode==='near'&&mode==='old'&&nearSeen&&cellsHere(nearSeen[1],REGION_SIZE)?nearSeen[0]:null;
+ keepPicture();wallMode=mode;resetTiles();loadedRect=seed;placements=mode==='near'||seed?wall.placements:[];placementsVersion++;hover=null;showTarget();
+}
+// What a tile is painted from is cut into cells: the squares when near (a sticker reaches REACH beyond its own), the
+// overview's pictures when far. A cell is here when it can be painted from: a square the page holds, or knows to be
+// empty; a picture that has come, or a part of the wall the list says is empty. Far out with more pictures in view
+// than are kept (soft) the tiles are painted from the page's own small copy of the wall, memo, and a picture is here
+// once it has been stamped into that.
+const grid=()=>wallMode==='far'?[OV_WORLD,0]:[REGION_SIZE,REACH],squaresInView=()=>{const a=world(0,0),b=world(viewWidth,viewHeight);return cellsHere(cellsOver(a.x,a.y,b.x,b.y),REGION_SIZE);};
+function farView(){const a=world(0,0),b=world(viewWidth,viewHeight),ids=cellIds(cellsOver(a.x,a.y,b.x,b.y,OV_WORLD,0),OV_WORLD,camera.x,camera.y);return {ids,soft:ids.length>PICTURES};}
+function cellsHere(c,size){
+ const span=WORLD_SIZE/size,far=wallMode==='far',soft=far&&farView().soft;
+ for(let r=c.r0;r<=c.r1;r++)for(let col=c.c0;col<=c.c1;col++){const id=r*span+col;if(far?wall.tile(id)&&!(soft?wall.seen(id):wall.pic(id)):!wall.has(id))return false;}
+ return true;
+}
+// The piece of wall around the view that is all here: the cells the view touches, when every one of them is here,
+// less the strip along their outer edge that a sticker of a cell beyond could still reach into. Nothing while any
+// of them is missing.
+function here(){
+ const [size,grow]=grid(),a=world(0,0),b=world(viewWidth,viewHeight),c=cellsOver(a.x,a.y,b.x,b.y,size,grow),last=WORLD_SIZE/size-1,key=[wallMode,c.c0,c.r0,c.c1,c.r1,wall.version].join();
+ if(key===hereKey)return hereRect;
+ hereKey=key;
+ hereRect=cellsHere(c,size)?{x0:c.c0?c.c0*size+grow:0,y0:c.r0?c.r0*size+grow:0,x1:c.c1<last?(c.c1+1)*size-grow:WORLD_SIZE,y1:c.r1<last?(c.r1+1)*size-grow:WORLD_SIZE,serial:key}:null;
+ if(hereRect&&wallMode==='near')nearSeen=[hereRect,c];
+ return hereRect;
+}
+// The piece of a tile that can be painted now, in the tile's own pixels: [x0,y0,x1,y1], or null when there is none.
+// Near and far it is the whole tile when every cell the tile is painted from is here, wherever the view is; failing
+// that, and for the old read always, the piece of it inside what is here around the view (the old read is a rectangle
+// of wall, whatever zoom it was asked at). A hundredth of a pixel is forgiven at the edges: tile edges do not survive
+// float rounding at odd zooms. Where what is here reaches the edge of the world, nothing lies beyond it to wait for.
 function loadedPart(wx,wy){
- const r=loadedRect,k=bakedDpr*bakedZoom,S=Math.round(TILE*bakedDpr);if(!r)return null;
+ const k=bakedDpr*bakedZoom,S=Math.round(TILE*bakedDpr),span=TILE/bakedZoom;
+ if(wallMode!=='old'){const [size,grow]=grid(),x0=Math.max(0,wx),y0=Math.max(0,wy),x1=Math.min(WORLD_SIZE,wx+span),y1=Math.min(WORLD_SIZE,wy+span);if(x1<=x0||y1<=y0||cellsHere(cellsOver(x0+.001,y0+.001,x1-.001,y1-.001,size,grow),size))return [0,0,S,S];}
+ const r=wallMode==='old'?loadedRect:here();if(!r)return null;
  const x0=r.x0<=0?0:Math.max(0,Math.ceil((r.x0-wx)*k-.01)),y0=r.y0<=0?0:Math.max(0,Math.ceil((r.y0-wy)*k-.01));
  const x1=r.x1>=WORLD_SIZE?S:Math.min(S,Math.floor((r.x1-wx)*k+.01)),y1=r.y1>=WORLD_SIZE?S:Math.min(S,Math.floor((r.y1-wy)*k+.01));
  return x1>x0&&y1>y0?[x0,y0,x1,y1]:null;
 }
-// Whether the last read covers everything in view: then a new zoom needs no read, the stickers are already here.
-function viewLoaded(){const r=loadedRect,a=world(0,0),b=world(viewWidth,viewHeight);return !!r&&(r.x0<=0||r.x0<=a.x)&&(r.y0<=0||r.y0<=a.y)&&(r.x1>=WORLD_SIZE||r.x1>=b.x)&&(r.y1>=WORLD_SIZE||r.y1>=b.y);}
-// A finished tile is stamped into memo: the whole wall at MEMO pixels a side, all that is left of a place once its tiles are gone.
-function memoTile(tile,wx,wy,span){
- if(!memo){const c=document.createElement('canvas');c.width=c.height=MEMO;memo=c.getContext('2d');memo.imageSmoothingQuality='medium';}
- // On whole memo pixels: stamps side by side then leave no half-covered seam between them.
- const q=MEMO/WORLD_SIZE,x=Math.floor(wx*q),y=Math.floor(wy*q);memo.drawImage(tile,x,y,Math.ceil((wx+span)*q)-x,Math.ceil((wy+span)*q)-y);
+// Whether everything in view is here: then a new zoom needs nothing of the server, the stickers are already here.
+const covered=r=>{const a=world(0,0),b=world(viewWidth,viewHeight);return !!r&&(r.x0<=0||r.x0<=a.x)&&(r.y0<=0||r.y0<=a.y)&&(r.x1>=WORLD_SIZE||r.x1>=b.x)&&(r.y1>=WORLD_SIZE||r.y1>=b.y);};
+function viewLoaded(){return wallMode==='old'?covered(loadedRect):!!here();}
+// memo: the whole wall at MEMO pixels a side. A finished tile is stamped into it, and that is all that is left of a
+// place once its tiles are gone. With an overview it is the server's picture of the wall as well: every picture that
+// comes is stamped at half its size, on white (the picture is see-through where the wall is bare), and the parts
+// the list says are empty are white at once. So the quiet colour of a place not seen is left only for a picture that
+// has not come yet, and for a wall without an overview.
+function memoPen(){if(!memo){const c=document.createElement('canvas');c.width=c.height=MEMO;memo=c.getContext('2d');memo.imageSmoothingQuality='medium';}return memo;}
+function memoTile(tile,wx,wy,span,part){
+ // On whole memo pixels: stamps side by side then leave no half-covered seam between them. A tile that shows only
+ // its complete piece (near, a tile at the edge of the view often does, for good) is stamped by that piece, on the
+ // memo pixels the piece fills whole.
+ const q=MEMO/WORLD_SIZE,m=memoPen();
+ if(part){const k=tile.width/span,x0=Math.ceil((wx+part[0]/k)*q),y0=Math.ceil((wy+part[1]/k)*q),x1=Math.floor((wx+part[2]/k)*q),y1=Math.floor((wy+part[3]/k)*q);if(x1>x0&&y1>y0)m.drawImage(tile,(x0/q-wx)*k,(y0/q-wy)*k,(x1-x0)/q*k,(y1-y0)/q*k,x0,y0,x1-x0,y1-y0);}
+ else{const x=Math.floor(wx*q),y=Math.floor(wy*q);m.drawImage(tile,x,y,Math.ceil((wx+span)*q)-x,Math.ceil((wy+span)*q)-y);}
+ memoStamp++;
+}
+function stampPicture(id,pic){const n=MEMO/OV_SPAN,x=id%OV_SPAN*n,y=Math.floor(id/OV_SPAN)*n,m=memoPen();m.fillStyle='#fff';m.fillRect(x,y,n,n);m.drawImage(pic,x,y,n,n);memoStamp++;drawSoon();}
+function stampEmpties(){if(!wall.overview)return;const n=MEMO/OV_SPAN;for(let id=0;id<OV_SPAN*OV_SPAN;id++){if(wall.tile(id)){whites.delete(id);continue;}if(whites.has(id))continue;whites.add(id);const m=memoPen();m.fillStyle='#fff';m.fillRect(id%OV_SPAN*n,Math.floor(id/OV_SPAN)*n,n,n);memoStamp++;}}
+// A sticker this page pasted that the server's picture of its place may not show yet: a picture under it was last
+// checked at a count of the wall below the sticker's layer, or is not listed at all. Far out it is painted over the
+// pictures, for the few minutes the page remembers its own pastes.
+const unpictured=p=>{const c=cellsOver(p.x-p.size/2,p.y-p.size/2,p.x+p.size/2,p.y+p.size/2,OV_WORLD,0);for(let r=c.r0;r<=c.r1;r++)for(let col=c.c0;col<=c.c1;col++){const t=wall.tile(r*OV_SPAN+col);if(!t||t.w<p.layer)return true;}return false;};
+// What a far tile is painted from: the pictures under it and their versions, or (soft) the small copy of the wall.
+function farGround(wx,wy,span){
+ const c=cellsOver(Math.max(0,wx)+.001,Math.max(0,wy)+.001,Math.min(WORLD_SIZE,wx+span)-.001,Math.min(WORLD_SIZE,wy+span)-.001,OV_WORLD,0),soft=farView().soft,pics=[];let sig=soft?'m':'p';
+ for(let r=c.r0;r<=c.r1;r++)for(let col=c.c0;col<=c.c1;col++){const id=r*OV_SPAN+col;if(!wall.tile(id))continue;const have=soft?null:wall.pic(id);sig+=','+id+':'+(soft?wall.seen(id):have?.key);if(have)pics.push([have.pic,col*OV_WORLD,r*OV_WORLD]);}
+ return {soft,pics,sig};
+}
+// The far view of a tile, laid on its white and its grid. Each picture is set on whole pixels of the tile, the same
+// ones the picture beside it ends on, so no seam shows between two of them. soft: the small copy of the wall
+// instead, darker over lighter, so that the grid stays under it.
+function paintGround(job){
+ const t=job.t,k=bakedDpr*bakedZoom,x0=Math.max(0,job.wx),y0=Math.max(0,job.wy),x1=Math.min(WORLD_SIZE,job.wx+job.span),y1=Math.min(WORLD_SIZE,job.wy+job.span),q=MEMO/WORLD_SIZE;
+ t.save();t.setTransform(1,0,0,1,0,0);t.imageSmoothingQuality='high';
+ if(!job.ground.soft)for(const [pic,x,y] of job.ground.pics){const px=Math.round((x-job.wx)*k),py=Math.round((y-job.wy)*k);t.drawImage(pic,px,py,Math.round((x+OV_WORLD-job.wx)*k)-px,Math.round((y+OV_WORLD-job.wy)*k)-py);}
+ else if(memo&&x1>x0&&y1>y0){t.globalCompositeOperation='multiply';t.drawImage(memo.canvas,x0*q,y0*q,(x1-x0)*q,(y1-y0)*q,(x0-job.wx)*k,(y0-job.wy)*k,(x1-x0)*k,(y1-y0)*k);}
+ t.restore();
 }
 function ensureTiles(){
  if(camera.zoom!==bakedZoom)return;
- const v=visibleTiles(),stamp=[placementsVersion,imagesEpoch,bakedZoom,v.x0,v.y0,v.x1,v.y1,loadedRect?.serial,wallLoading>0].join();
+ const v=visibleTiles(),far=wallMode==='far',stamp=[placementsVersion,imagesEpoch,bakedZoom,v.x0,v.y0,v.x1,v.y1,(wallMode==='old'?loadedRect:here())?.serial,wallLoading>0,wallMode].join();
  if(stamp===ensureStamp)return;
  ensureStamp=stamp;
- const S=Math.round(TILE*bakedDpr);
+ const S=Math.round(TILE*bakedDpr),x0=v.x0*v.span,y0=v.y0*v.span,x1=(v.x1+1)*v.span,y1=(v.y1+1)*v.span;
+ // The stickers the tiles in view are painted from: the wall's, near and by the old read; far out only this page's
+ // own pastes that the server's pictures do not show yet. inView: their kinds, for the queue of pictures.
+ const from=(far?wall.recent.filter(unpictured):placements).filter(p=>p.x+p.size>x0&&p.x-p.size<x1&&p.y+p.size>y0&&p.y-p.size<y1);
+ inView=new Set(from.map(p=>p.stickerId));
  for(let ty=v.y0;ty<=v.y1;ty++)for(let tx=v.x0;tx<=v.x1;tx++){
   const wx=tx*v.span,wy=ty*v.span,key=tx+':'+ty;
-  // Only bake where the loaded data is complete. A tile that hangs outside it is painted from the stickers already
-  // here and shows only its complete piece (part); the rest of it waits for the next read. While a read is on its
+  // Only bake where what is here is complete. A tile that hangs outside it is painted from the stickers already
+  // here and shows only its complete piece (part); the rest of it waits for the server. While an answer is on its
   // way such a tile is not started: the answer would only have it painted a second time.
   const got=loadedPart(wx,wy);if(!got)continue;
   const part=got[2]-got[0]<S||got[3]-got[1]<S?got:null,tile=tiles.get(key),old=tile&&(tile.part||[0,0,S,S]);
   if(part&&!tile&&wallLoading)continue;
   // A tile is never traded for one that shows less of the wall.
   if(old&&part&&old[0]<=part[0]&&old[1]<=part[1]&&old[2]>=part[2]&&old[3]>=part[3]&&old.some((n,i)=>n!==part[i]))continue;
-  const list=placements.filter(p=>p.x+p.size>wx&&p.x-p.size<wx+v.span&&p.y+p.size>wy&&p.y-p.size<wy+v.span);
-  const sig=list.length+':'+list.reduce((sum,p)=>sum+p.layer,0);
-  if(tile&&tile.sig===sig&&(!tile.pending||tile.epoch===imagesEpoch)){if(tile.part&&!part)memoTile(tile.canvas,wx,wy,v.span);tile.part=part;continue;}
+  const list=from.filter(p=>p.x+p.size>wx&&p.x-p.size<wx+v.span&&p.y+p.size>wy&&p.y-p.size<wy+v.span),ground=far?farGround(wx,wy,v.span):null;
+  // What a tile shows is named by its stickers and, far out, by the versions of the pictures under them.
+  const sig=(ground?ground.sig+'|':'')+list.length+':'+list.reduce((sum,p)=>sum+p.layer,0);
+  if(tile&&tile.sig===sig&&(!tile.pending||tile.epoch===imagesEpoch)){if(tile.part&&!part&&!far)memoTile(tile.canvas,wx,wy,v.span);tile.part=part;continue;}
   const queued=bakeQueue.findIndex(job=>job.key===key);
   if(queued>=0){if(bakeQueue[queued].sig===sig&&bakeQueue[queued].epoch===imagesEpoch){bakeQueue[queued].part=part;continue;}bakeQueue.splice(queued,1);}
-  bakeQueue.push({key,wx,wy,span:v.span,list,sig,part,epoch:imagesEpoch,i:-1,pending:false,canvas:null,t:null});
+  bakeQueue.push({key,wx,wy,span:v.span,list,sig,part,ground,epoch:imagesEpoch,i:-1,pending:false,canvas:null,t:null});
  }
  if(tiles.size>TILE_CAP)for(const key of tiles.keys()){const [tx,ty]=key.split(':').map(Number);if(tx<v.x0||tx>v.x1||ty<v.y0||ty>v.y1)tiles.delete(key);if(tiles.size<=TILE_CAP)break;}
 }
@@ -311,12 +445,12 @@ function bakeTiles(){
    job.canvas=document.createElement('canvas');job.canvas.width=job.canvas.height=Math.round(TILE*bakedDpr);
    job.t=job.canvas.getContext('2d');const k=bakedDpr*bakedZoom;job.t.setTransform(k,0,0,k,-job.wx*k,-job.wy*k);
    job.t.imageSmoothingEnabled=true;job.t.imageSmoothingQuality='low';
-   paintTileBackground(job.t,job.wx,job.wy,job.span);job.i=0;
+   paintTileBackground(job.t,job.wx,job.wy,job.span);if(job.ground)paintGround(job);job.i=0;
   }
   while(job.i<job.list.length){if(!paintSticker(job.t,job.list[job.i++]))job.pending=true;if(performance.now()>deadline)break;}
   if(job.i<job.list.length)break;
   tiles.set(job.key,{canvas:job.canvas,sig:job.sig,pending:job.pending,epoch:job.epoch,part:job.part});
-  if(!job.part)memoTile(job.canvas,job.wx,job.wy,job.span);
+  if(!job.ground)memoTile(job.canvas,job.wx,job.wy,job.span,job.part);
   bakeQueue.shift();
   if(performance.now()>deadline)break;
  }
@@ -371,21 +505,96 @@ function draw(){
  // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose shield
  // turns it away. Nothing else is drawn to foretell the outcome. It is drawn under the pointer (inHand(), by the
  // wall's gestures) and at the place where a paste waits for its second tap (pin, there too).
- const inked=at=>{const s=stickers.get(armed),p=proposal(at),result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);};
+ // Far out the page does not know what lies under the sticker: it is drawn alone, and a press there pastes nothing (comeNear).
+ const inked=at=>{const s=stickers.get(armed),p=proposal(at),result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);if(farNow())return;ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);};
  if(armed&&pin)inked(pin);if(inHand())inked(world(pointer.x,pointer.y));
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
- drawMap();
+ drawMap();pumpPictures();
 }
-function drawMap(){mctx.clearRect(0,0,160,120);mctx.fillStyle='#f8f9fc';mctx.fillRect(0,0,160,120);mctx.strokeStyle='#e4e8f1';mctx.strokeRect(20,1,118,118);for(const p of placements){mctx.fillStyle=RARITIES[stickers.get(p.stickerId)?.rarity||'common'].color;mctx.fillRect(20+p.x/WORLD_SIZE*120,p.y/WORLD_SIZE*120,2,2);}mctx.fillStyle='#a568ea22';mctx.strokeStyle='#9b65db';const w=Math.max(3,viewWidth/camera.zoom/WORLD_SIZE*120),h=Math.max(3,viewHeight/camera.zoom/WORLD_SIZE*120),x=20+camera.x/WORLD_SIZE*120-w/2,y=camera.y/WORLD_SIZE*120-h/2;mctx.fillRect(x,y,w,h);mctx.strokeRect(x,y,w,h);}
-// The sign «Нет соединения» follows the last answer: a failed or timed-out read shows it unless a read started later has
-// already come back, and any read that comes back takes it away. wallLoading: reads on their way, so the timer does not
-// pile a new one on a read that is still waiting (a slow answer would otherwise always be the outdated one).
-async function loadWall(){const serial=++wallSerial;wallLoading++;try{const v=visibleTiles(),rect={x0:v.x0*v.span,y0:v.y0*v.span,x1:(v.x1+1)*v.span,y1:(v.y1+1)*v.span,tx0:v.x0,ty0:v.y0,tx1:v.x1,ty1:v.y1,zoom:bakedZoom,serial};const d=await api(`wall?x=${Math.round((rect.x0+rect.x1)/2)}&y=${Math.round((rect.y0+rect.y1)/2)}&width=${Math.ceil(rect.x1-rect.x0)}&height=${Math.ceil(rect.y1-rect.y0)}`);wallGood=Math.max(wallGood,serial);$('#connectionState').hidden=true;if(accountStale)refreshState().catch(()=>{});if(serial!==wallSerial)return;placements=d.placements;placementsVersion++;loadedRect=rect;remember(d.stickers);serverOffset=d.serverNow-Date.now();drawSoon();showTarget();}catch(e){if(serial<wallGood)return;$('#connectionState').textContent='Нет соединения';$('#connectionState').style.color='#ce6161';$('#connectionState').hidden=false;}finally{wallLoading--;}}
-function queueWall(){if(!owner)return;clearTimeout(wallTimer);wallTimer=setTimeout(loadWall,150);}
+// The map of the whole wall. With an overview it shows the wall itself, from memo: shrunk to four times the map's
+// size, and of every four by four of those points the darkest is kept, so that one sticker far smaller than a point
+// of the map is still a dot there. Made again when memo has changed, a few times a second at most. Without an
+// overview: a dot for each sticker the page holds, as before.
+let mapWall=null,mapScratch=null,mapStamp=-1,mapAt=0;
+function mapOfWall(){
+ const t=performance.now();
+ if(mapWall&&(mapStamp===memoStamp||t-mapAt<300))return mapWall.canvas;
+ const made=()=>{const c=document.createElement('canvas');return c.getContext('2d');};
+ mapWall||=made();mapScratch||=made();mapStamp=memoStamp;mapAt=t;
+ mapScratch.canvas.width=mapScratch.canvas.height=480;mapScratch.imageSmoothingQuality='high';mapScratch.drawImage(memo.canvas,0,0,480,480);
+ mapWall.canvas.width=mapWall.canvas.height=120;mapWall.imageSmoothingEnabled=false;mapWall.globalCompositeOperation='darken';mapWall.fillStyle='#f8f9fc';mapWall.fillRect(0,0,120,120);
+ for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++)mapWall.drawImage(mapScratch.canvas,dx-1.5,dy-1.5,480,480,0,0,120,120);
+ return mapWall.canvas;
+}
+function drawMap(){mctx.clearRect(0,0,160,120);mctx.fillStyle='#f8f9fc';mctx.fillRect(0,0,160,120);const far=wall.overview&&!!memo;if(far)mctx.drawImage(mapOfWall(),20,0);mctx.strokeStyle='#e4e8f1';mctx.strokeRect(20,1,118,118);if(!far)for(const p of placements){mctx.fillStyle=RARITIES[stickers.get(p.stickerId)?.rarity||'common'].color;mctx.fillRect(20+p.x/WORLD_SIZE*120,p.y/WORLD_SIZE*120,2,2);}mctx.fillStyle='#a568ea22';mctx.strokeStyle='#9b65db';const w=Math.max(3,viewWidth/camera.zoom/WORLD_SIZE*120),h=Math.max(3,viewHeight/camera.zoom/WORLD_SIZE*120),x=20+camera.x/WORLD_SIZE*120-w/2,y=camera.y/WORLD_SIZE*120-h/2;mctx.fillRect(x,y,w,h);mctx.strokeRect(x,y,w,h);}
+// What the server is asked for, and when. Every seven seconds, at the start and when the page is looked at again: the
+// poll (which squares are at which version, the list of the overview's pictures, the server's clock), and then what
+// the view lacks. When the wall is dragged or zoomed (ask=false): only what the view lacks, with no poll.
+//  near: the squares of the view that are missing or out of date, and around a small view the ring of squares beside it;
+//  far:  the overview's pictures of the view that have not come;
+//  old:  the whole view from /api/wall (loadWall), as before. With a poll that answers, only when a square under the
+//        view has changed since the last such read: a far view of a wall nobody pastes on costs the poll alone.
+// What is fetched follows the zoom the view is at now, so squares are on their way before the tiles of a view being
+// zoomed into are made; the tiles themselves change their way only when they are rebuilt (setMode).
+// The sign «Нет соединения» follows the last answer: a failed or timed-out poll or read shows it unless one started
+// later has already come back, and any poll or old read that comes back takes it away. A good one also asks for the
+// account again when an action was lost (accountStale). wallLoading: requests on their way, so the timer does not
+// pile a new one on one that is still waiting (a slow answer would otherwise always be the outdated one).
+function wallHeard(serial){wallGood=Math.max(wallGood,serial);$('#connectionState').hidden=true;if(accountStale)refreshState().catch(()=>{});}
+function wallChanged(){setMode();if(wallMode==='near')placements=wall.placements;placementsVersion++;drawSoon();showTarget();}
+const revsUnder=r=>{const c=cellsOver(r.x0,r.y0,r.x1,r.y1,REGION_SIZE,400);let sum=0;for(let y=c.r0;y<=c.r1;y++)for(let x=c.c0;x<=c.c1;x++)sum+=wall.rev(y*REGION_SPAN+x);return sum;};
+const oldFresh=()=>wall.heard&&!wall.legacy&&covered(loadedRect)&&loadedRect.revs===revsUnder(loadedRect);
+// The squares a view is drawn from, the nearest to its middle first, and the ring around them when they are few: a
+// drag then finds its neighbours already here.
+function viewSquares(){
+ const a=world(0,0),b=world(viewWidth,viewHeight),c=cellsOver(a.x,a.y,b.x,b.y),ids=cellIds(c,REGION_SIZE,camera.x,camera.y);
+ return {ids,ring:ids.length>RING?[]:cellIds({c0:Math.max(0,c.c0-1),r0:Math.max(0,c.r0-1),c1:Math.min(REGION_SPAN-1,c.c1+1),r1:Math.min(REGION_SPAN-1,c.r1+1)},REGION_SIZE,camera.x,camera.y).filter(id=>!ids.includes(id))};
+}
+// The overview's pictures beside the view, wanted once each for memo: under a near view and the eight around it (on
+// a phone only the one under it), around a far view the ring beside it (on a phone none).
+const spareView=()=>{const far=farNow(),a=world(0,0),b=world(viewWidth,viewHeight);if(far&&SMALL)return [];return cellIds(far?cellsOver(a.x,a.y,b.x,b.y,OV_WORLD,OV_WORLD):cellsOver(camera.x,camera.y,camera.x,camera.y,OV_WORLD,SMALL?0:OV_WORLD),OV_WORLD,camera.x,camera.y);};
+async function sync(ask=true){
+ const serial=++wallSerial;wallLoading++;
+ try{
+  if(ask){const told=await wall.poll();if(!told.legacy){wallHeard(serial);serverOffset=wall.offset;stampEmpties();if(!told.same)wallChanged();}}
+  setMode();
+  const way=modeAt(camera.zoom);
+  if(way==='near'){const v=viewSquares();await wall.load(v.ids,v.ring);if(wall.overview)wall.see(spareView(),true);}
+  else if(way==='far'){await wall.see(farView().ids);wall.see(spareView(),true);}
+  else if(wallMode==='old'&&!oldFresh())await loadWall();
+ }catch(e){if(serial<wallGood)return;$('#connectionState').textContent='Нет соединения';$('#connectionState').style.color='#ce6161';$('#connectionState').hidden=false;}
+ finally{wallLoading--;drawSoon();}
+}
+// The old read: every sticker of the view, from /api/wall. revs: what the poll said of the squares under it when it
+// was asked for (oldFresh). An answer that finds the tiles already painted another way is not shown.
+async function loadWall(){const serial=++wallSerial;wallLoading++;try{const v=visibleTiles(),rect={x0:v.x0*v.span,y0:v.y0*v.span,x1:(v.x1+1)*v.span,y1:(v.y1+1)*v.span,tx0:v.x0,ty0:v.y0,tx1:v.x1,ty1:v.y1,zoom:bakedZoom,serial};rect.revs=revsUnder(rect);const d=await api(`wall?x=${Math.round((rect.x0+rect.x1)/2)}&y=${Math.round((rect.y0+rect.y1)/2)}&width=${Math.ceil(rect.x1-rect.x0)}&height=${Math.ceil(rect.y1-rect.y0)}`);wallGood=Math.max(wallGood,serial);$('#connectionState').hidden=true;if(accountStale)refreshState().catch(()=>{});if(serial!==wallSerial||wallMode!=='old')return;placements=d.placements;placementsVersion++;loadedRect=rect;remember(d.stickers);serverOffset=d.serverNow-Date.now();drawSoon();showTarget();}catch(e){if(serial<wallGood)return;$('#connectionState').textContent='Нет соединения';$('#connectionState').style.color='#ce6161';$('#connectionState').hidden=false;}finally{wallLoading--;}}
+// A wall being dragged asks for what its view lacks as it goes, once in 150 ms at most. The old read, which fetches
+// the whole view every time, waits until the wall has rested that long.
+function queueWall(){if(!owner)return;if(wallMode==='old')clearTimeout(wallTimer);else if(wallTimer)return;wallTimer=setTimeout(()=>{wallTimer=0;sync(false);},150);}
 // The tiles are made again 160 ms after the last zoom step, not at every step. What the old tiles show is kept first;
-// the server is asked only when the view reaches beyond the last read (zooming in, the stickers are already here),
-// and a read that was only queued a moment before is taken over by this one.
-function zoomTo(z,anchor={x:viewWidth/2,y:viewHeight/2}){const before=world(anchor.x,anchor.y);camera.zoom=Math.max(.025,Math.min(3,z));const after=world(anchor.x,anchor.y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;clampCamera();clearTimeout(zoomTimer);clearTimeout(wallTimer);zoomTimer=setTimeout(()=>{if(bakedZoom!==camera.zoom){keepPicture();bakedZoom=camera.zoom;resetTiles();}if(!viewLoaded())loadWall();draw();},160);drawSoon();}
+// then the tiles take the way of reading the new zoom calls for (setMode). The server is asked for what the new view
+// lacks: near and far that is nothing when everything is here; the old read is asked only when the view reaches
+// beyond the last one (zooming in, the stickers are already here). A request that was only queued a moment before
+// is taken over by this one. A sticker waiting for its second tap does not wait on a wall that has gone far away.
+// The step that takes the zoom over the edge between near and far asks at once for what the other side is painted
+// from (zoomAsked: once a gesture), so the squares or the pictures are on their way while the wheel still turns.
+let zoomAsked='';
+function zoomTo(z,anchor={x:viewWidth/2,y:viewHeight/2}){const before=world(anchor.x,anchor.y);camera.zoom=Math.max(.025,Math.min(3,z));const after=world(anchor.x,anchor.y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;clampCamera();clearTimeout(zoomTimer);clearTimeout(wallTimer);wallTimer=0;const way=modeAt(camera.zoom);if(way!=='old'&&way!==wallMode&&way!==zoomAsked){zoomAsked=way;sync(false);}zoomTimer=setTimeout(()=>{zoomAsked='';if(bakedZoom!==camera.zoom){keepPicture();bakedZoom=camera.zoom;resetTiles();}setMode();if(farNow())unpin();renderPlan();if(wallMode!=='old'||modeAt(bakedZoom)!=='old'||!viewLoaded())sync(false);draw();},160);drawSoon();}
+// A press with a sticker in hand while the wall is far away pastes nothing (the owner's decision of 11 October 2026):
+// from there nobody sees what the sticker would land on, and the page does not hold the stickers of the place. The
+// press brings the wall closer at that point, to the first zoom that shows real stickers, and the bar of the sticker
+// in hand says so (renderPlan); the paste is the next press, from there. That press waits out the guard of a sticker
+// just taken in hand: the second click of a double click would land on a wall that has just moved under it.
+// The squares of the place the wall is coming to are asked for at the press, not when the wall has arrived.
+const GLIDE=220,NEAR_SAID=6000;let nearSaid=0;
+function comeNear(at){
+ const z=nearZoom(viewWidth,viewHeight),from=camera.zoom,t0=performance.now(),w=world(at.x,at.y),to={x:w.x-(at.x-viewWidth/2)/z,y:w.y-(at.y-viewHeight/2)/z},half={x:viewWidth/2/z,y:viewHeight/2/z};
+ nearSaid=t0+NEAR_SAID;armedAt=t0;armedFrom=null;unpin();renderPlan();
+ if(!wall.legacy)wall.load(cellIds(cellsOver(to.x-half.x,to.y-half.y,to.x+half.x,to.y+half.y),REGION_SIZE,to.x,to.y)).catch(()=>{});
+ (function step(){const t=Math.min(1,(performance.now()-t0)/GLIDE);zoomTo(from*(z/from)**(1-(1-t)**3),at);if(t<1)requestAnimationFrame(step);})();
+}
+// Whether the page holds the stickers a paste at this place would meet: every square the sticker in hand could touch.
+const seenAt=w=>{if(wallMode==='old')return true;if(wallMode!=='near')return false;const half=stickers.get(armed).size/2,c=cellsOver(w.x-half,w.y-half,w.x+half,w.y+half);for(let r=c.r0;r<=c.r1;r++)for(let col=c.c0;col<=c.c1;col++)if(!wall.has(r*REGION_SPAN+col))return false;return true;};
 $('#zoomIn').onclick=()=>zoomTo(camera.zoom*1.4);$('#zoomOut').onclick=()=>zoomTo(camera.zoom/1.4);$('#homeView').onclick=()=>{camera={x:16000,y:16000,zoom:1};zoomTo(1);};$('#fullscreen').onclick=()=>{try{(wholeScreen()?document.exitFullscreen():$('#wallViewport').requestFullscreen()).catch(()=>toast('Полный экран недоступен'));}catch{toast('Полный экран недоступен');}};
 // On the whole screen there is the wall alone, without the strip of stickers. When the hand is empty a button stands
 // where the bar of the sticker in hand would be: it leaves the whole screen, back to the strip. A browser that cannot
@@ -443,25 +652,27 @@ const FRESH_GUARD=700;let fresh=null;
 // by a tap that lands on the sticker drawn there (onPin compares places on the wall; a sticker drawn smaller than a
 // finger gets PIN_REACH points of the screen). It goes when its paste is sent, when the sticker leaves the hand or
 // another is taken, when another tab is opened and when the page is hidden.
+// A tap on a place whose stickers the page does not hold yet (the wall has only just come near) is a first tap too:
+// it pins the sticker there, and the bar says what the paste will do as soon as the squares have come.
 const PIN_REACH=56;let pin=null;
 function onPin(w){if(!pin||!armed)return false;const half=Math.max(stickers.get(armed).size,PIN_REACH/camera.zoom)/2;return Math.abs(w.x-pin.x)<=half&&Math.abs(w.y-pin.y)<=half;}
 // Whether the bar of the sticker in hand lies over the sticker that waits (a few points around it too): then the bar
 // stands aside (renderPlan), or the words about a paste would hide the paste, and the tap that confirms it could not land.
 function overPin(bar){const half=Math.max(stickers.get(armed).size*camera.zoom,PIN_REACH)/2+6,q=screen(pin),c=canvas.getBoundingClientRect(),r=bar.getBoundingClientRect();return q.x+half>r.left-c.left&&q.x-half<r.right-c.left&&q.y+half>r.top-c.top&&q.y-half<r.bottom-c.top;}
 function unpin(){if(!pin)return;pin=null;renderPlan();drawSoon();}
-function tapPaste(w){const t=performance.now();if(onPin(w)){if(t<pin.ready)pin.ready=t+TAP_AGAIN;else place({x:pin.x,y:pin.y});return;}if(!outcomeAt(w).fights?.length){unpin();place(w);return;}pin={x:w.x,y:w.y,ready:t+TAP_AGAIN};renderPlan();drawSoon();}
+function tapPaste(w){const t=performance.now();if(onPin(w)){if(t<pin.ready)pin.ready=t+TAP_AGAIN;else place({x:pin.x,y:pin.y});return;}if(seenAt(w)&&!outcomeAt(w).fights?.length){unpin();place(w);return;}pin={x:w.x,y:w.y,ready:t+TAP_AGAIN};renderPlan();drawSoon();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)unpin();});
 function pastedJust(w){const t=performance.now();if(!fresh||t>=fresh.until||hitTest(w)?.id!==fresh.id)return false;fresh.until=Math.max(fresh.until,t+TAP_AGAIN);return true;}
 function dropGesture(){gesture=null;pinch=null;touches.clear();canvas.classList.remove('panning');}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);const p=localPoint(e);touches.set(e.pointerId,p);drawSoon();if(touches.size>1){if(touches.size===2)startPinch();return;}gesture={x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:false,id:e.pointerId,at:performance.now(),finger:e.pointerType!=='mouse',slop:e.pointerType==='mouse'?TAP_SLOP:TOUCH_SLOP};pointer=p;});
 canvas.addEventListener('pointermove',e=>{const p=localPoint(e);pointer=p;if(gesture&&gesture.id===e.pointerId&&e.pointerType==='mouse'&&!(e.buttons&1))dropGesture();if(touches.has(e.pointerId))touches.set(e.pointerId,p);if(pinch){if(touches.size>1){const m=twoFingers(),w=world(m.x,m.y);camera.x+=pinch.at.x-w.x;camera.y+=pinch.at.y-w.y;zoomTo(pinch.zoom*m.distance/pinch.distance,m);}return;}if(gesture){const dx=p.x-gesture.x,dy=p.y-gesture.y;if(Math.hypot(dx,dy)>gesture.slop)gesture.moved=true;if(gesture.moved){camera.x=gesture.cx-dx/camera.zoom;camera.y=gesture.cy-dy/camera.zoom;clampCamera();canvas.classList.add('panning');queueWall();}}hover=hitTest(world(p.x,p.y))?.id||null;showTarget();drawSoon();});
 // When a pinch ends, the finger that stays down drags on from where it is; its gesture is born "moved", so lifting it never pastes.
-canvas.addEventListener('pointerup',e=>{if(!touches.delete(e.pointerId))return;if(pinch){if(touches.size>1)startPinch();else{pinch=null;const [p]=touches.values();gesture=p?{x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:true,finger:true}:null;if(!p)canvas.classList.remove('panning');}return;}const g=gesture;gesture=null;canvas.classList.remove('panning');if(g&&!g.moved){const p=localPoint(e),w=world(p.x,p.y);if(armed){if(tooSoon(g,e))armedAt=Math.max(armedAt,performance.now()-ARM_GUARD+TAP_AGAIN);else if(!pastedJust(w)){if(g.finger)tapPaste(w);else place(w);}}else{selected=hitTest(w)?.id||null;showTarget();drawSoon();}}});
+canvas.addEventListener('pointerup',e=>{if(!touches.delete(e.pointerId))return;if(pinch){if(touches.size>1)startPinch();else{pinch=null;const [p]=touches.values();gesture=p?{x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:true,finger:true}:null;if(!p)canvas.classList.remove('panning');}return;}const g=gesture;gesture=null;canvas.classList.remove('panning');if(g&&!g.moved){const p=localPoint(e),w=world(p.x,p.y);if(armed){if(tooSoon(g,e))armedAt=Math.max(armedAt,performance.now()-ARM_GUARD+TAP_AGAIN);else if(farNow())comeNear(p);else if(!pastedJust(w)){if(g.finger)tapPaste(w);else place(w);}}else{selected=hitTest(w)?.id||null;showTarget();drawSoon();}}});
 canvas.addEventListener('pointercancel',dropGesture);canvas.addEventListener('lostpointercapture',e=>{if(touches.has(e.pointerId))dropGesture();});window.addEventListener('blur',dropGesture);
 // A long press of a finger asks for a context menu too: the wall has none to show, and the press stays a press.
 canvas.addEventListener('contextmenu',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')e.preventDefault();else dropGesture();});
 canvas.addEventListener('pointerleave',()=>{if(!gesture){pointer=null;hover=null;showTarget();drawSoon();}});
-canvas.addEventListener('keydown',e=>{const step=160/camera.zoom;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();camera.x+=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0;camera.y+=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0;clampCamera();queueWall();drawSoon();}if(e.key==='Escape')disarm();if(e.key==='+'||e.key==='=')zoomTo(camera.zoom*1.4);if(e.key==='-')zoomTo(camera.zoom/1.4);if(e.key==='Enter'&&armed&&!e.repeat&&performance.now()>=armedAt+ARM_GUARD&&!pastedJust(camera))place({x:camera.x,y:camera.y});});
+canvas.addEventListener('keydown',e=>{const step=160/camera.zoom;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();camera.x+=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0;camera.y+=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0;clampCamera();queueWall();drawSoon();}if(e.key==='Escape')disarm();if(e.key==='+'||e.key==='=')zoomTo(camera.zoom*1.4);if(e.key==='-')zoomTo(camera.zoom/1.4);if(e.key==='Enter'&&armed&&!e.repeat&&performance.now()>=armedAt+ARM_GUARD){if(farNow())comeNear({x:viewWidth/2,y:viewHeight/2});else if(!pastedJust(camera))place({x:camera.x,y:camera.y});}});
 function hitTest(p){return [...placements].reverse().find(s=>{const a=-(s.rotation||0)*Math.PI/180,dx=p.x-s.x,dy=p.y-s.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a)-(s.ox||0))<=(s.w??s.size)/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a)-(s.oy||0))<=(s.h??s.size)/2;});}
 // The card is rebuilt only when its content changes (about once a minute, with the countdown) and never under a pressed
 // button: a rebuild between press and release swallowed the click on «Продлить щит» and dropped keyboard focus.
@@ -470,9 +681,13 @@ function hitTest(p){return [...placements].reverse().find(s=>{const a=-(s.rotati
 // under the same finger: three quick presses bought three extensions. For EXTEND_PAUSE ms after the answer it stands
 // switched off with the new price on it (extendFree: until when); the next extension takes a press made after that
 // price has been shown.
-const EXTEND_PAUSE=1500;let targetHtml='',extending=null,extendFree=0;
-function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;return;}const s=stickers.get(p.stickerId);box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:p.ownerNick?`Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}${p.ownerClub?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${shieldLine(p)}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id||performance.now()<extendFree?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
-$('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending||performance.now()<extendFree)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}extendFree=performance.now()+EXTEND_PAUSE;setTimeout(showTarget,EXTEND_PAUSE+30);toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
+// Who pasted a sticker is on the owner's card (wall-data.js), asked for the first time a sticker of theirs is shown;
+// a sticker read the old way still carries its owner's nick itself. Until the card has come the line holds its
+// place: an empty box where the avatar goes, and room for two lines, kept for as long as this sticker's card stays
+// up (waited), so that nothing under the line moves when the nick arrives.
+const EXTEND_PAUSE=1500;let targetHtml='',extending=null,extendFree=0,waited=null;
+function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;waited=null;return;}const s=stickers.get(p.stickerId),by=p.owner===owner?null:p.ownerNick!==undefined?{n:p.ownerNick,c:p.ownerClub,a:p.ownerAvatar}:wall.who(p.owner);if(by===undefined)waited=p.id;else if(waited!==p.id)waited=null;box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p${waited===p.id?' style="min-height:2.8em"':''}>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:by===undefined?'Наклеил <span class="nick-avatar"></span>…':by?.n?`Наклеил ${avatarTag(p.owner,by.a)}${esc(by.n)}${by.c?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${shieldLine(p)}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id||performance.now()<extendFree?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
+$('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending||performance.now()<extendFree)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}if(!wall.legacy)wall.extended(d.placementId,d.shieldUntil,d.extensions);extendFree=performance.now()+EXTEND_PAUSE;setTimeout(showTarget,EXTEND_PAUSE+30);toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
 function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;pin=null;renderPlan();canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
 function disarm(){armed=null;pin=null;renderPlan();$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
 $('#cancelDraft').onclick=disarm;
@@ -496,11 +711,15 @@ function fightPlan(out,s){
 // change, and the wall may be dragged. The row makes the bar taller, and the bar lies over the lower part of the wall:
 // when it would lie over the waiting sticker itself it stands at the top of the wall instead (aloft, wallfirst.css),
 // unless it would cover the sticker there too.
-const PIN_CALL='Коснись стикера ещё раз, чтобы наклеить.';
-function renderPlan(){const text=armed&&pin?`${fightPlan(outcomeAt(pin),stickers.get(armed))} ${PIN_CALL}`:'',bar=$('#placementTools'),line=$('#armedPlan');bar.classList.toggle('pinned',!!text);line.hidden=!text;if(line.textContent!==text)line.textContent=text;bar.classList.remove('aloft');if(text&&overPin(bar)){bar.classList.add('aloft');if(overPin(bar))bar.classList.remove('aloft');}}
+// The same row says the two things a far wall has to say: that a press will bring the wall closer and not paste
+// (FAR_CALL, for as long as a sticker is in hand over a far wall), and, for a few seconds after such a press, that
+// the wall has come and the next press pastes (NEAR_CALL).
+const PIN_CALL='Коснись стикера ещё раз, чтобы наклеить.',FAR_CALL='Отсюда стикер не наклеить: стена слишком далеко. Нажми на неё — она приблизится к этому месту.',NEAR_CALL='Стена приблизилась. Теперь нажми туда, куда наклеить стикер.';
+function renderPlan(){const waits=!!armed&&!!pin&&!farNow(),text=!armed?'':farNow()?FAR_CALL:pin?`${fightPlan(outcomeAt(pin),stickers.get(armed))} ${PIN_CALL}`:performance.now()<nearSaid?NEAR_CALL:'',bar=$('#placementTools'),line=$('#armedPlan');bar.classList.toggle('pinned',!!text);line.hidden=!text;if(line.textContent!==text)line.textContent=text;bar.classList.remove('aloft');if(waits&&overPin(bar)){bar.classList.add('aloft');if(overPin(bar))bar.classList.remove('aloft');}}
+const PASTE_POLL=2500;let pasteTimer;
 async function place(p){
  if(busy||!armed)return;
- busy=true;unpin();
+ busy=true;nearSaid=0;unpin();
  const id=armed,s=stickers.get(id);
  try{
   const d=await asked(action('place',{stickerId:id,x:p.x,y:p.y}));
@@ -540,15 +759,19 @@ async function place(p){
   }
   // Another sticker may have been taken in hand while this one was on its way: only this one's last copy empties the hand.
   if(armed===id){if(!(inventory[id]>0))disarm();else $('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;}
-  // The answer already says what changed on the wall here: show it at once, and let the full read catch up behind.
-  // Every sticker fought gets the HP its fight left it, the ones the server erased go, the new one is added.
+  // The answer already says what changed on the wall here: show it at once, and let the server's word catch up behind.
+  // Every sticker fought gets the HP its fight left it, the ones the server erased go, the new one is added. Read by
+  // squares, the change is also remembered for a few minutes (wall-data.js): a square that comes from the server as
+  // it was a moment before this paste does not take the sticker off the wall again. The poll that follows waits
+  // until the server's own picture of the versions, two seconds old at most, has the paste in it.
   if(d.placement||fought.length){
-   const gone=new Set(d.removed||[]),left=new Map(fought.map(f=>[f.id,f.hp]));if(d.placement)gone.add(d.placement.id);
-   placements=placements.filter(q=>!gone.has(q.id));for(const q of placements)if(left.has(q.id))q.hp=left.get(q.id);
-   if(d.placement){placements.push({ownerClub:club,extensions:0,...d.placement});fresh={id:d.placement.id,until:performance.now()+FRESH_GUARD};}
+   const change={placement:d.placement?{ownerClub:club,extensions:0,...d.placement}:null,gone:new Set(d.removed||[]),left:new Map(fought.map(f=>[f.id,f.hp]))};
+   if(!wall.legacy)wall.pasted({...change,gone:[...change.gone],left:[...change.left]});
+   if(wallMode==='old')placements=patched(placements,change);
+   if(d.placement)fresh={id:d.placement.id,until:performance.now()+FRESH_GUARD};
    placementsVersion++;
   }
-  updateStats();showTarget();loadWall();
+  updateStats();showTarget();if(wallMode==='old')loadWall();else{clearTimeout(pasteTimer);pasteTimer=setTimeout(()=>sync(),PASTE_POLL);}
  }catch(e){toast(e.message);refused(e);}
  finally{busy=false;drawSoon();}
 }
@@ -912,13 +1135,13 @@ window.addEventListener('popstate',()=>{
 // device of the same player may have spent coins and stickers meanwhile, and only then is the account read again:
 // never on a timer. Both signs often come together (a tab switched to), so the two are one read.
 let lookedAt=-1e9;
-function lookAgain(){if(document.hidden||!owner||performance.now()-lookedAt<1000)return;lookedAt=performance.now();loadWall();refreshState().catch(()=>{});}
+function lookAgain(){if(document.hidden||!owner||performance.now()-lookedAt<1000)return;lookedAt=performance.now();sync();refreshState().catch(()=>{});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){startup.run();lookAgain();}});window.addEventListener('focus',lookAgain);
 // Start-up does not give up. The first two answers (the catalog and this player's state) are asked for until both come:
 // after a failure or a request out of time a plain notice shows, and the next try follows by itself after a growing
 // pause (2, 4, 8, 15 seconds, then every 30), or at once on «Повторить сейчас», when the browser reports the connection
 // back, or when the tab is looked at again. Then the notice goes and the game starts, once and without a reload.
-async function start([cat,state]){$('#startupNotice').hidden=true;collections=cat.collections;cheapestCase=cat.cheapestCase||0;dailyOdds=cat.dailyOdds||null;remember(cat.stickers);remember(collections.flatMap(c=>c.preview));acceptAccount(state);updateStats();const options=collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);for(const id of ['catalogRarity','inventoryRarity'])$('#'+id).insertAdjacentHTML('beforeend',Object.entries(RARITIES).map(([k,r])=>`<option value="${k}">${r.label}</option>`).join(''));const families=new Map(collections.map(c=>[c.family,c.familyName]));$('#caseFamily').insertAdjacentHTML('beforeend',[...families].map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join(''));$('#caseSummary').textContent='В каждом кейсе — своя коллекция мемов.';renderSidebar();featuredAutoplay.refresh();renderCases();if(activeTab==='catalog'){followCatalog(entry());loadCatalog();}resize();await loadWall();firstVisitHint();if(state.saveHint&&hintDue('return'))toast('С возвращением! Нажми сюда, чтобы сохранить прогресс и не потерять стикеры.',openSave);if(state.guest)join(state.siteKey);}
+async function start([cat,state]){$('#startupNotice').hidden=true;collections=cat.collections;cheapestCase=cat.cheapestCase||0;dailyOdds=cat.dailyOdds||null;remember(cat.stickers);remember(collections.flatMap(c=>c.preview));acceptAccount(state);updateStats();const options=collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);for(const id of ['catalogRarity','inventoryRarity'])$('#'+id).insertAdjacentHTML('beforeend',Object.entries(RARITIES).map(([k,r])=>`<option value="${k}">${r.label}</option>`).join(''));const families=new Map(collections.map(c=>[c.family,c.familyName]));$('#caseFamily').insertAdjacentHTML('beforeend',[...families].map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join(''));$('#caseSummary').textContent='В каждом кейсе — своя коллекция мемов.';renderSidebar();featuredAutoplay.refresh();renderCases();if(activeTab==='catalog'){followCatalog(entry());loadCatalog();}resize();await sync();firstVisitHint();if(state.saveHint&&hintDue('return'))toast('С возвращением! Нажми сюда, чтобы сохранить прогресс и не потерять стикеры.',openSave);if(state.guest)join(state.siteKey);}
 // The «не робот» step makes the account. Its answer is for the session the request arrived with; when that is not the
 // session this page started as, the state is read once more: a browser that keeps cookies gets the same account again,
 // one that does not is a guest again under one more new id, and is told so instead of «Готово!». A browser that says
@@ -942,5 +1165,7 @@ function firstVisitHint(){try{if(localStorage.getItem('sw-hint'))return;localSto
 setInterval(()=>{if(document.hidden||!daily)return;if(!daily.available&&!daily.needsSignIn&&daily.nextAt&&now()>=daily.nextAt)refreshState().catch(()=>{});else renderRetention();},30000);
 // The page's own fallback (index.html) waits for this flag: the game script and every module it imports have arrived
 // and run, and from here on the game itself says when there is no connection. Set once, never cleared.
+// The wall's poll is the same for everyone and needs no account: it goes out with the page's first two requests, so
+// the squares of the first view can be asked for the moment the game starts.
 window.gameStarted=true;
-startup.run();setInterval(()=>{if(activeTab==='wall'&&!document.hidden&&!gesture&&!busy&&!wallLoading){loadWall();showTarget();}},7000);setInterval(()=>{if(activeTab==='wall'&&!document.hidden){showTarget();renderPlan();pictureWatch();drawSoon();}},1000);
+startup.run();wall.poll().catch(()=>{});setInterval(()=>{if(activeTab==='wall'&&!document.hidden&&!gesture&&!busy&&!wallLoading){sync();showTarget();}},7000);setInterval(()=>{if(activeTab==='wall'&&!document.hidden){showTarget();renderPlan();pictureWatch();drawSoon();}},1000);

@@ -160,14 +160,16 @@ for(const [name,src] of pages){
  });
 }
 
+// The old read of the wall, /api/wall: what the main page uses far out while the server offers no pictures, and at
+// every zoom while the server has no squares.
 test('main: the wall\'s «Нет соединения» appears after a failed read and goes with the next good one; a read that was outrun changes nothing',async()=>{
  const sign={hidden:true,textContent:'Подключение…',style:{}},waiting=[];
  const api=()=>new Promise((resolve,reject)=>waiting.push({resolve,reject}));
  let stateReads=0;
- const context={$:()=>sign,api,visibleTiles:()=>({x0:0,y0:0,x1:1,y1:1,span:512}),remember(){},drawSoon(){},showTarget(){},Math,Date,Promise,
+ const context={$:()=>sign,api,visibleTiles:()=>({x0:0,y0:0,x1:1,y1:1,span:512}),remember(){},drawSoon(){},showTarget(){},revsUnder:()=>0,Math,Date,Promise,
   // As the page's own: a state read that succeeds is the account as the server has it.
   refreshState:()=>{stateReads++;context.stale(false);return Promise.resolve();}};
- runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,bakedZoom=1,placements=[],placementsVersion=0,loadedRect=null,serverOffset=0;'+app.slice(app.indexOf('async function loadWall(){'),app.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements,wallSerial});this.stale=v=>{accountStale=v;};',context);
+ runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,bakedZoom=1,placements=[],placementsVersion=0,loadedRect=null,serverOffset=0,wallMode="old";'+app.slice(app.indexOf('async function loadWall(){'),app.indexOf('function queueWall()'))+';this.loadWall=loadWall;this.state=()=>({wallLoading,placements,wallSerial});this.stale=v=>{accountStale=v;};this.near=()=>{wallMode="near";};',context);
  const good=n=>({placements:[n],stickers:[],serverNow:Date.now()});
  // A read that fails (lost, or out of time: api() says both the same way).
  let a=context.loadWall();assert.equal(context.state().wallLoading,1);
@@ -195,8 +197,57 @@ test('main: the wall\'s «Нет соединения» appears after a failed r
  a=context.loadWall();waiting[8].resolve(good(5));await a;assert.equal(stateReads,1);
  assert.match(app,/async function refreshState\(\)\{const seq=asking\(\);try\{acceptAccount\(await api\('state'\),seq\);if\(seq===accountSeq\)accountStale=false;\}finally\{settled\(\);\}\}/);
  // The timer does not start a read on top of one that is still on its way, and nothing shows a toast or a dialog for it.
- assert.match(app,/&&!busy&&!wallLoading\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);
+ assert.match(app,/&&!busy&&!wallLoading\)\{sync\(\);showTarget\(\);\}\},7000\)/);
  assert.ok(!/toast\(/.test(app.slice(app.indexOf('async function loadWall(){'),app.indexOf('function queueWall()'))));
+ // An answer that finds the tiles painted another way meanwhile (the wall was brought near, the squares took over)
+ // still says the connection works, and is not shown.
+ a=context.loadWall();context.near();waiting[9].resolve(good(6));await a;assert.equal(sign.hidden,true);assert.deepEqual(context.state().placements,[5]);
+});
+
+// Read by squares, the sign follows the poll: sync() of the main page on a stand-in for wall-data.js.
+test('main: read by squares, «Нет соединения» follows the poll; a server without squares is read the old way; far out without pictures the old read is asked only when something under it changed',async()=>{
+ const sign={hidden:true,textContent:'Подключение…',style:{}},polls=[],asked=[];let stateReads=0,fresh=false,olds=0,changes=0,empties=0;
+ const wall={legacy:false,overview:false,offset:1234,poll:()=>new Promise((resolve,reject)=>polls.push({resolve,reject})),load:(ids,ring)=>{asked.push(['squares',ids,ring]);return wall.loading||Promise.resolve();},see:(ids,once)=>{asked.push([once?'spare':'pictures',ids]);return Promise.resolve();}};
+ const context={$:()=>sign,wall,drawSoon(){},setMode(){},viewSquares:()=>({ids:[1,2],ring:[3]}),farView:()=>({ids:[27,28],soft:false}),spareView:()=>[9],stampEmpties(){empties++;},wallChanged(){changes++;},oldFresh:()=>fresh,loadWall:async()=>{olds++;},
+  refreshState:()=>{stateReads++;context.stale(false);return Promise.resolve();},Math,Promise};
+ runInNewContext('let wallSerial=0,wallGood=0,wallLoading=0,accountStale=false,serverOffset=0,wallMode="near",camera={zoom:1},way="near";const modeAt=()=>way;'
+  +app.slice(app.indexOf('function wallHeard(serial){'),app.indexOf('\n',app.indexOf('function wallHeard(serial){')))+app.slice(app.indexOf('async function sync(ask=true){'),app.indexOf('// The old read: every sticker of the view'))
+  +';this.sync=sync;this.state=()=>({wallLoading,serverOffset});this.stale=v=>{accountStale=v;};this.way=(to,mode=to)=>{way=to;wallMode=mode;};',context);
+ const told=(o={})=>({changed:[],same:false,reset:false,legacy:false,...o});
+ // A poll that fails: the sign. Nothing is asked for after it.
+ let a=context.sync();assert.equal(context.state().wallLoading,1);
+ polls[0].reject(new TypeError(OFFLINE));await a;
+ assert.equal(sign.hidden,false);assert.equal(sign.textContent,'Нет соединения');assert.equal(asked.length,0);assert.equal(context.state().wallLoading,0);
+ // The next good one takes it away, sets the server's clock, and the squares of the view and its ring are asked for.
+ a=context.sync();polls[1].resolve(told({changed:[1]}));await a;
+ assert.equal(sign.hidden,true);assert.equal(context.state().serverOffset,1234);assert.deepEqual(asked,[['squares',[1,2],[3]]]);assert.equal(changes,1);assert.equal(empties,1);
+ // «Nothing changed» is an answer like any other, and nothing is painted again for it.
+ a=context.sync();polls[2].resolve(told({same:true}));await a;assert.equal(sign.hidden,true);assert.equal(changes,1);
+ // A slow poll is still waiting when a newer one comes back: the old one failing afterwards is not news.
+ const slow=context.sync(),quick=context.sync();polls[4].resolve(told());await quick;polls[3].reject(new TypeError(OFFLINE));await slow;
+ assert.equal(sign.hidden,true,'No false alarm from a poll that was already outrun');
+ // The poll answers and the squares do not come: that is a lost connection too, until the next poll is answered.
+ wall.loading=Promise.reject(new TypeError(OFFLINE));a=context.sync();polls[5].resolve(told());await a;assert.equal(sign.hidden,false);
+ wall.loading=null;a=context.sync();polls[6].resolve(told({same:true}));await a;assert.equal(sign.hidden,true);
+ // Dragging and zooming ask for what the view lacks without a poll, and say nothing about the connection either way.
+ asked.length=0;await context.sync(false);assert.equal(polls.length,7);assert.deepEqual(asked,[['squares',[1,2],[3]]]);
+ // After an action that was lost twice the first good poll also asks for the account, once.
+ context.stale(true);a=context.sync();polls[7].reject(new TypeError(OFFLINE));await a;assert.equal(stateReads,0,'Not while the connection is still down');
+ a=context.sync();polls[8].resolve(told());await a;assert.equal(stateReads,1);
+ a=context.sync();polls[9].resolve(told());await a;assert.equal(stateReads,1);
+ // With an overview a near view also wants, once, the pictures around it for the small copy of the wall; a far view wants its pictures.
+ wall.overview=true;asked.length=0;a=context.sync();polls[10].resolve(told());await a;assert.deepEqual(asked,[['squares',[1,2],[3]],['spare',[9]]]);
+ context.way('far');asked.length=0;a=context.sync();polls[11].resolve(told());await a;assert.deepEqual(asked,[['pictures',[27,28]],['spare',[9]]]);
+ // Far out with no overview: the old read, but only when a square under it has changed since it was last made.
+ wall.overview=false;context.way('old');asked.length=0;
+ a=context.sync();polls[12].resolve(told());await a;assert.equal(olds,1);assert.equal(asked.length,0);
+ fresh=true;a=context.sync();polls[13].resolve(told());await a;assert.equal(olds,1,'Nothing under the view changed: the poll was all it cost');
+ fresh=false;a=context.sync();polls[14].resolve(told({changed:[5]}));await a;assert.equal(olds,2);
+ // The wall is on its way far out and its tiles are still the near ones: the old read waits for the tiles (the end of the zoom asks again).
+ context.way('old','near');a=context.sync();polls[15].resolve(told());await a;assert.equal(olds,2);
+ // A server without squares (404 from the poll, during a deploy or after a rollback): no sign, no clock from the poll, the old read.
+ wall.legacy=true;context.way('old');sign.hidden=true;const offset=context.state().serverOffset;wall.offset=999;
+ a=context.sync();polls[16].resolve(told({legacy:true}));await a;assert.equal(olds,3);assert.equal(sign.hidden,true);assert.equal(context.state().serverOffset,offset);
 });
 
 test('xp: the status bar says «Нет соединения» after a failed read and «Стена онлайн» after the next good one',async()=>{

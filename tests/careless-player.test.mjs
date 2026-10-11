@@ -28,24 +28,29 @@ const held=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;r
 // fight: the places where the sticker in hand would fight (none, unless a test names them): what the rules would say
 // of a paste there, cut down to what the gestures ask of it. draws: how many times a redraw was asked for.
 // The sticker in hand is 92 points across, as a common one is.
+// far: the wall is too far away to paste on (a press there brings it closer: came). unseen: the page does not hold
+// the stickers of the place yet.
 function wall(){
- const on={},pasted=[],picked=[];let now=10000,draws=0,plans=0;const scene={under:null,fight:null,hidden:false};
+ const on={},pasted=[],picked=[],came=[];let now=10000,draws=0,plans=0;const scene={under:null,fight:null,hidden:false,far:false,unseen:false};
  const canvas={addEventListener:(type,fn)=>{on[type]=fn;},setPointerCapture(){},classList:{add(){},remove(){}}};
  const context={canvas,window:{addEventListener:(type,fn)=>{on['window '+type]=fn;}},performance:{now:()=>now},Math,Map,
   localPoint:e=>({x:e.clientX,y:e.clientY}),world:(x,y)=>({x,y}),clampCamera(){},queueWall(){},showTarget(){},drawSoon(){draws++;},zoomTo(){},disarm(){},
+  farNow:()=>scene.far,seenAt:()=>!scene.unseen,comeNear:p=>{came.push({x:p.x,y:p.y});context.came();},
   hitTest:w=>{picked.push(w);return scene.under?.(w)||null;},place:w=>{pasted.push({x:w.x,y:w.y});context.sent();},
   outcomeAt:w=>{const f=scene.fight?.(w);return f==='shield'?{kind:'shield',target:{}}:f?{kind:'conquer',fights:[{}]}:{kind:'place',fights:[]};},renderPlan(){plans++;},stickers:new Map([['pepe',{size:92}]]),
   document:{addEventListener:(type,fn)=>{on['document '+type]=fn;},get hidden(){return scene.hidden;}}};
- runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
+ runInNewContext("let camera={x:0,y:0,zoom:1},pointer=null,hover=null,selected=null,armed=null,viewWidth=800,viewHeight=600;"+piece('let gesture=null,touches=new Map(),pinch=null;',"function hitTest(p)")
   +';this.arm=(id,from=null)=>{armed=id;armedAt=performance.now();armedFrom=from;};this.look=()=>JSON.stringify({gesture:gesture&&{moved:gesture.moved},pinch:!!pinch,touches:touches.size,camera});'
   // What place() does with an answer that put a sticker on the wall (fight-messages.test.mjs holds it to that), and what draw() asks.
   +'this.justPasted=id=>{fresh={id,until:performance.now()+FRESH_GUARD};};this.inHand=()=>inHand();this.guard=FRESH_GUARD;'
   // The pin: where a paste waits for its second tap. sent: what place() does with it the moment a paste goes out.
-  +'this.pin=()=>pin&&pin.x+","+pin.y;this.sent=()=>unpin();this.unpin=unpin;this.onPin=onPin;this.overPin=overPin;this.pan=(x,y,zoom=1)=>{camera={x,y,zoom};};this.reach=PIN_REACH;',context);
+  +'this.pin=()=>pin&&pin.x+","+pin.y;this.sent=()=>unpin();this.unpin=unpin;this.onPin=onPin;this.overPin=overPin;this.pan=(x,y,zoom=1)=>{camera={x,y,zoom};};this.reach=PIN_REACH;'
+  // What comeNear does besides moving the wall: the press that follows waits out the guard of a sticker just taken in hand.
+  +'this.came=()=>{armedAt=performance.now();armedFrom=null;unpin();};',context);
  context.state=()=>JSON.parse(context.look());
  const event=(o={})=>({pointerId:1,button:0,buttons:1,pointerType:'mouse',clientX:300,clientY:300,prevented:false,preventDefault(){this.prevented=true;},...o});
  const fire=(type,o)=>{const e=event(o);on[type](e);return e;};
- return {on,pasted,picked,fire,context,scene,draws:()=>draws,plans:()=>plans,pass:ms=>{now+=ms;},
+ return {on,pasted,picked,came,fire,context,scene,draws:()=>draws,plans:()=>plans,pass:ms=>{now+=ms;},
   tap:(o={})=>{fire('pointerdown',o);fire('pointerup',{...o,buttons:0});}};
 }
 
@@ -134,10 +139,10 @@ test('a press on the sticker just pasted pastes nothing for 0.7 s after its answ
  // Another sticker on top of the fresh one (somebody else was quicker): the press is on theirs, and pastes.
  w=scene();w.scene.under=()=>({id:'theirs'});w.pass(100);w.tap();assert.equal(w.pasted.length,1);
  // The guard is the last of the three: a tap dropped because the sticker was only just taken in hand stays dropped.
- assert.match(app,/if\(tooSoon\(g,e\)\)armedAt=Math\.max\(armedAt,performance\.now\(\)-ARM_GUARD\+TAP_AGAIN\);else if\(!pastedJust\(w\)\)\{if\(g\.finger\)tapPaste\(w\);else place\(w\);\}/);
+ assert.match(app,/if\(tooSoon\(g,e\)\)armedAt=Math\.max\(armedAt,performance\.now\(\)-ARM_GUARD\+TAP_AGAIN\);else if\(farNow\(\)\)comeNear\(p\);else if\(!pastedJust\(w\)\)\{if\(g\.finger\)tapPaste\(w\);else place\(w\);\}/);
  // While a paste is on its way nothing is pasted at all, and its answer starts the guard in the same step.
- assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;unpin\(\);\n/);
- assert.match(app,/if\(d\.placement\)\{placements\.push\(\{ownerClub:club,extensions:0,\.\.\.d\.placement\}\);fresh=\{id:d\.placement\.id,until:performance\.now\(\)\+FRESH_GUARD\};\}/);
+ assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;nearSaid=0;unpin\(\);\n/);
+ assert.match(app,/if\(d\.placement\)fresh=\{id:d\.placement\.id,until:performance\.now\(\)\+FRESH_GUARD\};/);
 });
 
 test('the sticker in hand is drawn the moment a finger goes down; not while a finger drags the wall or two fingers are down',()=>{
@@ -243,7 +248,7 @@ test('under a finger a paste into a fight takes two taps, and the second pastes 
  w=scene();finger(w,310,290);w.scene.hidden=true;w.on['document visibilitychange']();assert.equal(w.context.pin(),null);
  w=scene();finger(w,310,290);w.on['document visibilitychange']();assert.equal(w.context.pin(),'310,290','Looked at again: it is still there');
  // It goes when its paste is sent, when the sticker leaves the hand or another is taken, and with another tab.
- assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;unpin\(\);\n/);
+ assert.match(app,/async function place\(p\)\{\n if\(busy\|\|!armed\)return;\n busy=true;nearSaid=0;unpin\(\);\n/);
  assert.match(app,/function disarm\(\)\{armed=null;pin=null;renderPlan\(\);/);
  assert.match(app,/function armSticker\(id,from=null\)\{[^\n]*\$\('#placementTools'\)\.hidden=false;pin=null;renderPlan\(\);/);
  assert.match(app,/function showTab\(name,fill=true\)\{[^\n]*featuredAutoplay\.refresh\(\);if\(name!=='wall'\)unpin\(\);\}\n/);
@@ -304,7 +309,10 @@ test('after an extension the button stands switched off with the next price for 
  const asks=[],timers=[],toasts=[],button={dataset:{extend:'p1'},disabled:false};let clock=5000,click,shown=0;
  const box={querySelector:()=>null,addEventListener:(type,fn)=>{assert.equal(type,'click');click=fn;}};
  const context={$:()=>box,document:{activeElement:null,body:{}},performance:{now:()=>clock},setTimeout:(fn,ms)=>timers.push([fn.name,ms]),num:String,asked:p=>p,
-  action:(path,body)=>new Promise((resolve,reject)=>asks.push({path,body,resolve,reject})),toast:m=>toasts.push(m),refused(){},showTarget(){shown++;}};
+  action:(path,body)=>new Promise((resolve,reject)=>asks.push({path,body,resolve,reject})),toast:m=>toasts.push(m),refused(){},showTarget(){shown++;},
+  // The page's memory of the wall is told of the longer shield, so that a square read a moment before does not take it back.
+  wall:{legacy:false,extended:(...told)=>kept.push(told)}};
+ const kept=[];
  runInNewContext("let placements=[{id:'p1',extensions:0}];"+piece('const EXTEND_PAUSE=','\n')+';'+piece("$('#targetInfo').addEventListener('click',async e=>{",'function armSticker(')
   +';this.look=()=>({extending,free:extendFree,pause:EXTEND_PAUSE,extensions:placements[0].extensions});',context);
  assert.equal(context.look().pause,1500);
@@ -312,7 +320,7 @@ test('after an extension the button stands switched off with the next price for 
  // Three quick presses: the first is on its way, the other two find an extension under way.
  press();press();press();assert.equal(asks.length,1);assert.equal(context.look().extending,'p1');
  await answer(0,21);
- assert.equal(context.look().extensions,1);assert.deepEqual(toasts,['Щит продлён за 21 ◎. Следующее продление — 42 ◎.']);
+ assert.equal(context.look().extensions,1);assert.deepEqual(toasts,['Щит продлён за 21 ◎. Следующее продление — 42 ◎.']);assert.deepEqual(kept,[['p1',9e12,1]]);
  // The answer is here and the button says the next price: it is switched off for 1.5 s from this moment, and the
  // card is drawn again when that is over.
  assert.equal(context.look().extending,null);assert.equal(context.look().free,clock+1500);assert.deepEqual(timers,[['showTarget',1530]]);assert.ok(shown>0);
@@ -496,7 +504,7 @@ test('a refusal reads the account again, a lost request does not; coming back to
  assert.match(app,/armReveal\(\);await refreshState\(\)\.catch\(\(\)=>\{\}\);if\(spinState==='idle'&&dialog\.open\)armReveal\(\);\}/);
  // Looking at the window again: the tab was hidden, or another window had the focus. Both signs together are one read.
  let now=50000,walls=0,states=0;const listeners={},doc={hidden:false,addEventListener:(type,fn)=>{listeners[type]=fn;}};
- const context={document:doc,window:{addEventListener:(type,fn)=>{listeners['window '+type]=fn;}},performance:{now:()=>now},startup:{run(){}},loadWall:()=>walls++,refreshState:()=>{states++;return Promise.resolve();}};
+ const context={document:doc,window:{addEventListener:(type,fn)=>{listeners['window '+type]=fn;}},performance:{now:()=>now},startup:{run(){}},sync:()=>walls++,refreshState:()=>{states++;return Promise.resolve();}};
  runInNewContext("let owner='me';"+piece('let lookedAt=-1e9;','// Start-up does not give up.')+";this.guest=()=>{owner='';};",context);
  listeners['window focus']();assert.deepEqual([walls,states],[1,1]);
  listeners.visibilitychange();listeners['window focus']();assert.deepEqual([walls,states],[1,1],'A tab switched to gives both signs: one read');
@@ -662,42 +670,134 @@ test('a message is put where it can be seen: inside the open dialog, the whole-s
  for(const fn of ['armSticker','disarm'])assert.match(app,new RegExp(`function ${fn}\\([^\\n]*renderWholeScreen\\(\\);`),fn);
 });
 
+// The pictures of the stickers on the wall. An Image as a browser has it: `complete` until it is given an address,
+// then not until it has come or failed.
+function pictures(small=false){
+ let now=1000;const made=[],started=[],sign={hidden:true,textContent:''},listeners={};let arrived=0;
+ class Picture{constructor(){this.complete=true;this.naturalWidth=0;made.push(this);}set src(url){this.url=url;this.complete=false;started.push(this);}arrive(){this.complete=true;this.naturalWidth=128;this.onload();}fail(){this.complete=true;this.onerror();}}
+ const context={Image:Picture,images:new Map(),SMALL:small,performance:{now:()=>now},imageArrived(){arrived++;},drawSoon(){},Math,Set,$:()=>sign,window:{addEventListener:(type,fn)=>{listeners[type]=fn;}},stickers:new Map(),placements:[]};
+ runInNewContext("let armed=null,camera={x:16000,y:16000,zoom:1};"+piece('const PICTURE_RETRY=','function drawSoon()')+';this.image=image;this.pictureWatch=pictureWatch;this.pump=pumpPictures;this.view=ids=>{inView=new Set(ids);};this.arm=id=>{armed=id;};this.numbers={PICTURES_AT_ONCE,PICTURES_KEPT};this.waiting=()=>pictureQueue.length;this.out=()=>picturesOut;',context);
+ // A sticker of a kind, standing `away` points from the middle of the view; all of them are on tiles in view unless a test says otherwise.
+ const kind=(id,away=0)=>{const st={id,url:`/${id}.webp`};context.stickers.set(id,st);context.placements.push({stickerId:id,x:16000+away,y:16000});return st;};
+ return {context,made,started,sign,listeners,kind,arrived:()=>arrived,pass:ms=>{now+=ms;},see:()=>context.view(context.placements.map(p=>p.stickerId)),draw:st=>context.image(st,context.placements.find(p=>p.stickerId===st.id))};
+}
+
 test('a picture that did not load is asked for again after 4 s, 15 s, a minute, then every two; the wall says so meanwhile',()=>{
- let now=1000;const made=[],sign={hidden:true,textContent:''},listeners={};
- class Picture{constructor(){this.complete=false;this.naturalWidth=0;made.push(this);}set src(url){this.url=url;}arrive(){this.complete=true;this.naturalWidth=128;this.onload();}fail(){this.complete=true;this.onerror();}}
- const context={Image:Picture,images:new Map(),performance:{now:()=>now},imageArrived(){},drawSoon(){},Math,Set,$:()=>sign,window:{addEventListener:(type,fn)=>{listeners[type]=fn;}},
-  stickers:new Map([['a',{id:'a',url:'/a.webp'}],['b',{id:'b',url:'/b.webp'}]]),placements:[{stickerId:'a'},{stickerId:'a'},{stickerId:'b'}]};
- runInNewContext(piece('const PICTURE_RETRY=','function drawSoon()')+';this.image=image;this.pictureWatch=pictureWatch;',context);
- const a=context.stickers.get('a'),b=context.stickers.get('b'),asked=()=>made.filter(p=>p.url==='/a.webp').length;
+ const {context,made,started,sign,listeners,kind,pass,see,draw}=pictures();
+ const a=kind('a'),b=kind('b');context.placements.push({stickerId:'a',x:16000,y:16000});see();
+ const asked=()=>started.filter(p=>p.url==='/a.webp').length;
  // Asked for once however often the wall is drawn; while it is on its way the wall says nothing for three seconds.
- context.image(a);context.image(a);context.image(b);assert.equal(made.length,2);
+ draw(a);draw(a);draw(b);context.pump();assert.equal(made.length,2);assert.equal(started.length,2);
  context.pictureWatch();assert.equal(sign.hidden,true);
- now+=3500;context.pictureWatch();assert.equal(sign.hidden,false);assert.equal(sign.textContent,'Картинки стикеров загружаются…');
- made[1].arrive();made[0].fail();
+ pass(3500);context.pictureWatch();assert.equal(sign.hidden,false);assert.equal(sign.textContent,'Картинки стикеров загружаются…');
+ started[1].arrive();started[0].fail();
  context.pictureWatch();assert.equal(sign.textContent,'Не все картинки загрузились. Пробую ещё раз…');assert.equal(sign.hidden,false);
  // The pauses: nothing before each one is over, one request when it is, however many times a second the wall looks.
  for(const pause of [4000,15000,60000,120000,120000]){
   const before=asked();
-  now+=pause-100;for(let i=0;i<5;i++){context.pictureWatch();context.image(a);}
+  pass(pause-100);for(let i=0;i<5;i++){context.pictureWatch();draw(a);context.pump();}
   assert.equal(asked(),before,`Not before ${pause} ms are over`);
-  now+=100;for(let i=0;i<5;i++){context.pictureWatch();context.image(a);}
+  pass(100);for(let i=0;i<5;i++){context.pictureWatch();draw(a);context.pump();}
   assert.equal(asked(),before+1,`Once after ${pause} ms`);
   assert.equal(sign.hidden,false,'The sign does not blink while the picture is asked for again');
-  made.at(-1).fail();
+  started.at(-1).fail();
  }
- assert.equal(made.filter(p=>p.url==='/b.webp').length,1,'A picture that arrived is never asked for again');
+ assert.equal(started.filter(p=>p.url==='/b.webp').length,1,'A picture that arrived is never asked for again');
  // The connection is back: no waiting out the pause.
  listeners.online();context.pictureWatch();assert.equal(asked(),7);
  // It arrives: the sign goes, and the wall draws the picture (a tile with a blank square is painted again).
- made.at(-1).arrive();context.pictureWatch();
- assert.equal(sign.hidden,true);assert.equal(context.image(a).naturalWidth,128);
+ started.at(-1).arrive();context.pictureWatch();
+ assert.equal(sign.hidden,true);assert.equal(draw(a).naturalWidth,128);
  assert.match(app,/else\{loaded=false;t\.fillStyle='#f4efff';/);
  assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden\)\{showTarget\(\);renderPlan\(\);pictureWatch\(\);drawSoon\(\);\}\},1000\);/);
- // Only pictures of stickers on the loaded part of the wall are asked for again.
- context.placements.length=0;made.length=0;context.images.get('b').failed=true;context.images.get('b').retryAt=0;
- context.pictureWatch();assert.equal(made.length,0);
+ // Only pictures of stickers on the tiles in view are asked for again, and only they keep the sign up.
+ context.view([]);started.length=0;context.images.get('b').failed=true;context.images.get('b').retryAt=0;
+ context.pictureWatch();assert.equal(started.length,0);assert.equal(sign.hidden,true);
+ const c=kind('c');context.view(['c']);draw(c);context.pump();started.at(-1).fail();context.pictureWatch();assert.equal(sign.hidden,false);
+ pass(4000);context.view([]);context.pictureWatch();assert.equal(started.length,1,'Dragged out of view: not asked for again');assert.equal(sign.hidden,true);
  assert.match(html,/<span class="live-pill" id="picturesState" hidden><\/span>/);
 });
+
+test('pictures are fetched 96 at a time, the nearest to the middle of the view first; one nobody looks at any more loses its turn; the sign counts from the start of a download',()=>{
+ const {context,started,sign,kind,arrived,pass,see,draw}=pictures(),N=context.numbers.PICTURES_AT_ONCE;
+ assert.deepEqual({...context.numbers},{PICTURES_AT_ONCE:96,PICTURES_KEPT:1500});assert.equal(pictures(true).context.numbers.PICTURES_KEPT,600,'A phone keeps fewer');
+ // Three times as many kinds of sticker on the tiles in view, drawn in the order the tiles are painted (far ones first here).
+ const kinds=Array.from({length:3*N},(_,i)=>kind('k'+i,(3*N-i)*100));see();
+ for(const k of kinds)draw(k);
+ assert.equal(started.length,0,'Drawing a sticker starts nothing by itself: the frame that drew it does, once, for all of them');
+ context.pump();
+ assert.deepEqual(started.map(p=>p.url),Array.from({length:N},(_,i)=>`/k${3*N-1-i}.webp`),'The ones nearest the middle of the view');
+ assert.equal(context.waiting(),2*N);assert.equal(context.out(),N);
+ // One arrives: the next nearest starts, and the tiles are told a picture has come.
+ started[0].arrive();assert.equal(started.length,N+1);assert.equal(started[N].url,`/k${2*N-1}.webp`);assert.equal(arrived(),1);assert.equal(context.out(),N);
+ // One fails: its place is free too.
+ started[1].fail();assert.equal(started.length,N+2);
+ // The sticker in hand comes before any other, however far its picture's sticker is.
+ const hand=kind('hand',99999);context.arm('hand');context.image(hand);started[2].arrive();assert.equal(started.at(-1).url,'/hand.webp');
+ // The wall is dragged away: of the pictures still waiting only those the new view shows keep their turn.
+ context.view(['k0','k1','k2']);started[3].arrive();
+ assert.equal(started.at(-1).url,'/k2.webp');assert.equal(context.waiting(),2);assert.equal(context.images.has('k20'),false,'Forgotten, to be asked for anew if it is ever drawn again');
+ assert.equal(context.images.has(`k${3*N-1}`),true,'One already here stays');
+ // A picture that waited its turn for ten seconds is not «slow»: the three seconds run from when its download starts.
+ const w=pictures(),many=Array.from({length:N+1},(_,i)=>w.kind('m'+i,i*10));w.see();for(const k of many)w.draw(k);w.context.pump();
+ assert.equal(w.started.length,N);w.pass(10000);w.context.pictureWatch();assert.equal(w.sign.hidden,false,'The ones on their way are slow, and the sign says so');
+ for(let i=0;i<N;i++)w.started[i].arrive();
+ assert.equal(w.started.length,N+1);w.context.pictureWatch();assert.equal(w.sign.hidden,true,'Ten seconds in the queue, a moment on its way');
+ w.pass(2900);w.context.pictureWatch();assert.equal(w.sign.hidden,true);w.pass(200);w.context.pictureWatch();assert.equal(w.sign.hidden,false);
+ assert.equal(sign.hidden,true);
+});
+
+test('decoded pictures are kept up to a bound: the ones drawn longest ago go first, never one a tile in view shows',()=>{
+ const {context,started,kind,see,draw}=pictures(true),kept=context.numbers.PICTURES_KEPT;
+ const all=Array.from({length:kept+50},(_,i)=>kind('s'+i,i));
+ // They come in groups, as a wall is walked: each group is in view while it loads.
+ for(let from=0;from<all.length;from+=50){context.view(all.slice(from,from+50).map(k=>k.id));for(const k of all.slice(from,from+50))draw(k);context.pump();while(started.some(p=>!p.complete))started.find(p=>!p.complete).arrive();}
+ context.view(all.slice(-50).map(k=>k.id));context.pump();
+ assert.equal(context.images.size,kept);assert.equal(context.images.has('s0'),false,'The first drawn went first');assert.equal(context.images.has('s'+(kept+49)),true);
+ // Drawn again, an old one is the freshest; and nothing in view is dropped however many are kept.
+ draw(all[60]);for(let i=0;i<30;i++){const k=kind('n'+i,i);context.view([...all.slice(-50).map(k=>k.id),'n'+i]);draw(k);context.pump();started.at(-1).arrive();}
+ context.pump();assert.equal(context.images.has('s60'),true);assert.equal(context.images.has('s75'),false);
+ context.view([...context.images.keys()]);const extra=kind('one-more');draw(extra);context.view([...context.images.keys()]);context.pump();
+ assert.equal(context.images.size,kept+1,'Everything is in view: the bound gives way');
+});
+
+test('far out a press with a sticker in hand pastes nothing: it brings the wall closer at that point, with a mouse, a finger and the keyboard; the paste is the press after',()=>{
+ const scene=()=>{const w=wall();w.context.arm('pepe');w.pass(5000);w.scene.far=true;return w;};
+ // A mouse click: no paste, the wall comes closer at the place pressed.
+ let w=scene();w.tap({clientX:420,clientY:260});
+ assert.equal(w.pasted.length,0);assert.deepEqual(w.came,[{x:420,y:260}]);
+ // The second click of a double click lands on a wall that has just moved under it: it pastes nothing either.
+ w.scene.far=false;w.pass(120);w.tap({clientX:420,clientY:260});assert.equal(w.pasted.length,0,'Within the guard of a sticker just taken in hand');
+ w.pass(300);w.tap({clientX:420,clientY:260});assert.equal(w.pasted.length,0,'A burst is dropped whole');
+ // A press made on purpose after that pastes, where it was made.
+ w.pass(600);w.tap({clientX:500,clientY:300});assert.deepEqual(w.pasted,[{x:500,y:300}]);
+ // A finger: the same, and from there a fight still takes two taps.
+ w=scene();w.scene.fight=p=>Math.abs(p.x-300)<=60&&Math.abs(p.y-300)<=60;
+ w.tap({pointerType:'touch',clientX:310,clientY:290});assert.equal(w.pasted.length,0);assert.deepEqual(w.came,[{x:310,y:290}]);assert.equal(w.context.pin(),null,'Nothing waits far out');
+ w.scene.far=false;w.pass(900);w.tap({pointerType:'touch',clientX:310,clientY:290});assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'310,290','The first tap near pins');
+ w.pass(600);w.tap({pointerType:'touch',clientX:312,clientY:292});assert.deepEqual(w.pasted,[{x:310,y:290}]);
+ // The wall has come near and its squares have not: the page cannot know what a tap would fight, so a tap on a
+ // place that looks free is a first tap too.
+ w=scene();w.scene.far=false;w.scene.unseen=true;
+ w.tap({pointerType:'touch',clientX:100,clientY:500});assert.equal(w.pasted.length,0);assert.equal(w.context.pin(),'100,500');
+ w.scene.unseen=false;w.pass(600);w.tap({pointerType:'touch',clientX:100,clientY:500});assert.deepEqual(w.pasted,[{x:100,y:500}]);
+ // A mouse pastes at once there, as it always has while a read was on its way: the server decides.
+ w=scene();w.scene.far=false;w.scene.unseen=true;w.tap({clientX:100,clientY:500});assert.equal(w.pasted.length,1);
+ // Enter: the middle of the view comes closer; pressed again later, it pastes there.
+ w=scene();w.fire('keydown',{key:'Enter'});assert.equal(w.pasted.length,0);assert.deepEqual(w.came,[{x:400,y:300}]);
+ w.scene.far=false;w.fire('keydown',{key:'Enter'});assert.equal(w.pasted.length,0,'Not at once');
+ w.pass(600);w.fire('keydown',{key:'Enter'});assert.deepEqual(w.pasted,[{x:0,y:0}]);
+ // A drag of a far wall is a drag, and with an empty hand a press picks what is under it, as always.
+ w=scene();w.fire('pointerdown',{clientX:300,clientY:300});w.fire('pointermove',{clientX:340,clientY:300});w.fire('pointerup',{clientX:340,clientY:300,buttons:0});assert.equal(w.came.length,0);
+ const empty=wall();empty.scene.far=true;empty.tap();assert.equal(empty.came.length,0);assert.equal(empty.picked.length,1);
+ // A sticker taken in hand a moment ago: the tap that follows the card's is dropped before it can move the wall.
+ w=wall();w.scene.far=true;w.context.arm('pepe',{x:300,y:300});w.pass(100);w.tap({clientX:300,clientY:300});assert.equal(w.came.length,0);
+ // What comeNear itself does: the first zoom that shows real stickers, around the point pressed, said in the bar of the sticker in hand.
+ const come=piece('function comeNear(at){','\n}');
+ assert.match(come,/const z=nearZoom\(viewWidth,viewHeight\)/);assert.match(come,/nearSaid=t0\+NEAR_SAID;armedAt=t0;armedFrom=null;unpin\(\);renderPlan\(\);/);assert.match(come,/zoomTo\(from\*\(z\/from\)\*\*\(1-\(1-t\)\*\*3\),at\)/);
+ assert.ok(!/place\(|toast\(/.test(come),'It pastes nothing, and says nothing over the wall');
+});
+
 
 test('the charge is asked for once: its button stays off until the answer, whatever the clock redraws',async()=>{
  const button={hidden:false,disabled:false,textContent:'',title:'',classList:{toggle(){}}},toasts=[],sent=[];let renders=0,states=0;

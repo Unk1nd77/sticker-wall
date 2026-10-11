@@ -254,7 +254,9 @@ test('both pages take a refused read quietly: the wall keeps what it shows and a
  assert.match(xp,/async function loadWall\(\)\{\n const serial=\+\+wallSerial;wallLoading\+\+;\n try\{[\s\S]*?\n \}catch\{if\(serial>=wallGood\)\$\('#connectionState'\)\.textContent='Нет соединения';\}\n finally\{wallLoading--;\}\n\}/);
  // It runs on a timer whatever the last answer was, and a good answer puts the status line back.
  // (Not on top of a read that is still on its way: with a time limit of 10 seconds a read can outlast the 7 of the timer.)
- assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden&&!gesture&&!busy&&!wallLoading\)\{loadWall\(\);showTarget\(\);\}\},7000\)/);assert.match(app,/\$\('#connectionState'\)\.hidden=true;/);
+ assert.match(app,/setInterval\(\(\)=>\{if\(activeTab==='wall'&&!document\.hidden&&!gesture&&!busy&&!wallLoading\)\{sync\(\);showTarget\(\);\}\},7000\)/);assert.match(app,/\$\('#connectionState'\)\.hidden=true;/);
+ // The main page's timer is the poll of the squares now (sync), with the old read behind it where the server has no squares or no pictures; a failure of either goes to the same line.
+ assert.match(app,/async function sync\(ask=true\)\{\n const serial=\+\+wallSerial;wallLoading\+\+;\n try\{[\s\S]*?\n \}catch\(e\)\{if\(serial<wallGood\)return;\$\('#connectionState'\)\.textContent='Нет соединения';\$\('#connectionState'\)\.style\.color='#ce6161';\$\('#connectionState'\)\.hidden=false;\}\n finally\{wallLoading--;drawSoon\(\);\}\n\}/);assert.ok(!/toast\(/.test(app.slice(app.indexOf('async function sync(ask=true){'),app.indexOf('function queueWall()'))));
  assert.match(xp,/setInterval\(\(\)=>\{if\(!document\.hidden&&!wins\.get\('wall'\)\.hidden&&!gesture&&!busy&&!wallLoading\)loadWall\(\);\},7000\)/);assert.match(xp,/\$\('#connectionState'\)\.textContent='Стена онлайн';/);
  // Every repeated state read drops its failure.
  const repeated=src=>[...src.matchAll(/(refreshState\(\)|api\('state'\)\.then\(acceptAccount\))(\.catch\(\(\)=>\{\}\))?/g)];

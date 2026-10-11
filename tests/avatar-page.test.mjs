@@ -229,7 +229,8 @@ test('both clients: the avatar is the player\'s own picture or the cat, it opens
   assert.match(code,/^import \{avatarPanel,showAvatar,avatarTag\} from '\.\/avatar\.js';$/m,name);
   assert.match(code,/avatarPane\.update\(d\);/,name+': every account answer reaches the panel');
   // By the nick of whoever pasted a sticker, by one's own sticker, and in every list of the leaders.
-  assert.ok(code.includes('Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}'),name+': the tip');assert.ok(code.includes('${avatarTag(owner,myAvatar)}'),name+': one\'s own sticker');
+  // (The main page takes the nick, the club mark and the avatar from the owner's card: `by`, see showTarget.)
+  assert.ok(code.includes(name==='app.js'?'Наклеил ${avatarTag(p.owner,by.a)}${esc(by.n)}':'Наклеил ${avatarTag(p.owner,p.ownerAvatar)}${esc(p.ownerNick)}'),name+': the tip');assert.ok(code.includes('${avatarTag(owner,myAvatar)}'),name+': one\'s own sticker');
   assert.equal(code.match(/avatarTag\(l\.owner,l\.avatar\)/g).length,name==='app.js'?2:1,name+': the leaders');
   // The price is the server's: no client writes it.
   assert.ok(!/2[\s ]?000 один раз|AVATAR_PRICE|avatar[^;]{0,40}2000/.test(code),name);

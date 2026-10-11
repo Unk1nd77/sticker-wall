@@ -29,9 +29,12 @@ test('the worker validates, stores and joins nicknames without leaking anything 
 test('both clients escape the owner nickname and have their edit controls in the page',async()=>{
  const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),xpHtml=await readFile('public/xp.html','utf8');
  for(const src of [app,xp]){
-  assert.match(src,/esc\(p\.ownerNick\)/);
+  // On the main page the nick by a sticker comes from the owner's card (wall-data.js) or, read the old way, with the
+  // sticker: either way it is `by.n` when it is written.
+  assert.match(src,src===app?/esc\(by\.n\)/:/esc\(p\.ownerNick\)/);
   // The only places a nickname may enter markup are esc() calls; everything else goes through textContent.
   for(const m of src.matchAll(/innerHTML[^;]*ownerNick[^;]*;/g))assert.ok(!/\$\{p\.ownerNick/.test(m[0]),'raw nickname in markup');
+  for(const m of src.matchAll(/\$\{[^}]*\bby\.n\b[^}]*\}/g))assert.match(m[0],/^\$\{esc\(by\.n\)\}$|^\$\{p\.owner===owner/,'raw nickname in markup: '+m[0]);
   assert.ok(!/Игрок #/.test(src));
  }
  assert.match(xp,/item\.innerHTML=`<em>\$\{esc\(who\)\}/);

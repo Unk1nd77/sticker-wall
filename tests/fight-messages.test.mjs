@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
+import {patched} from '../public/wall-data.js';
 import {placementOutcome,RARITIES} from '../public/rules.js';
 
 // A paste fights every live sticker under it (the owner's rule of 9 October 2026). What both clients do with the
@@ -16,12 +17,15 @@ const reward=(bounty,today=bounty)=>({bounty,bountyToday:today,bountyCap:50});
 // What the client's own code hands back is made in its own context: copied here, so it compares as plain values.
 const plain=value=>JSON.parse(JSON.stringify(value));
 
-// The main client's place() with one answer from the server and a wall of its own.
-async function main(answer,wall=[]){
- const said={toasts:[],log:[],reads:0};
- const context={num,Map,Set,performance:{now:()=>0},asked:p=>p,action:async()=>answer,toast:m=>said.toasts.push(m),eventLog:m=>said.log.push(m),
+// The main client's place() with one answer from the server and a wall of its own. way: how the wall is read when the
+// answer comes: 'old' (from /api/wall: the list on the page is corrected, and the full read follows) or 'near' (by
+// squares: the page's memory of the wall, wall-data.js, is told what changed, and a poll follows).
+async function main(answer,wall=[],way='old'){
+ const said={toasts:[],log:[],reads:0,told:[],waits:[],polls:0};
+ const context={num,Map,Set,patched,performance:{now:()=>0},asked:p=>p,action:async()=>answer,toast:m=>said.toasts.push(m),eventLog:m=>said.log.push(m),
+  wall:{legacy:way==='old',pasted:change=>said.told.push(change)},clearTimeout(){},setTimeout:(run,ms)=>{said.waits.push(ms);run();},sync(){said.polls++;},
   stickersCount:n=>`${n} стикеров`,SHIELDED_LIMIT:30,timeLeft:()=>'5 мин',now:()=>1000,disarm(){},unpin(){},updateStats(){},showTarget(){},loadWall(){said.reads++;},refused(){},drawSoon(){},$:()=>({})};
- runInNewContext("let busy=false,armed='s',selected=null,club=false,placementsVersion=0,inventory={s:1},placements=[],fresh=null;const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]);"
+ runInNewContext(`let busy=false,armed='s',selected=null,club=false,placementsVersion=0,inventory={s:1},placements=[],fresh=null,nearSaid=0,pasteTimer,wallMode='${way}';const PASTE_POLL=2500;`+"const FRESH_GUARD=700,fx=[],stickers=new Map([['s',{name:'Пепе',hp:600}]]);"
   +cut(app,'const rewardText=','const images=')+cut(app,'async function place(p){','function card(s,owned)')
   +';this.run=async list=>{placements=list;await place({x:1,y:2});return {wall:Object.fromEntries(placements.map(p=>[p.id,p.hp])),version:placementsVersion,selected,fx:fx.map(f=>f.text),fresh};};',context);
  const out=plain(await context.run(wall.map(p=>({...p}))));return {...said,...out};
@@ -98,6 +102,16 @@ test('main client: the wall is corrected at once from the answer: every sticker 
  // a spent sticker or one a shield turned away may be followed by the next at once, on the same spot.
  assert.deepEqual(r.fresh,{id:'new',until:700});
  r=await main({kind:'place',placement:{id:'plain',hp:600,maxHp:600,shieldUntil:1000},serverNow:1000});assert.deepEqual(r.fresh,{id:'plain',until:700});
+ // Read by squares, the same change goes to the page's memory of the wall, which shows it and keeps it against a
+ // square that comes as it was a moment before; and in place of the full read a poll follows 2.5 seconds later,
+ // when the server's own picture of the versions has the paste in it.
+ r=await main(EPIC,wall,'near');
+ assert.deepEqual(plain(r.told),[{placement:{ownerClub:false,extensions:0,...EPIC.placement},gone:['c2','c3'],left:[['c4',0],['c3',0],['c2',0],['c1',0]]}]);
+ assert.deepEqual([r.reads,r.waits,r.polls],[0,[2500],1]);assert.deepEqual(r.fresh,{id:'new',until:700});assert.equal(r.selected,'new');
+ r=await main(RARE,[],'near');assert.deepEqual(plain(r.told),[{placement:null,gone:[],left:[['common',0],['rare',30]]}]);assert.equal(r.fresh,null);
+ // A shield turned the paste away: nothing changed on the wall, nothing is told, and the poll still follows.
+ r=await main({kind:'shield',target:{id:'t',shieldUntil:5000},serverNow:1000},[],'near');assert.deepEqual(plain(r.told),[]);assert.deepEqual(r.waits,[2500]);
+ r=await main(EPIC,wall);assert.deepEqual([r.told.length,r.waits.length,r.polls,r.reads],[0,0,0,1],'The old way: the page\'s own list, and the full read');
  for(const answer of [RARE,COMMON,{kind:'shield',target:{id:'guard',shieldUntil:5000},serverNow:1000}])assert.equal((await main(answer,[on('rare',600),on('common',30),on('fresher',30),on('guard',30)])).fresh,null,answer.kind);
  // The same answer shown twice (a repeat after a lost connection) leaves one copy of the new sticker.
  r=await main(EPIC,[on('new',2880),on('c1',0)]);assert.deepEqual(r.wall,{c1:0,new:2880});
@@ -191,9 +205,11 @@ test('main client: what a paste that waits for its second tap will do is said in
  const bar={pinned:false,aloft:false,place:'low',classList:{toggle:(c,on)=>{assert.equal(c,'pinned');bar.pinned=on;},add:c=>{assert.equal(c,'aloft');bar.aloft=true;},remove:c=>{assert.equal(c,'aloft');bar.aloft=false;}}},line={hidden:true,textContent:''};
  // covered: where the waiting sticker would be under the bar: 'low' (the bar's own place), 'both', or nowhere.
  let covered='';
- const context={num,timeLeft:()=>'5 мин',$:id=>id==='#armedPlan'?line:id==='#placementTools'?bar:assert.fail(id),stickers:new Map(),overPin:b=>{assert.equal(b,bar);return covered==='both'||covered==='low'&&!bar.aloft;}};
- runInNewContext("let armed=null,pin=null,wall=[];const outcomeAt=()=>judge(stickers.get(armed),wall);"+cut(app,'function fightPlan(out,s){','\nasync function place(p){')
-  +';this.plan=fightPlan;this.call=PIN_CALL;this.show=(id,at,list)=>{armed=id;pin=at;wall=list;renderPlan();};',context);
+ // far: the wall is too far away to paste on. clock: the page's own, for the few seconds the bar says the wall has come near.
+ let far=false,clock=10000;
+ const context={num,timeLeft:()=>'5 мин',$:id=>id==='#armedPlan'?line:id==='#placementTools'?bar:assert.fail(id),stickers:new Map(),overPin:b=>{assert.equal(b,bar);assert.ok(context.waits(),'Asked only while a sticker waits');return covered==='both'||covered==='low'&&!bar.aloft;},farNow:()=>far,performance:{now:()=>clock}};
+ runInNewContext("let armed=null,pin=null,wall=[],nearSaid=0;const outcomeAt=()=>judge(stickers.get(armed),wall);"+cut(app,'function fightPlan(out,s){','\nasync function place(p){')
+  +';this.plan=fightPlan;this.call=PIN_CALL;this.calls={FAR_CALL,NEAR_CALL};this.waits=()=>!!pin;this.show=(id,at,list)=>{armed=id;pin=at;wall=list;renderPlan();};this.came=until=>{nearSaid=until;};',context);
  context.judge=(s,list)=>placementOutcome(spot,list,s,10);
  const plan=(rarity,list)=>context.plan(placementOutcome(spot,list,{rarity,hp:RARITIES[rarity].hp},10),{hp:RARITIES[rarity].hp});
  // A win: what the sticker keeps, and how many it destroys when more than one.
@@ -229,6 +245,16 @@ test('main client: what a paste that waits for its second tap will do is said in
  covered='';context.show('s',{x:500,y:500},[placed('a','common',1)]);assert.equal(bar.aloft,false);
  covered='low';context.show('s',null,[]);assert.equal(line.hidden,true);assert.equal(bar.pinned,false);assert.equal(line.textContent,'');assert.equal(bar.aloft,false,'Nothing waits: the bar is as it always was');covered='';
  context.show(null,{x:500,y:500},[]);assert.equal(line.hidden,true,'No sticker in hand: nothing waits');
+ // The same row says what a far wall has to say (the owner's decision of 11 October 2026): with a sticker in hand
+ // over a wall too far away to paste on, that a press brings the wall closer; and for a few seconds after such a
+ // press, that the wall has come and the next press pastes.
+ far=true;context.show('s',null,[]);
+ assert.equal(line.hidden,false);assert.equal(bar.pinned,true);assert.equal(line.textContent,'Отсюда стикер не наклеить: стена слишком далеко. Нажми на неё — она приблизится к этому месту.');assert.equal(bar.aloft,false);
+ covered='low';context.show('s',{x:500,y:500},[placed('a','common',1)]);assert.equal(line.textContent,context.calls.FAR_CALL,'Far out no paste waits, whatever was pinned before');assert.equal(bar.aloft,false);covered='';
+ far=false;context.came(clock+6000);context.show('s',null,[]);assert.equal(line.textContent,'Стена приблизилась. Теперь нажми туда, куда наклеить стикер.');assert.equal(bar.pinned,true);
+ context.show('s',{x:500,y:500},[placed('a','common',1)]);assert.match(line.textContent,/Коснись стикера ещё раз, чтобы наклеить\.$/,'A paste that waits is said first');
+ clock+=6000;context.show('s',null,[]);assert.equal(line.hidden,true,'Said for six seconds');assert.equal(bar.pinned,false);
+ far=true;context.show(null,null,[]);assert.equal(line.hidden,true,'An empty hand is told nothing');far=false;
  // Nothing of it is written over the wall: the wall gets the sticker and the outlines, as with the pointer.
  assert.ok(!/fillText|strokeText/.test(cut(app,' const inked=at=>{','\n')));
 });

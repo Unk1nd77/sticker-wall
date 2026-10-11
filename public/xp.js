@@ -4,6 +4,7 @@ import {joinAsHuman} from './join.js';
 import {createRetry} from './retry.js';
 import {savePanel,hintDue,worthSaving} from './save.js';
 import {avatarPanel,showAvatar,avatarTag} from './avatar.js';
+import {QUEST_WORDS,questsPanel,questsStale,streakFree,freeOdds,taskDone,tasksDone,badgeTag,finishedSince} from './quests.js';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,6 +39,13 @@ let daily=null,collected={};
 const untilNext=ms=>{if(ms<60000)return 'меньше минуты';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
 const progress=c=>`Собрано ${num(Math.min(collected[c.id]||0,c.count))} из ${num(c.count)}`;
 const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
+// quests: the tasks of the day, the streak of days and the achievements as the server last said them (quests.js);
+// nothing for a guest, and nothing while the server has none to give.
+// A streak of seven days gives one free opening of any case of one price, and it waits until it is used. freeWay: how
+// this case would be opened without coins now: as the case of the day first (that one is lost with the day), else by
+// the streak's opening, else not at all.
+let quests=null;
+const freeWay=c=>freeNow(c)?'daily':streakFree(quests,c)?'streak':'';
 // guarantee: by case price, paid cases left before a legendary and a mythic are certain. club: this player is a member.
 // cheapestCase and dailyOdds come with the catalog: the price shields are measured from, and the odds of the free case.
 let guarantee={},club=false,cheapestCase=0,dailyOdds=null;
@@ -45,7 +53,7 @@ const guaranteeText=c=>{const g=guarantee[c.cost]||GUARANTEE;return `Гаран�
 // The same words cut where they may wrap: the label, then a line for each rarity.
 const guaranteeLines=c=>{const [label,...lines]=guaranteeText(c).split(' · ');return {label,lines};};
 const GUARANTEE_HINT='Столько платных кейсов этой цены осталось открыть, чтобы редкость выпала точно. Кейс дня не считается.';
-const DAILY_ODDS_NOTE='Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.';
+const DAILY_ODDS_NOTE='Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.',STREAK_ODDS_NOTE='Кейс за серию: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.';
 // The mark a club member's nick carries wherever it is shown: the wall, the feed, the leaders.
 const CLUB_MARK=' <mark class="club" title="Участник клуба">★ клуб</mark>';
 // The charge: free common stickers that arrive on a timer. The server says how many wait and when the next comes;
@@ -112,6 +120,7 @@ function acceptAccount(d){
  avatarPane.update(d);
  if(d.mine!==undefined){myPlaced=d.mine||0;accountStale=false;}
  if(d.serverNow)serverOffset=d.serverNow-Date.now();
+ questsPane.update(d);
  if(d.daily)daily=d.daily;
  // A browser left without an account (signed out, not joined yet) has no charge, no counts and no club.
  if(d.guest)d={...d,charge:null,club:false,guarantee:{}};
@@ -253,6 +262,7 @@ document.addEventListener('click',e=>{
  const pick=e.target.closest('[data-case]');
  if(pick)showCase(pick.dataset.case);
  if(e.target.closest('[data-daily]')){if(daily?.needsSignIn)openWin('save');else if(daily?.available)showCase(daily.collectionId);}
+ if(e.target.closest('[data-free-case]'))toFreeCase();
  const browse=e.target.closest('[data-browse]');
  if(browse)browseCollection(browse.dataset.browse);
  const report=e.target.closest('[data-report]');
@@ -292,6 +302,74 @@ const avatarPane=avatarPanel($('#avatarPanel'),{
   bought:p=>`Списано ◎ ${num(p)}. Менять рисунок теперь можно бесплатно.`,changed:'Теперь на стене тебя видят с этим рисунком.',back:'Покупка осталась: свой рисунок можно поставить снова бесплатно.',
   boughtTitle:'Аватарка куплена',changedTitle:'Рисунок изменён',backTitle:'Кот вернулся',failTitle:'Рисунок не изменён'}});
 onOpen.avatar=()=>avatarPane.show();
+// Tasks of the day, the streak of days and achievements (quests.js), the way this desktop does things: a window of
+// their own, «Задания», opened from an icon, from the Start menu and from a mark in the tray, next to the battery.
+// The mark is lit and carries a number while something waits to be taken; its tooltip says how far today's tasks
+// are. Everything is taken in the window with «Забрать»; the coins are seen arriving where the coins always are, in
+// the tray (the panel is given the tray's own number; what came stands over it for a moment), a balloon says what was paid
+// and the feed gets its line. A refusal and a lost answer go to the window that says something did not work.
+// QUEST_SAYS: what this client words its own way. Money as it is written everywhere here («+10 ◎» for coins that
+// come, «◎ 249» for a price), «щёлкни» for a press, «защита» and «сила» for the main client's «щит» and HP, and the
+// places named are this desktop's. Every number is still the server's.
+const QUEST_SAYS={
+ hint:{...QUEST_WORDS.hint,paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',win:'Чужой стикер должен остаться без силы. Твой при этом может сгореть.',free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'},
+ signInHint:'Кейс дня — для сохранённого прогресса. Щёлкни, чтобы войти через Google.',
+ claim:coins=>`Забрать +${num(coins)} ◎`,pay:coins=>`+${num(coins)} ◎`,
+ streakClaim:(coins,cases)=>coins&&cases?`Забрать +${num(coins)} ◎ и кейс`:cases?'Забрать кейс':`Забрать +${num(coins)} ◎`,
+ mark:(day,coins)=>`День ${day}: +${num(coins)} ◎`,markCase:(day,cost)=>`День ${day}: бесплатный кейс за ◎ ${num(cost)} на выбор`,
+ freeHint:cost=>`Бесплатный кейс за серию: любой кейс за ◎ ${num(cost)}. Щёлкни, чтобы выбрать.`,
+ pick:'Щёлкни значок — скажу, за что он.',
+ paidStreak:(d,cost)=>(d.coins?`+${num(d.coins)} ◎ за серию.`:'')+(d.coins&&d.cases?' ':'')+(d.cases?`Бесплатный кейс за ◎ ${num(cost)} твой. Щёлкни здесь, чтобы выбрать.`:''),
+ finished:(list,w)=>list.length>1?`Выполнено заданий: ${list.length}. Щёлкни здесь, чтобы забрать +${num(list.reduce((n,t)=>n+t.coins,0))} ◎.`:`«${w.task[list[0].key](list[0].of)}». Щёлкни здесь, чтобы забрать +${num(list[0].coins)} ◎.`,
+ finishedTitle:list=>list.length>1?'Задания выполнены':'Задание выполнено',
+ chip:(done,of)=>`Задания: ${done} из ${of}`,title:'Награда получена',failTitle:'Награда не получена'};
+const QW={...QUEST_WORDS,...QUEST_SAYS};
+// The line of the feed for a claim that went through, as for the coins a destroyed sticker brings.
+const questLine=d=>`получил ${[d.coins?`<b>+${num(d.coins)} ◎</b>`:'',d.cases?'<b>бесплатный кейс</b>':''].filter(Boolean).join(' и ')} за ${d.claim==='task'?(d.bonus?'задание и за все три':'задание'):d.claim==='achievement'?`достижение «${esc(QW.group[d.key]||'')}»`:'серию дней'}`;
+// A task finished by playing is said in a balloon that leads to the window. The action that finished it often has a
+// balloon of its own (how a fight went), and there is one balloon: this one waits until that one has gone, and then
+// speaks of every task finished meanwhile that still waits to be taken. Which tasks an answer has just finished is
+// worked out here, not left to the panel: the panel keeps silent whenever its window is open, and on this desktop an
+// open window may lie under another, or under the wall on which the player is pasting. So the balloon comes unless
+// «Задания» is the window in front.
+// At the turn of the server's day the tasks on the page are yesterday's: the mark and the window show none of them,
+// and the account is read again: once at the turn itself, whoever notices it first, and again on the slow tick if
+// that read was lost. Never before the day is over.
+let questsOwner='',questNews=[],questNewsTimer,questsTurn,questsAsked=0,questsAskedAt=0;
+function questSaid(list){questNews=[...questNews.filter(old=>!list.some(t=>t.key===old.key)),...list];clearTimeout(questNewsTimer);questNewsTimer=setTimeout(function tell(){if(!questNews.length)return;if(!$('#balloon').hidden){questNewsTimer=setTimeout(tell,400);return;}const waiting=questNews.filter(old=>quests?.tasks.some(t=>t.key===old.key&&taskDone(t)&&!t.claimed));questNews=[];if(waiting.length)balloon(QW.finishedTitle(waiting),QW.finished(waiting,QW),()=>openWin('quests'));},60);}
+// The three ways in are there only while the account has tasks. The number on the mark and in the Start menu is
+// everything that waits for a press: finished tasks, the streak's prize, achievements, a free case.
+function renderQuestsMark(){
+ const b=$('#questsButton');
+ b.hidden=$('#questsItem').hidden=$('#questsIcon').hidden=!quests;
+ if(!quests)return;
+ const stale=questsStale(quests,now()),done=tasksDone(quests),of=quests.tasks.length,waiting=stale?0:quests.waiting,says=stale?QW.stale:QW.chipSays(done,of,waiting);
+ b.classList.toggle('ready',waiting>0);b.title=says;b.setAttribute('aria-label',says);
+ $('#questsCount').textContent=$('#questsItemCount').textContent=waiting>0?num(waiting):'';
+ $('#questsItemText').textContent=stale?QW.chipStale:QW.chip(done,of);
+}
+// What the rules say of the tasks is written with the server's numbers: these are the ones it names.
+const questNumbers=q=>q?[q.tasks.length,q.tasks[0]?.coins,q.bonus.coins,q.streak.ladder].join():'';
+const questsPane=questsPanel($('#questsPanel'),{
+ send:async body=>{const d=await action('quests/claim',body);acceptAccount(d);return d;},
+ told:(text,title,d)=>{balloon(title,/[.!?]$/.test(text)?text:text+'.',d.cases?toFreeCase:undefined);say('Ты',questLine(d));},
+ failed:(e,title)=>{fail(failTitle(e,title),e.message);refreshState().catch(()=>{});},
+ shown:(q,who)=>{
+  const news=who===questsOwner&&active!=='quests'?finishedSince(quests,q):[],renamed=questNumbers(q)!==questNumbers(quests);
+  quests=q;questsOwner=who;renderQuestsMark();
+  if(renamed)renderRules();
+  clearTimeout(questsTurn);if(q){const left=q.nextAt-now();questsTurn=setTimeout(questsTick,left>0?Math.min(2**31-1,left+500):30000);}
+  if(news.length)questSaid(news);
+  // The window grows and shrinks with what it shows (the panel is drawn after this call): it stays whole on the desktop.
+  queueMicrotask(()=>{const el=wins.get('quests');if(el&&!el.hidden){keepInside(el);placeBalloon();}});
+ },
+ now:()=>now(),refresh:()=>questsTurned(),toCases:()=>toFreeCase(),toSignIn:()=>{closeWin('quests');openWin('save');},guestNote:()=>'Аккаунт ещё создаётся…',wallet:$('#balanceValue'),words:QUEST_SAYS});
+// The streak's free case is chosen among the cases: the list marks every case it opens.
+function toFreeCase(){closeWin('quests');openWin('cases');}
+function questsTurned(){if(!quests||!questsStale(quests,now())||questsAsked===quests.nextAt&&performance.now()-questsAskedAt<25000)return;questsAsked=quests.nextAt;questsAskedAt=performance.now();refreshState().catch(()=>{});}
+function questsTick(){if(document.hidden)return;renderQuestsMark();questsPane.tick();questsTurned();}
+setInterval(questsTick,30000);
+onOpen.quests=()=>{questNews=[];questsPane.show();};
 // The window that says something did not work has one button, drawn as the default one, and Enter presses it. The
 // keyboard goes to that button when the window opens and returns to where it was when the window closes: to the wall,
 // with a sticker still in hand, and the wall's window is in front again. (The keyboard used to stay with the wall
@@ -894,16 +972,20 @@ const currentCase=()=>collections[caseIndex];
 function renderWizard(){
  const c=currentCase();
  if(!c)return;
- const free=freeNow(c),enough=free||balance>=c.cost,opening=wizard==='opening';
- $('#caseSide').innerHTML=`Кейс ${c.number} из ${collections.length}<small>${num(c.count)} ${plural(c.count,'стикер','стикера','стикеров')}<br>защита ×${(c.cost/Math.min(...collections.map(k=>k.cost))).toFixed(1).replace('.',',')}</small><small>${progress(c)}</small>`;
+ const way=freeWay(c),free=!!way,enough=free||balance>=c.cost,opening=wizard==='opening';
+ // The free case a streak of seven days gave, while it waits, is a note in the wizard's side column: this case is
+ // opened with it, or the note leads to the cases it opens. The case of the day goes first where both would do, and
+ // then the note is the way to the others still.
+ const streakNote=!quests?.streak.free?'':way==='streak'?'<p class="side-free">Бесплатно за серию</p>':`<button class="side-free" data-free-case title="Бесплатный кейс за серию: любой кейс за ◎ ${num(quests.streak.cost)}. Щёлкни, чтобы выбрать.">Бесплатный кейс за серию: любой за ◎ ${num(quests.streak.cost)}</button>`;
+ $('#caseSide').innerHTML=`Кейс ${c.number} из ${collections.length}<small>${num(c.count)} ${plural(c.count,'стикер','стикера','стикеров')}<br>защита ×${(c.cost/Math.min(...collections.map(k=>k.cost))).toFixed(1).replace('.',',')}</small><small>${progress(c)}</small>${streakNote}`;
  // The free daily case: a link to it from any case, the time left once it is taken, or what a guest has to do first.
- const dailyLine=!daily?'':daily.needsSignIn?'<button class="linkish daily" data-daily>Бесплатный кейс дня — после входа через Google</button>':!daily.available?`<p class="daily">Следующий бесплатный кейс — через ${untilNext(daily.nextAt-now())}</p>`:free?'<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>':'<button class="linkish daily ready" data-daily>Бесплатный кейс дня ждёт — перейти к нему</button>';
- // While the case of the day is free, its own odds are shown: the top rarities are rarer there and the guarantee does not count.
- const dailyNow=free&&!!dailyOdds,odds=Object.entries(dailyNow?dailyOdds:c.odds);
+ const dailyLine=!daily?'':daily.needsSignIn?'<button class="linkish daily" data-daily>Бесплатный кейс дня — после входа через Google</button>':!daily.available?`<p class="daily">Следующий бесплатный кейс — через ${untilNext(daily.nextAt-now())}</p>`:way==='daily'?'<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>':'<button class="linkish daily ready" data-daily>Бесплатный кейс дня ждёт — перейти к нему</button>';
+ // While the case is free, the odds of that opening are shown: the top rarities are rarer there and the guarantee does not count.
+ const freeOf=way==='daily'?dailyOdds:way?freeOdds(c):null,odds=Object.entries(freeOf||c.odds);
  const g=guaranteeLines(c),pity=`<button class="pity" data-hint="guarantee" title="${GUARANTEE_HINT}"><span>${g.label} ·</span><span>${g.lines.join('<br>')}</span></button>`;
  $('#caseMain').innerHTML=wizard==='opening'?`<div class="unpack"><h3>Распаковка кейса…</h3><div class="progress"><i></i></div><p>${esc(c.name)}</p></div>`
   :wizard==='result'&&lastDrop?`<div class="drop" style="--c:${color(lastDrop)}"><p>Из кейса «${esc(c.name)}» выпал</p><img src="${esc(lastDrop.url)}" alt=""><div class="rar">${RARITY_NAME[lastDrop.rarity]}</div><h3>${esc(lastDrop.name)}</h3><p>Сила ${num(lastDrop.hp)} · защита ${hours(lastDrop.shieldHours)}</p><div class="row"><button class="btn def" data-arm="${esc(lastDrop.id)}">Наклеить на стену</button><button class="btn" data-open="stickers">В инвентарь</button></div>${pity}</div>`
-  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div><p>${dailyNow?'Что может выпасть из кейса дня:':'Что может выпасть:'}</p><div class="progress">${odds.map(([r,p])=>`<i style="--c:${RARITIES[r].color};flex:${Math.max(p,3)}"></i>`).join('')}</div><div class="odds-key">${odds.map(([r,p])=>`<span><b style="--c:${RARITIES[r].color}">${RARITY_NAME[r]}</b> ${String(p).replace('.',',')}%</span>`).join('')}</div>${dailyNow?`<p class="pity">${DAILY_ODDS_NOTE}</p>`:pity}<button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>${dailyLine}`;
+  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div><p>${!freeOf?'Что может выпасть:':way==='daily'?'Что может выпасть из кейса дня:':'Что может выпасть из кейса за серию:'}</p><div class="progress">${odds.map(([r,p])=>`<i style="--c:${RARITIES[r].color};flex:${Math.max(p,3)}"></i>`).join('')}</div><div class="odds-key">${odds.map(([r,p])=>`<span><b style="--c:${RARITIES[r].color}">${RARITY_NAME[r]}</b> ${String(p).replace('.',',')}%</span>`).join('')}</div>${freeOf?`<p class="pity">${way==='daily'?DAILY_ODDS_NOTE:STREAK_ODDS_NOTE}</p>`:pity}<button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>${dailyLine}`;
  const open=$('#caseOpen');
  open.textContent=opening?'Открываем…':free?'Открыть бесплатно':!enough?'Не хватает монет':wizard==='result'?`Ещё за ◎ ${num(c.cost)}`:`Открыть за ◎ ${num(c.cost)}`;
  open.disabled=opening||!enough;
@@ -916,15 +998,16 @@ function showCase(id){const i=collections.findIndex(c=>c.id===id);if(i<0)return;
 $('#casePrev').onclick=()=>shiftCase(-1);
 $('#caseNext').onclick=()=>shiftCase(1);
 $('#caseOpen').onclick=async()=>{
- const c=currentCase(),free=freeNow(c);
+ const c=currentCase(),free=freeWay(c);
  if(wizard==='opening'||(!free&&balance<c.cost))return;
  wizard='opening';renderWizard();
  try{
-  const [d]=await Promise.all([action(free?'daily':'open',{collectionId:c.id}),sleep(1600)]);
+  // Free as the button said it would be: by the case of the day first, else by the streak's opening.
+  const [d]=await Promise.all([action(free==='daily'?'daily':free?'quests/open':'open',{collectionId:c.id}),sleep(1600)]);
   lastDrop=d.sticker;learn([lastDrop]);wizard='result';
   acceptAccount(d);
   say('Ты',`выбил <b>${esc(lastDrop.name)}</b>`,lastDrop);
-  balloon(d.free?'Бесплатный кейс дня':'Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}${d.fresh?', новый в коллекции':''}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
+  balloon(d.streak?'Бесплатный кейс за серию':d.free?'Бесплатный кейс дня':'Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}${d.fresh?', новый в коллекции':''}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
   cascade(lastDrop);
   // A rare or better drop is something to lose: one reminder a day, after the drop's own balloon.
   if(save.clientId&&!save.linked&&worthSaving(lastDrop.rarity)&&hintDue('drop'))setTimeout(()=>balloon('Не потеряй стикер','Сохрани прогресс через Google. Щёлкни здесь.',()=>openWin('save')),7500);
@@ -1035,8 +1118,8 @@ function browseCollection(id){$('#catalogCollection').value=id;$('#catalogSearch
 function renderCases(){
  const q=searchText($('#caseSearch').value).toLowerCase(),family=$('#caseFamily').value;
  const list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));
- $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c,true)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${freeNow(c)?' · сегодня бесплатно':''}</small><small class="pity" title="${guaranteeText(c)}. ${GUARANTEE_HINT}">${guaranteeLines(c).lines.map(l=>l[0].toUpperCase()+l.slice(1)).join('<br>')}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
- $('#casesStatus').textContent=`${num(list.length)} ${plural(list.length,'кейс','кейса','кейсов')} · на счету ◎ ${num(balance)}`;
+ $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c,true)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${{daily:' · сегодня бесплатно',streak:' · за серию бесплатно'}[freeWay(c)]||''}</small><small class="pity" title="${guaranteeText(c)}. ${GUARANTEE_HINT}">${guaranteeLines(c).lines.map(l=>l[0].toUpperCase()+l.slice(1)).join('<br>')}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
+ $('#casesStatus').textContent=`${num(list.length)} ${plural(list.length,'кейс','кейса','кейсов')} · на счету ◎ ${num(balance)}`+(quests?.streak.free?` · бесплатно за серию: любой за ◎ ${num(quests.streak.cost)}`:'');
 }
 $('#caseSearch').oninput=renderCases;$('#caseFamily').onchange=renderCases;
 onOpen.cases=renderCases;
@@ -1053,7 +1136,7 @@ async function loadLeaders(){
   const d=await api('leaders',{});
   if(serial!==leadersSerial)return;
   learn(d.stickers);
-  const who=l=>`${avatarTag(l.owner,l.avatar)}${esc(l.nick||'Игрок')}${l.club?CLUB_MARK:''}`;
+  const who=l=>`${avatarTag(l.owner,l.avatar)}${esc(l.nick||'Игрок')}${badgeTag(l.badge)}${l.club?CLUB_MARK:''}`;
   const day=(title,list,none)=>`<h4>${title}</h4>${list.length?`<ol>${list.map(l=>`<li><div><span>${who(l)}</span><b>${num(l.n)}</b></div></li>`).join('')}</ol>`:`<p class="none">${none}</p>`}`;
   body.innerHTML=day('Сегодня добили больше всех',d.today.killers,'Сегодня ещё никто никого не добил.')+day('Сегодня наклеили больше всех',d.today.pasters,'Сегодня ещё никто не клеил.')
    +`<h4>Дольше всех на стене</h4>${d.leaders.length?`<ol>${d.leaders.map(l=>{const s=stickers.get(l.stickerId);return `<li><button data-jump="${l.x},${l.y}" data-id="${esc(l.id)}"><img loading="lazy" src="${esc(s?.url||'')}" alt=""><span><strong>${esc(s?.name||'Стикер')}</strong><small>${who(l)}${l.shielded?' · под защитой':''}</small></span><b>${standing(l.hours)}</b></button></li>`;}).join('')}</ol>`:'<p class="none">На стене пока пусто.</p>'}`;
@@ -1084,6 +1167,16 @@ function renderRules(){
 Раз в ${num(charge.every/60000)} мин копится бесплатный обычный стикер,
 до ${num(charge.max)} шт., даже пока тебя нет. Батарейка — внизу
 справа, рядом с монетами: щёлкни по ней, чтобы забрать.
+
+`:'';
+ // The numbers of the tasks are the server's as well: an account that has none (a guest, a server without them)
+ // reads nothing of them.
+ const q=quests?.tasks.length?quests:null,week=q?q.streak.ladder.reduce((sum,n)=>sum+n,0):0,questRules=q?`ЗАДАНИЯ
+Каждый день ${num(q.tasks.length)} ${plural(q.tasks.length,'задание','задания','заданий')}: по ${num(q.tasks[0].coins)} ${plural(q.tasks[0].coins,'монете','монеты','монет')}, за все — ещё ${num(q.bonus.coins)}. Награду
+забирают в окне «Задания» в тот же день: потом она сгорает.
+День с забранным заданием идёт в серию: за ${num(q.streak.ladder.length)} ${plural(q.streak.ladder.length,'день','дня','дней')} подряд —
+${num(week)} ${plural(week,'монета','монеты','монет')} и бесплатный кейс. Достижения — разовые награды;
+сколько их взято, показывает значок ✦ у ника.
 
 `:'';
  $('#rulesText').textContent=`КАК ТУТ ВСЁ УСТРОЕНО
@@ -1146,7 +1239,7 @@ ${rows}
 Шансы редкости показаны до открытия. Внутри одной редкости
 у всех стикеров кейса шанс одинаковый.
 
-${chargeRules}КВАРТАЛ КЛУБА
+${chargeRules}${questRules}КВАРТАЛ КЛУБА
 Золотой пунктир на стене — квартал клуба: смотреть можно
 всем, клеят только участники. Ник участника помечен «★ клуб».
 
@@ -1174,6 +1267,7 @@ function enterDesktop(){
  if(owned()===0)balloon('Добро пожаловать',`На счету ◎ ${num(balance)}. Открой кейс, чтобы получить первый стикер.`,()=>openWin('case'));
  else if(saveReminder&&!save.linked&&hintDue('return'))balloon('С возвращением','Сохрани прогресс через Google, чтобы не потерять стикеры. Щёлкни здесь.',()=>openWin('save'));
  else if(chargeReady()>0)balloon('Стикеры готовы',`Накопилось: ${num(chargeReady())} ${plural(chargeReady(),'бесплатный стикер','бесплатных стикера','бесплатных стикеров')}. Щёлкни здесь, чтобы забрать.`,takeCharge);
+ else if(quests?.waiting>0&&!questsStale(quests,now()))balloon('Задания',`${QW.chipSays(tasksDone(quests),quests.tasks.length,quests.waiting)} Щёлкни здесь.`,()=>openWin('quests'));
 }
 $('#loginUser').onclick=()=>{$('#loginInfo').textContent='Загрузка личных параметров…';setTimeout(enterDesktop,800);};
 $('#logOff').onclick=()=>{showStart(false);$('#loginInfo').textContent=loginInfo();$('#login').hidden=false;savePanes[1].show();};

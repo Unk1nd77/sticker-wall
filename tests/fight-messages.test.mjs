@@ -262,7 +262,7 @@ test('the rules both clients show state the new rule and no longer name the free
  assert.deepEqual([RARITIES.common.hp,RARITIES.rare.hp,RARITIES.epic.hp,RARITIES.legendary.hp,RARITIES.mythic.hp],[30,600,3000,15000,45000]);
  // The xp client writes its rules as a text file. With and without the numbers of the free sticker (a guest has none yet).
  const shown={},context={num,RARITIES,RARITY_NAME:{common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'},hours:h=>h+' ч',$:()=>shown};
- runInNewContext('let charge=null;'+cut(xp,'function renderRules(){','let reportStickerId=null')+';this.render=c=>{charge=c;renderRules();};',context);
+ runInNewContext('let charge=null,quests=null;'+cut(xp,'function renderRules(){','let reportStickerId=null')+';this.render=c=>{charge=c;renderRules();};',context);
  context.render({every:600000,max:6});const text=shown.textContent;
  assert.ok(text.includes('Новый стикер дерётся со всеми живыми стикерами, которые\nзадел, даже краешком, и со своими тоже. Сначала проверяются\nвсе защиты: хватит одной, и стикер вернётся в инвентарь.\nПотом он бьёт по очереди, от самого свежего к старым,\nи в каждый бой идёт с той силой, что у него осталась.\nКончилась сила — сгорел, до остальных удар не дошёл.\nВыстоял против всех — наклеен с остатком.'));
  assert.ok(text.includes('БЕСПЛАТНЫЕ СТИКЕРЫ\nРаз в 10 мин копится бесплатный обычный стикер,\nдо 6 шт., даже пока тебя нет.'));

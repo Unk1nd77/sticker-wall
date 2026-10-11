@@ -680,7 +680,7 @@ test('ten minutes without a run: the pictures are not offered, and come back onl
  assert.deepEqual(await listOf(w),same);assert.ok(stateOf(w).pass>quiet);
 });
 
-test('the migration adds three tables and nothing else; the switch ships off; the wipe is a file nobody runs',{skip:!sqlite},async()=>{
+test('the migration adds three tables and nothing else; the switch is on (the paid plan since 12 October 2026); the wipe is a file nobody runs',{skip:!sqlite},async()=>{
  const sql=await readFile('drizzle/0018_overview.sql','utf8'),bare=sql.replace(/^--.*$/gm,'');
  assert.equal((bare.match(/\bCREATE TABLE\b/g)||[]).length,3);assert.equal((bare.match(/\bCREATE\b/g)||[]).length,3);assert.ok(!/\b(UPDATE|DELETE|DROP|ALTER|INSERT|INDEX|TRIGGER)\b/i.test(bare));
  const w=await wall({files:atlasOf(CELLS).files}),columns=table=>w.db.prepare(`PRAGMA table_info(${table})`).all().map(c=>[c.name,c.type,c.notnull,c.dflt_value,c.pk]);
@@ -691,8 +691,8 @@ test('the migration adds three tables and nothing else; the switch ships off; th
  for(const piece of ["sqliteTable('overview_tiles'","sqliteTable('overview_png'","sqliteTable('overview_state'","integer('drawn_at')","integer('started_at')"])assert.ok(schema.includes(piece),piece);
  // The configuration: every minute, switched off, epoch one, and the test period's balance left as it was.
  const config=JSON.parse((await readFile('wrangler.jsonc','utf8')).replace(/^\s*\/\/.*$/gm,''));
- assert.deepEqual(config.vars,{START_BALANCE:'50000',OVERVIEW:'off',WALL_EPOCH:'1'});assert.deepEqual(config.triggers,{crons:['* * * * *']});
- assert.equal(overviewOn(config.vars),false);
+ assert.deepEqual(config.vars,{START_BALANCE:'50000',OVERVIEW:'on',WALL_EPOCH:'1'});assert.deepEqual(config.triggers,{crons:['* * * * *']});
+ assert.equal(overviewOn(config.vars),true);
  // The wipe: the design's statements, a warning, and no command, script or test that runs the file on a real database.
  const wipe=await readFile('scripts/wipe-wall.sql','utf8'),statements=wipe.replace(/^--.*$/gm,'').split(';').map(s=>s.trim()).filter(Boolean);
  assert.match(wipe,/ONLY ON THE OWNER'S WORD/);

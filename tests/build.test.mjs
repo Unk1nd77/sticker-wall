@@ -6,6 +6,8 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {build as esbuild} from 'esbuild';
 import {build,headersFile,CACHE_FOREVER,CACHE_PICTURE,NOT_PUBLISHED,SERVER_FILES} from '../scripts/build.mjs';
+import {makeAtlas} from '../scripts/build-overview-atlas.mjs';
+import {ATLAS_FOLDER,pngOf} from '../worker/overview.js';
 
 // The build is run here, into a folder of its own that is removed afterwards: the tests neither need a dist/ made
 // beforehand nor touch the one in the project.
@@ -64,8 +66,10 @@ test('one script per client: every module is inside, nothing is left to fetch, t
 
 test('what the servers read from the folder, and every picture, stays at its address',async()=>{
  const {to}=await real(),asked=new Set();let places=0;
- // Every place where a worker asks the folder for a file is one of three known kinds: a list of names, a picture
- // under /assets/, or the visitor's own request passed on. A new kind must be checked against the build by hand.
+ // Every place where a worker asks the folder for a file is one of four known kinds: a list of names, a picture
+ // under /assets/, the visitor's own request passed on, or a file of the overview atlas (worker/overview.js, which
+ // reads index.json there and the files it names). A new kind must be checked against the build by hand.
+ let atlasPlaces=0;
  for(const file of [...(await readdir('worker')).map(f=>'worker/'+f),...(await readdir('admin')).map(f=>'admin/'+f)].filter(f=>f.endsWith('.js'))){
   const text=await readFile(file,'utf8');
   for(const m of text.matchAll(/ASSETS\.fetch\(/g)){
@@ -73,11 +77,17 @@ test('what the servers read from the folder, and every picture, stays at its add
    const before=text.slice(Math.max(0,m.index-300),m.index),after=text.slice(m.index,m.index+60);
    const list=/\[((?:'[\w.-]+',?)+)\]\.map\(\w+=>env\.$/.exec(before);
    if(list)for(const name of list[1].replaceAll("'",'').split(','))asked.add(name);
+   else if(file==='worker/overview.js'&&/^ASSETS\.fetch\(new Request\(ATLAS\+name\)\)/.test(after)&&text.includes("const ATLAS=`https://wall.invalid/${ATLAS_FOLDER}/`;"))atlasPlaces++;
    else assert.ok(/^ASSETS\.fetch\(request\)/.test(after)||/^ASSETS\.fetch\(new Request\(u\.origin\+u\.pathname\)\)/.test(after)&&before.includes('/^\\/assets\\/'),`${file}: an unknown request to the folder: ${after}`);
   }
  }
  assert.ok(places>=4);assert.deepEqual([...asked].sort(),['catalog.json','collections.json','retired-catalog.json']);
  for(const name of [...asked,'case-heroes.js','logo-mark.png','.assetsignore'])assert.deepEqual(await readFile(path.join(to,name)),await readFile('public/'+name),name);
+ // The atlas is published whole and untouched, under the names its index gives: the index and every file it lists.
+ assert.equal(atlasPlaces,1);assert.equal(ATLAS_FOLDER,'overview-atlas');
+ const atlas=await files('public/'+ATLAS_FOLDER),index=JSON.parse(await readFile(`public/${ATLAS_FOLDER}/index.json`,'utf8'));
+ assert.deepEqual(await files(path.join(to,ATLAS_FOLDER)),atlas);assert.deepEqual(atlas.filter(f=>f!=='.DS_Store'),[...index.files,'index.json'].sort());
+ for(const f of atlas)assert.equal(sha(await readFile(path.join(to,ATLAS_FOLDER,f))),sha(await readFile(`public/${ATLAS_FOLDER}/${f}`)),f);
  const pictures=await files('public/assets'),built=await files(path.join(to,'assets'));
  assert.ok(pictures.length>1500);assert.deepEqual(built,pictures.filter(f=>path.basename(f)!=='.DS_Store'));
  for(const f of built)assert.equal((await stat(path.join(to,'assets',f))).size,(await stat('public/assets/'+f)).size,f);
@@ -144,6 +154,12 @@ test('_headers: a year for the fingerprinted files, a week for pictures, nothing
   if(/\.(html|json)$/.test(file))assert.equal(got['cache-control'],undefined,file);
   if(/\.(webp|png|jpe?g)$/.test(file))assert.equal(got['cache-control'],CACHE_PICTURE,file);
  }
+ // The overview atlas keeps its files' names when their contents change, and only the server reads it: no cache
+ // time at all, neither the year nor the week. It is not in the pictures' folder, which would give it the week.
+ const atlas=(await files(to)).filter(file=>file.startsWith(ATLAS_FOLDER+path.sep));
+ assert.ok(atlas.length>=2);assert.ok(atlas.some(file=>file.endsWith('.bin')));
+ for(const file of atlas)assert.deepEqual(headers.of('/'+file.split(path.sep).join('/')),{'x-content-type-options':'nosniff'},file);
+ assert.ok(!headers.rules.some(rule=>rule.where.includes(ATLAS_FOLDER)));assert.ok(!(await files(path.join(to,'assets'))).some(file=>file.endsWith('.bin')));
  // Not decided by the owner yet, so not here.
  assert.ok(!/frame|content-security-policy/i.test(text));
  // Cloudflare's limits.
@@ -191,7 +207,8 @@ let sites=0;
 async function site(changes={}){
  const from=path.join(tmp,'site'+(++sites));
  for(const [name,text] of Object.entries({...SITE,...changes})){if(text===null)continue;await mkdir(path.dirname(path.join(from,name)),{recursive:true});await writeFile(path.join(from,name),text);}
- return {from,to:from+'-out',pages:[{page:'page.html',script:'main.js',name:'main'}],serverFiles:['data.json']};
+ // The small site has no overview atlas, and the build is told so.
+ return {from,to:from+'-out',pages:[{page:'page.html',script:'main.js',name:'main'}],serverFiles:['data.json'],atlas:null};
 }
 
 test('a page keeps its inline scripts and every attribute: only the addresses of its own script and stylesheets change',async()=>{
@@ -266,4 +283,44 @@ test('publishing builds first and takes dist; the local site and the owner\'s to
  // With routes in the configuration wrangler switches workers.dev off unless told otherwise.
  assert.ok(main.routes.length);assert.equal(main.workers_dev,true);
  assert.match(await readFile('.gitignore','utf8'),/^dist\/$/m);
+});
+
+test('the overview atlas: checked against the catalog before anything is written; a stale one stops the build, a partial one passes only while the overview is off',async()=>{
+ // The real one: made from this catalog, whole, and the overview is switched off in the configuration.
+ const {atlas}=await real();
+ assert.deepEqual({cover:atlas.cover,partial:atlas.partial,on:atlas.on},{cover:'all',partial:false,on:false});
+ assert.ok(atlas.stickers>24000&&atlas.stickers+atlas.absent===atlas.of&&atlas.files>=90);
+ // A small site with two stickers: the picture of one lies in the folder, the other's on another site. An atlas of
+ // the local pictures only says so itself (cover "local"), and the build takes it at its word.
+ const picture=await pngOf(Uint8Array.from({length:32*32*4},(_,i)=>[255,0,0,255][i%4]),32,32);
+ const stickers=[{id:'a',name:'a',url:'/assets/a.png',rarity:'common',size:92},{id:'r',name:'r',url:'https://pictures.example/r/4x.webp',rarity:'common',size:92}];
+ const made=async(changes={})=>{const options={...await site({'catalog.json':JSON.stringify(stickers),'retired-catalog.json':'[]','assets/a.png':picture}),atlas:ATLAS_FOLDER,config:null};await makeAtlas({from:options.from,cover:'local',cache:options.from+'-cache',log(){}});for(const [name,text] of Object.entries(changes))await writeFile(path.join(options.from,name),text);return options;};
+ const good=await made(),done=await build(good);
+ assert.deepEqual({cover:done.atlas.cover,partial:done.atlas.partial,stickers:done.atlas.stickers,of:done.atlas.of,on:done.atlas.on},{cover:'local',partial:true,stickers:1,of:2,on:false});
+ assert.deepEqual((await files(good.to)).filter(f=>f.startsWith(ATLAS_FOLDER)),[`${ATLAS_FOLDER}/000.bin`,`${ATLAS_FOLDER}/index.json`]);
+ assert.equal((await stat(path.join(good.to,ATLAS_FOLDER,'000.bin'))).size,12*12*4);
+ // The same site with the overview switched on: a wall of grey boxes is not published.
+ const config=async vars=>{const file=path.join(tmp,`wrangler-${++sites}.jsonc`);await writeFile(file,` // a comment line, as the real file has them\n{"name":"x",\n "vars":${JSON.stringify(vars)}}\n`);return file;};
+ const refuses=async(options,message)=>{await assert.rejects(build(options),message);assert.ok(!await stat(options.to).then(()=>true,()=>false),'no half-made folder: '+message);};
+ await refuses({...await made(),config:await config({OVERVIEW:'on'})},/the overview is switched on \(OVERVIEW "on" in wrangler-\d+\.jsonc\), but the atlas covers only 1 of 2 stickers \(cover "local"\)/);
+ assert.equal((await build({...await made(),config:await config({OVERVIEW:'off'})})).atlas.on,false);
+ assert.equal((await build({...await made(),config:await config({START_BALANCE:'50000'})})).atlas.on,false);
+ assert.equal((await build({...await made(),config:path.join(tmp,'no-such-file.jsonc')})).atlas.on,false);
+ const broken=path.join(tmp,'broken.jsonc');await writeFile(broken,'{"vars":');await refuses({...await made(),config:broken},/could not be read to see whether the overview is switched on/);
+ // The catalog moved on and the atlas was not made again: a size changed, a local sticker added, a picture redrawn.
+ const stale=/the overview atlas does not match the catalog it claims to cover[^]*npm run atlas/;
+ await refuses(await made({'catalog.json':JSON.stringify(stickers.map(s=>s.id==='a'?{...s,size:124}:s))}),stale);
+ await refuses(await made({'catalog.json':JSON.stringify([...stickers,{id:'b',name:'b',url:'/assets/a.png',rarity:'common',size:92}])}),stale);
+ await refuses(await made({'assets/a.png':await pngOf(Uint8Array.from({length:32*32*4},(_,i)=>[0,255,0,255][i%4]),32,32)}),stale);
+ // A sticker on the other site is not this atlas's to answer for: adding one changes nothing.
+ assert.equal((await build(await made({'catalog.json':JSON.stringify([...stickers,{id:'q',name:'q',url:'https://pictures.example/q/4x.webp',rarity:'common',size:92}])}))).atlas.of,3);
+ // No atlas at all, a file of it lost, a stray file in its folder.
+ const none=await made();await rm(path.join(none.from,ATLAS_FOLDER),{recursive:true});await refuses(none,/overview-atlas\/index\.json is not there/);
+ const cut=await made();await writeFile(path.join(cut.from,ATLAS_FOLDER,'000.bin'),'short');await refuses(cut,/000\.bin is 5 bytes/);
+ await refuses(await made({[ATLAS_FOLDER+'/notes.txt']:'x'}),/notes\.txt is not a file of the atlas/);
+ // The real configuration is the one the real build reads, and a deploy with the overview on would need the whole atlas.
+ assert.deepEqual(JSON.parse((await readFile('wrangler.jsonc','utf8')).replace(/^\s*\/\/.*$/gm,'')).vars.OVERVIEW,'off');
+ assert.equal(JSON.parse(await readFile('package.json','utf8')).scripts.atlas,'node scripts/build-overview-atlas.mjs');
+ assert.match(JSON.parse(await readFile('package.json','utf8')).devDependencies.sharp,/^\^?0\.35\./);
+ assert.match(await readFile('.gitignore','utf8'),/^\/\.overview-cache\/$/m);
 });

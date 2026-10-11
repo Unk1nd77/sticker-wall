@@ -12,10 +12,13 @@
 //    the game's server reads /catalog.json, /collections.json and /retired-catalog.json from there, and the pictures
 //    keep their addresses;
 //  - files that lie in public/ only for the tests and the catalog scripts (NOT_PUBLISHED) are left out: no page and
-//    no server asks for them, so the site has no reason to hand them to anyone.
+//    no server asks for them, so the site has no reason to hand them to anyone;
+//  - the overview atlas (public/overview-atlas/, the tiny sticker pictures the server draws the far view of the wall
+//    from, see worker/overview.js) is copied as it is, after a check that it was made from this catalog.
 //
 // It stops with an error, and publishes nothing, when a page is not what it expects: no script tag to rewrite, a
-// stylesheet that does not exist, a mention of a folded file left somewhere the build does not rewrite.
+// stylesheet that does not exist, a mention of a folded file left somewhere the build does not rewrite. And when the
+// overview atlas is stale: its mark is not the one the catalog and the pictures give now (`npm run atlas` makes it anew).
 //
 // Run: `npm run build` (or `npm run dev:dist` to build and look at the result on port 4185).
 import {build as bundle} from 'esbuild';
@@ -25,6 +28,8 @@ import {cp,lstat,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
+import {ATLAS_FOLDER} from '../worker/overview.js';
+import {checkAtlas} from './build-overview-atlas.mjs';
 
 const ROOT=fileURLToPath(new URL('..',import.meta.url));
 
@@ -43,6 +48,9 @@ export const NOT_PUBLISHED=['curation-report.json'];
 // How long a browser keeps a file without asking the server again.
 // Fingerprinted files never change under their name. Pictures keep their names when they are redrawn, so a week.
 // Pages and the .json files get no rule: Cloudflare's own "ask every time" (max-age=0, must-revalidate) stays.
+// The overview atlas gets no rule either. Its files keep their names when their contents change, so "never changes"
+// would be untrue of them, and no page loads them: only the server reads them, through its own binding to the folder,
+// which no cache header reaches. A browser that asks for one anyway is answered like for a .json.
 export const CACHE_FOREVER='public, max-age=31536000, immutable';
 export const CACHE_PICTURE='public, max-age=604800';
 const PICTURE=/\.(?:png|jpe?g|webp|gif|avif|svg|ico)$/i;
@@ -130,7 +138,7 @@ export function headersFile(fingerprinted,pictures){
   ['/assets/*',['Cache-Control: '+CACHE_PICTURE]],
   ...pictures.map(file=>['/'+file,['Cache-Control: '+CACHE_PICTURE]])];
  const lines=['# Written by scripts/build.mjs on every build. Change the rules there, not here.',
-  '# Files with a fingerprint in the name: a year. Pictures: a week. Pages and .json: no rule, asked for every time.',
+  '# Files with a fingerprint in the name: a year. Pictures: a week. Pages, .json and the overview atlas: no rule, asked for every time.',
   ...rules.flatMap(([where,what])=>[where,...what.map(line=>'  '+line)])];
  // Cloudflare's limits: 100 rules, 2000 characters a line.
  if(rules.length>100)fail(`_headers would have ${rules.length} rules, Cloudflare takes 100`);
@@ -138,8 +146,26 @@ export function headersFile(fingerprinted,pictures){
  return lines.join('\n')+'\n';
 }
 
+// --- the overview atlas ---------------------------------------------------------------------------------------
+// The atlas is made by hand (`npm run atlas`) and committed, so it can fall behind the catalog. checkAtlas makes the
+// mark anew from the catalog files and the local pictures and compares: a stale atlas stops the build.
+// An atlas may honestly say it covers only a part of the stickers (cover "local": the pictures kept in public/); the
+// rest would be grey boxes in the overview. Such an atlas passes while the overview is switched off, and stops the
+// build once OVERVIEW is "on" in the game's configuration: nobody is to be shown a wall of grey boxes.
+// Single stickers listed as absent (the picture is gone at its source) are not "partial": they pass.
+async function overviewAtlas(from,folder,config){
+ const atlas=await checkAtlas(from,folder).catch(e=>fail(String(e?.message||e).replace(/^atlas: /,'')));
+ const text=config?await readFile(config,'utf8').catch(()=>null):null;
+ let on=false;
+ if(text!==null)try{on=JSON.parse(text.replace(/^\s*\/\/.*$/gm,'')).vars?.OVERVIEW==='on';}catch{fail(`${config} could not be read to see whether the overview is switched on`);}
+ if(atlas.partial&&on)fail(`the overview is switched on (OVERVIEW "on" in ${path.basename(config)}), but the atlas covers only ${atlas.stickers} of ${atlas.of} stickers (cover "${atlas.cover}"). Make the whole atlas with \`npm run atlas -- --download\`, or switch the overview off`);
+ return {...atlas,on};
+}
+
 // --- the build ------------------------------------------------------------------------------------------------
-export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'dist'),pages=PAGES,serverFiles=SERVER_FILES,notPublished=NOT_PUBLISHED}={}){
+// atlas: the folder of the overview atlas inside the sources, null for a site that has none. config: the game's
+// configuration, read only for the OVERVIEW switch.
+export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'dist'),pages=PAGES,serverFiles=SERVER_FILES,notPublished=NOT_PUBLISHED,atlas=ATLAS_FOLDER,config=path.join(ROOT,'wrangler.jsonc')}={}){
  from=path.resolve(from);to=path.resolve(to);
  if(to===from||from.startsWith(to+path.sep)||to.startsWith(from+path.sep))fail(`the output folder ${to} must lie apart from the sources ${from}`);
  // A link is copied as a link, and the files folded into the bundles would then be removed through it: from the sources.
@@ -147,6 +173,7 @@ export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'di
  // The rules for the headers live in this file. A _headers among the sources would also reach `wrangler dev` and
  // the owner's tools, which serve public/ as it is.
  if(await exists(path.join(from,'_headers')))fail('public/_headers exists: the build writes dist/_headers itself, put the rule into scripts/build.mjs');
+ const overview=atlas?await overviewAtlas(from,atlas,config):null;
 
  // 1. Read the pages and decide what goes into which bundle.
  const plans=[],folded=new Set();
@@ -184,7 +211,7 @@ export async function build({from=path.join(ROOT,'public'),to=path.join(ROOT,'di
  // 4. Copy the folder, then swap the folded originals for the bundles. If anything from here on goes wrong, the
  // half-made folder is removed: there must never be a dist/ lying around that a deploy could pick up by mistake.
  await rm(to,{recursive:true,force:true});
- try{return await write({from,to,plans,folded,scriptOf,serverFiles,notPublished});}
+ try{return {...await write({from,to,plans,folded,scriptOf,serverFiles,notPublished}),atlas:overview};}
  catch(error){await rm(to,{recursive:true,force:true});throw error;}
 }
 
@@ -239,5 +266,6 @@ if(process.argv[1]&&realpathSync(process.argv[1])===fileURLToPath(import.meta.ur
   if(p.script)console.log(`  script: ${await size(p.script)}  (was ${p.scriptSources.length} files)`);
   console.log(`  style:  ${await size(p.style)}  (was ${p.styleSources.length} files)`);
  }
+ if(done.atlas)console.log(`overview atlas: ${done.atlas.stickers} of ${done.atlas.of} stickers in ${done.atlas.files} files, ${(done.atlas.bytes/1048576).toFixed(1)} MB`+(done.atlas.absent?`, ${done.atlas.absent} without a picture (grey boxes)`:'')+(done.atlas.partial?`. PARTIAL (cover "${done.atlas.cover}"): fine while the overview is off`:''));
  console.log(`dist/ is ready: ${done.fingerprinted.length} fingerprinted files, ${done.removed.length} originals folded into them.`);
 }

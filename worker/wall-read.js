@@ -53,6 +53,15 @@ const SQUARE=`min(${REGION_SPAN-1},max(0,CAST(y/${REGION_SIZE} AS INTEGER)))*${R
 const columnOf=square=>{const c=square%REGION_SPAN;return [c?c*REGION_SIZE:-1e300,c<REGION_SPAN-1?(c+1)*REGION_SIZE:1e300];};
 // Squares in one statement: three values each, and the database takes a hundred values a statement.
 const PER_STATEMENT=30;
+// D1 takes five parts in one UNION ALL and refuses the sixth («too many terms in compound SELECT»; measured on the
+// local D1 of wrangler 4.143, while SQLite under the tests takes five hundred and never shows it). So the parts are
+// joined five at a time, and those groups five at a time again: no level of the statement is wider than five, the
+// rows are the same, and the values are still bound in the order the parts were written.
+const UNION_MAX=5;
+export function unionAll(parts){
+ while(parts.length>UNION_MAX){const groups=[];for(let i=0;i<parts.length;i+=UNION_MAX)groups.push(`SELECT * FROM (${parts.slice(i,i+UNION_MAX).join(' UNION ALL ')})`);parts=groups;}
+ return parts.join(' UNION ALL ');
+}
 // What the squares `ids` hold now, in ONE batch (one transaction, so everything in the answer is of one moment):
 // the counter of the wall, the versions of these squares, every sticker of theirs that stands and the SQUARE_FALLEN
 // freshest destroyed ones of each. The stickers that stand are a statement of their own with no limit: a pile of
@@ -77,8 +86,8 @@ export async function readSquares(db,ids){
  const marks=part=>part.map(()=>'?').join(','),ranges=part=>part.flatMap(id=>[id,...columnOf(id)]);
  const read=by=>db.batch([db.prepare('SELECT revision FROM world WHERE id=1'),
   ...parts.map(part=>db.prepare(`SELECT id,revision FROM regions WHERE id IN (${marks(part)})`).bind(...part)),
-  ...parts.map(part=>db.prepare(part.map(()=>`SELECT * FROM placements${by('placements_standing')} WHERE ${SQUARE}=? AND hp>0 AND x>=? AND x<?`).join(' UNION ALL ')).bind(...ranges(part))),
-  ...parts.map(part=>db.prepare(part.map(()=>`SELECT * FROM (SELECT * FROM placements${by('placements_fallen')} WHERE ${SQUARE}=? AND hp<=0 AND x>=? AND x<? ORDER BY layer DESC LIMIT ${SQUARE_FALLEN+1})`).join(' UNION ALL ')).bind(...ranges(part)))]);
+  ...parts.map(part=>db.prepare(unionAll(part.map(()=>`SELECT * FROM placements${by('placements_standing')} WHERE ${SQUARE}=? AND hp>0 AND x>=? AND x<?`))).bind(...ranges(part))),
+  ...parts.map(part=>db.prepare(unionAll(part.map(()=>`SELECT * FROM (SELECT * FROM placements${by('placements_fallen')} WHERE ${SQUARE}=? AND hp<=0 AND x>=? AND x<? ORDER BY layer DESC LIMIT ${SQUARE_FALLEN+1})`))).bind(...ranges(part)))]);
  const out=await read(name=>` INDEXED BY ${name}`).catch(()=>read(()=>'')),n=parts.length,rows=from=>out.slice(from,from+n).flatMap(o=>o.results);
  const squares=new Map(ids.map(id=>[id,{id,v:0,cut:false,rows:[],fallen:[]}]));
  for(const r of rows(1))squares.get(r.id).v=r.revision;

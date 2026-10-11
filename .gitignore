@@ -26,6 +26,10 @@ curator/sheets*/
 /materials/
 /_к-удалению/
 
+# Sticker pictures downloaded for the overview atlas (scripts/build-overview-atlas.mjs); removing it costs only the download
+/.overview-cache/
+/.overview-atlas.new/
+
 # Night simulation output
 /sim-report/
 /sim-night.log

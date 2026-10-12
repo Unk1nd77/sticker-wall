@@ -77,10 +77,6 @@
 .case-dialog.won .winner-reveal{animation:rewardIn .5s cubic-bezier(.2,.9,.2,1)}
 .prize-name{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%}
 .winner-reveal strong{display:inline;min-width:0;max-height:none;margin:0;overflow:visible;font-size:22px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
-.prize-rarity{flex:none;padding:3px 7px;border:1px solid color-mix(in srgb,var(--drop-color) 55%,transparent);border-radius:5px;background:color-mix(in srgb,var(--drop-color) 15%,transparent);color:var(--drop-color);font-size:9.5px;font-weight:800;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;cursor:help}
-.prize-rarity[data-rarity=common]{color:#b3bccb}
-.prize-rarity[data-rarity=legendary]{color:#ffe08a}
-.prize-rarity[data-rarity=mythic]{border-color:#ff5fba99;background:linear-gradient(90deg,#ff5fba30,#9b8cff30 50%,#5fe1ff26);color:#ffb3de}
 .prize-badge{flex:none;padding:2px 8px;border:1px solid #3a3f47;border-radius:999px;background:#1b1d21;color:#cfd3d9;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;cursor:help}
 .prize-badge.new{border-color:#3fae6d;background:#103a25;color:#bff0d3}
 .prize-marks{display:inline-flex;gap:6px}
@@ -182,7 +178,7 @@
    (the name takes two lines there if it needs them), and the line keeps the three marks. The buttons share the row. */
 @media(max-width:480px){
   .winner-reveal{flex-wrap:nowrap}
-  .prize-name .prize-rarity,.prize-name strong{display:none}
+  .prize-name strong{display:none}
   .case-luck{padding:11px 12px 12px}
   .case-dialog .dialog-actions{padding-inline:12px}
   .case-dialog .dialog-actions .dialog-action{flex:1 1 auto;padding-inline:10px}

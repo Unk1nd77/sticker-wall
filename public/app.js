@@ -174,7 +174,7 @@ function renderFreeCases(){
 for(const id of ['casesGrid','featuredCaseSlide'])new MutationObserver(renderFreeCases).observe($('#'+id),{childList:true});
 const questsPane=questsPanel($('#questsPanel'),{send:body=>asked(action('quests/claim',body)),told:(text,title,d)=>toast(text,d.cases?toFreeCase:undefined),failed:e=>{toast(e.message);refused(e);if(e instanceof TypeError)refreshState().catch(()=>{});},
  shown:q=>{const had=quests?.streak;quests=q;renderChip();if(had?.free!==q?.streak.free||had?.cost!==q?.streak.cost)renderFreeCases();clearTimeout(questsTurn);if(q){const left=q.nextAt-now();questsTurn=setTimeout(questsTick,left>0?Math.min(2**31-1,left+500):30000);}},
- finished:questSaid,now:()=>now(),refresh:()=>questsTurned(),toCases:()=>toFreeCase(),toSignIn:()=>{$('#questsDialog').close();openSave();},guestNote:()=>guestNote(),wallet:$('#questsBalance')});
+ finished:questSaid,now:()=>now(),refresh:()=>questsTurned(),toCases:()=>toFreeCase(),toSignIn:()=>{$('#questsDialog').close();openSave();},guestNote:()=>guestNote()});
 function toFreeCase(){$('#questsDialog').close();setTab('cases');}
 function questsTurned(){if(!quests||!questsStale(quests,now())||questsAsked===quests.nextAt&&performance.now()-questsAskedAt<25000)return;questsAsked=quests.nextAt;questsAskedAt=performance.now();refreshState().catch(()=>{});}
 function questsTick(){if(document.hidden)return;renderChip();questsPane.tick();questsTurned();}

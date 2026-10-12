@@ -6,6 +6,8 @@ const num=n=>Number(n||0).toLocaleString('ru-RU');
 // Russian plural: 1 стикер, 2 стикера, 5 стикеров (and 11–14 стикеров, 21 стикер).
 const plural=(n,[one,few,many])=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?many:b===1?one:b>1&&b<5?few:many;};
 const untilNext=ms=>{if(ms<60000)return 'меньше минуты';const m=Math.ceil(ms/60000);return m<60?`${m} мин`:`${Math.floor(m/60)} ч ${m%60} мин`;};
+// The same in one number, for the end of a heading: «17 ч», «42 мин».
+const untilShort=ms=>{const m=Math.max(1,Math.ceil(ms/60000));return m<60?`${m} мин`:`${Math.floor(m/60)} ч`;};
 
 // --- reading the view ---------------------------------------------------------------------------------------------
 export const taskDone=t=>t.n>=t.of;
@@ -38,25 +40,28 @@ export const finishedSince=(before,after)=>!before||!after||before.day!==after.d
 // The words of the main client; the XP client gives its own for the ones it says differently.
 const stickers=n=>`${num(n)} ${plural(n,['стикер','стикера','стикеров'])}`,theirs=n=>`${num(n)} ${plural(n,['чужой стикер','чужих стикера','чужих стикеров'])}`,days=n=>`${num(n)} ${plural(n,['день','дня','дней'])}`;
 export const QUEST_WORDS={
- today:'Сегодня',turn:left=>`новые через ${left}`,burn:'Незабранное сгорает',burnHint:'Когда задания сменятся, награду за вчерашние забрать уже нельзя.',stale:'Задания сменились. Читаю новые…',
+ // «Сегодня» has how long the day still is at the end of its heading; the sentence about it is that mark's tooltip.
+ today:'Сегодня',left:short=>`ещё ${short}`,turn:left=>`Новые задания через ${left}. Незабранная награда сгорает.`,stale:'Задания сменились. Читаю новые…',
  task:{paste:of=>`Наклей ${stickers(of)}`,destroy:of=>`Уничтожь ${theirs(of)}`,win:of=>of>1?`Победи в ${num(of)} боях`:'Победи в бою',daily:()=>'Открой кейс дня',free:()=>'Забери бесплатные стикеры'},
  hint:{paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановил щит, не считается.',destroy:'Свои стикеры не считаются.',win:'Чужой стикер должен остаться без HP. Твой при этом может сгореть.',daily:'Бесплатный кейс дня — раз в сутки.',free:'Кнопка «Забрать стикеры» над твоими стикерами.'},
- signIn:'нужен вход',signInHint:'Кейс дня — для сохранённого прогресса. Нажми, чтобы войти через Google.',
- claim:coins=>`Забрать ${num(coins)} ◎`,pay:coins=>`${num(coins)} ◎`,got:'получено',wait:'Секунду…',
- bonus:coins=>`Все три: +${num(coins)} ◎`,
- streak:n=>n>0?`Серия: ${days(n)}`:'Серия дней',streakHow:'+1 день за забранное задание',streakHint:'День идёт в серию, когда в этот день забрана награда хотя бы за одно задание. Пропущенный день обнуляет серию.',
+ signIn:'войти',signInHint:'Кейс дня — для сохранённого прогресса. Нажми, чтобы войти через Google.',
+ // A row has one thing at its right end: how far the task is, the button that takes its coins, or a tick.
+ count:(n,of)=>`${num(Math.min(n,of))} / ${num(of)}`,claim:coins=>`Забрать ${num(coins)} ◎`,pay:coins=>`${num(coins)} ◎`,prize:pay=>`Награда: ${pay}.`,got:'получено',wait:'Секунду…',
+ all:'Все три',allHint:'Приходит вместе с наградой за третье задание.',
+ streak:n=>n>0?`Серия · ${days(n)}`:'Серия',streakHint:'День идёт в серию, когда в этот день забрана награда хотя бы за одно задание. Пропущенный день обнуляет серию.',
  streakClaim:(coins,cases)=>coins&&cases?`Забрать ${num(coins)} ◎ и кейс`:cases?'Забрать кейс':`Забрать ${num(coins)} ◎`,
  mark:(day,coins)=>`День ${day}: ${num(coins)} ◎`,markCase:(day,cost)=>`День ${day}: бесплатный кейс за ${num(cost)} ◎ на выбор`,
  free:n=>n>1?`Бесплатных кейсов: ${num(n)}`:'Бесплатный кейс',freeHint:cost=>`Бесплатный кейс за серию: любой кейс за ${num(cost)} ◎. Нажми, чтобы выбрать.`,
- badges:'Достижения',taken:(got,all)=>`${num(got)} из ${num(all)}`,pick:'Нажми на значок — скажу, за что он.',
+ badges:'Достижения',taken:(got,all)=>`${num(got)} из ${num(all)}`,
  group:{collector:'Коллекционер',paster:'Наклейщик',fighter:'Боец',luck:'Удача',veteran:'Долгожитель',profile:'Профиль',streak:'Серия'},
- // What a step asks for, and its few characters on the badge.
+ // What a step asks for.
  about:{collector:of=>`собери ${num(of)} разных стикеров`,paster:of=>`наклей ${stickers(of)}`,fighter:of=>`уничтожь ${theirs(of)}`,
   luck:of=>({epic:'первый эпик из кейса',legendary:'первый легендарный из кейса',mythic:'первый мифический из кейса'})[of],
   veteran:of=>of>=48?`твой стикер простоял живым ${num(of/24)} суток`:'твой стикер простоял живым сутки',
   profile:of=>({saved:'сохрани прогресс через Google',avatar:'поставь свою аватарку'})[of],streak:of=>`${days(of)} подряд`},
- label:{collector:of=>num(of),paster:of=>num(of),fighter:of=>num(of),luck:of=>({epic:'Epic',legendary:'Legend',mythic:'Mythic'})[of]||of,veteran:of=>of>=48?`${num(of/24)} сут`:`${num(of)} ч`,profile:of=>({saved:'вход',avatar:'аватар'})[of],streak:of=>`${num(of)} дн`},
- progress:(n,of)=>`${num(Math.min(n,of))} из ${num(of)}`,coins:coins=>`+${num(coins)} ◎`,ready:'можно забрать',
+ // A group whose row has no count to show says what is next in a word: a rarity, how long, what to do.
+ next:{luck:of=>RARITIES[of]?.label||String(of),veteran:of=>of>=48?`${num(of/24)} суток`:'сутки',profile:of=>({saved:'вход',avatar:'аватар'})[of]||String(of)},
+ progress:(n,of,key)=>`${num(Math.min(n,of))} из ${num(of)}${key==='veteran'?' ч':''}`,coins:coins=>`+${num(coins)} ◎`,ready:'можно забрать',allGot:'всё получено',
  doubt:'Связь пропала, и неизвестно, прошло ли действие. Кнопки включатся, когда сервер ответит.',
  // What is said when a claim went through.
  paidTask:d=>`+${num(d.coins-d.bonus)} ◎ за задание`+(d.bonus?` и +${num(d.bonus)} ◎ за все три`:'')+(d.streak?`. Серия: ${days(d.streak)}`:''),
@@ -66,17 +71,23 @@ export const QUEST_WORDS={
  finished:(list,w)=>list.length>1?`Выполнено заданий: ${list.length}. Нажми сюда, чтобы забрать ${num(list.reduce((n,t)=>n+t.coins,0))} ◎.`:`Задание выполнено: «${w.task[list[0].key](list[0].of)}». Нажми сюда, чтобы забрать ${num(list[0].coins)} ◎.`,
  chip:(done,of)=>`Задания ${done}/${of}`,chipSays:(done,of,waiting)=>`Задания дня: выполнено ${done} из ${of}.`+(waiting?` Можно забрать: ${waiting}.`:''),chipStale:'Задания …',
  title:'Задания выполнены',failTitle:'Не получилось'};
-// What a badge is and what it pays, as one line: «Коллекционер: собери 50 разных стикеров · 15 из 50 · +100 ◎».
+// What a step of an achievement is and what it pays, as one line: «Коллекционер: собери 50 разных стикеров · 15 из 50 · +100 ◎».
 export function badgeLine(w,group,[of,coins,state]){
- const counted=typeof of==='number'&&group.n!==undefined&&state===0?` · ${w.progress(group.n,of)}`:'';
+ const counted=typeof of==='number'&&group.n!==undefined&&state===0?` · ${w.progress(group.n,of,group.key)}`:'';
  return `${w.group[group.key]}: ${w.about[group.key](of)}${counted} · ${state===2?w.got:w.coins(coins)}${state===1?` · ${w.ready}`:''}`;
+}
+// A group of achievements as its row shows it. step: the one the row speaks of, the first that waits to be taken, or
+// else the first still ahead; none when every step is taken. line: what the row is, for a tooltip and a screen reader.
+export function groupRow(w,group){
+ const step=group.steps.find(s=>s[2]===1)||group.steps.find(s=>s[2]===0)||null;
+ return {step,line:step?badgeLine(w,group,step):`${w.group[group.key]}: ${w.allGot}`};
 }
 
 // --- the panel ------------------------------------------------------------------------------------------------------
-// A sign for each group of achievements: a few lines drawn in the badge's own colour.
-const SIGN={collector:'M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z',paster:'M3 2.5h10v7L9.5 13.5H3zM13 9.5H9.5v4',fighter:'M9.4 1.5 4 8.8h3.4l-.8 5.7L12 7.2H8.6z',luck:'M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z',veteran:'M8 2.2a5.8 5.8 0 1 0 0 11.6A5.8 5.8 0 0 0 8 2.2zM8 4.6V8l2.4 1.5',profile:'M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8zM2.6 14c.5-2.7 2.7-4.2 5.4-4.2s4.9 1.5 5.4 4.2z',streak:'M8 1.8c.6 2.4 3.4 3.6 3.4 6.9a3.4 3.4 0 0 1-6.8 0c0-1.3.5-2.2 1.2-3 .2 1 .7 1.6 1.4 1.8C7 5.6 7.3 3.5 8 1.8z'};
-// The free case of the streak's seventh day.
-const CASE_SIGN='M2.5 6.5h11V13h-11zM3.5 6.5V5A1.5 1.5 0 0 1 5 3.5h6A1.5 1.5 0 0 1 12.5 5v1.5M7 8.5h2v2H7z';
+// The panel is one column of plain rows in three parts: today's tasks, the streak, the achievements. A row is its words
+// and one thing at its right end. Two small drawings, in the colour of the text around them: the tick of what is taken,
+// and the free case of the streak's seventh day.
+const TICK='M3.5 8.5l3 3 6-6.5',CASE_SIGN='M2.5 6.5h11V13h-11zM3.5 6.5V5A1.5 1.5 0 0 1 5 3.5h6A1.5 1.5 0 0 1 12.5 5v1.5M7 8.5h2v2H7z';
 const svg=path=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 16 16');el.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',path);el.append(p);return el;};
 // Draws the panel into `box` and keeps it in step with the account, like the avatar's panel (avatar.js).
 // send(body): the client's own action call for /api/quests/claim; its answer is an account answer and comes back
@@ -86,82 +97,84 @@ const svg=path=>{const el=document.createElementNS('http://www.w3.org/2000/svg',
 // (QUEST_WORDS.finished makes the sentence).
 // now(): the server's clock as the page knows it. refresh(): read the account again (the day has turned).
 // toCases(): the player goes to choose the free case; toSignIn(): to save the progress. guestNote(): what is said
-// while this browser has no account yet. wallet: the element that holds the balance in the panel's head, if any.
+// while this browser has no account yet. wallet: the element of the page that holds the balance, for a client that
+// wants coins seen arriving there while the panel is on screen; the panel itself shows no balance.
 export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toCases,toSignIn,guestNote,wallet,words}){
  const w={...QUEST_WORDS,...words};
+ // busy: the claim on its way ('task:paste', 'streak', 'badge:luck'): its button says so, and no button answers.
  // doubt: a claim of this panel was lost on the way (send threw a TypeError): nobody here knows whether it was paid.
- // Until the account has been read again the buttons stay off. picked: the badge the line under the grid speaks of.
- let s={owner:'',nick:'',balance:0,guest:true},q=null,busy=false,doubt=false,picked=null,asked=0,clock=null;
- const turnText=()=>w.turn(untilNext(q.nextAt-now()));
+ // Until the account has been read again the buttons stay off.
+ let s={owner:'',nick:'',balance:0,guest:true},q=null,busy='',doubt=false,asked=0,clock=null,held=false;
  const add=(to,tag,cls,text='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.append(el);return el;};
- const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=busy||doubt||off;el.onclick=press;return el;};
+ const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=!!busy||doubt||off;el.onclick=press;return el;};
+ const claim=(to,id,text,body,paid)=>button(to,'quest-claim',busy===id?w.wait:text,()=>run(id,body,paid));
+ const taken=to=>{const el=add(to,'span','quest-got');el.title=w.got;el.setAttribute('role','img');el.setAttribute('aria-label',w.got);el.append(svg(TICK));return el;};
  const visible=()=>box.isConnected&&box.offsetParent!==null;
- async function run(body,done){
-  if(busy||doubt)return;busy=true;draw();
-  try{const d=await send(body);busy=false;draw();done(d);}
-  catch(e){busy=false;doubt=e instanceof TypeError;draw();failed(e,w.failTitle);}
+ const turn=()=>{const left=q.nextAt-now();clock.textContent=w.left(untilShort(left));clock.title=w.turn(untilNext(left));};
+ async function run(id,body,done){
+  if(busy||doubt)return;busy=id;draw();
+  try{const d=await send(body);busy='';draw();done(d);}
+  catch(e){busy='';doubt=e instanceof TypeError;draw();failed(e,w.failTitle);}
  }
  function today(to){
   const part=add(to,'section','quests-part quests-today'),head=add(part,'div','quests-title');add(head,'h3','',w.today);
-  clock=add(head,'small','',turnText());
-  const list=add(part,'ul','quest-tasks');
+  clock=add(head,'small');turn();
+  const list=add(part,'ul','quest-rows');
   for(const t of q.tasks){
-   const done=taskDone(t),row=add(list,'li','quest-task'+(t.claimed?' claimed':done?' done':''));row.dataset.key=t.key;row.title=w.hint[t.key]||'';
+   const done=taskDone(t),row=add(list,'li','quest-row quest-task'+(t.claimed?' claimed':done?' done':''));row.dataset.key=t.key;row.title=[w.hint[t.key],t.claimed?'':w.prize(w.pay(t.coins))].filter(Boolean).join(' ');
    add(row,'span','quest-name',w.task[t.key]?.(t.of)||t.key);
-   const meter=add(row,'span','quest-meter'),bar=add(meter,'span','quest-bar');add(bar,'i').style.width=`${Math.round(Math.min(1,t.n/t.of)*100)}%`;add(meter,'b','',`${num(t.n)}/${num(t.of)}`);
-   if(t.claimed){const got=add(row,'span','quest-got','✓');got.title=w.got;got.setAttribute('aria-label',w.got);}
-   else if(done)button(row,'quest-claim',busy?w.wait:w.claim(t.coins),()=>run({kind:'task',key:t.key},d=>told(w.paidTask(d),w.title,d)));
+   if(t.claimed)taken(row);
+   else if(done)claim(row,`task:${t.key}`,w.claim(t.coins),{kind:'task',key:t.key},d=>told(w.paidTask(d),w.title,d));
    else if(t.needsSignIn){const b=button(row,'quest-link',w.signIn,()=>toSignIn?.());b.title=w.signInHint;}
-   else add(row,'span','quest-pay',w.pay(t.coins));
+   else add(row,'span','quest-count',w.count(t.n,t.of));
   }
-  // Under the tasks: what is lost at the turn of the day, and what all three bring together.
-  const foot=add(part,'p','quest-foot');add(foot,'span','quest-burn',w.burn).title=w.burnHint;
-  const bonus=add(foot,'span','quest-bonus'+(q.bonus.claimed?' claimed':''),w.bonus(q.bonus.coins));if(q.bonus.claimed){const got=add(bonus,'span','quest-got',' ✓');got.setAttribute('aria-label',w.got);}
+  // One more row of the same kind: what all three bring together. It has no button: the third claim pays it.
+  const all=add(list,'li','quest-row quest-bonus'+(q.bonus.claimed?' claimed':''));all.title=w.allHint;add(all,'span','quest-name',w.all);
+  if(q.bonus.claimed)taken(all);else add(all,'span','quest-count',w.coins(q.bonus.coins));
  }
  function streak(to){
   const part=add(to,'section','quests-part quests-streak'),head=add(part,'div','quests-title'),s=q.streak;
   add(head,'h3','',w.streak(s.n)).title=w.streakHint;
-  if(s.claim)button(head,'quest-claim',busy?w.wait:w.streakClaim(s.claim.coins,s.claim.cases),()=>run({kind:'streak'},d=>told(w.paidStreak(d,s.cost),w.title,d)));
-  // A free case that waits is one press from the cases it opens.
-  if(s.free>0)button(head,'quest-free',w.free(s.free),()=>toCases?.()).title=w.freeHint(s.cost);
-  if(!s.claim&&!s.free&&!s.today)add(head,'small','',w.streakHow);
-  const marks=add(part,'ol','streak-marks');
+  // Seven marks in the heading's own row; what each day gives is the mark's tooltip.
+  const marks=add(head,'ol','streak-marks');
   for(const [i,m] of streakMarks(q).entries()){
    const el=add(marks,'li',['streak-mark',m.state,m.today?'today':'',m.coins?'':'case'].filter(Boolean).join(' ')),says=m.coins?w.mark(i+1,m.coins):w.markCase(i+1,s.cost);
    el.title=says;el.setAttribute('aria-label',says+(m.state==='paid'?`, ${w.got}`:''));
-   if(m.coins)add(el,'b','',num(m.coins));else el.append(svg(CASE_SIGN));
+   if(!m.coins)el.append(svg(CASE_SIGN));
   }
+  // Under them, only while there is something to take: the prize of the days counted, and the way to the cases a
+  // free case that waits can open.
+  if(!s.claim&&!s.free)return;
+  const acts=add(part,'div','quest-acts');
+  if(s.claim)claim(acts,'streak',w.streakClaim(s.claim.coins,s.claim.cases),{kind:'streak'},d=>told(w.paidStreak(d,s.cost),w.title,d));
+  if(s.free>0)button(acts,'quest-free',w.free(s.free),()=>toCases?.()).title=w.freeHint(s.cost);
  }
  function badges(to){
-  const part=add(to,'section','quests-part quests-badges'),head=add(part,'div','quests-title'),all=q.achievements.flatMap(g=>g.steps.map(step=>({g,step}))),got=badgeCount(q);
-  add(head,'h3','',w.badges);
-  // The nick as the lists of leaders show it, with the mark and its number.
-  const who=add(head,'span','quest-nick',s.nick||'');if(got)who.insertAdjacentHTML('beforeend',badgeTag(got));
-  add(head,'small','',w.taken(got,all.length));
-  // The ones waiting to be taken come first, then the ones still ahead, then the ones taken.
-  const order=[1,0,2],grid=add(part,'div','quest-grid'),about=add(part,'p','quest-about');about.setAttribute('role','status');
-  const tell=()=>{const on=all.find(b=>b.g.key===picked?.[0]&&b.step[0]===picked?.[1])||all.find(b=>b.step[2]===1);about.textContent=on?badgeLine(w,on.g,on.step):w.pick;about.classList.toggle('plain',!on);};
-  for(const {g,step} of all.slice().sort((a,b)=>order.indexOf(a.step[2])-order.indexOf(b.step[2]))){
-   const [of,coins,state]=step,line=badgeLine(w,g,step);
-   // A badge that waits is taken by a press; any other press only says what the badge is.
-   const el=button(grid,'quest-badge'+(state===1?' ready':state===2?' got':''),'',()=>{picked=[g.key,of];if(state===1)run({kind:'achievement',key:g.key,of},d=>told(w.paidBadge(d),w.title,d));else{for(const b of grid.children)b.classList.toggle('picked',b===el);tell();}},false);
-   // One that does not wait still answers a press while a claim is on its way or in doubt: it only speaks.
-   if(state!==1)el.disabled=false;
-   el.dataset.group=g.key;el.title=line;el.setAttribute('aria-label',line);if(RARITIES[of])el.style.setProperty('--badge-color',RARITIES[of].color);
-   if(picked&&picked[0]===g.key&&picked[1]===of)el.classList.add('picked');
-   el.append(svg(SIGN[g.key]||SIGN.luck));add(el,'b','',w.label[g.key]?.(of)??String(of));
-   if(state===1)add(el,'i','',w.coins(coins));
-   else if(state===0&&typeof of==='number'&&g.n!==undefined){const bar=add(el,'span','quest-bar');add(bar,'i').style.width=`${Math.round(Math.min(1,g.n/of)*100)}%`;}
+  const part=add(to,'section','quests-part quests-badges'),head=add(part,'div','quests-title');
+  add(head,'h3','',w.badges);add(head,'small','',w.taken(badgeCount(q),q.achievements.reduce((n,g)=>n+g.steps.length,0)));
+  // A row a group, in the server's order: its name, a pip a step (filled when taken), and how far the next step is,
+  // or the button that takes a step that waits, or a tick when the group has nothing left.
+  const list=add(part,'ul','quest-rows');
+  for(const g of q.achievements){
+   const {step,line}=groupRow(w,g),row=add(list,'li','quest-row quest-group'+(!step?' claimed':step[2]===1?' done':''));row.dataset.group=g.key;row.title=line;row.setAttribute('aria-label',line);
+   add(row,'span','quest-name',w.group[g.key]||g.key);
+   const pips=add(row,'span','quest-pips');pips.setAttribute('aria-hidden','true');for(const [,,state] of g.steps)add(pips,'i',state===2?'got':state===1?'ready':'');
+   if(!step)taken(row);
+   else if(step[2]===1)claim(row,`badge:${g.key}`,w.claim(step[1]),{kind:'achievement',key:g.key,of:step[0]},d=>told(w.paidBadge(d),w.title,d));
+   else add(row,'span','quest-count',w.next[g.key]?.(step[0])??w.count(g.n,step[0]));
   }
-  tell();
  }
  // A redraw takes the pressed button away with everything else: the keyboard's place goes to the next thing to press.
+ // While a claim is on its way nothing can be pressed: the place is kept (held) and given when the answer has come.
  function draw(){
-  const held=box.contains(document.activeElement);
+  held=held||box.contains(document.activeElement);
   if(wallet)wallet.textContent=num(s.balance);
   box.textContent='';clock=null;
   fill();
-  if(held)(box.querySelector('.quest-claim:not(:disabled),.quest-badge.ready:not(:disabled)')||box.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+  if(!held)return;
+  const next=box.querySelector('.quest-claim:not(:disabled)')||box.querySelector('button:not(:disabled)');
+  if(next)next.focus({preventScroll:true});
+  if(next||!busy)held=false;
  }
  function fill(){
   if(!q){add(box,'p','quests-none',s.guest?guestNote?.()||w.wait:w.wait);return;}
@@ -184,7 +197,7 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
    // The account has been read whole: whatever was in doubt is now known.
    const read=doubt&&!!d.owner;if(read)doubt=false;
    const same=!other&&q===had&&Object.keys(next).every(k=>next[k]===s[k]);
-   s=next;if(other)picked=null;
+   s=next;
    if(q!==had||other)shown?.(q,s.owner);
    if(!other&&had&&q&&q!==had&&!visible()){const list=finishedSince(had,q);if(list.length)finished?.(list);}
    if(wallet&&visible()&&gain>0&&!other){wallet.textContent=num(s.balance);const box=wallet.parentElement;box.dataset.gain=`+${num(gain)}`;box.classList.remove('gain');void box.offsetWidth;box.classList.add('gain');}
@@ -192,8 +205,8 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   },
   // Call when the panel comes on screen, and now and then while it is there: the countdown moves, and at the turn
   // of the day the tasks on screen give way.
-  show(){picked=null;draw();},
-  tick(){if(!visible()||busy)return;if(q&&!questsStale(q,now())&&clock)clock.textContent=turnText();else draw();},
+  show(){draw();},
+  tick(){if(!visible()||busy)return;if(q&&!questsStale(q,now())&&clock)turn();else draw();},
   get view(){return q;}
  };
 }

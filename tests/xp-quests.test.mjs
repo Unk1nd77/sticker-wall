@@ -10,7 +10,7 @@ import {funnelDay} from '../worker/funnel.js';
 // (the shared panel of public/quests.js with this client's words and this client's wiring, cut out of public/xp.js and
 // run on a stand-in page), the ways into it, the streak's free case in the wizard and in the list of cases, the rules.
 // The views are made by the server's own code, so every number shown is held to what the server sends. What a real
-// browser shows is checked by hand, at five sizes.
+// browser shows is checked by hand.
 const [xp,html,css,index,app]=await Promise.all(['public/xp.js','public/xp.html','public/xp.css','public/index.html','public/app.js'].map(f=>readFile(f,'utf8')));
 const between=(from,to)=>{const a=xp.indexOf(from),b=xp.indexOf(to,a+from.length);assert.ok(a>=0&&b>a,'not found in xp.js: '+from+' … '+to);return xp.slice(a,b);};
 class El{
@@ -64,7 +64,11 @@ function desktop({now=NOON}={}){
  o.account=(q,more={})=>o.pane.update({owner:'me',nick:'Бобр_8420',balance:500,quests:q,...more});
  o.mark=()=>({hidden:$('#questsButton').hidden,ready:$('#questsButton').is('ready'),count:$('#questsCount').textContent,title:$('#questsButton').title,label:$('#questsButton').attrs['aria-label'],item:$('#questsItemText').textContent,itemCount:$('#questsItemCount').textContent,itemHidden:$('#questsItem').hidden,iconHidden:$('#questsIcon').hidden});
  o.open=()=>{context.front('quests');context.onOpen.quests();};
- o.rows=()=>o.box.every('quest-task').map(r=>({key:r.dataset.key,name:r.find('quest-name').textContent,count:r.find('quest-meter').textContent,button:r.all(k=>k.tag==='button')[0]||null,pay:nb(r.find('quest-pay')?.textContent||''),got:!!r.find('quest-got'),hint:r.title}));
+ // A row is its words and ONE thing at its right end: `right` is that thing's words («✓» for the tick).
+ const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),hint:nb(r.title),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
+ o.rows=()=>o.box.every('quest-task').map(row);o.bonus=()=>row(o.box.find('quest-bonus'));o.groups=()=>o.box.every('quest-group').map(row);
+ // Every piece of text in the window, in order: what a player reads.
+ o.sheet=()=>o.box.all(k=>k.text).map(k=>nb(k.text));
  // Everything the window says: what is written, and what a hover or a screen reader is told.
  o.said=()=>nb([o.box.textContent,...o.box.all(()=>true).flatMap(k=>[k.title,k.attrs['aria-label']||''])].join(' | '));
  return o;
@@ -94,26 +98,35 @@ test('xp: the words of the window are this client\'s own and say the server\'s n
  // Every word the window can show, of its own or shared, with every task and every step of every achievement.
  const all=[];
  for(const [key,of] of Object.entries(TASKS))all.push(words.task[key](of),words.hint[key]);
- for(const [key,steps] of Object.entries(ACHIEVEMENTS))for(const [of,coins] of steps)for(const state of [0,1,2])all.push(shared.badgeLine(words,{key,n:3},[of,coins,state]),words.label[key](of));
+ for(const [key,steps] of Object.entries(ACHIEVEMENTS)){for(const [of,coins] of steps)for(const state of [0,1,2])all.push(shared.badgeLine(words,{key,n:3},[of,coins,state]),words.next[key]?.(of)??words.count(3,of));all.push(shared.groupRow(words,{key,n:3,steps:steps.map(step=>[...step,2])}).line);}
  for(const key of Object.keys(words))if(typeof words[key]==='string')all.push(words[key]);
- all.push(words.turn('2 ч 5 мин'),words.bonus(20),words.streak(0),words.streak(7),words.free(1),words.free(2),words.taken(3,19),words.chipSays(2,3,1),words.paidTask({coins:30,bonus:20,streak:3}),words.paidBadge({coins:50}),words.signInHint,words.pick);
+ all.push(words.left('2 ч'),words.turn('2 ч 5 мин'),words.prize(words.pay(10)),words.coins(20),words.streak(0),words.streak(7),words.free(1),words.free(2),words.taken(3,19),words.chipSays(2,3,1),words.paidTask({coins:30,bonus:20,streak:3}),words.paidBadge({coins:50}),words.signIn,words.signInHint,words.all,words.allHint);
  for(const text of all){assert.equal(typeof text,'string');assert.ok(!BANNED.test(text),text);}
  // The shared words do say «щит» and HP, in the two hints this client replaces: the reason it has its own.
  assert.ok(BANNED.test(QUEST_WORDS.hint.paste)&&BANNED.test(QUEST_WORDS.hint.win));
 });
 
-test('xp: the window shows today\'s tasks, the streak and the badges with the numbers the server sent; «Забрать» pays once, in the tray, a balloon and the feed',async()=>{
+test('xp: the window shows today\'s tasks, the streak and the achievements as plain rows with the numbers the server sent; «Забрать» pays once, in the tray, a balloon and the feed',async()=>{
  const d=desktop(),q=view({p:3,f:1,P:12,l:1},{facts:{got:62}});
  d.account(q);d.open();
- // Every number of a task is the view's: how far, of how many, what it pays.
- assert.deepEqual(d.rows().map(r=>[r.key,r.name,r.count,r.pay||nb(r.button.textContent)]),q.tasks.map(t=>[t.key,QUEST_WORDS.task[t.key](t.of),`${t.n}/${t.of}`,t.key==='daily'?'нужен вход':t.n>=t.of?`Забрать +${t.coins} ◎`:`+${t.coins} ◎`]));
- assert.deepEqual(d.rows().map(r=>r.hint),['Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.','Батарейка внизу справа, рядом с монетами: щёлкни по ней.','Бесплатный кейс дня — раз в сутки.']);
- assert.equal(nb(d.box.find('quest-bonus').textContent),`Все три: +${q.bonus.coins} ◎`);assert.equal(d.box.find('quest-burn').textContent,'Незабранное сгорает');
- assert.deepEqual(d.box.every('streak-mark').map(m=>nb(m.title)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
- const steps=q.achievements.flatMap(g=>g.steps.map(step=>({g,step}))),badges=d.box.every('quest-badge');
- assert.equal(badges.length,steps.length);assert.equal(badges.length,19);
- for(const b of badges){const s=steps.find(s=>nb(shared.badgeLine(words,s.g,s.step))===nb(b.title));assert.ok(s,b.title);if(s.step[2]===1)assert.equal(nb(b.kids.find(k=>k.tag==='i').textContent),`+${num(s.step[1])} ◎`);}
- assert.equal(nb(d.box.find('quest-about').textContent),'Коллекционер: собери 10 разных стикеров · +50 ◎ · можно забрать');
+ // A row a task, its words and one thing: how far it is with the view's numbers, «Забрать» with what it pays, or the way to sign in.
+ assert.deepEqual(d.rows().map(r=>[r.key,r.name,r.right]),q.tasks.map(t=>[t.key,QUEST_WORDS.task[t.key](t.of),t.key==='daily'?'войти':t.n>=t.of?`Забрать +${t.coins} ◎`:`${t.n} / ${t.of}`]));
+ assert.deepEqual(d.rows().map(r=>r.parts),[['quest-name','quest-count'],['quest-name','quest-claim'],['quest-name','quest-link']]);
+ // What counts for a task and what it pays is the row's tooltip, in this desktop's words.
+ assert.deepEqual(d.rows().map(r=>r.hint),['Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается. Награда: +10 ◎.','Батарейка внизу справа, рядом с монетами: щёлкни по ней. Награда: +10 ◎.','Бесплатный кейс дня — раз в сутки. Награда: +10 ◎.']);
+ assert.equal(d.rows()[2].button.title,'Кейс дня — для сохранённого прогресса. Щёлкни, чтобы войти через Google.');
+ assert.deepEqual([d.bonus().name,d.bonus().right],['Все три',`+${q.bonus.coins} ◎`]);
+ // The streak: its words and seven marks, each with the day's prize as its tooltip.
+ const marks=d.box.find('quests-streak').find('streak-marks').kids;
+ assert.deepEqual(marks.map(m=>nb(m.title)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
+ // The achievements: a row a group, a pip a step. A group with a step that waits has «Забрать» with that step's coins.
+ const groups=d.groups();
+ assert.deepEqual(groups.map(g=>g.key),q.achievements.map(g=>g.key));assert.equal(groups.length,7);assert.equal(groups.reduce((n,g)=>n+g.pips.split(' ').length,0),19);
+ for(const [i,g] of q.achievements.entries()){const {step,line}=shared.groupRow(words,g);assert.equal(groups[i].hint,nb(line));assert.equal(nb(groups[i].el.attrs['aria-label']),nb(line));if(step?.[2]===1)assert.equal(groups[i].right,`Забрать +${num(step[1])} ◎`);}
+ assert.deepEqual(groups.map(g=>[g.name,g.pips,g.right]),[['Коллекционер','ready ready - -','Забрать +50 ◎'],['Наклейщик','ready - -','Забрать +50 ◎'],['Боец','- - -','0 / 10'],['Удача','ready - -','Забрать +50 ◎'],['Долгожитель','- -','сутки'],['Профиль','- -','вход'],['Серия','- -','0 / 7']]);
+ // Everything the window says, top to bottom: no note about what is lost, no nick, no line of hints.
+ assert.deepEqual(d.sheet(),['Сегодня','ещё 12 ч','Наклей 5 стикеров','3 / 5','Забери бесплатные стикеры','Забрать +10 ◎','Открой кейс дня','войти','Все три','+20 ◎','Серия','Достижения','0 из 19',
+  'Коллекционер','Забрать +50 ◎','Наклейщик','Забрать +50 ◎','Боец','0 / 10','Удача','Забрать +50 ◎','Долгожитель','сутки','Профиль','вход','Серия','0 / 7']);
  assert.ok(!BANNED.test(d.said()),d.said());
  // The mark in the tray and the line in the Start menu say the same day.
  assert.deepEqual(d.mark(),{hidden:false,ready:true,count:String(q.waiting),title:`Задания дня: выполнено 1 из 3. Можно забрать: ${q.waiting}.`,label:`Задания дня: выполнено 1 из 3. Можно забрать: ${q.waiting}.`,item:'Задания: 1 из 3',itemCount:String(q.waiting),itemHidden:false,iconHidden:false});
@@ -135,12 +148,13 @@ test('xp: the window shows today\'s tasks, the streak and the badges with the nu
  streak().find('quest-claim').click();assert.deepEqual(d.sent[1].body,{kind:'streak'});
  d.sent[1].resolve({kind:'quest',claim:'streak',days:1,cases:0,coins:5,balance:515,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:1,e:15,P:12,l:1},{facts:{got:62}})});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','+5 ◎ за серию.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>+5 ◎</b> за серию дней']);assert.equal(d.$('#balanceButton').dataset.gain,'+5');
- // An achievement that waits is taken by a press on its badge.
- d.box.every('quest-badge').find(b=>b.is('ready')&&b.dataset.group==='collector').click();assert.deepEqual(d.sent[2].body,{kind:'achievement',key:'collector',of:10});
+ // An achievement that waits is taken by the button of its group's row.
+ d.groups()[0].button.click();assert.deepEqual(d.sent[2].body,{kind:'achievement',key:'collector',of:10});
  d.sent[2].resolve({kind:'quest',claim:'achievement',key:'collector',of:10,cases:0,coins:50,balance:565,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:1,e:65,P:12,l:1,a:{collector:1}},{facts:{got:62}})});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','+50 ◎ за достижение.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>+50 ◎</b> за достижение «Коллекционер»']);
- // The nick with the mark, as the leaders show it.
- assert.equal(d.box.find('quest-nick').html,badgeTag(1));assert.equal(nb(d.$('#balanceValue').textContent),'565');
+ // The row moves on to its next step; the window shows no nick and no mark with a number (the leaders do).
+ assert.deepEqual([d.groups()[0].pips,d.groups()[0].right],['got ready - -','Забрать +100 ◎']);assert.equal(d.box.find('quests-badges').find('quests-title').kids[1].textContent,'1 из 19');
+ assert.ok(!d.box.textContent.includes('Бобр_8420'));assert.ok(!d.box.textContent.includes('✦'));assert.equal(nb(d.$('#balanceValue').textContent),'565');
  assert.ok(!BANNED.test(d.said()+d.balloons.join()+d.fed.join()));
 });
 
@@ -228,7 +242,7 @@ test('xp: at the turn of the day nothing of yesterday is shown as today\'s, and 
  d.clock+=30000;d.context.tick();assert.equal(d.reads,2,'The read was lost: the slow tick asks again');
  // The new day arrives: its tasks, from nothing.
  d.account(questView({quests:JSON.stringify({v:1,d:DAY,p:5}),quest_stood:0,daily_day:''},d.clock,{got:15,cost:249}));
- assert.equal(d.rows().length,3);assert.ok(d.rows().every(r=>r.count.startsWith('0/')));assert.equal(d.mark().item,'Задания: 0 из 3');
+ assert.equal(d.rows().length,3);assert.ok(d.rows().every(r=>r.right.startsWith('0 / ')));assert.equal(d.mark().item,'Задания: 0 из 3');
  // A hidden page asks nothing.
  const hidden=desktop(),v=view({});hidden.account(v);hidden.context.document.hidden=true;hidden.clock=v.nextAt+5;hidden.context.tick();assert.equal(hidden.reads,0);
  assert.ok(xp.includes("function questsTurned(){if(!quests||!questsStale(quests,now())||questsAsked===quests.nextAt&&performance.now()-questsAskedAt<25000)return;questsAsked=quests.nextAt;questsAskedAt=performance.now();refreshState().catch(()=>{});}"));
@@ -263,7 +277,8 @@ test('xp: the ways in are an icon, a line of the Start menu and a mark in the tr
  // shown over the number in the tray.
  assert.match(css,/@media\(max-width:900px\)\{\n  #w-quests\{top:6px!important;max-height:calc\(100% - var\(--bar\) - 12px\);max-height:calc\(100dvh - var\(--bar\) - 12px\)\}/);
  assert.match(css,/@media\(max-width:420px\)\{\n  \.quests-mark b\{display:none\}/);
- assert.match(css,/@media\(min-width:700px\) and \(max-width:900px\)\{\n  \.quests-panel\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);/);
+ // One column at every width: nothing of the window stands beside anything else, and nothing of the grid of badges is left.
+ {const sheet=css.slice(css.indexOf('/* The window «Задания»:'));assert.ok(sheet.length>500);assert.ok(!sheet.includes('grid-template-columns'));assert.ok(!/quest-(badge|grid|about|nick|meter|bar|burn|foot)/.test(css));}
  assert.match(css,/\.nick-badge,\.leaders span\.nick-badge\{display:inline;/);
  assert.match(css,/#balanceButton\.gain::after\{content:attr\(data-gain\);position:absolute;inset:0 -3px;/);
  assert.match(html,/<link rel="stylesheet" href="\/xp\.css\?v=17">/);

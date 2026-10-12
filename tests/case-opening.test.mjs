@@ -399,15 +399,16 @@ test('the case dialog says little: marks in its head, three short lines at most 
  assert.match(css,/\.case-dialog \.case-result:empty\{padding:0\}/);
 });
 
-test('a prize is one line: its rarity, its name, «новый» or the count, the shield and the strength; the sentences are tooltips',()=>{
+test('a prize is one line: its name, «новый» or the count, the shield and the strength (its rarity is on the winning tile already); the sentences are tooltips',()=>{
  const line=(s,d,inventory={})=>{const context={RARITIES,num,esc,inventory};
   runInNewContext(piece('const hours=','const timeLeft=')+piece('const SHIELD_ICON=','const shieldMark=')+piece('function prizeLine(','// again: the run started by')+';this.made=(s,d)=>prizeLine(s,d);this.hours=hours;',context);
   const made=context.made(s,d);return {...made,text:made.html.replace(/<[^>]*>/g,'|').split('|').filter(Boolean),hours:context.hours};};
  const epic={id:'e1',name:'peepo<b>Tupper',rarity:'epic',shieldHours:40.1,hp:3000},common={id:'c1',name:'whay',rarity:'common',shieldHours:.42,hp:30};
  // The first copy the account has ever had.
  let p=line(epic,{fresh:true},{e1:1});
- assert.deepEqual(p.text,['Epic','peepo&lt;b&gt;Tupper','новый',p.hours(40.1),'3 000 HP'.replace(' ',num(3000).slice(1,2))]);
- assert.ok(p.html.startsWith('<span class="prize-name"><span class="prize-rarity" data-rarity="epic" title="Редкость: Epic">Epic</span><strong>peepo&lt;b&gt;Tupper</strong><span class="prize-badge new" title="Новый стикер в коллекции! Он добавлен в твой инвентарь.">новый</span></span><span class="prize-marks">'));
+ assert.deepEqual(p.text,['peepo&lt;b&gt;Tupper','новый',p.hours(40.1),'3 000 HP'.replace(' ',num(3000).slice(1,2))]);
+ assert.ok(!p.html.includes('prize-rarity'),'The rarity is on the winning tile, in its colour and its word: not said a second time beside the name');
+ assert.ok(p.html.startsWith('<span class="prize-name"><strong>peepo&lt;b&gt;Tupper</strong><span class="prize-badge new" title="Новый стикер в коллекции! Он добавлен в твой инвентарь.">новый</span></span><span class="prize-marks">'));
  // The two marks are the pill of the cards' shield: an icon, a few characters, the sentence as tooltip and for a screen reader.
  const marks=[...p.html.matchAll(/<span class="case-shield" role="img" title="([^"]+)" aria-label="([^"]+)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="[^"]+"\/><\/svg>([^<]+)<\/span>/g)].map(m=>({title:m[1],label:m[2],text:m[3]}));
  assert.deepEqual(marks,[{title:`Щит ${p.hours(40.1)}: столько после наклейки стикер нельзя перекрыть`,label:`Щит ${p.hours(40.1)}: столько после наклейки стикер нельзя перекрыть`,text:p.hours(40.1)},{title:`Сила ${num(3000)} HP: столько выдерживает стикер и столько же снимает его удар`,label:`Сила ${num(3000)} HP: столько выдерживает стикер и столько же снимает его удар`,text:`${num(3000)} HP`}]);
@@ -416,9 +417,9 @@ test('a prize is one line: its rarity, its name, «новый» or the count, th
  assert.equal(p.says,`Epic: peepo<b>Tupper. Новый стикер в коллекции! Он добавлен в твой инвентарь. Щит ${p.hours(40.1)}: столько после наклейки стикер нельзя перекрыть. Сила ${num(3000)} HP: столько выдерживает стикер и столько же снимает его удар.`);
  // A repeat: how many there are now.
  p=line(common,{fresh:false},{c1:3});
- assert.deepEqual(p.text,['Common','whay','×3','25 мин','30 HP']);
+ assert.deepEqual(p.text,['whay','×3','25 мин','30 HP']);
  assert.ok(p.html.includes('<span class="prize-badge" title="Стикер добавлен в твой инвентарь. Теперь таких у тебя: 3.">×3</span>'));
- assert.equal(line(common,{},{}).text[2],'×1','A repeat the page has no count of is one');
+ assert.equal(line(common,{},{}).text[1],'×1','A repeat the page has no count of is one');
  // The free one of the day keeps its sentence, as the tooltip.
  p=line(common,{free:true,fresh:true},{c1:1});
  assert.ok(p.html.includes('<span class="prize-badge new" title="Бесплатный стикер дня добавлен в твой инвентарь. Завтра будет ещё один.">новый</span>'));
@@ -428,7 +429,7 @@ test('a prize is one line: its rarity, its name, «новый» or the count, th
  // A narrow phone keeps the line one line: the name and the rarity are read on the prize's own sticker, right over it,
  // where the name may take two lines; the line keeps the three marks. While the reel runs again the line keeps its room.
  const narrow=css.slice(css.indexOf('@media(max-width:480px){'),css.indexOf('@media(max-width:340px){'));
- assert.match(narrow,/\n  \.winner-reveal\{flex-wrap:nowrap\}\n  \.prize-name \.prize-rarity,\.prize-name strong\{display:none\}/);
+ assert.match(narrow,/\n  \.winner-reveal\{flex-wrap:nowrap\}\n  \.prize-name strong\{display:none\}/);
  assert.match(css,/\.case-dialog\.won \.reel-item\.winning span\{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere\}/);
  assert.match(css,/\.case-dialog\.again\.spinning \.winner-reveal\{visibility:hidden\}/);
 });

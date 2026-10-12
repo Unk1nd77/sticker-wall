@@ -158,14 +158,13 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .case-pic .case-image-frame img{width:100%;height:100%;object-fit:contain}
 .progress{height:18px;padding:2px;background:#fff;border:1px solid #686868;border-radius:4px;box-shadow:inset 1px 1px 2px #0003;display:flex}
 .progress i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);background:linear-gradient(#fff8,transparent 40%,#0002),var(--c,#2ed12e)}
-.odds-key{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-size:11px}
-.odds-key b{color:var(--c)}
 .linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;font-size:12px}
-/* The guarantee counter: how many paid cases of this price are left before a rarity is certain. */
-.pity,.wizard-main .pity{display:block;margin:6px 0 3px;font-size:11px;line-height:1.35;color:#444}
-.wizard-main button.pity{display:flex;gap:4px;border:0;background:none;padding:0;text-align:left;cursor:help}
-.wizard-main button.pity:hover span+span{text-decoration:underline dotted #8a8a8a;text-underline-offset:2px}
-.drop .pity{margin:12px auto 0}
+/* The bar of the guarantee: a caption and a progress bar in the legendary's gold, filled by the script through --fill
+   (0 to 1). It says nothing in numbers; the count is its tooltip and its balloon. */
+.wizard-main button.luck{display:block;align-self:stretch;margin:8px 0 6px;border:0;background:none;padding:0;font-size:11px;line-height:1.35;color:#444;text-align:left;cursor:help}
+.luck .progress{display:block;height:16px;margin-top:3px}
+.luck .progress i{display:block;width:calc(var(--fill,0)*100%);height:100%;--c:#e8b21c;transition:width .5s steps(8)}
+.drop button.luck{margin:12px 0 0;text-align:center}
 /* The free daily case line in the wizard. */
 .wizard-main .daily{display:block;margin:8px 0 0;font-size:12px;color:#555}.wizard-main .daily.ready{color:#1a7a1a;font-weight:700}
 /* The streak's free case in the side column: a yellow note, the way this desktop writes a hint. */
@@ -223,7 +222,6 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item em{position:absolute;right:3px;top:3px;font-style:normal;background:#ffffe1;border:1px solid #000;border-radius:3px;padding:0 4px;font-size:10px}
 .item small{display:block;color:#666}
-.item .pity{margin:2px 0 0;font-size:smaller;line-height:inherit;color:#666;cursor:help}
 .empty{grid-column:1/-1;padding:30px 10px;text-align:center;color:#555}
 
 /* leaders: one list in groups, as Explorer shows a folder arranged in groups */
@@ -398,7 +396,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
   .login-save .save-panel{gap:5px}
   .login footer{left:18px;right:18px;bottom:2.4%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.luck .progress i{transition:none}}
 /* ---------- the player's own avatar (avatar.js) ---------- */
 /* By a nick, in the tip, in a sticker's sheet and in the leaders: a square as tall as the line it stands in. Its box
    is there before the picture is, and stays when no picture comes, so the line never moves. */

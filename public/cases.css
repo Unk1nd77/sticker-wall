@@ -48,8 +48,8 @@
 /* ---- The dialog -------------------------------------------------------------------------------------------------
    Little is written in it. The head: the case's name, the sound switch and the cross; under the name the case's marks
    (its shield, and how much of it is gathered, which is the way to the whole collection, both as on its card) and, at
-   the right, the balance. Under the reel, three short lines at most: the prize, once there is one; the odds, which
-   are also the key to the colours of the reel; the guarantee, written here and nowhere else. Then the buttons. A
+   the right, the balance. Under the reel, three short lines at most: the prize, once there is one; the caption of
+   the guarantee and, under it, its bar (all that is said about chances, here and nowhere else). Then the buttons. A
    notice (a refusal, a lost connection, the reminder to save) is one more line under the reel, only while there is one.
    What a line used to say in a sentence is the tooltip of the mark that took its place, and is said to a screen reader. */
 .case-dialog{--drop-color:#e7d2ae;--case-accent:#e7d2ae;padding-bottom:8px}
@@ -91,11 +91,14 @@
 .case-dialog.again.spinning .winner-reveal{visibility:hidden}
 .case-dialog .case-result{min-height:0;padding:10px 20px 0;text-align:center;text-wrap:balance}
 .case-dialog .case-result:empty{padding:0}
-.case-odds{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;border:0;padding:12px 12px 0;font-size:11px;color:#9aa2ad}
-.case-odds span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.case-odds span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--rarity-color)}
-.case-odds b{display:inline;margin:0;font-weight:600;color:#d5d9df}
-.case-dialog .case-guarantee{margin:0;padding:6px 16px 12px;text-align:center;text-wrap:balance}
+/* the guarantee: a caption and a bar in the legendary's gold, filled by the script through --fill (0 to 1) and moved
+   by `transform` alone, like everything that moves in this dialog. It moves when a win is shown and stands still
+   (.still) when the dialog opens on another case. The whole line is one image for a screen reader, and its tooltip
+   says how many cases are left. */
+.case-luck{display:grid;justify-items:center;gap:7px;margin:0;padding:13px 16px 13px;font-size:11px;line-height:1.3;color:#9aa2ad;text-align:center;cursor:help}
+.luck-bar{display:block;width:min(280px,100%);height:6px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.luck-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9971c,#ffc745 60%,#ffe9a3);transform-origin:0 50%;transform:scaleX(var(--fill,0));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.case-luck.still .luck-bar i{transition:none}
 /* the buttons: the one that opens, and after a win «Забрать» beside it; words too long for a button wrap inside it */
 .case-dialog .dialog-actions{flex-wrap:nowrap;gap:8px;padding:2px 14px 12px}
 .case-dialog .dialog-actions .dialog-action{flex:0 1 auto;max-width:100%;line-height:20px;white-space:normal}
@@ -176,26 +179,23 @@
   .winner-reveal{gap:6px 10px;padding-top:10px}
 }
 /* A narrow phone: every line stays one line. The prize's name and rarity are read on its sticker, right over the line
-   (the name takes two lines there if it needs them), and the line keeps the three marks. The odds keep their colours
-   and numbers; a rarity's name is the tooltip and is read out. The buttons share the row. */
+   (the name takes two lines there if it needs them), and the line keeps the three marks. The buttons share the row. */
 @media(max-width:480px){
   .winner-reveal{flex-wrap:nowrap}
   .prize-name .prize-rarity,.prize-name strong{display:none}
-  .case-odds{gap:3px 12px;padding-top:10px}
-  .case-odds b{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
-  .case-dialog .case-guarantee{padding-inline:8px;font-size:10.5px}
+  .case-luck{padding:11px 12px 12px}
   .case-dialog .dialog-actions{padding-inline:12px}
   .case-dialog .dialog-actions .dialog-action{flex:1 1 auto;padding-inline:10px}
   .case-dialog:is(.won,.again) #revealButton{flex:0 0 auto;padding-inline:16px}
 }
-/* The narrowest (320px): the guarantee's first word and the case's shield mark step aside, so that their lines stay one line. */
+/* The narrowest (320px): the case's shield mark steps aside, so that its line stays one line. */
 @media(max-width:340px){
-  .guarantee-word,#caseShield{display:none}
+  #caseShield{display:none}
   .case-dialog .dialog-head h2{font-size:18px}
   .case-marks .text-button{font-size:11.5px}
 }
 /* A low window (a phone on its side, a short browser window): the head is one row, the chest goes, the reel is the
-   low one of a phone, and the lines close up, so that the prize, the odds, the guarantee and the buttons are all in
+   low one of a phone, and the lines close up, so that the prize, the guarantee's bar and the buttons are all in
    sight at once. */
 @media(max-height:520px){
   .case-dialog .dialog-head{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}
@@ -212,14 +212,14 @@
   .case-dialog .winner-reveal{padding-top:8px}
   .case-dialog .winner-reveal strong{font-size:18px}
   .case-dialog.won .reel-item.winning{transform:translateY(-2px) scale(1.07)}
-  .case-odds{padding-top:8px}
-  .case-dialog .case-guarantee{padding:4px 16px 8px}
+  .case-luck{gap:5px;padding:8px 16px 8px}
   .case-dialog .dialog-actions{padding-bottom:8px}
   .case-dialog .dialog-actions .dialog-action{padding-top:10px;padding-bottom:10px}
 }
 /* Reduced motion: the prize is simply shown; nothing is lifted, turned or swept. */
 @media(prefers-reduced-motion:reduce){
   .case-open .case-art,.case-card .drop-miniatures img,.case-dialog.won .reel-track,.case-dialog.won .reel-item{transition:none}
+  .luck-bar i{transition:none}
   .case-open:hover .case-art,.case-open:active .case-art,.case-card .drop-miniatures img:hover{transform:none}
   .case-dialog.won .reel-item.winning{transform:none}
   .case-dialog.won .reel-burst{animation:none;opacity:var(--glow)}

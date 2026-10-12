@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import {RARITIES,DAILY_WEIGHTS} from '../public/rules.js';
+import {RARITIES,DAILY_WEIGHTS,BAR_WORDS,barFill,guaranteeBar} from '../public/rules.js';
 
 // The card of a case, the dialog that opens it and the reel. The client is read as text and its own functions are run
 // on stand-ins, as in careless-player.test.mjs (which holds the test of where the reel stops).
@@ -29,7 +30,7 @@ function cards({daily=null,cheapest=149}={}){
   {id:'long-1',name:'A<b>'+'VeryLongCollectionNameWithoutSpaces'.repeat(3),cost:149,count:5,color:'#00f',hero:null,preview:[sticker('common',1),sticker('rare',1)]}];
  const grid={innerHTML:''};let filled=0;
  const context={$:sel=>sel==='#casesGrid'?grid:{value:''},query:()=>'',collections,esc,num,RARITIES,caseAccent:()=>'#dfc7a5',caseArtwork:(c,lazy)=>`<picture data-lazy="${lazy}"></picture>`,stickersCount:n=>`${n} стикеров`,renderRetention:()=>{filled++;},daily,cheapestCase:cheapest};
- runInNewContext("let activeTab='cases';"+piece('const shieldTimes=','// The guarantee is written in one place')+piece('function renderCases(){','// The whole catalog again')+';this.draw=renderCases;this.leave=()=>{activeTab="wall";};',context);
+ runInNewContext("let activeTab='cases';"+piece('const shieldTimes=','// The guarantee is shown in one place')+piece('function renderCases(){','// The whole catalog again')+';this.draw=renderCases;this.leave=()=>{activeTab="wall";};',context);
  context.draw();
  return {grid,collections,context,filled:()=>filled,list:()=>grid.innerHTML.split('</article>').filter(Boolean)};
 }
@@ -100,44 +101,81 @@ test('the free case of the day is a label on its card, outside the picture, and 
  assert.match(css,/\.case-card \.daily-entry\{grid-row:2;grid-column:1;z-index:1;align-self:start;justify-self:start;/);assert.match(css,/\.case-open\{grid-row:2;grid-column:1\}/);
 });
 
-test('the guarantee is written in the case dialog and nowhere else, when the dialog opens and when a win is shown',()=>{
- // Not on the cards, not on the home slide, and nothing fills such a slot any more.
+test('chances are one caption and one bar, in the case dialog and nowhere else; the bar moves when the dialog opens and when a win is shown',()=>{
+ // Not on the cards, not on the home slide, and nothing fills such a slot.
  assert.ok(!app.includes('data-guarantee'));assert.ok(!/guarantee/i.test(piece('function renderRetention(){','function pressDaily(){')));
  assert.ok(!/guarantee/i.test(piece('function renderSidebar(){','function shiftFeaturedCase(')));
- // In the dialog it stands over the buttons; the odds stand over it, the prize and a notice under the reel.
+ // In the dialog the line stands over the buttons, under the prize and a notice: the caption, and the bar under it.
+ // The line of odds and the line of the guarantee's counts (the owner's decision of 12 October 2026) are gone.
  const dialog=html.slice(html.indexOf('<dialog id="caseDialog"'),html.indexOf('</dialog>',html.indexOf('<dialog id="caseDialog"')));
- const order=['class="roulette-shell"','id="winnerReveal"','id="caseDescription"','id="caseOdds"','id="caseGuarantee" class="case-guarantee"','class="dialog-actions"'].map(part=>dialog.indexOf(part));
- assert.ok(order.every((at,i)=>at>0&&(i===0||at>order[i-1])),'reel, prize, notice, odds, guarantee, buttons');
- // What it says: the counters of this price, or that the free case does not count. Its first word is a piece of its
- // own, which the narrowest screens leave out so that the line stays one line; the whole of it is read out.
- const made=()=>{const attrs={};return {attrs,setAttribute(k,v){attrs[k]=v;}};},boxes={'#caseOdds':made(),'#caseGuarantee':made()};
- const context={$:sel=>boxes[sel],RARITIES,num,esc,currentCase:{id:'pepe-2',cost:249,odds:ODDS},freeWay:()=>'',freeOddsOf:()=>context.freeWay()?DAILY_WEIGHTS:null,guaranteeText:c=>`Гарантия · до легендарного: 149 · до мифического: ${c.cost}`,GUARANTEE_HINT:'hint'};
- runInNewContext(piece('const DAILY_ODDS_NOTE=','// What the dialog says in sentences.')+';this.draw=renderCaseOdds;',context);
- context.draw();
- assert.equal(boxes['#caseGuarantee'].innerHTML,'<span class="guarantee-word">Гарантия · </span>до легендарного: 149 · до мифического: 249');
- assert.equal(boxes['#caseGuarantee'].title,'hint');assert.equal(boxes['#caseGuarantee'].attrs['aria-label'],'Гарантия · до легендарного: 149 · до мифического: 249. hint');
- assert.match(css,/@media\(max-width:340px\)\{\n  \.guarantee-word,#caseShield\{display:none\}/);
- // The odds: a square in the rarity's colour, its name and its share; the name is also the tooltip, for a screen too
- // narrow for names, where it is kept for a screen reader and only moved out of sight.
- assert.equal(boxes['#caseOdds'].innerHTML,Object.entries(ODDS).map(([r,p])=>`<span style="--rarity-color:${RARITIES[r].color}" title="${RARITIES[r].label}: ${num(p)}%"><b>${RARITIES[r].label}</b> ${num(p)}%</span>`).join(''));
- const narrow=css.slice(css.indexOf('@media(max-width:480px){'));
- assert.match(narrow,/\.case-odds b\{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset\(50%\)\}/);assert.ok(!/\.case-odds b\{[^}]*display:none/.test(css));
- context.freeWay=()=>'daily';context.draw();
- assert.equal(boxes['#caseGuarantee'].innerHTML,'Кейс дня: легендарные и мифические в 8 раз реже, без гарантии');
- assert.equal(boxes['#caseGuarantee'].title,'Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.');assert.equal(boxes['#caseGuarantee'].attrs['aria-label'],boxes['#caseGuarantee'].title);
- assert.ok(boxes['#caseOdds'].innerHTML.includes(`<b>Legendary</b> ${num(DAILY_WEIGHTS.legendary)}%`));
- // The numbers are the server's, as before.
- assert.match(app,/const guaranteeText=c=>\{const g=guarantee\[c\.cost\]\|\|GUARANTEE;return `Гарантия · до легендарного: \$\{num\(g\.legendary\)\} · до мифического: \$\{num\(g\.mythic\)\}`;\};/);
+ const order=['class="roulette-shell"','id="winnerReveal"','id="caseDescription"','id="caseLuck" class="case-luck" role="img"','class="dialog-actions"'].map(part=>dialog.indexOf(part));
+ assert.ok(order.every((at,i)=>at>0&&(i===0||at>order[i-1])),'reel, prize, notice, the bar, buttons');
+ assert.equal(BAR_WORDS.title,'До гарантированного легендарного');
+ assert.ok(dialog.includes(`<div id="caseLuck" class="case-luck" role="img"><span>${BAR_WORDS.title}</span><span class="luck-bar"><i></i></span></div>`));
+ for(const gone of ['caseOdds','caseGuarantee','case-odds','case-guarantee','guarantee-word','Гарантия','%'])assert.ok(!dialog.includes(gone),gone);
+ for(const gone of ['case-odds','case-guarantee','guarantee-word'])for(const sheet of ['cases.css','game.css','wallfirst.css'])assert.ok(!readFileSync('public/'+sheet,'utf8').includes(gone),`${sheet}: ${gone}`);
+ for(const gone of ['renderCaseOdds','guaranteeText','GUARANTEE_HINT','ODDS_NOTE','ODDS_HINT','Гарантия ·','в 8 раз реже','без гарантии','%</'])assert.ok(!app.includes(gone),gone);
+ assert.match(app,/^import \{[^}]*\bRARITIES,guaranteeBar,[^}]*\} from '\.\/rules\.js';$/m);assert.ok(!/\bGUARANTEE\b/.test(app));
+ // The line on stand-ins. What is drawn is the server's {opened, needed} of this case's price, through guaranteeBar.
+ const line=(guarantee,state='loading')=>{const el={attrs:{},title:'',vars:{},on:new Set(),setAttribute(k,v){this.attrs[k]=v;}};el.style={setProperty:(k,v)=>{el.vars[k]=v;}};el.classList={toggle:(c,v)=>{v?el.on.add(c):el.on.delete(c);}};
+  const timers=[],cleared=[],context={$:sel=>{assert.equal(sel,'#caseLuck');return el;},guaranteeBar,setTimeout:(run,ms)=>{timers.push({run,ms});return timers.length;},clearTimeout:id=>{cleared.push(id);}};
+  runInNewContext(`let guarantee=${JSON.stringify(guarantee)},currentCase={id:'pepe-2',cost:249},spinState='${state}';`+piece('const LUCK_PAUSE=','// What the dialog says in sentences.')+';this.draw=renderCaseLuck;this.set=(g,state)=>{guarantee=g;spinState=state;};this.pause=LUCK_PAUSE;',context);
+  return {el,timers,cleared,draw:context.draw,set:context.set,pause:context.pause};};
+ // As the dialog opens: where the bar stands, at once (.still: nothing glides from the case shown before).
+ let l=line({149:{opened:17,needed:20},249:{opened:5,needed:20}});l.draw();
+ assert.equal(l.el.vars['--fill'],barFill(5/19).toFixed(4));assert.ok(l.el.on.has('still'));assert.equal(l.timers.length,0);
+ // No number is written: how many cases are left is the tooltip, and what a screen reader says of the line.
+ assert.equal(l.el.title,'До гарантированного легендарного осталось платных кейсов этой цены: 15. Бесплатные кейсы не считаются.');assert.equal(l.el.attrs['aria-label'],l.el.title);
+ // A win is shown: the bar glides to its new place.
+ l.set({249:{opened:6,needed:20}},'won');l.draw();
+ assert.equal(l.el.vars['--fill'],barFill(6/19).toFixed(4));assert.ok(!l.el.on.has('still'));assert.ok(Number(l.el.vars['--fill'])>barFill(5/19));
+ // Full: the next paid case of this price is the certain one. A mythic on that very case leaves it full.
+ for(const opened of [19,20]){l.set({249:{opened,needed:20}},'won');l.draw();assert.equal(l.el.vars['--fill'],'1.0000');assert.equal(l.el.title,'Полоска полная: следующий платный кейс этой цены даст легендарный. Бесплатные кейсы не считаются.');}
+ // A legendary from a paid case: the bar fills up, and a moment later it is the bar of the next run. That one is
+ // drawn from what was known as the win was shown: the answer of an opening started meanwhile changes nothing in it.
+ l.set({249:{opened:0,needed:40}},'won');l.draw(true);
+ assert.equal(l.el.vars['--fill'],'1');assert.equal(l.timers.length,1);assert.equal(l.timers[0].ms,l.pause);assert.ok(l.pause>=600&&l.pause<=1500);
+ assert.equal(l.el.title,BAR_WORDS.left(40));
+ l.set({249:{opened:0,needed:80}},'spinning');l.timers[0].run();assert.equal(l.el.vars['--fill'],'0.0000');assert.equal(l.el.title,BAR_WORDS.left(40));
+ // Drawn again before that moment (the dialog opened on another case): the wait is dropped.
+ l.draw(true);l.draw();assert.deepEqual(l.cleared.slice(-1),[l.timers.length]);
+ // A guest, and a price the server has said nothing of: an empty bar, and the tooltip names no number.
+ l=line({});l.draw();assert.equal(l.el.vars['--fill'],'0.0000');assert.equal(l.el.title,'Полоска растёт с каждым платным кейсом этой цены. Бесплатные кейсы не считаются.');assert.ok(!/\d/.test(l.el.title));
+ // The bar is the dialog's own: gold, moved by `transform` alone, still when the dialog opens and for reduced motion.
+ assert.match(css,/\.luck-bar i\{display:block;height:100%;background:linear-gradient\([^)]*\);transform-origin:0 50%;transform:scaleX\(var\(--fill,0\)\);transition:transform \.6s [^;}]*\}\n\.case-luck\.still \.luck-bar i\{transition:none\}/);
+ assert.match(css.slice(css.indexOf('@media(prefers-reduced-motion:reduce){')),/\n  \.luck-bar i\{transition:none\}/);
  // Drawn twice: as the dialog opens and as a win is shown. Not when the server's answer comes, which is before the
- // reel has stopped: a counter back at its start would give a legendary away.
- assert.equal(app.split('renderCaseOdds()').length-1,3,'The function and its two calls');
- assert.match(app,/\$\('#caseDescription'\)\.textContent='';caseSays\(''\);renderCaseOdds\(\);/);
- assert.match(app,/spinState='won';[^\n]*renderCaseWallet\(\);renderCaseOdds\(\);\$\('#revealButton'\)\.disabled=false;/);
- assert.ok(!/renderCaseOdds/.test(piece('function acceptAccount(','function refreshState(')));
+ // reel has stopped: a bar back at its start would give a legendary away. A free opening never restarts it.
+ assert.equal(app.split('renderCaseLuck(').length-1,3,'The function and its two calls');
+ assert.match(app,/\$\('#caseDescription'\)\.textContent='';caseSays\(''\);renderCaseLuck\(\);/);
+ assert.match(app,/spinState='won';[^\n]*renderCaseWallet\(\);renderCaseLuck\(win\.rarity==='legendary'&&!d\.free\);\$\('#revealButton'\)\.disabled=false;/);
+ assert.ok(!/renderCaseLuck/.test(piece('function acceptAccount(','function refreshState(')));
+ // The server's words for a price are kept as they come: an opening's answer for its own price, a state for all.
+ assert.ok(app.includes('if(d.guarantee){if(d.guarantee.cost)guarantee[d.guarantee.cost]={opened:d.guarantee.opened,needed:d.guarantee.needed};else guarantee=d.guarantee;}'));
+});
+
+test('the bar fills fast at first and then slower: nothing at the start, about 70% half-way, all of it at the certain case',()=>{
+ assert.equal(barFill(0),0);assert.equal(barFill(1),1);assert.ok(Math.abs(barFill(.5)-.7)<.005,String(barFill(.5)));
+ // Never back and never still on the way, and each case adds less than the one before it.
+ const steps=Array.from({length:201},(_,i)=>barFill(i/200));
+ for(let i=1;i<steps.length;i++){assert.ok(steps[i]>steps[i-1]);if(i>1)assert.ok(steps[i]-steps[i-1]<steps[i-1]-steps[i-2]);}
+ // Out of its range it is empty or full, never more and never a hole.
+ assert.equal(barFill(-1),0);assert.equal(barFill(7),1);assert.equal(barFill(NaN),0);assert.equal(barFill(undefined),0);
+ // A run of every length the server has: empty before the first case, full when the next one is certain, and one
+ // case to go is said in words, with no number.
+ for(const needed of [20,40,80,150]){
+  let last=-1;for(let opened=0;opened<needed;opened++){const bar=guaranteeBar({opened,needed});assert.ok(bar.fill>last);last=bar.fill;assert.equal(bar.left,needed-opened);assert.equal(bar.hint,opened<needed-1?BAR_WORDS.left(needed-opened):BAR_WORDS.next);}
+  assert.equal(guaranteeBar({opened:0,needed}).fill,0);assert.equal(guaranteeBar({opened:needed-1,needed}).fill,1);assert.deepEqual(guaranteeBar({opened:needed,needed}),{fill:1,left:1,hint:BAR_WORDS.next});
+  assert.ok(Math.abs(guaranteeBar({opened:(needed-1+(needed-1)%2)/2,needed}).fill-.7)<.03);
+ }
+ assert.deepEqual(guaranteeBar(undefined),{fill:0,left:0,hint:BAR_WORDS.none});
+ // The only numbers among the words are the count of cases left; no percentage and no «Гарантия ·» anywhere in them.
+ for(const words of [BAR_WORDS.title,BAR_WORDS.left(12),BAR_WORDS.next,BAR_WORDS.none])assert.ok(!/%|Гарантия ·/.test(words));
+ assert.deepEqual(BAR_WORDS.left(12).match(/\d+/g),['12']);assert.ok(!/\d/.test(BAR_WORDS.title+BAR_WORDS.next+BAR_WORDS.none));
 });
 
 // ---- what the reel is made of ---------------------------------------------------------------------------------
-test('the strip is made of the case as it drops: every sticker but the prize is drawn by the odds of the opening',()=>{
+test('the strip is made of the case as it drops: every sticker but the prize is drawn by the odds of the opening, a luckier newcomer\'s too',()=>{
  const reel=runReel({random:dice(7)}),{REEL_TILES,REEL_START,REEL_STOP,REEL_KINDS}=reel.numbers;
  // What the page was told of this case: its most popular page, where the rare ones are, and its common ones.
  const told=[...some('mythic',1),...some('legendary',4),...some('epic',14),...some('rare',28),...some('common',2),...some('common',48),sticker('common',0)];
@@ -158,7 +196,14 @@ test('the strip is made of the case as it drops: every sticker but the prize is 
  // The free case of the day has its own odds, and its strip is drawn by them.
  const free=share(DAILY_WEIGHTS);
  assert.ok(free.legendary<.4&&(free.mythic||0)<.1,'Eight times rarer on the strip too');
- assert.match(app,/layReel\(free&&freeOddsOf\(currentCase\)\|\|currentCase\.odds\);/);assert.match(app,/layReel\(freeOddsOf\(c\)\|\|c\.odds\);/);
+ // A paid opening's odds are its own: an account's first cases give more rare and epic ones (worker/luck.js), and the
+ // server says with each answer what that opening was drawn by. The strip of a run is laid by them, once, when the
+ // answer has come and before the prize is put on it; a free opening's odds the page knows.
+ const lucky=share({common:48,rare:35,epic:15,legendary:1.8,mythic:.2});
+ for(const [r,p] of Object.entries({common:48,rare:35,epic:15,legendary:1.8,mythic:.2}))assert.ok(Math.abs(lucky[r]-p)<Math.max(.12,p*.03),`${r}: ${lucky[r].toFixed(2)}% drawn, ${p}% in a first case`);
+ assert.match(app,/layReel\(d\.weights\|\|free&&freeOddsOf\(currentCase\)\|\|currentCase\.odds\);/);assert.match(app,/layReel\(freeOddsOf\(c\)\|\|c\.odds\);/);
+ assert.equal(app.split('layReel(').length-1,3,'The function, the strip a dialog opens with and the strip of a run');
+ assert.ok(app.indexOf("win=d.sticker;")<app.indexOf('layReel(d.weights||')&&app.indexOf('layReel(d.weights||')<app.indexOf('reel[REEL_STOP]=win;'),'After the answer, before the prize');
  // A strip: as long as the numbers say, the same share of each rarity all along it, next to the prize as anywhere.
  const beside={n:0,top:0},all={n:0,top:0};
  for(let k=0;k<4000;k++){reel.rest(-1);reel.lay(ODDS);const strip=reel.strip();assert.equal(strip.length,REEL_TILES);
@@ -172,7 +217,7 @@ test('the strip is made of the case as it drops: every sticker but the prize is 
  // The page reads those two pages of the case, and its five previews, as the dialog opens; the strip is laid from them.
  assert.match(app,/const \[top,plain\]=await Promise\.all\(\[api\('catalog\?collection='\+encodeURIComponent\(id\)\),api\(`catalog\?collection=\$\{encodeURIComponent\(id\)\}&rarity=common`\)\]\);if\(seq!==caseSerial\|\|!dialog\.open\)return;poolReel\(\[\.\.\.top\.stickers,\.\.\.plain\.stickers,\.\.\.c\.preview\]\);/);
  // The prize is the server's: named before anything moves, put at its place on the strip, and the run ends there.
- assert.match(app,/const d=await asked\(action\(free==='daily'\?'daily':free\?'quests\/open':'open',\{collectionId:currentCase\.id\}\)\);win=d\.sticker;[^\n]*\n[^\n]*\n[^\n]*\n  reel\[REEL_STOP\]=win;track\.children\[REEL_STOP\]\.outerHTML=reelItem\(win\);image\(win\)\?\.decode\(\)\.catch\(\(\)=>\{\}\);/);
+ assert.match(app,/const d=await asked\(action\(free==='daily'\?'daily':free\?'quests\/open':'open',\{collectionId:currentCase\.id\}\)\);win=d\.sticker;[^\n]*\n(?:  \/\/[^\n]*\n){3}  layReel\([^\n]*\n(?:  \/\/[^\n]*\n){2}  reel\[REEL_STOP\]=win;track\.children\[REEL_STOP\]\.outerHTML=reelItem\(win\);image\(win\)\?\.decode\(\)\.catch\(\(\)=>\{\}\);/);
  assert.ok(app.indexOf('reel[REEL_STOP]=win;')<app.indexOf('spinAnimation=track.animate('),'Before the reel starts');
 });
 
@@ -323,13 +368,17 @@ const caseDialog=html.slice(html.indexOf('<dialog id="caseDialog"'),html.indexOf
 test('the case dialog says little: marks in its head, three short lines at most under the reel, two buttons',()=>{
  // The head: the name; the sound switch and the cross; then the case's marks and the balance. No word over the name.
  assert.match(caseDialog,/^<dialog id="caseDialog" class="case-dialog"><div class="dialog-head"><h2 id="caseTitle"><\/h2><div class="case-tools"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звук открытия" title="Звук открытия выключен"><svg viewBox="0 0 20 20" aria-hidden="true">(?:<path class="(?:horn|waves|mute)" d="[^"]+"\/>){3}<\/svg><\/button><button class="dialog-close" id="dialogClose" aria-label="Закрыть">×<\/button><\/div><p class="case-marks"><span id="caseShield"><\/span><button class="text-button" id="viewCaseContents" type="button"><span id="caseProgress"><\/span><\/button><span class="case-wallet" aria-live="polite" title="Твой баланс"><span class="sr-only">Твой баланс: <\/span><span id="caseBalance">0<\/span> ◎<\/span><\/p><\/div>/);
- // Between the reel and the buttons: the prize, a notice, the odds, the guarantee, and one line for a screen reader alone.
- assert.ok(caseDialog.includes('</div></div><div id="winnerReveal" class="winner-reveal" hidden></div><div id="caseDescription" class="case-result" role="status"></div><div id="caseOdds" class="case-odds"></div><p id="caseGuarantee" class="case-guarantee"></p><p id="caseStatus" class="sr-only" aria-live="polite"></p><div class="dialog-actions">'));
+ // Between the reel and the buttons: the prize, a notice, the caption of the guarantee with its bar under it, and one
+ // line for a screen reader alone. Three short lines at most are in sight: the prize, a notice, the caption.
+ assert.ok(caseDialog.includes('</div></div><div id="winnerReveal" class="winner-reveal" hidden></div><div id="caseDescription" class="case-result" role="status"></div><div id="caseLuck" class="case-luck" role="img"><span>До гарантированного легендарного</span><span class="luck-bar"><i></i></span></div><p id="caseStatus" class="sr-only" aria-live="polite"></p><div class="dialog-actions">'));
  // Two buttons: the one that opens, and the one that is «Открыть» before a win and «Забрать» after it.
  assert.ok(caseDialog.endsWith('<div class="dialog-actions"><button class="primary dialog-action" id="openAgainButton" hidden>Открыть ещё</button><button class="primary dialog-action" id="revealButton">Открыть</button></div>'));
  assert.equal(caseDialog.match(/<button/g).length,5,'The sound, the cross, the way to the collection, and the two');
- // The words the page itself carries in the dialog: the cross, the balance's name for a screen reader, the coin, the two buttons.
- assert.deepEqual(caseDialog.replace(/<[^>]*>/g,'|').split('|').map(t=>t.trim()).filter(Boolean),['×','Твой баланс:','0','◎','Открыть ещё','Открыть']);
+ // The words the page itself carries in the dialog: the cross, the balance's name for a screen reader, the coin, the
+ // caption of the bar, the two buttons. Not a number among them but the balance, and no percentage.
+ assert.deepEqual(caseDialog.replace(/<[^>]*>/g,'|').split('|').map(t=>t.trim()).filter(Boolean),['×','Твой баланс:','0','◎','До гарантированного легендарного','Открыть ещё','Открыть']);
+ // The bar keeps its room whatever is opened, a free case too: it is never hidden, so the dialog does not jump.
+ assert.ok(!/\$\('#caseLuck'\)\.hidden|caseLuck[^;\n]*display/.test(app));assert.ok(!/\.case-luck[^{}]*\{[^}]*display:none/.test(css));
  for(const gone of ['КОЛЛЕКЦИЯ','eyebrow','caseSubtitle','Состав коллекции','Звук в','<strong>'])assert.ok(!caseDialog.includes(gone),gone);
  // What is out of sight for a screen reader is not out of its reach.
  assert.match(css,/\.case-dialog \.sr-only\{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset\(50%\);white-space:nowrap;border:0\}/);
@@ -418,6 +467,7 @@ test('the buttons say a few words: the price, how many coins are missing, «За
 test('a low window gets the whole dialog at once: a head of one row, no chest, the low reel',()=>{
  const low=css.slice(css.indexOf('@media(max-height:520px){'),css.indexOf('/* Reduced motion:'));
  for(const rule of ['.case-dialog .dialog-head{flex-wrap:nowrap;','.case-dialog .case-marks{flex:1 1 auto;order:1;flex-wrap:nowrap}','.case-tools{order:2}','.case-dialog .case-stage{display:none}','.case-dialog .roulette-shell{height:146px}','.case-dialog .reel-item{width:108px;height:124px;margin:0 4px;'])assert.ok(low.includes(rule),rule);
- // The old rules for a short screen, which dropped the odds and a word over the name, are not needed any more.
- assert.ok(!/@media\(max-height:(?:600|700)px\)/.test(css));assert.ok(!/\.case-odds\{display:none\}|\.case-dialog \.case-odds\{display:none\}/.test(css));
+ // The old rules for a short screen, which dropped the odds and a word over the name, are not needed any more; the
+ // bar of the guarantee stays in sight there, a little closer to its neighbours.
+ assert.ok(!/@media\(max-height:(?:600|700)px\)/.test(css));assert.ok(!/case-odds/.test(css));assert.ok(low.includes('.case-luck{gap:5px;padding:8px 16px 8px}'));
 });

@@ -142,8 +142,21 @@ export function placementOutcome(proposal,placed,sticker,now){
 }
 // The free daily case: the two top rarities drop eight times more rarely than from a paid one.
 export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};
-// A rarity that has not dropped in this many paid cases of one price in a row drops in the next for certain.
+// A rarity that has not dropped in this many paid cases of one price in a row drops in the next for certain. For a
+// legendary this is where the ladder of the first ones ends (worker/luck.js): the first come sooner.
 export const GUARANTEE={legendary:150,mythic:1000};
+// All a player is shown about chances (the owner's decision of 12 October 2026): one bar, which fills with every paid
+// case of one price and is full when the next such case gives a legendary for certain. It fills fast at first and then
+// a little slower: x of the way fills (1−e^(−kx))/(1−e^(−k)) of the bar: nothing at the start, about 70% half-way, all
+// of it at the end, and never less for a longer way. No number is written by it; how many cases are left is the bar's
+// tooltip and what a screen reader says.
+export const BAR_CURVE=1.7;
+export const barFill=x=>Math.expm1(-BAR_CURVE*Math.min(1,Math.max(0,x||0)))/Math.expm1(-BAR_CURVE);
+export const BAR_WORDS={title:'До гарантированного легендарного',left:n=>`До гарантированного легендарного осталось платных кейсов этой цены: ${n}. Бесплатные кейсы не считаются.`,next:'Полоска полная: следующий платный кейс этой цены даст легендарный. Бесплатные кейсы не считаются.',none:'Полоска растёт с каждым платным кейсом этой цены. Бесплатные кейсы не считаются.'};
+// g: what the server says of a case price: {opened, needed}, the paid cases since the last legendary and which case
+// in the row is the certain one. Nothing for a guest. fill: how much of the bar is filled, all of it after needed−1
+// cases, when the next one is the certain one. left: how many paid cases are left, the certain one counted.
+export const guaranteeBar=g=>{if(!(g?.needed>0))return {fill:0,left:0,hint:BAR_WORDS.none};const left=Math.max(1,g.needed-g.opened);return {fill:barFill(g.opened/Math.max(1,g.needed-1)),left,hint:left>1?BAR_WORDS.left(left):BAR_WORDS.next};};
 export function weightedPick(pool,random=Math.random,weights){
  const groups=Object.entries(RARITIES).map(([r,m])=>({items:pool.filter(s=>s.rarity===r),weight:weights?.[r]??m.weight})).filter(g=>g.items.length);
  let roll=random()*groups.reduce((sum,g)=>sum+g.weight,0);

@@ -164,8 +164,7 @@
 @media(max-width:650px){.topbar .mini-profile{padding:0 6px 0 0;border-right:0}.nick-button strong{max-width:96px}.nick-form input{width:110px}}
 @media(max-width:480px){.topbar .brand-name{display:none}}
 
-/* guarantee line on case cards, shield extension in the sticker card, the list of the longest-standing stickers */
-.case-guarantee{display:block;flex-basis:100%;margin-top:4px;font-size:11px;line-height:1.35;color:#8f9bb0;cursor:help}
+/* shield extension in the sticker card, the list of the longest-standing stickers */
 .target-info{pointer-events:auto}
 .extend-button{display:block;width:100%;margin-top:8px;padding:7px 10px;border:1px solid #c9a227;border-radius:8px;background:#fff8e1;color:#5c4300;font:600 12px/1.2 inherit;cursor:pointer}
 .extend-button:hover{background:#ffefb8}

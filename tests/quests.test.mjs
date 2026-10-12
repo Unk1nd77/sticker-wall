@@ -415,11 +415,13 @@ test('every achievement: reached by what the account really has, paid once, 3 95
   // Удача: the first epic, legendary and mythic out of a case. Each by itself: a legendary does not bring the epic's.
   await get(w,me,'api/sim-grant',{coins:1000});
   await early('luck','epic');await early('luck','legendary');await early('luck','mythic');
-  // The rolls a paid case turns into each rarity (70 / 20 / 8 / 1.8 / 0.2 out of a hundred).
+  // The rolls a paid case turns into each rarity (70 / 20 / 8 / 1.8 / 0.2 out of a hundred), and an account's first
+  // paid cases too: there the rare and the epic take more of the common's part (48 / 35 / 15, worker/luck.js), and a
+  // legendary and a mythic keep theirs.
   const open=async(at,rarity)=>{crypto.getRandomValues=box=>{box[0]=Math.floor(at*4294967296);return box;};const d=await get(w,me,'api/open',{requestId:id(),collectionId:CHEAP.id});crypto.getRandomValues=roll;assert.equal(d.sticker.rarity,rarity,d.error);return d;};
   const leg=await open(.985,'legendary');assert.deepEqual(leg.quests.achievements.find(g=>g.key==='luck').steps.map(s=>s[2]),[0,1,0]);
   await early('luck','epic');await take('luck','legendary',200);
-  await open(.5,'common');await early('luck','epic');
+  await open(.4,'common');await early('luck','epic');
   await open(.95,'epic');await take('luck','epic',50);
   await open(.9995,'mythic');await take('luck','mythic',500);assert.deepEqual(await states('luck'),[2,2,2]);
 

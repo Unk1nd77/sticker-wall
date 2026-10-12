@@ -9,6 +9,7 @@ import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday
 import {squareRead} from './wall-read.js';
 import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf} from './quests.js';
+import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -63,6 +64,8 @@ async function catalog(env,request){
   // Commons by the price of their case, lowest price first: all of one step are equal in strength and in shield.
   const steps=[...new Set(live.map(c=>c.cost))].sort((a,b)=>a-b),commonsAt=cost=>live.filter(c=>c.cost===cost).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common');
   return {stickers,available,collections:live,byId,names,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
+   // The prices cases are sold at, lowest first: each has its own bar of the legendary guarantee (guaranteeView).
+   costs:steps,
    // The free opening a streak of seven days gives is for any case of the second price (quests.js); with one price only, of that one.
    streakCost:steps[1]??steps[0],
    // The charge draws a common sticker from every case of the lowest price: same strength and shield, more variety.
@@ -189,8 +192,9 @@ async function counting(db,a,cat,now,count){
 const QUEST_FACTS="(SELECT count(*) FROM collected WHERE account=a.id) AS quest_got,(SELECT placed_at FROM placements WHERE owner=a.id AND hp>0 ORDER BY placed_at LIMIT 1) AS quest_oldest,(SELECT count(*) FROM identities WHERE provider='google' AND account=a.id) AS quest_saved";
 const factsIn=row=>({got:row?.quest_got||0,oldest:row?.quest_oldest||0,saved:signInOn&&row?.quest_saved>0,signIn:signInOn});
 const isCollected=(db,id,sticker)=>db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').bind(id,sticker).first();
-// For each case price already counted: how many paid cases are left before a legendary and a mythic are certain.
-const guaranteeView=pity=>{let runs={};try{runs=JSON.parse(pity||'{}');}catch{}return Object.fromEntries(Object.entries(runs).map(([cost,[dry,drier]])=>[cost,{legendary:GUARANTEE.legendary-dry,mythic:GUARANTEE.mythic-drier}]));};
+// For each case price there is: what its bar of the legendary guarantee needs (barOf of luck.js), and nothing else.
+// The mythic guarantee is silent, and no chance is told to a page here.
+const guaranteeView=(pity,cat)=>{const {runs}=luckRecord(pity);return Object.fromEntries(cat.costs.map(cost=>[cost,barOf(runs,cost)]));};
 // Coins bought with money. There are no payments yet: the only caller is the local simulation; a payment handler
 // would call the same thing. starter: the one-time pack, its coins and one legendary from the cheapest case.
 async function purchase(db,owner,cat,coins,starter){
@@ -210,7 +214,7 @@ async function purchase(db,owner,cat,coins,starter){
 async function retentionView(db,a,cat,signIn,saved){
  const now=clock(),day=funnelDay(now),free=a.daily_day!==day,needsSignIn=signIn&&!saved;
  const [ids,oldest]=await Promise.all([collectedIds(db,a.id),quested(a)?oldestOf(db,a.id):0]),quests=await questsOf(db,a,cat,now,{got:ids.length,oldest,saved:signIn&&saved,signIn},ids);
- return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:collectedCounts(ids,cat),guarantee:guaranteeView(a.pity),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter,...(quests?{quests}:{})};
+ return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:collectedCounts(ids,cat),guarantee:guaranteeView(a.pity,cat),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter,...(quests?{quests}:{})};
 }
 async function findAccount(db,id,cat){
  const a=await seeded(db,await named(db,await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first()),cat);
@@ -575,17 +579,24 @@ async function handle(request,env,session,ctx){
    return json(await mutate(db,owner,body,cat,async a=>{
     if(a.balance<c.cost)fail('Недостаточно монет для этого кейса');
     // The guarantee: counts of paid cases of this price opened in a row without a legendary and without a mythic.
-    // On the last one of the run the rarity drops for certain (the rarer first, if both are due).
+    // On the last one of the run the rarity drops for certain (the rarer first, if both are due: the legendary then
+    // comes on the next case). How long the run of a legendary is depends on how many legendaries paid cases of this
+    // price have already given the account (the ladder of luck.js); a legendary by luck moves the ladder like a
+    // guaranteed one. The opening is drawn by the weights of the account's paid case of this number, of every price
+    // together (the newcomer's luck, luck.js). Both counts are in the account's record and are written with the
+    // account's version, like the coins: a repeated request and requests sent at once count each opening once.
     const pool=cat.byCollection.get(c.id),roll=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
-    let runs={};try{runs=JSON.parse(a.pity||'{}');}catch{}
-    const [dry,drier]=runs[c.cost]||[0,0],due=['mythic','legendary'].find(r=>(r==='mythic'?drier:dry)+1>=GUARANTEE[r]&&pool.some(s=>s.rarity===r));
-    const s=weightedPick(due?pool.filter(s=>s.rarity===due):pool,roll);
-    runs[c.cost]=[s.rarity==='legendary'?0:dry+1,s.rarity==='mythic'?0:drier+1];
+    const {paid,runs}=luckRecord(a.pity),[dry,drier,got]=runOf(runs,c.cost),weights=paidWeights(paid+1);
+    const due=['mythic','legendary'].find(r=>(r==='mythic'?drier+1>=GUARANTEE.mythic:dry+1>=legendaryWithin(got))&&pool.some(s=>s.rarity===r));
+    const s=weightedPick(due?pool.filter(s=>s.rarity===due):pool,roll,weights);
+    runs[c.cost]=[s.rarity==='legendary'?0:dry+1,s.rarity==='mythic'?0:drier+1,got+(s.rarity==='legendary'?1:0)];
     a.balance-=c.cost;const copies=(a.inventory[s.id]||0)+1;delete a.inventory[s.id];a.inventory[s.id]=copies;
     // fresh: the first copy this account has ever had, so the collection count goes up by one.
     const kept=cat.canon(s.id),fresh=!await isCollected(db,owner,kept);
     await counting(db,a,cat,clock(),q=>countDrop(q,s.rarity));
-    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{cost:c.cost,legendary:GUARANTEE.legendary-runs[c.cost][0],mythic:GUARANTEE.mythic-runs[c.cost][1]}},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify(runs),owner,k)]};
+    // guarantee: the bar of this price after the opening. weights: what this one opening was drawn by, so that the
+    // page fills its reel with the case as it really dropped; of the openings before and after it nothing is said.
+    return {result:{kind:'drop',sticker:s,collectionId:c.id,fresh,guaranteed:!!due,guarantee:{cost:c.cost,...barOf(runs,c.cost)},weights},statements:(g,k)=>[collect(db,owner,[kept],clock(),g,[k]),db.prepare(`UPDATE accounts SET pity=? WHERE id=? AND ${g}`).bind(JSON.stringify({...runs,paid:paid+1}),owner,k)]};
    }));
   }
   if(u.pathname==='/api/daily'){

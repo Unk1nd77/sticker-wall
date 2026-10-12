@@ -276,18 +276,21 @@ test('an account older than the collection record gets its starting count the fi
  assert.equal((await get(w,late,'api/state')).collected[cheapest.id],drop.fresh?2:1);assert.equal(row(w.db,late).collection_seeded,1);
 });
 
-test('the guarantee: the 150th case without a legendary gives one, the 1000th without a mythic gives one; counted per price',{skip:!sqlite},async()=>{
+test('the guarantee: past its first legendaries a price gives one on the 150th case without, a mythic on the 1000th without; counted per price',{skip:!sqlite},async()=>{
  const {GUARANTEE,DAILY_WEIGHTS,weightedPick}=await import('../public/rules.js');
  const w=await wall(),me='guarantee-one',dearer=cases.find(c=>c.cost>cheapest.cost);await get(w,me,'api/state');
  const set=runs=>w.db.prepare('UPDATE accounts SET balance=100000,pity=? WHERE id=?').run(JSON.stringify(runs),me);
  const open=c=>get(w,me,'api/open',{requestId:id(),collectionId:c.id});
- // One short of both: the rarer one comes first, and only its own count starts again.
- set({[cheapest.cost]:[GUARANTEE.legendary-1,GUARANTEE.mythic-1]});
+ // The first legendaries of a price come sooner (tests/luck.test.mjs has the ladder); this account has had three of
+ // the cheapest price and is on the long run. One short of both: the rarer one comes first, and only its own count
+ // starts again.
+ set({[cheapest.cost]:[GUARANTEE.legendary-1,GUARANTEE.mythic-1,3],paid:500});
  const first=await open(cheapest);assert.equal(first.sticker.rarity,'mythic');assert.equal(first.guaranteed,true);
- assert.deepEqual(JSON.parse(row(w.db,me).pity)[cheapest.cost],[GUARANTEE.legendary,0]);
- const second=await open(cheapest);assert.equal(second.sticker.rarity,'legendary');assert.equal(second.guarantee.legendary,GUARANTEE.legendary);
+ assert.deepEqual(JSON.parse(row(w.db,me).pity)[cheapest.cost],[GUARANTEE.legendary,0,3]);
+ const second=await open(cheapest);assert.equal(second.sticker.rarity,'legendary');assert.deepEqual(second.guarantee,{cost:cheapest.cost,opened:0,needed:GUARANTEE.legendary});
+ assert.deepEqual(JSON.parse(row(w.db,me).pity)[cheapest.cost],[0,1,4]);
  // Another price has its own count; the free daily case moves none.
- const other=await open(dearer);assert.equal(other.guaranteed,false);assert.equal(JSON.parse(row(w.db,me).pity)[dearer.cost].length,2);
+ const other=await open(dearer);assert.equal(other.guaranteed,false);assert.equal(JSON.parse(row(w.db,me).pity)[dearer.cost].length,3);assert.equal(JSON.parse(row(w.db,me).pity).paid,503);
  const before=row(w.db,me).pity;assert.equal((await get(w,me,'api/daily',{requestId:id()})).status,200);assert.equal(row(w.db,me).pity,before);
  // The daily case draws the two top rarities eight times more rarely.
  assert.equal(DAILY_WEIGHTS.legendary*8,1.8);assert.equal(DAILY_WEIGHTS.mythic*8,.2);assert.equal(Object.values(DAILY_WEIGHTS).reduce((a,b)=>a+b),100);

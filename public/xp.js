@@ -1,10 +1,10 @@
-import {WORLD_SIZE,RARITIES,GUARANTEE,CLUB_ZONE,SHIELDED_LIMIT,inClubZone,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
+import {WORLD_SIZE,RARITIES,guaranteeBar,BAR_WORDS,CLUB_ZONE,SHIELDED_LIMIT,inClubZone,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
 import {caseArtwork} from './case-art.js?v=4';
 import {joinAsHuman} from './join.js';
 import {createRetry} from './retry.js';
 import {savePanel,hintDue,worthSaving} from './save.js';
 import {avatarPanel,showAvatar,avatarTag} from './avatar.js';
-import {QUEST_WORDS,questsPanel,questsStale,streakFree,freeOdds,taskDone,tasksDone,badgeTag,finishedSince} from './quests.js';
+import {QUEST_WORDS,questsPanel,questsStale,streakFree,taskDone,tasksDone,badgeTag,finishedSince} from './quests.js';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,14 +46,18 @@ const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 // the streak's opening, else not at all.
 let quests=null;
 const freeWay=c=>freeNow(c)?'daily':streakFree(quests,c)?'streak':'';
-// guarantee: by case price, paid cases left before a legendary and a mythic are certain. club: this player is a member.
-// cheapestCase and dailyOdds come with the catalog: the price shields are measured from, and the odds of the free case.
-let guarantee={},club=false,cheapestCase=0,dailyOdds=null;
-const guaranteeText=c=>{const g=guarantee[c.cost]||GUARANTEE;return `Гарантия · до легендарного: ${num(g.legendary)} · до мифического: ${num(g.mythic)}`;};
-// The same words cut where they may wrap: the label, then a line for each rarity.
-const guaranteeLines=c=>{const [label,...lines]=guaranteeText(c).split(' · ');return {label,lines};};
-const GUARANTEE_HINT='Столько платных кейсов этой цены осталось открыть, чтобы редкость выпала точно. Кейс дня не считается.';
-const DAILY_ODDS_NOTE='Кейс дня: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.',STREAK_ODDS_NOTE='Кейс за серию: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.';
+// guarantee: by case price, what the bar of the legendary guarantee needs, as the server says it ({opened, needed},
+// see guaranteeBar of rules.js). club: this player is a member. cheapestCase comes with the catalog: the price
+// shields are measured from.
+let guarantee={},club=false,cheapestCase=0;
+// All the wizard says about chances (the owner's decision of 12 October 2026): one caption and under it a progress
+// bar of this desktop, which fills with every paid case of the price and is full when the next one gives a legendary
+// for certain. No odds and no numbers: how many cases are left is its tooltip, and its balloon on a click. A free
+// opening leaves it as it is. luckFull: a legendary has just come from a paid case; the bar is shown full for a
+// moment (LUCK_PAUSE) and then starts again.
+const LUCK_PAUSE=900;
+let luckFull=false;
+const luckBar=c=>{const bar=guaranteeBar(guarantee[c.cost]);return `<button class="luck" data-hint="guarantee" title="${bar.hint}" aria-label="${bar.hint}"><span>${BAR_WORDS.title}</span><span class="progress" style="--fill:${luckFull?1:bar.fill.toFixed(4)}"><i></i></span></button>`;};
 // The mark a club member's nick carries wherever it is shown: the wall, the feed, the leaders.
 const CLUB_MARK=' <mark class="club" title="Участник клуба">★ клуб</mark>';
 // The charge: free common stickers that arrive on a timer. The server says how many wait and when the next comes;
@@ -124,8 +128,8 @@ function acceptAccount(d){
  if(d.daily)daily=d.daily;
  // A browser left without an account (signed out, not joined yet) has no charge, no counts and no club.
  if(d.guest)d={...d,charge:null,club:false,guarantee:{}};
- // An opening answers with the count of its own price; the state answers with all of them.
- if(d.guarantee){if(d.guarantee.cost)guarantee[d.guarantee.cost]={legendary:d.guarantee.legendary,mythic:d.guarantee.mythic};else guarantee=d.guarantee;}
+ // An opening answers with the bar of its own price; the state answers with all of them.
+ if(d.guarantee){if(d.guarantee.cost)guarantee[d.guarantee.cost]={opened:d.guarantee.opened,needed:d.guarantee.needed};else guarantee=d.guarantee;}
  if(d.club!==undefined&&d.club!==club){club=d.club;$('#startClub').hidden=!club;drawSoon();}
  if(d.charge!==undefined){const first=!charge&&!!d.charge;charge=d.charge;if(first)renderRules();}
  if(d.collected)collected=d.collected;else if(d.fresh&&d.collectionId)collected[d.collectionId]=(collected[d.collectionId]||0)+1;
@@ -269,7 +273,8 @@ document.addEventListener('click',e=>{
  if(report)openReport(report.dataset.report);
  if(e.target.closest('[data-charge]')){showStart(false);takeCharge();}
  // What a hover shows as a tooltip, a click shows as a balloon: a phone has no hover.
- if(e.target.closest('[data-hint="guarantee"]'))balloon('Гарантия',GUARANTEE_HINT);
+ const hint=e.target.closest('[data-hint="guarantee"]');
+ if(hint)balloon('Гарантия',hint.title);
  if(!e.target.closest('#startMenu,#startButton'))showStart(false);
 });
 function showStart(on){if($('#startMenu').hidden===!on)return;$('#startMenu').hidden=!on;placeBalloon();}
@@ -980,12 +985,11 @@ function renderWizard(){
  $('#caseSide').innerHTML=`Кейс ${c.number} из ${collections.length}<small>${num(c.count)} ${plural(c.count,'стикер','стикера','стикеров')}<br>защита ×${(c.cost/Math.min(...collections.map(k=>k.cost))).toFixed(1).replace('.',',')}</small><small>${progress(c)}</small>${streakNote}`;
  // The free daily case: a link to it from any case, the time left once it is taken, or what a guest has to do first.
  const dailyLine=!daily?'':daily.needsSignIn?'<button class="linkish daily" data-daily>Бесплатный кейс дня — после входа через Google</button>':!daily.available?`<p class="daily">Следующий бесплатный кейс — через ${untilNext(daily.nextAt-now())}</p>`:way==='daily'?'<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>':'<button class="linkish daily ready" data-daily>Бесплатный кейс дня ждёт — перейти к нему</button>';
- // While the case is free, the odds of that opening are shown: the top rarities are rarer there and the guarantee does not count.
- const freeOf=way==='daily'?dailyOdds:way?freeOdds(c):null,odds=Object.entries(freeOf||c.odds);
- const g=guaranteeLines(c),pity=`<button class="pity" data-hint="guarantee" title="${GUARANTEE_HINT}"><span>${g.label} ·</span><span>${g.lines.join('<br>')}</span></button>`;
+ // The bar of the guarantee: before an opening and under its prize, never while the case is being unpacked.
+ const luck=luckBar(c);
  $('#caseMain').innerHTML=wizard==='opening'?`<div class="unpack"><h3>Распаковка кейса…</h3><div class="progress"><i></i></div><p>${esc(c.name)}</p></div>`
-  :wizard==='result'&&lastDrop?`<div class="drop" style="--c:${color(lastDrop)}"><p>Из кейса «${esc(c.name)}» выпал</p><img src="${esc(lastDrop.url)}" alt=""><div class="rar">${RARITY_NAME[lastDrop.rarity]}</div><h3>${esc(lastDrop.name)}</h3><p>Сила ${num(lastDrop.hp)} · защита ${hours(lastDrop.shieldHours)}</p><div class="row"><button class="btn def" data-arm="${esc(lastDrop.id)}">Наклеить на стену</button><button class="btn" data-open="stickers">В инвентарь</button></div>${pity}</div>`
-  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div><p>${!freeOf?'Что может выпасть:':way==='daily'?'Что может выпасть из кейса дня:':'Что может выпасть из кейса за серию:'}</p><div class="progress">${odds.map(([r,p])=>`<i style="--c:${RARITIES[r].color};flex:${Math.max(p,3)}"></i>`).join('')}</div><div class="odds-key">${odds.map(([r,p])=>`<span><b style="--c:${RARITIES[r].color}">${RARITY_NAME[r]}</b> ${String(p).replace('.',',')}%</span>`).join('')}</div>${freeOf?`<p class="pity">${way==='daily'?DAILY_ODDS_NOTE:STREAK_ODDS_NOTE}</p>`:pity}<button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>${dailyLine}`;
+  :wizard==='result'&&lastDrop?`<div class="drop" style="--c:${color(lastDrop)}"><p>Из кейса «${esc(c.name)}» выпал</p><img src="${esc(lastDrop.url)}" alt=""><div class="rar">${RARITY_NAME[lastDrop.rarity]}</div><h3>${esc(lastDrop.name)}</h3><p>Сила ${num(lastDrop.hp)} · защита ${hours(lastDrop.shieldHours)}</p><div class="row"><button class="btn def" data-arm="${esc(lastDrop.id)}">Наклеить на стену</button><button class="btn" data-open="stickers">В инвентарь</button></div>${luck}</div>`
+  :`<h3>${esc(c.name)}</h3><p>${c.hero?`Внутри — ${esc(c.hero.label)}`:'&nbsp;'}</p><div class="case-pic">${caseArtwork(c)}</div>${luck}<button class="linkish" data-browse="${esc(c.id)}">Посмотреть все стикеры кейса</button>${dailyLine}`;
  const open=$('#caseOpen');
  open.textContent=opening?'Открываем…':free?'Открыть бесплатно':!enough?'Не хватает монет':wizard==='result'?`Ещё за ◎ ${num(c.cost)}`:`Открыть за ◎ ${num(c.cost)}`;
  open.disabled=opening||!enough;
@@ -1005,6 +1009,9 @@ $('#caseOpen').onclick=async()=>{
   // Free as the button said it would be: by the case of the day first, else by the streak's opening.
   const [d]=await Promise.all([action(free==='daily'?'daily':free?'quests/open':'open',{collectionId:c.id}),sleep(1600)]);
   lastDrop=d.sticker;learn([lastDrop]);wizard='result';
+  // A legendary from a paid case: the bar is shown full, and a moment later it starts again, in place.
+  luckFull=!d.free&&lastDrop.rarity==='legendary';
+  if(luckFull)setTimeout(()=>{luckFull=false;$('#caseMain .luck .progress')?.style?.setProperty('--fill',guaranteeBar(guarantee[c.cost]).fill.toFixed(4));},LUCK_PAUSE);
   acceptAccount(d);
   say('Ты',`выбил <b>${esc(lastDrop.name)}</b>`,lastDrop);
   balloon(d.streak?'Бесплатный кейс за серию':d.free?'Бесплатный кейс дня':'Найден новый стикер',`«${lastDrop.name}», ${RARITY_NAME[lastDrop.rarity].toLowerCase()}${d.fresh?', новый в коллекции':''}. Щёлкни, чтобы наклеить.`,()=>armSticker(lastDrop.id));
@@ -1118,7 +1125,7 @@ function browseCollection(id){$('#catalogCollection').value=id;$('#catalogSearch
 function renderCases(){
  const q=searchText($('#caseSearch').value).toLowerCase(),family=$('#caseFamily').value;
  const list=collections.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!family||c.family===family));
- $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c,true)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${{daily:' · сегодня бесплатно',streak:' · за серию бесплатно'}[freeWay(c)]||''}</small><small class="pity" title="${guaranteeText(c)}. ${GUARANTEE_HINT}">${guaranteeLines(c).lines.map(l=>l[0].toUpperCase()+l.slice(1)).join('<br>')}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
+ $('#casesGrid').innerHTML=list.map(c=>`<button class="item" data-case="${esc(c.id)}" title="${esc(c.name)}">${caseArtwork(c,true)}<span>${esc(c.name)}</span><small>◎ ${num(c.cost)} · ${num(c.count)} шт</small><small>${progress(c)}${{daily:' · сегодня бесплатно',streak:' · за серию бесплатно'}[freeWay(c)]||''}</small></button>`).join('')||'<div class="empty">Таких кейсов нет.</div>';
  $('#casesStatus').textContent=`${num(list.length)} ${plural(list.length,'кейс','кейса','кейсов')} · на счету ◎ ${num(balance)}`+(quests?.streak.free?` · бесплатно за серию: любой за ◎ ${num(quests.streak.cost)}`:'');
 }
 $('#caseSearch').oninput=renderCases;$('#caseFamily').onchange=renderCases;
@@ -1231,13 +1238,13 @@ ${rows}
 свой стикер на стене.
 
 ГАРАНТИЯ
-Если легендарный не выпал за 149 платных кейсов одной цены
-подряд, 150-й даст его точно. Для мифического — 1000-й.
-В бесплатном кейсе дня легендарные и мифические выпадают
-в 8 раз реже, и в счёт гарантии он не идёт.
+Полоска в мастере открытия кейсов показывает, как близко
+гарантированный легендарный; первые приходят быстрее.
+У каждой цены кейса полоска своя. В бесплатных кейсах
+легендарные и мифические выпадают реже, и полоску такие
+кейсы не двигают.
 
-Шансы редкости показаны до открытия. Внутри одной редкости
-у всех стикеров кейса шанс одинаковый.
+Внутри одной редкости у всех стикеров кейса шанс одинаковый.
 
 ${chargeRules}${questRules}КВАРТАЛ КЛУБА
 Золотой пунктир на стене — квартал клуба: смотреть можно
@@ -1281,7 +1288,7 @@ async function start([cat,state]){
  $('#startupNotice').hidden=true;
  let returning=false;
  try{returning=!!sessionStorage.getItem('xp-in');}catch{}
- collections=cat.collections;cheapestCase=cat.cheapestCase||0;dailyOdds=cat.dailyOdds||null;
+ collections=cat.collections;cheapestCase=cat.cheapestCase||0;
  learn(cat.stickers);learn(collections.flatMap(c=>c.preview));
  const options=collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
  for(const id of ['catalogCollection','inventoryCollection'])$('#'+id).insertAdjacentHTML('beforeend',options);

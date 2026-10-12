@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
-import {RARITIES} from '../public/rules.js';
+import {RARITIES,BAR_WORDS,guaranteeBar,barFill} from '../public/rules.js';
 import {TASKS,ACHIEVEMENTS,STREAK,TASK_COINS,BONUS_COINS,TASKS_A_DAY,DAY_MS,questView,tasksOf} from '../worker/quests.js';
 import {funnelDay} from '../worker/funnel.js';
 
@@ -253,7 +253,7 @@ test('xp: the ways in are an icon, a line of the Start menu and a mark in the tr
  assert.match(xp,/ if\(d\.serverNow\)serverOffset=d\.serverNow-Date\.now\(\);\n questsPane\.update\(d\);\n/);
  assert.match(xp,/guestNote:\(\)=>'Аккаунт ещё создаётся…',wallet:\$\('#balanceValue'\),words:QUEST_SAYS\}\);/);
  assert.ok(xp.includes("onOpen.quests=()=>{questNews=[];questsPane.show();};"));
- assert.match(xp,/^import \{QUEST_WORDS,questsPanel,questsStale,streakFree,freeOdds,taskDone,tasksDone,badgeTag,finishedSince\} from '\.\/quests\.js';$/m);
+ assert.match(xp,/^import \{QUEST_WORDS,questsPanel,questsStale,streakFree,taskDone,tasksDone,badgeTag,finishedSince\} from '\.\/quests\.js';$/m);
  // Entering the desktop with something to take, and nothing else to say: one balloon that opens the window.
  const enter=between('function enterDesktop(){',"$('#loginUser').onclick");
  assert.ok(enter.includes("else if(quests?.waiting>0&&!questsStale(quests,now()))balloon('Задания',`${QW.chipSays(tasksDone(quests),quests.tasks.length,quests.waiting)} Щёлкни здесь.`,()=>openWin('quests'));"));
@@ -266,7 +266,7 @@ test('xp: the ways in are an icon, a line of the Start menu and a mark in the tr
  assert.match(css,/@media\(min-width:700px\) and \(max-width:900px\)\{\n  \.quests-panel\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);/);
  assert.match(css,/\.nick-badge,\.leaders span\.nick-badge\{display:inline;/);
  assert.match(css,/#balanceButton\.gain::after\{content:attr\(data-gain\);position:absolute;inset:0 -3px;/);
- assert.match(html,/<link rel="stylesheet" href="\/xp\.css\?v=16">/);
+ assert.match(html,/<link rel="stylesheet" href="\/xp\.css\?v=17">/);
  // The leaders: the mark by the nick, where the main client has it.
  assert.ok(xp.includes("const who=l=>`${avatarTag(l.owner,l.avatar)}${esc(l.nick||'Игрок')}${badgeTag(l.badge)}${l.club?CLUB_MARK:''}`;"));
  assert.equal(app.match(/\$\{badgeTag\(l\.badge\)\}/g).length,2);
@@ -274,58 +274,106 @@ test('xp: the ways in are an icon, a line of the Start menu and a mark in the tr
 });
 
 // The wizard and the list of cases on stand-ins: the pieces of xp.js that draw them, with the page's own freeWay.
-function cases({daily=null,quests=null,balance=1000,dailyOdds={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025}}={}){
- const els={},$=id=>els[id]??={innerHTML:'',textContent:'',disabled:false,value:'',onclick:null},sent=[],o={els,sent,balloons:[]};
+// guarantee: what the server has said of each price's bar. drop: what the next opening's answer says besides the
+// usual. during: the wizard's main column as it was when the server was asked.
+function cases({daily=null,quests=null,balance=1000,guarantee={},drop={}}={}){
+ const els={},$=id=>els[id]??={innerHTML:'',textContent:'',disabled:false,value:'',onclick:null},sent=[],o={els,sent,balloons:[],timers:[],during:''};
  const odds=Object.fromEntries(Object.entries(RARITIES).map(([r,m])=>[r,m.weight]));
  const collections=[{id:'pepe-1',number:1,name:'Pepe 1',cost:149,count:849,odds,family:'pepe'},{id:'pepe-2',number:2,name:'Pepe 2',cost:249,count:847,odds,family:'pepe'},{id:'cats-5',number:3,name:'Cats 5',cost:249,count:752,odds:{common:77.7,rare:22.2,legendary:.1},family:'cats'}];
- const context={$,num,esc,plural,searchText:value=>String(value??'').trim(),RARITIES,RARITY_NAME:{common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'},GUARANTEE:{legendary:150,mythic:1000},streakFree,freeOdds,collections,daily,quests,balance,dailyOdds,
-  caseArtwork:()=>'<i></i>',color:()=>'#000',hours:String,now:()=>NOON,Math,Object,String,Promise,sleep:async()=>{},learn(){},acceptAccount(){},say(){},cascade(){},fail:(title,text)=>{o.failed=[title,text];},refreshState:async()=>{},armSticker(){},
+ const context={$,num,esc,plural,searchText:value=>String(value??'').trim(),RARITIES,RARITY_NAME:{common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'},guaranteeBar,BAR_WORDS,streakFree,collections,daily,quests,balance,
+  caseArtwork:()=>'<i></i>',color:()=>'#000',hours:String,now:()=>NOON,Math,Object,String,Promise,sleep:async()=>{},learn(){},say(){},cascade(){},fail:(title,text)=>{o.failed=[title,text];},refreshState:async()=>{},armSticker(){},
+  // The account's answer is taken as xp.js takes it: the bar of the opening's own price, and the wizard drawn anew.
+  acceptAccount:d=>{if(d.guarantee)context.told(d.guarantee.cost,{opened:d.guarantee.opened,needed:d.guarantee.needed});context.draw();},setTimeout:(run,ms)=>{o.timers.push({run,ms});},
   balloon:(title,text)=>{o.balloons.push([title,nb(text)]);},save:{},worthSaving:()=>false,hintDue:()=>false,openWin(){},
-  action:async(path,body)=>{sent.push([path,{...body}]);return {sticker:{id:'s',name:'Sadge',rarity:'common',url:'',hp:30,shieldHours:6},collectionId:body.collectionId,fresh:true,free:path!=='open',streak:path==='quests/open'};}};
- runInNewContext('let collected={},guarantee={},caseIndex=0,wizard="pick",lastDrop=null;const currentCase=()=>collections[caseIndex];'+between('const untilNext=','let quests=null;').replace(/^let .*$/m,'')+between('const freeWay=','// guarantee: by case price')+between('const guaranteeText=','// The mark a club member')
+  action:async(path,body)=>{sent.push([path,{...body}]);o.during=nb($('#caseMain').innerHTML);return {sticker:{id:'s',name:'Sadge',rarity:'common',url:'',hp:30,shieldHours:6,...drop.sticker},collectionId:body.collectionId,fresh:true,free:path!=='open',streak:path==='quests/open',...(path==='open'?{guarantee:drop.guarantee}:{})};}};
+ runInNewContext(`let collected={},guarantee=${JSON.stringify(guarantee)},caseIndex=0,wizard="pick",lastDrop=null;const currentCase=()=>collections[caseIndex];`+between('const untilNext=','let quests=null;').replace(/^let .*$/m,'')+between('const freeWay=','// guarantee: by case price')+between('const LUCK_PAUSE=','// The mark a club member')
   +between('function renderWizard(){','function shiftCase(')+between("$('#caseOpen').onclick=async()=>{","$('#balanceButton').onclick")+between('function renderCases(){',"$('#caseSearch').oninput")
-  +';this.show=i=>{caseIndex=i;wizard="pick";renderWizard();};this.list=renderCases;this.way=i=>freeWay(collections[i]);',context);
+  +';this.show=i=>{caseIndex=i;wizard="pick";renderWizard();};this.list=renderCases;this.way=i=>freeWay(collections[i]);this.told=(cost,bar)=>{guarantee[cost]=bar;};this.draw=renderWizard;this.full=()=>luckFull;',context);
  o.show=i=>{context.show(i);return {side:nb($('#caseSide').innerHTML),main:nb($('#caseMain').innerHTML),button:nb($('#caseOpen').textContent),off:$('#caseOpen').disabled};};
  o.open=async()=>{await $('#caseOpen').onclick();return sent.at(-1);};
+ o.main=()=>nb($('#caseMain').innerHTML);o.full=context.full;
  o.list=()=>{context.list();return {html:nb($('#casesGrid').innerHTML),status:nb($('#casesStatus').textContent)};};
- o.way=context.way;o.shownOdds=html=>[...html.matchAll(/<span><b style="--c:[^"]*">([^<]+)<\/b> ([\d,]+)%<\/span>/g)].map(m=>[m[1],Number(m[2].replace(',','.'))]);
+ o.way=context.way;
+ // The bar of the guarantee in a piece of the wizard: its tooltip, what a screen reader says, its caption, how full.
+ o.bar=html=>{const m=/<button class="luck" data-hint="guarantee" title="([^"]*)" aria-label="([^"]*)"><span>([^<]*)<\/span><span class="progress" style="--fill:([\d.]+)"><i><\/i><\/span><\/button>/.exec(html);return m&&{html:m[0],title:m[1],label:m[2],caption:m[3],fill:m[4]};};
  return o;
 }
+// Nothing in a piece of the wizard or of the list names a chance: no percentage, no line of odds, no count to a guarantee.
+const noChances=html=>{for(const gone of ['%','Что может выпасть','odds-key','class="pity"','Гарантия ·','до легендарного:','до мифического:','До легендарного:','До мифического:','в 8 раз реже','Гарантия не считается'])assert.ok(!html.includes(gone),gone);};
 
-test('xp: the streak\'s free case in the wizard and in the list of cases: any case of its price, with the free odds, after the case of the day',async()=>{
- const waiting=view({t:1,s:7,sd:DAY,sp:7}),names=['Обычный','Редкий','Эпический','Легендарный','Мифический'];
+test('xp: all the wizard says about chances is one caption and one progress bar: no odds, no percentages, no counts, in the list of cases neither',async()=>{
+ const c=cases({guarantee:{149:{opened:5,needed:20},249:{opened:19,needed:20}},drop:{guarantee:{cost:149,opened:6,needed:20}}});
+ // Before an opening: the caption and the bar, between the picture and the way to the case's stickers. No number in
+ // sight; how many cases are left is the tooltip, and what a screen reader says of the bar.
+ let w=c.show(0),bar=c.bar(w.main);
+ assert.deepEqual({...bar,html:''},{html:'',title:'До гарантированного легендарного осталось платных кейсов этой цены: 15. Бесплатные кейсы не считаются.',label:BAR_WORDS.left(15),caption:'До гарантированного легендарного',fill:barFill(5/19).toFixed(4)});
+ assert.ok(w.main.includes(`<div class="case-pic"><i></i></div>${bar.html}<button class="linkish" data-browse="pepe-1">Посмотреть все стикеры кейса</button>`));
+ noChances(w.main);assert.deepEqual(w.main.replace(/<[^>]*>|&nbsp;/g,'|').split('|').map(t=>t.trim()).filter(Boolean),['Pepe 1','До гарантированного легендарного','Посмотреть все стикеры кейса']);
+ // Full: the next paid case of this price is the certain one. The other case of that price has the same bar.
+ for(const i of [1,2]){bar=c.bar(c.show(i).main);assert.equal(bar.fill,'1.0000');assert.equal(bar.title,BAR_WORDS.next);}
+ // While the case is being unpacked the bar is not there; under the prize it is, moved by the opening.
+ w=c.show(0);assert.deepEqual(await c.open(),['open',{collectionId:'pepe-1'}]);
+ assert.ok(c.during.includes('Распаковка кейса…'));assert.equal(c.bar(c.during),null);noChances(c.during);
+ bar=c.bar(c.main());assert.equal(bar.fill,barFill(6/19).toFixed(4));assert.equal(bar.title,BAR_WORDS.left(14));assert.ok(c.main().endsWith(`В инвентарь</button></div>${bar.html}</div>`));
+ noChances(c.main());assert.equal(c.timers.length,0);assert.equal(c.full(),false);
+ // A legendary from a paid case: the bar is shown full, and a moment later it starts again, in its place.
+ const gold=cases({guarantee:{149:{opened:5,needed:20}},drop:{sticker:{rarity:'legendary'},guarantee:{cost:149,opened:0,needed:40}}});
+ gold.show(0);await gold.open();
+ bar=gold.bar(gold.main());assert.equal(bar.fill,'1');assert.equal(bar.title,BAR_WORDS.left(40));assert.equal(gold.full(),true);
+ assert.equal(gold.timers.length,1);assert.ok(gold.timers[0].ms>=600&&gold.timers[0].ms<=1500);
+ const moved=[];gold.els['#caseMain .luck .progress']={style:{setProperty:(k,v)=>moved.push([k,v])}};gold.timers[0].run();
+ assert.deepEqual(moved,[['--fill','0.0000']]);assert.equal(gold.full(),false);assert.equal(gold.bar(gold.show(0).main).fill,'0.0000');
+ // A free opening moves nothing and restarts nothing, whatever it gives; the wizard says nothing of its odds.
+ const free=cases({guarantee:{149:{opened:5,needed:20},249:{opened:5,needed:20}},daily:{collectionId:'pepe-1',available:true,needsSignIn:false,nextAt:0},drop:{sticker:{rarity:'legendary'}}});
+ w=free.show(0);assert.equal(w.button,'Открыть бесплатно');noChances(w.main);assert.equal(free.bar(w.main).fill,barFill(5/19).toFixed(4));
+ assert.ok(w.main.endsWith('<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>'));
+ assert.deepEqual(await free.open(),['daily',{collectionId:'pepe-1'}]);assert.equal(free.timers.length,0);assert.equal(free.full(),false);assert.equal(free.bar(free.main()).fill,barFill(5/19).toFixed(4));noChances(free.main());
+ // A guest, or a price the server has said nothing of: an empty bar and a tooltip without a number.
+ bar=cases().bar(cases().show(0).main);assert.equal(bar.fill,'0.0000');assert.equal(bar.title,BAR_WORDS.none);
+ // The list of cases: the name, the price, the progress; no line of the guarantee.
+ const list=c.list().html;noChances(list);assert.ok(!list.includes('pity'));assert.equal(list.match(/<small>/g).length,6);
+ // A click on the bar says its tooltip in a balloon: a phone has no hover.
+ assert.ok(xp.includes(" const hint=e.target.closest('[data-hint=\"guarantee\"]');\n if(hint)balloon('Гарантия',hint.title);\n"));
+ // The server's words for a price are kept as they come, and the bar is this desktop's own progress bar, in gold.
+ assert.ok(xp.includes(' if(d.guarantee){if(d.guarantee.cost)guarantee[d.guarantee.cost]={opened:d.guarantee.opened,needed:d.guarantee.needed};else guarantee=d.guarantee;}'));
+ assert.match(css,/\.luck \.progress i\{display:block;width:calc\(var\(--fill,0\)\*100%\);height:100%;--c:#e8b21c;transition:width \.5s steps\(8\)\}/);
+ for(const gone of ['.odds-key','.pity'])assert.ok(!css.includes(gone),gone);
+ assert.match(xp,/^import \{WORLD_SIZE,RARITIES,guaranteeBar,BAR_WORDS,CLUB_ZONE,[^}]*\} from '\.\/rules\.js';$/m);assert.ok(!/\bGUARANTEE\b|dailyOdds|freeOdds/.test(xp));
+});
+
+test('xp: the streak\'s free case in the wizard and in the list of cases: any case of its price, after the case of the day',async()=>{
+ const waiting=view({t:1,s:7,sd:DAY,sp:7});
  // Nothing waits: the wizard and the list are as they were.
  const plain=cases({quests:view({})});
  assert.deepEqual([0,1,2].map(plain.way),['','','']);
- let w=plain.show(1);assert.equal(w.button,'Открыть за ◎ 249');assert.ok(!w.side.includes('side-free'));assert.ok(w.main.includes('<p>Что может выпасть:</p>'));assert.ok(!plain.list().html.includes('бесплатно'));assert.equal(plain.list().status,'3 кейса · на счету ◎ 1 000');
+ let w=plain.show(1);assert.equal(w.button,'Открыть за ◎ 249');assert.ok(!w.side.includes('side-free'));assert.ok(!plain.list().html.includes('бесплатно'));assert.equal(plain.list().status,'3 кейса · на счету ◎ 1 000');
  assert.deepEqual(await plain.open(),['open',{collectionId:'pepe-2'}]);
  // A free case waits: every case of its price is opened with it, with no coins at all.
  const c=cases({quests:waiting,balance:0});
  assert.deepEqual([0,1,2].map(c.way),['','streak','streak']);
  w=c.show(1);
  assert.equal(w.button,'Открыть бесплатно');assert.equal(w.off,false);assert.ok(w.side.endsWith('<p class="side-free">Бесплатно за серию</p>'));
- assert.ok(w.main.includes('<p>Что может выпасть из кейса за серию:</p>'));assert.ok(w.main.includes('<p class="pity">Кейс за серию: легендарные и мифические выпадают в 8 раз реже, чем из платного. Гарантия не считается.</p>'));assert.ok(!w.main.includes('data-hint="guarantee"'));
- // The odds shown are the ones the shared module gives for a free opening, the same the main client shows.
- const free=freeOdds({odds:RARITIES&&Object.fromEntries(Object.entries(RARITIES).map(([r,m])=>[r,m.weight]))});
- assert.deepEqual(c.shownOdds(w.main),Object.keys(free).map((r,i)=>[names[i],free[r]]));assert.equal(RARITIES.legendary.weight/free.legendary,8);
- // A case without every rarity has its own free odds, over the rarities it has: not the case of the day's.
- const few=freeOdds({odds:{common:77.7,rare:22.2,legendary:.1}});assert.deepEqual(c.shownOdds(c.show(2).main),[['Обычный',few.common],['Редкий',few.rare],['Легендарный',few.legendary]]);assert.ok(few.legendary<.3&&few.legendary!==.225);c.show(1);
+ // Nothing is said of its odds (the owner's decision of 12 October 2026); the bar of the guarantee stays as it is.
+ noChances(w.main);assert.ok(c.bar(w.main));
+ // The reel of the main client is still drawn by the free odds of the shared module: its legendary eight times rarer.
+ const free=freeOdds({odds:RARITIES&&Object.fromEntries(Object.entries(RARITIES).map(([r,m])=>[r,m.weight]))});assert.equal(RARITIES.legendary.weight/free.legendary,8);
+ const few=freeOdds({odds:{common:77.7,rare:22.2,legendary:.1}});assert.deepEqual(Object.keys(few),['common','rare','legendary']);assert.ok(few.legendary<.3&&few.legendary!==.225);
  assert.ok(app.includes("return way==='daily'?dailyOdds:way?freeOdds(c):null;"));
  // The button does what it says: the server's address for the streak's opening.
  assert.deepEqual(await c.open(),['quests/open',{collectionId:'pepe-2'}]);assert.deepEqual(c.balloons.at(-1),['Бесплатный кейс за серию','«Sadge», обычный, новый в коллекции. Щёлкни, чтобы наклеить.']);
  // A case of another price: a note in the side column leads to the cases the streak opens; this one is paid.
  w=c.show(0);assert.equal(w.button,'Не хватает монет');assert.equal(w.off,true);
- assert.ok(w.side.endsWith('<button class="side-free" data-free-case title="Бесплатный кейс за серию: любой кейс за ◎ 249. Щёлкни, чтобы выбрать.">Бесплатный кейс за серию: любой за ◎ 249</button>'));assert.ok(w.main.includes('<p>Что может выпасть:</p>'));
+ assert.ok(w.side.endsWith('<button class="side-free" data-free-case title="Бесплатный кейс за серию: любой кейс за ◎ 249. Щёлкни, чтобы выбрать.">Бесплатный кейс за серию: любой за ◎ 249</button>'));noChances(w.main);
  assert.ok(xp.includes(" if(e.target.closest('[data-free-case]'))toFreeCase();\n"));assert.ok(xp.includes("function toFreeCase(){closeWin('quests');openWin('cases');}"));
  // The list marks every case the streak opens, as it marks the case of the day, and its status bar says the price.
  let list=c.list();
  assert.deepEqual([...list.html.matchAll(/data-case="([^"]+)"[^]*?<small>Собрано [^<]*?( · [^<]*)?<\/small>/g)].map(m=>[m[1],m[2]||'']),[['pepe-1',''],['pepe-2',' · за серию бесплатно'],['cats-5',' · за серию бесплатно']]);
  assert.equal(list.status,'3 кейса · на счету ◎ 0 · бесплатно за серию: любой за ◎ 249');
  // The case of the day is a case of that price too: it goes first (it is lost with the day), by its own address, with
- // its own words and odds; the streak's opening stays for the next press and for the other cases.
+ // its own words; the streak's opening stays for the next press and for the other cases.
  const both=cases({quests:waiting,daily:{collectionId:'pepe-2',available:true,needsSignIn:false,nextAt:0},balance:0});
  assert.deepEqual([0,1,2].map(both.way),['','daily','streak']);
- w=both.show(1);assert.equal(w.button,'Открыть бесплатно');assert.ok(w.main.includes('<p>Что может выпасть из кейса дня:</p>'));assert.ok(w.main.includes('<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>'));assert.ok(w.main.includes('Кейс дня: легендарные и мифические выпадают в 8 раз реже'));
+ w=both.show(1);assert.equal(w.button,'Открыть бесплатно');assert.ok(w.main.includes('<p class="daily ready">Сегодня этот кейс открывается бесплатно</p>'));noChances(w.main);
  assert.ok(w.side.includes('<button class="side-free" data-free-case'),'The note is the way to the other cases');
  assert.deepEqual(await both.open(),['daily',{collectionId:'pepe-2'}]);assert.deepEqual(both.balloons.at(-1)[0],'Бесплатный кейс дня');
  list=both.list();assert.ok(list.html.includes(' · сегодня бесплатно</small>'));assert.equal(list.html.match(/ · за серию бесплатно<\/small>/g).length,1);
@@ -342,7 +390,7 @@ test('the rules of both clients say the same of the tasks, the streak and the ac
  assert.deepEqual([TASKS_A_DAY,TASK_COINS,BONUS_COINS,STREAK.length,week,STREAK.at(-1)],[3,10,20,7,100,0]);
  // The main client: one paragraph of its rules dialog.
  const dialog=/<dialog class="rules-dialog" id="rulesDialog">[\s\S]*?<\/dialog>/.exec(index)[0];
- assert.ok(dialog.includes(`чем в платном.</p><p>${sentence}</p><p>Гарантия:`));
+ assert.ok(dialog.includes(`чем в платном.</p><p>${sentence}</p><p>Полоска в окне кейса показывает,`));
  // The XP client writes its rules as a text file, with the numbers the server's view names; an account that has no
  // tasks (a guest, a server without them) reads nothing of them.
  const shown={},context={num,plural,RARITIES,RARITY_NAME:{common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'},hours:h=>h+' ч',$:()=>shown};

@@ -4,7 +4,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import worker from '../worker/index.js';
 import {RARITIES,DAILY_WEIGHTS,GUARANTEE,BAR_WORDS,guaranteeBar,weightedPick} from '../public/rules.js';
-import {LEGENDARY_LADDER,BOOST_CASES,legendaryWithin,paidWeights,luckRecord,runOf,barOf} from '../worker/luck.js';
+import {LEGENDARY_LADDER,BOOST_CASES,LEGENDARY_EARLY,legendaryWithin,paidWeights,luckRecord,runOf,barOf} from '../worker/luck.js';
 
 // Luck that fades (the owner's decision of 12 October 2026): the first legendaries of a case price are guaranteed
 // sooner, an account's first paid cases give more rare and epic stickers, and all a player is shown is one bar.
@@ -36,41 +36,45 @@ async function player(w,me,pity){await get(w,me,'api/state');w.db.prepare('UPDAT
 const set=(w,me,pity)=>w.db.prepare('UPDATE accounts SET pity=?,revision=revision+1 WHERE id=?').run(JSON.stringify(pity),me);
 const open=(w,me,c=CHEAP,requestId=id())=>get(w,me,'api/open',{requestId,collectionId:c.id});
 // The roll every draw of an opening gets: .1 is a common sticker at every case of an account (commons have 48 parts of
-// a hundred at the least), .985 a legendary and .9995 a mythic at every case (their parts never move).
+// a hundred at the least), .985 a legendary at every case (its part only ever grows downwards from .998) and .9995
+// a mythic at every case (its part never moves).
 const real=crypto.getRandomValues,rolls=at=>{crypto.getRandomValues=box=>{box[0]=Math.floor(at*4294967296);return box;};},fair=()=>{crypto.getRandomValues=real;};
 const COMMON=.1,LEGENDARY=.985,MYTHIC=.9995;
 const USUAL={common:70,rare:20,epic:8,legendary:1.8,mythic:.2};
 // What the answer of an action says the action itself did: without the account's part.
 const did=({status,balance,inventory,quests,...rest})=>rest;
 
-test('the numbers are the ones the owner named: 20, 40, 80, then 150; rare and epic 35/15, 30/14, a straight fall, the usual from the 41st',()=>{
+test('the numbers are the ones the owner named: 20, 40, 80, then 150; rare and epic 35/15, 30/14, a legendary 7.8 from the fourth case, a straight fall, the usual from the 41st',()=>{
  assert.deepEqual(LEGENDARY_LADDER,[20,40,80]);assert.deepEqual(GUARANTEE,{legendary:150,mythic:1000});
  assert.deepEqual([0,1,2,3,4,50].map(legendaryWithin),[20,40,80,150,150,150]);assert.equal(legendaryWithin(undefined),20);
  assert.deepEqual(Object.fromEntries(Object.entries(RARITIES).map(([r,m])=>[r,m.weight])),USUAL);
  // The weights of an account's paid case by its number, exact: no sum of fractions in them.
- const first={common:48,rare:35,epic:15,legendary:1.8,mythic:.2},early={common:54,rare:30,epic:14,legendary:1.8,mythic:.2};
+ const first={common:48,rare:35,epic:15,legendary:1.8,mythic:.2},early={common:48,rare:30,epic:14,legendary:7.8,mythic:.2};
  assert.deepEqual(paidWeights(1),first);assert.deepEqual(paidWeights(3),first);
  assert.deepEqual(paidWeights(4),early);assert.deepEqual(paidWeights(20),early);
- assert.deepEqual(paidWeights(21),{common:54.8,rare:29.5,epic:13.7,legendary:1.8,mythic:.2});
- assert.deepEqual(paidWeights(30),{common:62,rare:25,epic:11,legendary:1.8,mythic:.2});
+ assert.deepEqual(paidWeights(21),{common:49.1,rare:29.5,epic:13.7,legendary:7.5,mythic:.2});
+ assert.deepEqual(paidWeights(30),{common:59,rare:25,epic:11,legendary:4.8,mythic:.2});
  assert.deepEqual(paidWeights(40),USUAL);assert.deepEqual(paidWeights(41),USUAL);assert.deepEqual(paidWeights(1000),USUAL);
- assert.equal(BOOST_CASES,40);
- // At every case: a legendary and a mythic weigh what they always did, the five make a hundred, and commons take up
- // the difference. From the 21st case to the 40th the rare loses half a part a case and the epic three tenths.
+ assert.equal(BOOST_CASES,40);assert.equal(LEGENDARY_EARLY,78);
+ // At every case: a mythic weighs what it always did, the five make a hundred, and commons take up the difference.
+ // A legendary is the usual in the first three cases (the ones a new account's coins buy), 7.8 from the fourth to the
+ // twentieth, and from the 21st to the 40th loses three tenths a case, as the epic does; the rare loses half a part.
  const tenths=w=>Object.fromEntries(Object.entries(w).map(([r,v])=>{const t=Math.round(v*10);assert.equal(t/10,v,`${r}: ${v} is a whole number of tenths`);return [r,t];}));
  for(let n=1;n<=60;n++){
   const w=paidWeights(n),t=tenths(w);
-  assert.deepEqual(Object.keys(w),Object.keys(RARITIES));assert.equal(w.legendary,1.8);assert.equal(w.mythic,.2);
+  assert.deepEqual(Object.keys(w),Object.keys(RARITIES));assert.equal(w.legendary,n<=3||n>=40?1.8:n<=20?7.8:(78-3*(n-20))/10);assert.equal(w.mythic,.2);
   assert.equal(t.common+t.rare+t.epic+t.legendary+t.mythic,1000,`case ${n}`);
   assert.ok(w.rare>=20&&w.rare<=35&&w.epic>=8&&w.epic<=15&&w.common>=48&&w.common<=70);
-  if(n>1){const before=tenths(paidWeights(n-1));assert.ok(t.rare<=before.rare&&t.epic<=before.epic&&t.common>=before.common,`the luck only fades, case ${n}`);
-   if(n>20&&n<=40)assert.deepEqual([before.rare-t.rare,before.epic-t.epic,t.common-before.common],[5,3,8],`case ${n}`);}
+  if(n>4){const before=tenths(paidWeights(n-1));assert.ok(t.rare<=before.rare&&t.epic<=before.epic&&t.legendary<=before.legendary&&t.common>=before.common,`from the fourth case the luck only fades, case ${n}`);
+   if(n>20&&n<=40)assert.deepEqual([before.rare-t.rare,before.epic-t.epic,before.legendary-t.legendary,t.common-before.common],[5,3,3,11],`case ${n}`);}
  }
- // The same rolls: a legendary and a mythic are the same slice of the roll at every case, so no luck of theirs moves.
+ // The same rolls: a mythic is the same slice of the roll at every case; a legendary's slice ends where it always did
+ // and begins lower while the luck lasts (at .92 from the fourth case to the twentieth, at .95 on the 30th).
  const pool=Object.keys(RARITIES).map(rarity=>({rarity}));
  for(const n of [1,3,4,20,21,30,40,41,500]){
-  const pick=at=>weightedPick(pool,()=>at,paidWeights(n)).rarity;
-  assert.deepEqual([pick(.9799),pick(.9801),pick(.9979),pick(.9981),pick(.99999)],['epic','legendary','legendary','mythic','mythic'],`case ${n}`);
+  const pick=at=>weightedPick(pool,()=>at,paidWeights(n)).rarity,lucky=n>3&&n<40;
+  assert.deepEqual([pick(.9799),pick(.9801),pick(.9979),pick(.9981),pick(.99999)],[lucky?'legendary':'epic','legendary','legendary','mythic','mythic'],`case ${n}`);
+  assert.equal(pick(.93),n>3&&n<=21?'legendary':'epic',`case ${n}`);if(n<=20)assert.equal(pick(.9199),'epic',`case ${n}`);
   assert.equal(pick(COMMON),'common');assert.equal(pick(LEGENDARY),'legendary');assert.equal(pick(MYTHIC),'mythic');
  }
  // A newcomer's rolls: what was a common is a rare, what was a rare an epic.
@@ -254,7 +258,7 @@ test('a page is told what its bar needs and the weights of the opening just made
   // The answer of a paid opening: its sticker, the bar of its price after it, and the weights it was drawn by.
   const d=await open(w,me);
   assert.deepEqual(Object.keys(did(d)).sort(),['collectionId','fresh','guarantee','guaranteed','kind','sticker','weights']);
-  assert.deepEqual(d.guarantee,{cost:CHEAP.cost,opened:8,needed:80});assert.deepEqual(d.weights,paidWeights(13));assert.deepEqual(d.weights,{common:54,rare:30,epic:14,legendary:1.8,mythic:.2});
+  assert.deepEqual(d.guarantee,{cost:CHEAP.cost,opened:8,needed:80});assert.deepEqual(d.weights,paidWeights(13));assert.deepEqual(d.weights,{common:48,rare:30,epic:14,legendary:7.8,mythic:.2});
   // The scheme itself is the server's: no file a browser is handed has the ladder or the newcomer's weights in it.
   for(const file of ['rules.js','app.js','xp.js','quests.js'])assert.ok(!/LEGENDARY_LADDER|paidWeights|BOOST_CASES|worker\/luck\.js'/.test(await readFile('public/'+file,'utf8')),file);
   assert.ok(!(await readdir('public')).includes('luck.js'));

@@ -482,9 +482,9 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .quest-row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 62px 124px;align-items:center;gap:0 10px;min-height:30px;margin:0 -4px;padding:0 4px;font-size:12px}
 .quest-name{min-width:0;line-height:1.25}
 .quest-row.claimed .quest-name,.quest-row.claimed .quest-count{color:#808080}
-/* The progress bar of this desktop: green chunks; a piece that waits to be taken is yellow. */
+/* The progress bar of this desktop, in the gold of the guarantee's bar. */
 .quest-bar{display:flex;gap:2px;min-width:0;height:14px;padding:1px;border:1px solid #686868;border-radius:3px;background:#fff;box-shadow:inset 1px 1px 1px #0002}
-.quest-bar i{flex:1;--c:#2ed12e;background:linear-gradient(#fff8,transparent 40%,#0002) 0 0/calc(var(--fill,0)*100%) 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 0/calc(var(--fill,0)*100%) 100% no-repeat;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.quest-bar i{flex:1;--c:#e8b21c;background:linear-gradient(#fff8,transparent 40%,#0002) 0 0/calc(var(--fill,0)*100%) 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 0/calc(var(--fill,0)*100%) 100% no-repeat;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
 .quest-bar i+i{margin-left:3px}
 .quest-bar .ready{--c:#f8b636}
 .quest-count{color:#555;font-size:11px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}

@@ -450,7 +450,7 @@ test('the page: a chip by «Забрать стикеры», a dialog of its own
  {const sheet=css.slice(css.indexOf('/* The dialog:'));assert.match(sheet,/\.quest-panes\{display:grid\}\n\.quest-pane\{grid-area:1\/1;min-width:0\}\n\.quest-pane\.off\{visibility:hidden\}/);
   assert.match(sheet,/\.quest-row\{display:grid;grid-template-columns:minmax\(0,210px\) minmax\(0,1fr\) 84px 136px;/);assert.match(sheet,/@media\(max-width:620px\)\{[^@]*\.quest-row\{grid-template-columns:minmax\(0,1fr\) auto;/);
   // A bar's piece is as full as the script says; what waits is the gold of the guarantee bar, what is taken is green.
-  assert.match(sheet,/\.quest-bar i\{[^}]*linear-gradient\(90deg,var\(--c\) calc\(var\(--fill,0\)\*100%\),/);assert.match(sheet,/\.quest-bar \.ready\{--c:#ffc745\}\n\.quest-bar \.got\{--c:#57c98a\}/);
+  assert.match(sheet,/\.quest-bar i\{[^}]*linear-gradient\(90deg,var\(--c\) calc\(var\(--fill,0\)\*100%\),/);assert.match(sheet,/\.quest-bar \.ready\{--c:#ffc745\}\n\.quest-bar \.got\{--c:#ffc74580\}/);
   // One strong button, in gold: «Забрать», and the way to a free case.
   assert.match(sheet,/\.quests-panel \.quest-claim,\.quests-panel \.quest-free\{justify-self:end;min-width:136px;height:36px;[^}]*background:linear-gradient\(180deg,#ffd768,#f0b429\);color:#1b1300;/);
   // Where the sheet has tabs they stand for the dialog's title, which stays for a screen reader.

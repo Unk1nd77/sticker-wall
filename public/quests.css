@@ -68,9 +68,9 @@
 .quest-row.claimed .quest-name,.quest-row.claimed .quest-count,.quest-got{color:#8b9099}
 .quest-row.claimed .quest-name{font-weight:400}
 .quest-bar{display:flex;gap:4px;min-width:0;height:8px}
-.quest-bar i{flex:1;border-radius:4px;--c:var(--accent-text,#9eb1ff);background:linear-gradient(90deg,var(--c) calc(var(--fill,0)*100%),#ffffff1c calc(var(--fill,0)*100%))}
+.quest-bar i{flex:1;border-radius:4px;--c:#ffc745;background:linear-gradient(90deg,var(--c) calc(var(--fill,0)*100%),#ffffff1c calc(var(--fill,0)*100%))}
 .quest-bar .ready{--c:#ffc745}
-.quest-bar .got{--c:#57c98a}
+.quest-bar .got{--c:#ffc74580}
 .quest-count{color:var(--muted,#b0b4ba);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .quest-pay{justify-self:end;padding-right:8px;color:#ffcf61;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .quest-got{justify-self:end;display:grid;place-items:center;width:20px;height:20px;margin-right:6px}

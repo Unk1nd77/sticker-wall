@@ -26,7 +26,13 @@ class El{
  setAttribute(name,value){this.attrs[name]=String(value);}
  contains(el){for(;el;el=el.parentElement)if(el===this)return true;return false;}
  focus(){document.activeElement=this;}
- click(){if(!this.disabled)return this.onclick?.({target:this});}
+ // A press here is a finger's tap: the thing hears the finger go down, then the click.
+ click(){if(this.disabled)return;this.onpointerdown?.({pointerType:'touch',target:this});return this.onclick?.({target:this});}
+ // The keyboard's place, put there by the keyboard.
+ matches(sel){assert.equal(sel,':focus-visible');return document.activeElement===this;}
+ key(){document.activeElement=this;this.onfocus?.();}
+ // What the thing's note says: it is tapped, read, and tapped again (a thing whose note shows is only read).
+ get said(){let box=this;while(box&&!box.kids.some(k=>k.is('quest-note')))box=box.parentElement;const note=box.kids.find(k=>k.is('quest-note')),open=this.is('noted');if(!open)this.click();const text=note.textContent;if(!open)this.click();return text;}
  closest(tag){for(let el=this;el;el=el.parentElement)if(el.tag===tag)return el;return null;}
  getBoundingClientRect(){return {left:0,top:0,right:0,bottom:0,width:0,height:0};}
  all(match,found=[]){for(const k of this.kids){if(match(k))found.push(k);k.all(match,found);}return found;}
@@ -70,7 +76,7 @@ function desktop({now=NOON}={}){
  o.mark=()=>({hidden:$('#questsButton').hidden,ready:$('#questsButton').is('ready'),count:$('#questsCount').textContent,title:$('#questsButton').title,label:$('#questsButton').attrs['aria-label'],item:$('#questsItemText').textContent,itemCount:$('#questsItemCount').textContent,itemHidden:$('#questsItem').hidden,iconHidden:$('#questsIcon').hidden});
  o.open=()=>{context.front('quests');context.onOpen.quests();};
  // A row is its words and ONE thing at its right end: `right` is that thing's words («✓» for the tick).
- const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),hint:nb(r.title),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
+ const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),hint:nb(r.said),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
  o.rows=()=>o.box.every('quest-task').map(row);o.bonus=()=>row(o.box.find('quest-bonus'));o.groups=()=>o.box.every('quest-group').map(row);
  // Every piece of text in the window, in order: what a player reads.
  o.sheet=()=>o.box.all(k=>k.text).map(k=>nb(k.text));
@@ -125,7 +131,7 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.deepEqual([d.bonus().name,d.bonus().right],['Все три',`+${q.bonus.coins} ◎`]);
  // The streak: its words and seven marks, each with the day's prize as its tooltip.
  const marks=d.box.find('quests-streak').find('streak-marks').kids;
- assert.deepEqual(marks.map(m=>nb(m.title)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
+ assert.deepEqual(marks.map(m=>nb(m.said)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
  // The achievements: a row a group, a pip a step. A group with a step that waits has «Забрать» with that step's coins.
  const groups=d.groups();
  assert.deepEqual(groups.map(g=>g.key),q.achievements.map(g=>g.key));assert.equal(groups.length,7);assert.equal(groups.reduce((n,g)=>n+g.pips.split(' ').length,0),19);
@@ -165,7 +171,7 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.ok(!BANNED.test(d.said()+d.balloons.join()+d.fed.join()));
 });
 
-test('xp: a press on a row, a check box of the streak or a heading says what its tooltip says, in a yellow note by it, in this desktop\'s words',()=>{
+test('xp: a press on a row, a check box of the streak or a heading says what its tooltip says, in a yellow note by it, in this desktop\'s words',async()=>{
  const d=desktop(),facts={got:62},q=k=>view({p:3,f:1,K:k,s:3,sb:3,sd:DAY,sp:2,c:8},{facts});
  d.account(q(9));d.open();assert.equal(d.note(),'');
  assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.ok(d.spot('group:fighter').is('noted'));
@@ -180,8 +186,11 @@ test('xp: a press on a row, a check box of the streak or a heading says what its
  const names=d.box.all(k=>k.dataset.spot).map(k=>k.dataset.spot);assert.equal(names.length,20);
  for(const name of names){const said=d.press(name);assert.ok(said.length>8,name);assert.ok(!BANNED.test(said),said);assert.equal(d.box.all(k=>k.title).length,0);}
  // Escape takes the note away and goes no further: this desktop's own Escape, which lets go of the sticker in hand, does not hear it.
- let key=happen('keydown',{key:'Escape'});assert.deepEqual([d.note(),key.stopped,key.refused],['',true,true]);assert.ok(d.box.all(k=>k.title).length>=20);
+ let key=happen('keydown',{key:'Escape'});assert.deepEqual([d.note(),key.stopped,key.refused],['',true,true]);assert.equal(d.box.all(k=>k.title).length,1);
  key=happen('keydown',{key:'Escape'});assert.equal(key.stopped,false);
+ // A mouse: a click does nothing; the pointer resting on the row shows the note, and leaving takes it away.
+ const row=d.spot('group:veteran'),mouse={pointerType:'mouse',target:row};row.onpointerdown(mouse);row.onclick({target:row});assert.equal(d.note(),'');
+ row.onpointerenter(mouse);await new Promise(r=>setTimeout(r,190));assert.equal(d.note(),'Долгожитель: продержи стикер на стене сутки\n0 из 24 ч · +100 ◎');row.onpointerleave(mouse);assert.equal(d.note(),'');
  // The wall is beside the window: a paste that changes the sheet takes the note away; an answer that changes nothing of it leaves it.
  d.press('group:fighter');d.account(q(9));assert.ok(d.note());d.account(q(10));assert.equal(d.note(),'');
  assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n+50 ◎ · можно забрать');

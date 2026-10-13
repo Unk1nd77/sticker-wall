@@ -26,7 +26,13 @@ class El{
  // Enough of a selector for the panel: a class or a tag, not switched off.
  querySelector(sel){const [what,off]=sel.split(':not(:disabled)');assert.equal(off,'',sel);return this.all(k=>!k.disabled&&(what[0]==='.'?k.is(what.slice(1)):k.tag===what))[0]||null;}
  // A press reaches the thing pressed; what stands around it is told by the test where that matters.
- click(){if(!this.disabled)return this.onclick?.({target:this});}
+ // A press here is a finger's tap: the thing hears the finger go down, then the click.
+ click(){if(this.disabled)return;this.onpointerdown?.({pointerType:'touch',target:this});return this.onclick?.({target:this});}
+ // The keyboard's place, put there by the keyboard.
+ matches(sel){assert.equal(sel,':focus-visible');return document.activeElement===this;}
+ key(){document.activeElement=this;this.onfocus?.();}
+ // What the thing's note says: it is tapped, read, and tapped again (a thing whose note shows is only read).
+ get said(){let box=this;while(box&&!box.kids.some(k=>k.is('quest-note')))box=box.parentElement;const note=box.kids.find(k=>k.is('quest-note')),open=this.is('noted');if(!open)this.click();const text=note.textContent;if(!open)this.click();return text;}
  closest(tag){for(let el=this;el;el=el.parentElement)if(el.tag===tag)return el;return null;}
  getBoundingClientRect(){return {left:0,top:0,right:0,bottom:0,width:0,height:0};}
  all(test,found=[]){for(const k of this.kids){if(test(k))found.push(k);k.all(test,found);}return found;}
@@ -50,7 +56,7 @@ function page({now=NOON}={}){
  o.pane=questsPanel(box,{send:body=>new Promise((resolve,reject)=>o.sent.push({body,resolve,reject})),told:(text,title,d)=>o.told.push([nb(text),title,d]),failed:(e,title)=>o.failed.push([e.message,title]),
   shown:(q,owner)=>o.shown.push([q,owner]),finished:list=>o.finished.push(nb(QUEST_WORDS.finished(list,QUEST_WORDS))),now:()=>o.clock,refresh:()=>{o.refreshed++;},toCases:()=>{o.cases++;},toSignIn:()=>{o.signIns++;},guestNote:()=>'Секунду: проверяем, что ты не робот…',wallet});
  // A row is its words and ONE thing at its right end: `right` is that thing's words («✓» for the tick).
- const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,cls:r.className.replace(/quest-(row|task|group|bonus)/g,'').trim(),name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),title:nb(r.title),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
+ const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,cls:r.className.replace(/quest-(row|task|group|bonus)/g,'').trim(),name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),title:nb(r.said),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
  o.rows=()=>box.every('quest-task').map(row);o.bonus=()=>row(box.find('quest-bonus'));o.groups=()=>box.every('quest-group').map(row);
  o.text=cls=>nb(box.find(cls)?.textContent||'');
  // Every piece of text on the sheet, in order: what a player reads.
@@ -155,7 +161,7 @@ test('the panel: a row a task with one thing at its right end: how far it is, th
  // The case of the day of a guest of a server with sign-in: the way to save the progress stands where the count would.
  assert.equal(rows[2].button.title,'Кейс дня — для сохранённого прогресса. Нажми, чтобы войти через Google.');rows[2].button.click();assert.equal(p.signIns,1);assert.deepEqual(p.sent,[]);
  // The heading says how long the day still is, in a word; the sentence is the tooltip of that word.
- const head=p.box.find('quests-today').find('quests-title');assert.deepEqual(head.kids.map(k=>[k.tag,k.textContent]),[['h3','Сегодня'],['small','ещё 12 ч']]);assert.equal(head.kids[1].title,'Новые задания через 12 ч 0 мин.\nНезабранные награды сгорают.');
+ const head=p.box.find('quests-today').find('quests-title');assert.deepEqual(head.kids.map(k=>[k.tag,k.textContent]),[['h3','Сегодня'],['small','ещё 12 ч']]);assert.equal(head.kids[1].said,'Новые задания через 12 ч 0 мин.\nНезабранные награды сгорают.');
  // The fourth row, of the same kind, is what all three bring together.
  assert.deepEqual([p.bonus().name,p.bonus().right,p.bonus().cls,p.bonus().parts,p.bonus().title],['Все три','+20 ◎','',['quest-name','quest-count'],'За все три задания дня — 20 ◎ сверху.\nПриходит вместе с наградой за третье.']);
  // Everything the sheet says, top to bottom. No word over the title, no balance, no nick, no caption under anything.
@@ -177,17 +183,17 @@ test('the panel: a row a task with one thing at its right end: how far it is, th
  // The streak is one row: its words, and seven marks at the end of it. Its prize has a button of its own, under them.
  const streak=()=>p.box.find('quests-streak'),marks=()=>streak().find('quests-title').kids[1];
  assert.deepEqual(streak().find('quests-title').kids.map(k=>[k.tag,k.className,k.textContent]),[['h3','','Серия · 1 день'],['ol','streak-marks','']]);
- assert.equal(streak().find('quests-title').kids[0].title,'День идёт в серию, когда в этот день забрана награда хотя бы за одно задание.\nПропущенный день обнуляет серию.');
+ assert.equal(streak().find('quests-title').kids[0].said,'День идёт в серию, когда в этот день забрана награда хотя бы за одно задание.\nПропущенный день обнуляет серию.');
  assert.deepEqual(streak().kids.map(k=>k.className),['quests-title','quest-acts']);assert.deepEqual(streak().find('quest-acts').kids.map(k=>[k.className,nb(k.textContent)]),[['quest-claim','Забрать 5 ◎']]);
- assert.deepEqual(marks().kids.map(m=>m.className.replace('streak-mark','').trim()),['due today','','','','','','case']);assert.equal(nb(marks().kids[0].title),'День 1: 5 ◎ · можно забрать');
+ assert.deepEqual(marks().kids.map(m=>m.className.replace('streak-mark','').trim()),['due today','','','','','','case']);assert.equal(nb(marks().kids[0].said),'День 1: 5 ◎ · можно забрать');
  streak().find('quest-claim').click();assert.deepEqual(p.sent[1].body,{kind:'streak'});assert.equal(nb(streak().find('quest-claim').textContent),'Секунду…');
  const paid={kind:'quest',claim:'streak',days:1,cases:0,coins:5,balance:515,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:1,e:15})};p.pane.update(paid);p.sent[1].resolve(paid);await settle();
  // Nothing to take: the row of marks is all there is of the streak, with no sentence about how days are counted.
  assert.equal(p.told.at(-1)[0],'+5 ◎ за серию');assert.deepEqual(streak().kids.map(k=>k.className),['quests-title']);assert.equal(p.head.dataset.gain.replace(/\s/g,''),'+5');
  assert.deepEqual(marks().kids.map(m=>m.className.replace('streak-mark','').trim()),['paid today','','','','','','case']);
  // What a day gives, and that it is taken, is its mark's tooltip and what a screen reader says of the mark; the seventh is drawn as a case.
- assert.deepEqual(marks().kids.map(m=>nb(m.title)),['День 1: 5 ◎ · получено','День 2: 10 ◎','День 3: 15 ◎','День 4: 20 ◎','День 5: 25 ◎','День 6: 25 ◎','День 7: бесплатный кейс за 249 ◎ на выбор']);
- assert.deepEqual(marks().kids.map(m=>nb(m.attrs['aria-label'])),marks().kids.map(m=>nb(m.title)));assert.deepEqual(marks().kids.map(m=>m.kids.length),[0,0,0,0,0,0,1]);
+ assert.deepEqual(marks().kids.map(m=>nb(m.said)),['День 1: 5 ◎ · получено','День 2: 10 ◎','День 3: 15 ◎','День 4: 20 ◎','День 5: 25 ◎','День 6: 25 ◎','День 7: бесплатный кейс за 249 ◎ на выбор']);
+ assert.deepEqual(marks().kids.map(m=>nb(m.attrs['aria-label'])),marks().kids.map(m=>nb(m.said)));assert.deepEqual(marks().kids.map(m=>m.kids.length),[0,0,0,0,0,0,1]);
 });
 
 test('the panel: the third task brings the bonus; the seventh day gives the case, which waits one press from the cases',async()=>{
@@ -289,16 +295,16 @@ test('the panel: the keyboard\'s place stays in the sheet through a claim, on th
  assert.equal(document.activeElement,null);p.pane.update({owner:'me',nick:'Я',balance:10,quests:view({f:1,p:2,c:8,s:1,sd:DAY,sp:0,e:10},{facts})});assert.equal(document.activeElement,null);
 });
 
-test('the panel: a press on a row, a mark or a heading says what its tooltip says, in a note by it; one note at a time, gone on a press elsewhere, on Escape, and with a redraw',async()=>{
+test('the panel: a row, a mark or a heading has a note: under a mouse that rests on it, on a finger\'s tap, while the keyboard is on it; one at a time, gone on Escape and with a redraw',async()=>{
  const p=page(),facts={got:62},q=()=>view({p:3,f:1,K:9,s:3,sb:3,sd:DAY,sp:2,c:8},{facts});
  p.pane.update({owner:'me',nick:'Я',balance:0,quests:q()});p.pane.show();
  // Everything that had only a tooltip answers a press: the word about the day's end, every task and «Все три», the
  // streak's heading and each of its seven marks, every group. Each has a place for the keyboard.
  assert.deepEqual(p.spots(),['clock','task:paste','task:free','task:daily','bonus','streak','mark:1','mark:2','mark:3','mark:4','mark:5','mark:6','mark:7','group:collector','group:paster','group:fighter','group:luck','group:veteran','group:profile','group:streak']);
- for(const name of p.spots()){const el=p.spot(name);assert.equal(el.tabIndex,0,name);assert.ok(el.title.length>5,name);}
+ for(const name of p.spots()){const el=p.spot(name);assert.equal(el.tabIndex,0,name);assert.equal(el.title,'',`${name} has no tooltip of the browser's: its note is the tooltip`);assert.ok(el.said.length>5,name);}
  // The note is the sheet's last element, one for the whole sheet, empty until asked; a screen reader hears what appears in it.
  const note=p.box.kids.at(-1);assert.deepEqual([note.className,note.attrs.role,note.textContent],['quest-note','status','']);assert.equal(p.box.every('quest-note').length,1);
- const titles=()=>p.box.all(k=>k.title).length,all=titles();assert.equal(all,21,'twenty things that answer a press, and the link «войти» with a tooltip of its own');
+ const titles=()=>p.box.all(k=>k.title).length,all=titles();assert.equal(all,1,'only the link «войти» has a tooltip of its own');
  // A press on a group's row: the note says what the group is about, how far the next step is and what it pays.
  const fighter=p.spot('group:fighter');fighter.click();
  assert.equal(p.note(),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.ok(fighter.is('noted'));
@@ -330,12 +336,22 @@ test('the panel: a press on a row, a mark or a heading says what its tooltip say
  fighter.click();key=happen('keydown',{key:'Enter'});assert.deepEqual([!!p.note(),key.refused],[true,false]);
  // A dialog told to close (the phone's Back) gives up the note first, and closes the next time.
  let cancel=happen('cancel');assert.deepEqual([p.note(),cancel.refused],['',true]);cancel=happen('cancel');assert.equal(cancel.refused,false);
- // The keyboard: Enter or Space on the thing shows the note and takes it away; a key that came from a button inside is the button's.
- const type=(el,k,target=el)=>{const e={key:k,target,refused:false,preventDefault(){this.refused=true;}};el.onkeydown(e);return e.refused;};
- assert.equal(type(fighter,'Enter'),true);assert.equal(p.note(),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.equal(type(fighter,' '),true);assert.equal(p.note(),'');
- assert.equal(type(fighter,'a'),false);assert.equal(type(collector,'Enter',button),false);assert.equal(p.note(),'');
- // The keyboard leaves the thing: its note goes with it.
- type(fighter,'Enter');p.spot('group:luck').onblur();assert.ok(p.note());fighter.onblur();assert.equal(p.note(),'');
+ // The keyboard: the note shows while the keyboard's place is on the thing, with no key pressed, and goes when it moves on.
+ fighter.key();assert.equal(p.note(),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');p.spot('group:luck').onblur();assert.ok(p.note());fighter.onblur();assert.equal(p.note(),'');
+ // A place a mouse's click put there is not the keyboard's: nothing shows.
+ document.activeElement=null;fighter.onfocus();assert.equal(p.note(),'');
+ // A mouse: a click on a row does nothing at all.
+ const mouse={pointerType:'mouse',target:fighter},rest=()=>new Promise(r=>setTimeout(r,190));
+ fighter.onpointerdown(mouse);fighter.onclick({target:fighter});assert.equal(p.note(),'');
+ // The pointer resting on a thing shows its note after a moment, and leaving takes it away.
+ fighter.onpointerenter(mouse);assert.equal(p.note(),'');await rest();assert.equal(p.note(),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.equal(titles(),0);
+ fighter.onpointerdown(mouse);happen('pointerdown',{target:fighter});fighter.onclick({target:fighter});assert.ok(p.note(),'a click under the resting pointer changes nothing');
+ fighter.onpointerleave(mouse);assert.equal(p.note(),'');assert.equal(titles(),all);
+ // A sweep down the list shows nothing: the pointer was on no row long enough. Where it stops, the note comes.
+ for(const key of ['collector','paster','fighter']){const el=p.spot(`group:${key}`);el.onpointerenter(mouse);el.onpointerleave(mouse);}
+ const luck=p.spot('group:luck');luck.onpointerenter(mouse);await rest();assert.equal(p.note(),'Удача: получи из кейса эпический стикер\n+50 ◎');assert.equal(p.box.every('noted').length,1);luck.onpointerleave(mouse);
+ // A finger does not hover: its pointer coming and going shows nothing, its tap does.
+ fighter.onpointerenter({pointerType:'touch'});await rest();assert.equal(p.note(),'');fighter.click();assert.ok(p.note());fighter.onpointerleave({pointerType:'touch'});assert.ok(p.note());fighter.click();assert.equal(p.note(),'');
  // A reading of the account that says what the sheet shows already draws nothing anew: the note being read stays.
  fighter.click();p.pane.update({owner:'me',nick:'Я',balance:0,quests:q()});assert.equal(p.note(),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.equal(p.spot('group:fighter'),fighter);
  // The sheet drawn anew for a reason (the tenth destroyed sticker): the note is gone, and the row says the new thing when asked.
@@ -345,7 +361,7 @@ test('the panel: a press on a row, a mark or a heading says what its tooltip say
  p.spot('group:fighter').find('quest-claim').click();assert.equal(p.note(),'');assert.deepEqual(p.sent.at(-1).body,{kind:'achievement',key:'fighter',of:10});p.sent.at(-1).reject(Error('нет'));await settle();
  // The note about the day's end moves with the clock while it shows.
  press('clock');p.clock=NOON+3*3600000;p.pane.tick();assert.equal(p.note(),'Новые задания через 9 ч 0 мин.\nНезабранные награды сгорают.');assert.equal(p.spot('clock').title,'');
- happen('keydown',{key:'Escape'});assert.equal(p.spot('clock').title,'Новые задания через 9 ч 0 мин.\nНезабранные награды сгорают.');
+ happen('keydown',{key:'Escape'});assert.equal(p.spot('clock').said,'Новые задания через 9 ч 0 мин.\nНезабранные награды сгорают.');
  // The keyboard's place on a row stays on that row through a redraw.
  p.spot('group:luck').focus();p.pane.update({balance:0,quests:view({p:4,f:1,K:10,s:3,sb:3,sd:DAY,sp:2,c:8},{facts})});assert.equal(document.activeElement,p.spot('group:luck'));document.activeElement=null;
 });
@@ -355,9 +371,9 @@ test('the panel never shows yesterday\'s tasks as today\'s: at the turn of the d
  p.pane.update({owner:'me',nick:'Я',balance:0,quests:q});p.pane.show();
  assert.equal(p.rows().length,3);const clock=p.box.find('quests-title').kids[1];
  // The countdown moves by itself, and nothing else is drawn anew for it.
- p.clock=q.nextAt-(3*60+20)*60000;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 3 ч','Новые задания через 3 ч 20 мин.\nНезабранные награды сгорают.']);
- p.clock=q.nextAt-90000;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 2 мин','Новые задания через 2 мин.\nНезабранные награды сгорают.']);assert.equal(p.box.find('quests-title').kids[1],clock);
- p.clock=q.nextAt-1;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 1 мин','Новые задания через меньше минуты.\nНезабранные награды сгорают.']);assert.equal(p.refreshed,0);
+ p.clock=q.nextAt-(3*60+20)*60000;p.pane.tick();assert.deepEqual([clock.textContent,clock.said],['ещё 3 ч','Новые задания через 3 ч 20 мин.\nНезабранные награды сгорают.']);
+ p.clock=q.nextAt-90000;p.pane.tick();assert.deepEqual([clock.textContent,clock.said],['ещё 2 мин','Новые задания через 2 мин.\nНезабранные награды сгорают.']);assert.equal(p.box.find('quests-title').kids[1],clock);
+ p.clock=q.nextAt-1;p.pane.tick();assert.deepEqual([clock.textContent,clock.said],['ещё 1 мин','Новые задания через меньше минуты.\nНезабранные награды сгорают.']);assert.equal(p.refreshed,0);
  p.clock=q.nextAt;p.pane.tick();
  assert.equal(p.rows().length,0);assert.equal(p.text('quests-none'),'Задания сменились. Читаю новые…');assert.equal(p.refreshed,1);
  p.pane.tick();p.pane.show();assert.equal(p.refreshed,1,'Asked once for one turn');

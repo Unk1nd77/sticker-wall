@@ -459,8 +459,8 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 /* The window «Задания»: one column of three groups under headings drawn as Explorer draws a folder arranged in groups
    (the leaders have the same). Today's tasks and the achievements are white lists of plain rows; a row is its words
    and one thing at its right end: how far it is, the button that takes its coins, or a tick. The streak is its heading
-   with seven small check boxes at the end of it. What a row, a box or a heading has more to say is its tooltip and,
-   on a press, a yellow note by it. */
+   with seven small check boxes at the end of it. What a row, a box or a heading has more to say is a yellow note by
+   it, under the pointer that rests on it or on a tap. */
 @media(min-width:901px){#w-quests{width:400px;top:8%}}
 #w-quests .dialog-body{padding:10px 12px 6px}
 .quests-panel{position:relative;flex:1;min-width:0;display:grid;gap:10px;align-content:start}
@@ -489,7 +489,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .quests-panel .quest-link{flex:none;min-height:23px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;white-space:nowrap}
 .quests-panel .quest-link:disabled{color:var(--edge);cursor:default}
 
-/* A thing that has more to say answers a press (quests.js gives it a place for the keyboard, shown by the dotted
+/* A thing that has more to say has a note (quests.js shows it, and gives the thing a place for the keyboard, shown by the dotted
    frame): the pointer over it is the one that asks, and a row whose note shows is selected the way a list out of
    focus selects. The note is this desktop's yellow one, by the thing pressed, under it or over it, with a tail that
    points at it (--at, from the script); empty, it is nothing at all. */
@@ -499,6 +499,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 /* (a check box of the streak with the keyboard on it has a whole frame: the dotted one there is today's) */
 .quests-panel .streak-mark:focus-visible{outline-style:solid}
 .quest-row.noted{background:var(--face)}
+@media(hover:hover){.quest-note{pointer-events:none}}
 .quest-note{position:absolute;z-index:3;left:0;top:0;width:max-content;max-width:100%;padding:4px 8px;border:1px solid #000;border-radius:3px;background:#ffffe1;box-shadow:2px 3px 4px #0005;color:#000;font:400 12px/1.4 var(--ui);white-space:pre-line;cursor:default}
 .quest-note::before{content:"";position:absolute;left:var(--at,20px);top:-5px;width:7px;height:7px;margin-left:-4px;border:solid #000;border-width:1px 0 0 1px;background:inherit;transform:rotate(45deg)}
 .quest-note.up::before{top:auto;bottom:-5px;border-width:0 1px 1px 0}

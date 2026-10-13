@@ -34,7 +34,7 @@
    streak, the achievements) with a hairline between them. A part is a heading and plain rows; a row is its words and
    one thing at its right end: how far it is, the button that takes its coins, or a tick. Nothing stands in a box, and
    the only filled thing is a button worth pressing: «Забрать», and the way to a free case that waits. What a row, a
-   mark or a heading has more to say is its tooltip and, on a press, a note by it. */
+   mark or a heading has more to say is a note by it, under the pointer that rests on it or on a tap. */
 .quests-dialog{width:min(440px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
 .quests-dialog .dialog-head{align-items:center;gap:10px;padding:16px 12px 6px 24px}
 .quests-dialog .dialog-head h2{flex:1;min-width:0;margin:0;font-size:20px}
@@ -63,7 +63,7 @@
 .quests-panel .quest-link:hover:enabled{text-decoration:underline}
 .quests-panel button:disabled{opacity:.5;cursor:default}
 
-/* A thing that has more to say answers a press (quests.js gives it a place for the keyboard): the pointer over it is
+/* A thing that has more to say has a note (quests.js shows it, and gives the thing a place for the keyboard): the pointer over it is
    the one that asks, a row under it is a shade lighter, and stays so while its note shows. The note lies over the
    rows by the thing pressed, under it or over it, with a tail that points at it (--at, from the script); empty, it
    is nothing at all. */
@@ -71,7 +71,8 @@
 .quests-panel [tabindex]:focus-visible{outline:2px solid var(--accent-text,#9eb1ff);outline-offset:2px}
 .quests-panel .quest-row:focus-visible{outline-offset:-2px}
 .quest-row.noted{background:#ffffff0d}
-@media(hover:hover){.quest-row[tabindex]:hover{background:#ffffff0d}}
+/* (a pointer that hovers passes through the note to the rows under it, so that leaving a row is leaving it) */
+@media(hover:hover){.quest-row[tabindex]:hover{background:#ffffff0d}.quest-note{pointer-events:none}}
 .quest-note{position:absolute;z-index:3;left:0;top:0;box-sizing:border-box;width:max-content;max-width:100%;padding:8px 11px;border:1px solid var(--control-line,#43484e);border-radius:8px;background:var(--surface-2,#212225);box-shadow:0 8px 24px #0009;color:var(--text,#edeef0);font-size:13px;line-height:1.4;white-space:pre-line;cursor:default}
 .quest-note::before{content:"";position:absolute;left:var(--at,20px);top:-5px;width:8px;height:8px;margin-left:-5px;border:solid var(--control-line,#43484e);border-width:1px 0 0 1px;background:inherit;transform:rotate(45deg)}
 .quest-note.up::before{top:auto;bottom:-5px;border-width:0 1px 1px 0}

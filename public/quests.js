@@ -114,24 +114,28 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
  const claim=(to,id,text,body,paid)=>button(to,'quest-claim',busy===id?w.wait:text,()=>run(id,body,paid));
  const taken=to=>{const el=add(to,'span','quest-got');el.setAttribute('role','img');el.setAttribute('aria-label',w.got);el.append(svg(TICK));return el;};
  const visible=()=>box.isConnected&&box.offsetParent!==null;
- // What a row, a mark or a heading has more to say is its tooltip, and a finger has none: the same words are said on
- // a press, in a note by the thing pressed. One note at a time; it lies over the rows and moves none. It goes on a
- // press anywhere else, on Escape (the dialog under it stays open), when the keyboard leaves the thing, and with every
- // redraw. While it shows nothing in the sheet has a tooltip, so the two are never on screen together. The note is
- // one element for the life of the panel, empty while there is nothing to say: a screen reader is told what appears.
- // says: what each thing with a tooltip says, by element (a function where the words change with time). spots: the
- // things that answer a press, by name, so that the keyboard's place survives a redraw. noted: the thing the note is by.
- const note=document.createElement('div');note.className='quest-note';note.setAttribute('role','status');
- let says=new Map(),spots=new Map(),noted=null;
- const word=el=>{const text=says.get(el);return typeof text==='function'?text():text;};
- const hint=(el,text)=>{says.set(el,text);el.title=word(el);return el;};
+ // What a row, a mark or a heading has more to say is said in a note by it (the owner's word of 13 October 2026: on
+ // hover, not on press). A mouse: the note comes when the pointer has rested on the thing for a moment (HOVER, so a
+ // sweep down the list shows nothing) and goes when it leaves; a click does nothing. A finger or a pen, which cannot
+ // hover: a tap shows it, a tap on the same thing or anywhere else takes it away. The keyboard: it shows while the
+ // keyboard's place is on the thing. One note at a time; it lies over the rows and moves none. It also goes on
+ // Escape (the dialog under it stays open) and with every redraw. These things have no tooltip of the browser's, and
+ // the two buttons that do lose theirs while a note shows, so the two are never on screen together. The note is one
+ // element for the life of the panel, empty while there is nothing to say: a screen reader is told what appears.
+ // texts: what each such thing says, by element (a function where the words change with time). says: the tooltips of
+ // the buttons. spots: the things by name, so that the keyboard's place survives a redraw. noted: the thing the note is by.
+ const HOVER=150,note=document.createElement('div');note.className='quest-note';note.setAttribute('role','status');
+ let texts=new Map(),says=new Map(),spots=new Map(),noted=null,resting=0;
+ const word=el=>{const text=texts.get(el);return typeof text==='function'?text():text;};
+ const hint=(el,text)=>{says.set(el,text);el.title=text;return el;};
  function unnote(){
+  clearTimeout(resting);
   if(!noted)return;
   noted.classList.remove('noted');noted=null;note.textContent='';
-  for(const el of says.keys())el.title=word(el);
+  for(const [el,text] of says)el.title=text;
  }
  function tell(el){
-  const again=noted===el;unnote();if(again)return;
+  unnote();
   noted=el;el.classList.add('noted');for(const other of says.keys())other.title='';
   note.textContent=word(el);
   // Under the thing, or over it where the sheet has no room under; as wide as its words and never wider than the
@@ -145,18 +149,23 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   const pane=box.parentElement,seen=pane.getBoundingClientRect(),n=note.getBoundingClientRect();
   if(n.bottom>seen.bottom)pane.scrollTop+=n.bottom-seen.bottom+6;else if(n.top<seen.top)pane.scrollTop-=seen.top-n.top+6;
  }
- // A thing that answers a press, and Enter or Space once the keyboard is on it. A press on a button inside it is the button's.
+ // A thing that has a note. tapped: the press now on it came from a finger or a pen (a mouse's click is nothing here).
+ // A press on a button inside it is the button's. The keyboard's place counts only when the keyboard put it there.
  const spot=(el,name,text)=>{
-  hint(el,text);spots.set(name,el);el.dataset.spot=name;el.tabIndex=0;
-  el.onclick=e=>{if(!e.target.closest('button'))tell(el);};
-  el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tell(el);}};
+  let tapped=false;
+  texts.set(el,text);spots.set(name,el);el.dataset.spot=name;el.tabIndex=0;
+  el.onpointerenter=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);resting=setTimeout(()=>tell(el),HOVER);};
+  el.onpointerleave=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);if(noted===el)unnote();};
+  el.onpointerdown=e=>{tapped=e.pointerType!=='mouse';};
+  el.onclick=e=>{if(!tapped||e.target.closest('button'))return;tapped=false;if(noted===el)unnote();else tell(el);};
+  el.onfocus=()=>{if(el.matches(':focus-visible'))tell(el);};
   el.onblur=()=>{if(noted===el)unnote();};
   return el;
  };
  document.addEventListener('pointerdown',e=>{if(noted&&!noted.contains(e.target))unnote();},true);
  document.addEventListener('keydown',e=>{if(noted&&e.key==='Escape'){e.preventDefault();e.stopPropagation();unnote();}},true);
  document.addEventListener('cancel',e=>{if(noted){e.preventDefault();unnote();}},true);
- const turn=()=>{clock.textContent=w.left(untilShort(q.nextAt-now()));if(noted===clock)note.textContent=word(clock);else if(!noted)clock.title=word(clock);};
+ const turn=()=>{clock.textContent=w.left(untilShort(q.nextAt-now()));if(noted===clock)note.textContent=word(clock);};
  async function run(id,body,done){
   if(busy||doubt)return;busy=id;draw();
   try{const d=await send(body);busy='';draw();done(d);}
@@ -220,7 +229,7 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   held=held||!was&&box.contains(at);
   unnote();
   if(wallet)wallet.textContent=num(s.balance);
-  box.textContent='';clock=null;says=new Map();spots=new Map();
+  box.textContent='';clock=null;texts=new Map();says=new Map();spots=new Map();
   fill();box.append(note);
   if(was){spots.get(was)?.focus({preventScroll:true});return;}
   if(!held)return;

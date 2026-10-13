@@ -154,7 +154,10 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
  const spot=(el,name,text)=>{
   let tapped=false;
   texts.set(el,text);spots.set(name,el);el.dataset.spot=name;el.tabIndex=0;
-  el.onpointerenter=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);resting=setTimeout(()=>tell(el),HOVER);};
+  // Over a button inside the thing the pointer is on the button, not on the thing: no note comes, and one that shows goes.
+  const onButton=e=>!!e.target.closest?.('button,a');
+  el.onpointerenter=e=>{if(e.pointerType!=='mouse'||onButton(e))return;clearTimeout(resting);resting=setTimeout(()=>tell(el),HOVER);};
+  el.onpointerover=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);if(onButton(e)){if(noted===el)unnote();}else if(noted!==el)resting=setTimeout(()=>tell(el),HOVER);};
   el.onpointerleave=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);if(noted===el)unnote();};
   el.onpointerdown=e=>{tapped=e.pointerType!=='mouse';};
   el.onclick=e=>{if(!tapped||e.target.closest('button'))return;tapped=false;if(noted===el)unnote();else tell(el);};

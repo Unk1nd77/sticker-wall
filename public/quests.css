@@ -30,81 +30,98 @@
    not use; on the home slide a line of its own. */
 .case-card .streak-entry{justify-self:end}
 
-/* The dialog: one narrow column, on a phone as wide as the screen. Three parts under one another (today, the
-   streak, the achievements) with a hairline between them. A part is a heading and plain rows; a row is its words and
-   one thing at its right end: how far it is, the button that takes its coins, or a tick. Nothing stands in a box, and
-   the only filled thing is a button worth pressing: «Забрать», and the way to a free case that waits. What a row, a
-   mark or a heading has more to say is a note by it, under the pointer that rests on it or on a tap. */
-.quests-dialog{width:min(440px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
-.quests-dialog .dialog-head{align-items:center;gap:10px;padding:16px 12px 6px 24px}
+/* The dialog: a wide sheet (the owner's word of 13 October 2026: a horizontal rectangle, bars, tabs), on a phone as
+   wide as the screen with the same things stacked. Two tabs stand where the dialog's title would (the title itself is
+   kept for a screen reader, and for a sheet that has no tabs yet): «Задания» and «Достижения», each with the number
+   of things in it that wait. Both panes lie one over the other, so the sheet keeps one size. A row is ONE rectangle:
+   its words, a bar, how far it is, and at its end what it pays, the button that takes it, or a tick; nothing in a row
+   is a box of its own. Colour is where progress and reward are: blue for what is on its way, the gold of the
+   guarantee bar for what waits to be taken and for coins, green for what is taken. */
+.quests-dialog{width:min(780px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
+.quests-dialog .dialog-head{align-items:center;gap:10px;padding:14px 12px 4px 24px}
 .quests-dialog .dialog-head h2{flex:1;min-width:0;margin:0;font-size:20px}
-.quests-dialog .dialog-close{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;line-height:1}
+.quests-dialog .dialog-close{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-left:auto;padding:0;line-height:1}
+.quests-dialog:has(.quest-tabs) .dialog-head{position:absolute;top:0;right:0;z-index:4;padding:12px 12px 0 0;background:none}
+.quests-dialog:has(.quest-tabs) .dialog-head h2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The sheet is exactly as wide as its rows (the dialog's margins are outside it): the note is laid out inside it. */
-.quests-panel.rules-content{position:relative;margin:0 24px;padding:0 0 18px;color:var(--text,#edeef0);font-size:14px;line-height:1.3}
+.quests-panel.rules-content{position:relative;margin:0 24px;padding:0 0 22px;color:var(--text,#edeef0);font-size:14px;line-height:1.3}
 .quests-panel p{margin:0}
 .quests-none,.quests-doubt{padding:6px 0 10px;color:var(--muted,#b0b4ba);font-size:13px;line-height:1.4}
 .quests-doubt{color:#ffb86b}
-.quests-part+.quests-part{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#363a3f)}
-.quests-title{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.quest-tabs{display:flex;gap:22px;min-height:60px;margin-right:36px;padding-top:6px}
+.quests-panel .quest-tab{position:relative;display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#8b9099;font:inherit;font-size:20px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+.quests-panel .quest-tab:hover{color:var(--text,#edeef0)}
+.quests-panel .quest-tab.on{color:var(--text,#edeef0);cursor:default}
+.quest-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;border-radius:2px;background:linear-gradient(90deg,#c9971c,#ffc745 60%,#ffe9a3)}
+.quest-tab b{min-width:20px;padding:0 6px;border-radius:999px;background:#ffc745;color:#1b1300;font-size:12px;font-weight:800;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.quest-panes{display:grid}
+.quest-pane{grid-area:1/1;min-width:0}
+.quest-pane.off{visibility:hidden}
+.quests-part+.quests-part{margin-top:14px}
+.quests-title{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;padding:0 2px}
 .quests-title h3{margin:0;color:var(--text,#edeef0);font-size:14px;font-weight:700}
 .quests-title small{color:var(--muted,#b0b4ba);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.quest-rows{list-style:none;margin:0;padding:0}
-.quest-row{display:flex;align-items:center;gap:12px;min-height:38px;margin:0 -8px;padding:0 8px;border-radius:6px}
-.quest-name{flex:1;min-width:0}
-.quest-row.claimed .quest-name,.quest-got{color:#8b9099}
-.quest-count{flex:none;color:var(--muted,#b0b4ba);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.quest-got{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-right:-3px}
-.quest-got svg,.streak-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* The button keeps one width whatever it says, «Секунду…» too, so a press moves nothing. The way to a free case that
-   waits is the same button, in the streak's place for one. */
-.quests-panel .quest-claim,.quests-panel .quest-free{flex:none;min-width:124px;height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent,#3e63dd);color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.quests-panel .quest-claim:hover:enabled,.quests-panel .quest-free:hover:enabled{background:var(--accent-hover,#5472e4)}
-.quests-panel .quest-link{flex:none;min-height:32px;padding:0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.quest-rows{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.quest-row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 84px 136px;align-items:center;gap:0 16px;min-height:52px;padding:0 10px 0 18px;border-radius:12px;background:#ffffff0a}
+.quest-row.done{background:linear-gradient(90deg,#ffc74524,#ffc7450a 70%)}
+.quest-name{min-width:0;font-weight:600}
+.quest-row.claimed .quest-name,.quest-row.claimed .quest-count,.quest-got{color:#8b9099}
+.quest-row.claimed .quest-name{font-weight:400}
+.quest-bar{display:flex;gap:4px;min-width:0;height:8px}
+.quest-bar i{flex:1;border-radius:4px;--c:var(--accent-text,#9eb1ff);background:linear-gradient(90deg,var(--c) calc(var(--fill,0)*100%),#ffffff1c calc(var(--fill,0)*100%))}
+.quest-bar .ready{--c:#ffc745}
+.quest-bar .got{--c:#57c98a}
+.quest-count{color:var(--muted,#b0b4ba);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.quest-pay{justify-self:end;padding-right:8px;color:#ffcf61;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quest-got{justify-self:end;display:grid;place-items:center;width:20px;height:20px;margin-right:6px}
+.quest-got svg,.streak-mark svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* The one strong button, in the legendary's gold: «Забрать», and the way to a free case that waits. It keeps one width
+   whatever it says, «Секунду…» too, so a press moves nothing. */
+.quests-panel .quest-claim,.quests-panel .quest-free{justify-self:end;min-width:136px;height:36px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffd768,#f0b429);color:#1b1300;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
+.quests-panel .quest-claim:hover:enabled,.quests-panel .quest-free:hover:enabled{background:linear-gradient(180deg,#ffe28c,#f7c148)}
+.quests-panel .quest-link{justify-self:end;min-height:32px;padding:0 8px 0 0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .quests-panel .quest-link:hover:enabled{text-decoration:underline}
 .quests-panel button:disabled{opacity:.5;cursor:default}
+
+/* The week of the streak: seven cells, each with what its day gives. A day paid is green and ticked, one whose prize
+   waits is gold, today's has a ring, the seventh is a case. Under them, only while there is something to take, the button. */
+.streak-marks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.streak-mark{position:relative;display:grid;place-items:center;height:52px;border-radius:12px;background:#ffffff0a;color:#8b9099;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.streak-mark.case{color:#ffcf61}
+.streak-mark.paid{background:#57c98a1f;color:#8fe0b4}
+.streak-mark.paid::after{content:"✓";position:absolute;top:4px;right:8px;font-size:11px}
+.streak-mark.due{background:#ffc74526;color:#ffcf61}
+.streak-mark.next{color:var(--text,#edeef0)}
+.streak-mark.today{box-shadow:inset 0 0 0 2px var(--accent-text,#9eb1ff)}
+.streak-mark.today.due{box-shadow:inset 0 0 0 2px #ffc745}
+.quest-acts{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px}
 
 /* A thing that has more to say has a note (quests.js shows it, and gives the thing a place for the keyboard): the pointer over it is
    the one that asks, a row under it is a shade lighter, and stays so while its note shows. The note lies over the
    rows by the thing pressed, under it or over it, with a tail that points at it (--at, from the script); empty, it
    is nothing at all. */
 .quests-panel [tabindex]{cursor:help;-webkit-tap-highlight-color:transparent}
-.quests-panel [tabindex]:focus-visible{outline:2px solid var(--accent-text,#9eb1ff);outline-offset:2px}
-.quests-panel .quest-row:focus-visible{outline-offset:-2px}
-.quest-row.noted{background:#ffffff0d}
+.quests-panel [tabindex]:focus-visible,.quests-panel .quest-tab:focus-visible{outline:2px solid var(--accent-text,#9eb1ff);outline-offset:2px}
+.quests-panel .quest-row:focus-visible,.quests-panel .streak-mark:focus-visible{outline-offset:-2px}
+.quest-row.noted:not(.done){background:#ffffff14}
 /* (a pointer that hovers passes through the note to the rows under it, so that leaving a row is leaving it) */
-@media(hover:hover){.quest-row[tabindex]:hover{background:#ffffff0d}.quest-note{pointer-events:none}}
-.quest-note{position:absolute;z-index:3;left:0;top:0;box-sizing:border-box;width:max-content;max-width:100%;padding:8px 11px;border:1px solid var(--control-line,#43484e);border-radius:8px;background:var(--surface-2,#212225);box-shadow:0 8px 24px #0009;color:var(--text,#edeef0);font-size:13px;line-height:1.4;white-space:pre-line;cursor:default}
+@media(hover:hover){.quest-row[tabindex]:not(.done):hover{background:#ffffff14}.quest-note{pointer-events:none}}
+.quest-note{position:absolute;z-index:5;left:0;top:0;box-sizing:border-box;width:max-content;max-width:100%;padding:8px 11px;border:1px solid var(--control-line,#43484e);border-radius:8px;background:#2a2c30;box-shadow:0 8px 24px #000a;color:var(--text,#edeef0);font-size:13px;line-height:1.4;white-space:pre-line;cursor:default}
 .quest-note::before{content:"";position:absolute;left:var(--at,20px);top:-5px;width:8px;height:8px;margin-left:-5px;border:solid var(--control-line,#43484e);border-width:1px 0 0 1px;background:inherit;transform:rotate(45deg)}
 .quest-note.up::before{top:auto;bottom:-5px;border-width:0 1px 1px 0}
 .quest-note:empty{display:block;padding:0;border:0;box-shadow:none}
 .quest-note:empty::before{content:none}
 
-/* The streak: seven marks at the end of its heading. A day counted and paid is filled, one whose prize waits is in
-   the button's blue, today's has a ring (hollow until the day counts), the seventh is a case. Under them, only while
-   there is something to take, the button and the way to the cases. */
-.streak-marks{display:flex;align-items:center;gap:2px;list-style:none;margin:0 -2px 0 0;padding:0}
-.streak-mark{display:grid;place-items:center;width:18px;height:18px;color:#ffffff30}
-.streak-mark::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.streak-mark.case::before{content:none}
-.streak-mark.paid{color:#c9cdd3}
-.streak-mark.due{color:var(--accent-text,#9eb1ff)}
-.streak-mark.next{color:var(--text,#edeef0)}
-.streak-mark.next::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
-.streak-mark.today:not(.next)::before{box-shadow:0 0 0 2px var(--surface,#18191b),0 0 0 3.5px currentColor}
-.quest-acts{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:38px}
-
-/* Achievements: a row a group. The names stand in a column of their own, so the pips (one a step, filled when taken,
-   blue when it waits) stand under one another. */
-.quest-group .quest-name{flex:none;width:108px}
-.quest-pips{flex:1;display:flex;align-items:center;gap:5px;min-width:0}
-.quest-pips i{flex:none;width:6px;height:6px;border-radius:50%;background:#ffffff26}
-.quest-pips .got{background:#c9cdd3}
-.quest-pips .ready{background:var(--accent-text,#9eb1ff)}
-
-/* Under a finger a row is as high as a finger needs; a narrow phone gives the words the room of the margins. */
-@media(pointer:coarse){.quest-row,.quest-acts{min-height:44px}.quests-panel .quest-claim,.quests-panel .quest-free{height:36px}.quests-panel .quest-link{min-height:40px}}
-@media(max-width:420px){
+/* A phone: a row is two lines, its words and what it pays over its bar and its count. */
+@media(max-width:620px){
   .quests-dialog{width:calc(100% - 12px)}
-  .quests-dialog .dialog-head{padding:12px 6px 4px 16px}
-  .quests-panel.rules-content{margin:0 16px;padding:0 0 12px}
+  .quests-panel.rules-content{margin:0 12px;padding:0 0 14px}
+  .quest-tabs{gap:18px;min-height:54px}
+  .quests-panel .quest-tab{font-size:18px}
+  .quest-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;min-height:64px;padding:8px 8px 10px 14px}
+  .quest-row>:nth-child(1){grid-area:1/1}.quest-row>:nth-child(2){grid-area:2/1/3/3;margin-right:96px}.quest-row>:nth-child(3){grid-area:2/2}.quest-row>:nth-child(4){grid-area:1/2;min-height:30px}
+  .quests-panel .quest-claim,.quests-panel .quest-free{min-width:0;height:32px;padding:0 12px}
+  .quest-pay,.quest-got,.quests-panel .quest-link{margin-right:0;padding-right:2px}
+  .streak-marks{gap:4px}.streak-mark{height:46px;border-radius:10px;font-size:12px}
+  .streak-mark.paid::after{top:2px;right:5px;font-size:9px}
 }

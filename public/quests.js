@@ -54,7 +54,8 @@ export const QUEST_WORDS={
  streakClaim:(coins,cases)=>coins&&cases?`Забрать ${num(coins)} ◎ и кейс`:cases?'Забрать кейс':`Забрать ${num(coins)} ◎`,
  mark:(day,coins)=>`День ${day}: ${num(coins)} ◎`,markCase:(day,cost)=>`День ${day}: бесплатный кейс за ${num(cost)} ◎ на выбор`,
  free:n=>n>1?`Выбрать бесплатный кейс ×${num(n)}`:'Выбрать бесплатный кейс',freeHint:cost=>`Бесплатный кейс за серию: любой кейс за ${num(cost)} ◎. Нажми, чтобы выбрать.`,
- badges:'Достижения',taken:(got,all)=>`${num(got)} из ${num(all)}`,
+ // The sheet has two tabs; a tab says how many things in it wait to be taken. `gotOf` heads the second: «Получено · 8 из 19».
+ tabs:'Задания',badges:'Достижения',gotOf:'Получено',taken:(got,all)=>`${num(got)} из ${num(all)}`,day:coins=>`${num(coins)} ◎`,
  group:{collector:'Коллекционер',paster:'Наклейщик',fighter:'Боец',luck:'Удача',veteran:'Долгожитель',profile:'Профиль',streak:'Серия'},
  // What a step asks for, as something to do.
  about:{collector:of=>`собери ${num(of)} разных стикеров`,paster:of=>`наклей ${stickers(of)}`,fighter:of=>`уничтожь ${theirs(of)}`,
@@ -88,8 +89,8 @@ export function groupRow(w,group){
 }
 
 // --- the panel ------------------------------------------------------------------------------------------------------
-// The panel is one column of plain rows in three parts: today's tasks, the streak, the achievements. A row is its words
-// and one thing at its right end. Two small drawings, in the colour of the text around them: the tick of what is taken,
+// The panel is a wide sheet with two tabs: «Задания» (today's tasks and the week of the streak) and «Достижения». A
+// row is one rectangle with its words, a bar, a count and what it pays or the button that takes it. Two small drawings, in the colour of the text around them: the tick of what is taken,
 // and the free case of the streak's seventh day.
 const TICK='M3.5 8.5l3 3 6-6.5',CASE_SIGN='M2.5 6.5h11V13h-11zM3.5 6.5V5A1.5 1.5 0 0 1 5 3.5h6A1.5 1.5 0 0 1 12.5 5v1.5M7 8.5h2v2H7z';
 const svg=path=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 16 16');el.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',path);el.append(p);return el;};
@@ -108,12 +109,19 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
  // busy: the claim on its way ('task:paste', 'streak', 'badge:luck'): its button says so, and no button answers.
  // doubt: a claim of this panel was lost on the way (send threw a TypeError): nobody here knows whether it was paid.
  // Until the account has been read again the buttons stay off.
- let s={owner:'',nick:'',balance:0,guest:true},q=null,busy='',doubt=false,asked=0,clock=null,held=false;
+ // tab: which of the two tabs is in front ('tasks', 'badges'); front: its pane.
+ let s={owner:'',nick:'',balance:0,guest:true},q=null,busy='',doubt=false,asked=0,clock=null,held=false,tab='tasks',front=null;
  const add=(to,tag,cls,text='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.append(el);return el;};
  const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=!!busy||doubt||off;el.onclick=press;return el;};
  const claim=(to,id,text,body,paid)=>button(to,'quest-claim',busy===id?w.wait:text,()=>run(id,body,paid));
  const taken=to=>{const el=add(to,'span','quest-got');el.setAttribute('role','img');el.setAttribute('aria-label',w.got);el.append(svg(TICK));return el;};
  const visible=()=>box.isConnected&&box.offsetParent!==null;
+ // A row is one rectangle: its words, a bar, how far it is, and at its end what it pays, the button that takes that, or
+ // a tick. The bar is one piece a step (a task has one, «Все три» three, a group of achievements one a step); a piece is
+ // [how full, 0 to 1, and 'got' (taken), 'ready' (waits to be taken) or '' (on its way)].
+ const bar=(to,pieces)=>{const el=add(to,'span','quest-bar');el.setAttribute('aria-hidden','true');for(const [fill,cls] of pieces)add(el,'i',cls).style.setProperty('--fill',String(Math.max(0,Math.min(1,fill||0))));return el;};
+ // What waits to be taken in each tab: the number its tab carries, and the tab that is in front when the sheet opens.
+ const waits=()=>({tasks:q.tasks.filter(t=>taskDone(t)&&!t.claimed).length+(q.streak.claim?1:0)+(q.streak.free>0?1:0),badges:q.achievements.filter(g=>g.steps.some(step=>step[2]===1)).length});
  // What a row, a mark or a heading has more to say is said in a note by it (the owner's word of 13 October 2026: on
  // hover, not on press). A mouse: the note comes when the pointer has rested on the thing for a moment (HOVER, so a
  // sweep down the list shows nothing) and goes when it leaves; a click does nothing. A finger or a pen, which cannot
@@ -156,7 +164,8 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   texts.set(el,text);spots.set(name,el);el.dataset.spot=name;el.tabIndex=0;
   // Over a button inside the thing the pointer is on the button, not on the thing: no note comes, and one that shows goes.
   const onButton=e=>!!e.target.closest?.('button,a');
-  el.onpointerenter=e=>{if(e.pointerType!=='mouse'||onButton(e))return;clearTimeout(resting);resting=setTimeout(()=>tell(el),HOVER);};
+  // (`pointerover` alone is listened to: it comes for the thing and for everything inside it, with what the pointer is
+  // really on; `pointerenter` names the thing itself even when the pointer came in over its button.)
   el.onpointerover=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);if(onButton(e)){if(noted===el)unnote();}else if(noted!==el)resting=setTimeout(()=>tell(el),HOVER);};
   el.onpointerleave=e=>{if(e.pointerType!=='mouse')return;clearTimeout(resting);if(noted===el)unnote();};
   el.onpointerdown=e=>{tapped=e.pointerType!=='mouse';};
@@ -183,22 +192,26 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
    // What counts for the task, and what it pays.
    spot(row,`task:${t.key}`,[[w.hint[t.key],t.needsSignIn&&!done?w.signInWhy:''].filter(Boolean).join(' '),t.claimed?w.prizeGot:w.prize(w.pay(t.coins))].filter(Boolean).join('\n'));
    add(row,'span','quest-name',w.task[t.key]?.(t.of)||t.key);
+   bar(row,[[t.n/t.of,t.claimed?'got':done?'ready':'']]);add(row,'span','quest-count',w.count(t.n,t.of));
    if(t.claimed)taken(row);
    else if(done)claim(row,`task:${t.key}`,w.claim(t.coins),{kind:'task',key:t.key},d=>told(w.paidTask(d),w.title,d));
    else if(t.needsSignIn)hint(button(row,'quest-link',w.signIn,()=>toSignIn?.()),w.signInHint);
-   else add(row,'span','quest-count',w.count(t.n,t.of));
+   else add(row,'span','quest-pay',w.pay(t.coins));
   }
-  // One more row of the same kind: what all three bring together. It has no button: the third claim pays it.
+  // One more row of the same kind: what all three bring together, its bar a piece a task taken. It has no button: the
+  // third claim pays it.
   const all=spot(add(list,'li','quest-row quest-bonus'+(q.bonus.claimed?' claimed':'')),'bonus',`${w.allHint(w.pay(q.bonus.coins))}\n${q.bonus.claimed?w.prizeGot:w.allWhen}`);add(all,'span','quest-name',w.all);
-  if(q.bonus.claimed)taken(all);else add(all,'span','quest-count',w.coins(q.bonus.coins));
+  const took=q.tasks.filter(t=>t.claimed).length;bar(all,q.tasks.map((t,i)=>[i<took?1:0,'got']));add(all,'span','quest-count',w.count(took,q.tasks.length));
+  if(q.bonus.claimed)taken(all);else add(all,'span','quest-pay',w.coins(q.bonus.coins));
  }
  function streak(to){
   const part=add(to,'section','quests-part quests-streak'),head=add(part,'div','quests-title'),s=q.streak;
   spot(add(head,'h3','',w.streak(s.n)),'streak',w.streakHint);
-  // Seven marks in the heading's own row; a mark says what its day gives, and whether that is taken or waits.
-  const marks=add(head,'ol','streak-marks');
+  // The week: seven cells in a row, each with what its day gives in sight (the seventh a case); its note says the
+  // same in words, and whether that is taken or waits.
+  const marks=add(part,'ol','streak-marks');
   for(const [i,m] of streakMarks(q).entries()){
-   const el=add(marks,'li',['streak-mark',m.state,m.today?'today':'',m.coins?'':'case'].filter(Boolean).join(' ')),day=[m.coins?w.mark(i+1,m.coins):w.markCase(i+1,s.cost),m.state==='paid'?w.got:m.state==='due'?w.ready:''].filter(Boolean).join(' · ');
+   const el=add(marks,'li',['streak-mark',m.state,m.today?'today':'',m.coins?'':'case'].filter(Boolean).join(' '),m.coins?w.day(m.coins):''),day=[m.coins?w.mark(i+1,m.coins):w.markCase(i+1,s.cost),m.state==='paid'?w.got:m.state==='due'?w.ready:''].filter(Boolean).join(' · ');
    spot(el,`mark:${i+1}`,day).setAttribute('aria-label',day);
    if(!m.coins)el.append(svg(CASE_SIGN));
   }
@@ -211,18 +224,34 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
  }
  function badges(to){
   const part=add(to,'section','quests-part quests-badges'),head=add(part,'div','quests-title');
-  add(head,'h3','',w.badges);add(head,'small','',w.taken(badgeCount(q),q.achievements.reduce((n,g)=>n+g.steps.length,0)));
-  // A row a group, in the server's order: its name, a pip a step (filled when taken), and how far the next step is,
+  add(head,'h3','',w.gotOf);add(head,'small','',w.taken(badgeCount(q),q.achievements.reduce((n,g)=>n+g.steps.length,0)));
+  // A row a group, in the server's order: its name; a bar with a piece a step (full when taken or waiting, the next
+  // one as full as the count is near it); how far the next step is, in numbers or in a word; and what that step pays,
   // or the button that takes a step that waits, or a tick when the group has nothing left.
   const list=add(part,'ul','quest-rows');
   for(const g of q.achievements){
    const {step,line}=groupRow(w,g),row=add(list,'li','quest-row quest-group'+(!step?' claimed':step[2]===1?' done':''));row.dataset.group=g.key;spot(row,`group:${g.key}`,line).setAttribute('aria-label',line);
    add(row,'span','quest-name',w.group[g.key]||g.key);
-   const pips=add(row,'span','quest-pips');pips.setAttribute('aria-hidden','true');for(const [,,state] of g.steps)add(pips,'i',state===2?'got':state===1?'ready':'');
+   const ahead=g.steps.find(st=>st[2]===0);
+   bar(row,g.steps.map(st=>st[2]===2?[1,'got']:st[2]===1?[1,'ready']:[st===ahead&&typeof st[0]==='number'&&g.n!==undefined?g.n/st[0]:0,'']));
+   add(row,'span','quest-count',step?w.next[g.key]?.(step[0])??w.count(g.n,step[0]):'');
    if(!step)taken(row);
    else if(step[2]===1)claim(row,`badge:${g.key}`,w.claim(step[1]),{kind:'achievement',key:g.key,of:step[0]},d=>told(w.paidBadge(d),w.title,d));
-   else add(row,'span','quest-count',w.next[g.key]?.(step[0])??w.count(g.n,step[0]));
+   else add(row,'span','quest-pay',w.coins(step[1]));
   }
+ }
+ // Two tabs over the sheet, «Задания» (today and the week) and «Достижения»; each carries the number of things in it
+ // that wait to be taken. Both panes are drawn, one over the other, so the sheet is the size of the larger whichever
+ // is in front; the one behind is out of sight and out of the keyboard's way. A tab pressed is no step of the browser.
+ function tabs(to){
+  const row=add(to,'div','quest-tabs'),n=waits();row.setAttribute('role','tablist');
+  for(const [name,text] of [['tasks',w.tabs],['badges',w.badges]]){
+   const el=add(row,'button','quest-tab'+(tab===name?' on':''),text);el.type='button';el.dataset.spot=`tab:${name}`;spots.set(`tab:${name}`,el);
+   el.setAttribute('role','tab');el.setAttribute('aria-selected',String(tab===name));el.onclick=()=>{if(tab===name)return;tab=name;draw();};
+   if(n[name]>0)add(el,'b','',num(n[name]));
+  }
+  const panes=add(to,'div','quest-panes'),pane=name=>{const el=add(panes,'div','quest-pane'+(tab===name?'':' off'));el.setAttribute('role','tabpanel');if(tab===name)front=el;else el.setAttribute('aria-hidden','true');return el;};
+  const first=pane('tasks');today(first);streak(first);badges(pane('badges'));
  }
  // A redraw takes the pressed button away with everything else: the keyboard's place goes to the next thing to press.
  // While a claim is on its way nothing can be pressed: the place is kept (held) and given when the answer has come.
@@ -232,11 +261,11 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   held=held||!was&&box.contains(at);
   unnote();
   if(wallet)wallet.textContent=num(s.balance);
-  box.textContent='';clock=null;texts=new Map();says=new Map();spots=new Map();
+  box.textContent='';clock=null;front=null;texts=new Map();says=new Map();spots=new Map();
   fill();box.append(note);
   if(was){spots.get(was)?.focus({preventScroll:true});return;}
   if(!held)return;
-  const next=box.querySelector('.quest-claim:not(:disabled)')||box.querySelector('button:not(:disabled)');
+  const next=front?.querySelector('.quest-claim:not(:disabled)')||front?.querySelector('button:not(:disabled)');
   if(next)next.focus({preventScroll:true});
   if(next||!busy)held=false;
  }
@@ -245,7 +274,7 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   // The day of the view is over and the new one has not been read yet: nothing of it is shown as today's.
   if(questsStale(q,now())){add(box,'p','quests-none',w.stale);if(asked!==q.nextAt){asked=q.nextAt;refresh?.();}return;}
   if(doubt){const said=add(box,'p','quests-doubt',w.doubt);said.setAttribute('role','status');}
-  today(box);streak(box);badges(box);
+  tabs(box);
  }
  return {
   // Takes any account answer: the state, a join, an action. Only what it carries is taken.
@@ -270,7 +299,8 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   },
   // Call when the panel comes on screen, and now and then while it is there: the countdown moves, and at the turn
   // of the day the tasks on screen give way.
-  show(){draw();},
+  // The tab in front is the one with something to take, «Задания» first.
+  show(){if(q){const n=waits();tab=n.tasks||!n.badges?'tasks':'badges';}draw();},
   tick(){if(!visible()||busy)return;if(q&&!questsStale(q,now())&&clock)turn();else draw();},
   get view(){return q;}
  };

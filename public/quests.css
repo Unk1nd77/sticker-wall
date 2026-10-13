@@ -33,12 +33,14 @@
 /* The dialog: one narrow column, on a phone as wide as the screen. Three parts under one another (today, the
    streak, the achievements) with a hairline between them. A part is a heading and plain rows; a row is its words and
    one thing at its right end: how far it is, the button that takes its coins, or a tick. Nothing stands in a box, and
-   the only filled thing is that button. What a row has more to say is its tooltip. */
+   the only filled thing is a button worth pressing: «Забрать», and the way to a free case that waits. What a row, a
+   mark or a heading has more to say is its tooltip and, on a press, a note by it. */
 .quests-dialog{width:min(440px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
 .quests-dialog .dialog-head{align-items:center;gap:10px;padding:16px 12px 6px 24px}
 .quests-dialog .dialog-head h2{flex:1;min-width:0;margin:0;font-size:20px}
 .quests-dialog .dialog-close{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;line-height:1}
-.quests-panel.rules-content{padding:0 24px 18px;color:var(--text,#edeef0);font-size:14px;line-height:1.3}
+/* The sheet is exactly as wide as its rows (the dialog's margins are outside it): the note is laid out inside it. */
+.quests-panel.rules-content{position:relative;margin:0 24px;padding:0 0 18px;color:var(--text,#edeef0);font-size:14px;line-height:1.3}
 .quests-panel p{margin:0}
 .quests-none,.quests-doubt{padding:6px 0 10px;color:var(--muted,#b0b4ba);font-size:13px;line-height:1.4}
 .quests-doubt{color:#ffb86b}
@@ -47,19 +49,34 @@
 .quests-title h3{margin:0;color:var(--text,#edeef0);font-size:14px;font-weight:700}
 .quests-title small{color:var(--muted,#b0b4ba);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .quest-rows{list-style:none;margin:0;padding:0}
-.quest-row{display:flex;align-items:center;gap:12px;min-height:38px}
+.quest-row{display:flex;align-items:center;gap:12px;min-height:38px;margin:0 -8px;padding:0 8px;border-radius:6px}
 .quest-name{flex:1;min-width:0}
 .quest-row.claimed .quest-name,.quest-got{color:#8b9099}
 .quest-count{flex:none;color:var(--muted,#b0b4ba);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .quest-got{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-right:-3px}
 .quest-got svg,.streak-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* The button keeps one width whatever it says, «Секунду…» too, so a press moves nothing. */
-.quests-panel .quest-claim{flex:none;min-width:124px;height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent,#3e63dd);color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.quests-panel .quest-claim:hover:enabled{background:var(--accent-hover,#5472e4)}
-.quests-panel .quest-link,.quests-panel .quest-free{flex:none;min-height:32px;padding:0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
-.quests-panel .quest-link:hover:enabled,.quests-panel .quest-free:hover:enabled{text-decoration:underline}
-.quest-free::after{content:" →"}
+/* The button keeps one width whatever it says, «Секунду…» too, so a press moves nothing. The way to a free case that
+   waits is the same button, in the streak's place for one. */
+.quests-panel .quest-claim,.quests-panel .quest-free{flex:none;min-width:124px;height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent,#3e63dd);color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.quests-panel .quest-claim:hover:enabled,.quests-panel .quest-free:hover:enabled{background:var(--accent-hover,#5472e4)}
+.quests-panel .quest-link{flex:none;min-height:32px;padding:0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.quests-panel .quest-link:hover:enabled{text-decoration:underline}
 .quests-panel button:disabled{opacity:.5;cursor:default}
+
+/* A thing that has more to say answers a press (quests.js gives it a place for the keyboard): the pointer over it is
+   the one that asks, a row under it is a shade lighter, and stays so while its note shows. The note lies over the
+   rows by the thing pressed, under it or over it, with a tail that points at it (--at, from the script); empty, it
+   is nothing at all. */
+.quests-panel [tabindex]{cursor:help;-webkit-tap-highlight-color:transparent}
+.quests-panel [tabindex]:focus-visible{outline:2px solid var(--accent-text,#9eb1ff);outline-offset:2px}
+.quests-panel .quest-row:focus-visible{outline-offset:-2px}
+.quest-row.noted{background:#ffffff0d}
+@media(hover:hover){.quest-row[tabindex]:hover{background:#ffffff0d}}
+.quest-note{position:absolute;z-index:3;left:0;top:0;box-sizing:border-box;width:max-content;max-width:100%;padding:8px 11px;border:1px solid var(--control-line,#43484e);border-radius:8px;background:var(--surface-2,#212225);box-shadow:0 8px 24px #0009;color:var(--text,#edeef0);font-size:13px;line-height:1.4;white-space:pre-line;cursor:default}
+.quest-note::before{content:"";position:absolute;left:var(--at,20px);top:-5px;width:8px;height:8px;margin-left:-5px;border:solid var(--control-line,#43484e);border-width:1px 0 0 1px;background:inherit;transform:rotate(45deg)}
+.quest-note.up::before{top:auto;bottom:-5px;border-width:0 1px 1px 0}
+.quest-note:empty{display:block;padding:0;border:0;box-shadow:none}
+.quest-note:empty::before{content:none}
 
 /* The streak: seven marks at the end of its heading. A day counted and paid is filled, one whose prize waits is in
    the button's blue, today's has a ring (hollow until the day counts), the seventh is a case. Under them, only while
@@ -84,9 +101,9 @@
 .quest-pips .ready{background:var(--accent-text,#9eb1ff)}
 
 /* Under a finger a row is as high as a finger needs; a narrow phone gives the words the room of the margins. */
-@media(pointer:coarse){.quest-row,.quest-acts{min-height:44px}.quests-panel .quest-claim{height:36px}.quests-panel .quest-link,.quests-panel .quest-free{min-height:40px}}
+@media(pointer:coarse){.quest-row,.quest-acts{min-height:44px}.quests-panel .quest-claim,.quests-panel .quest-free{height:36px}.quests-panel .quest-link{min-height:40px}}
 @media(max-width:420px){
   .quests-dialog{width:calc(100% - 12px)}
   .quests-dialog .dialog-head{padding:12px 6px 4px 16px}
-  .quests-panel.rules-content{padding:0 16px 12px}
+  .quests-panel.rules-content{margin:0 16px;padding:0 0 12px}
 }

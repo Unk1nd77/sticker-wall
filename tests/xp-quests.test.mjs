@@ -14,7 +14,7 @@ import {funnelDay} from '../worker/funnel.js';
 const [xp,html,css,index,app]=await Promise.all(['public/xp.js','public/xp.html','public/xp.css','public/index.html','public/app.js'].map(f=>readFile(f,'utf8')));
 const between=(from,to)=>{const a=xp.indexOf(from),b=xp.indexOf(to,a+from.length);assert.ok(a>=0&&b>a,'not found in xp.js: '+from+' … '+to);return xp.slice(a,b);};
 class El{
- constructor(tag){this.tag=tag;this.kids=[];this.className='';this.text='';this.html='';this.attrs={};this.dataset={};this.isConnected=true;this.offsetParent={};this.disabled=false;this.hidden=false;this.title='';this.offsetWidth=0;
+ constructor(tag){this.tag=tag;this.kids=[];this.className='';this.text='';this.html='';this.attrs={};this.dataset={};this.isConnected=true;this.offsetParent={};this.disabled=false;this.hidden=false;this.title='';this.offsetWidth=0;this.offsetHeight=0;
   const self=this;this.style={setProperty(k,v){this[k]=v;}};
   this.classList={add(c){if(!self.is(c))self.className=(self.className+' '+c).trim();},remove(c){self.className=self.className.split(' ').filter(x=>x&&x!==c).join(' ');},toggle(c,on){on?this.add(c):this.remove(c);},contains:c=>self.is(c)};}
  is(c){return this.className.split(' ').includes(c);}
@@ -24,13 +24,18 @@ class El{
  get children(){return this.kids;}
  insertAdjacentHTML(where,text){assert.equal(where,'beforeend');this.html+=text;}
  setAttribute(name,value){this.attrs[name]=String(value);}
- contains(){return false;}
- click(){if(!this.disabled)return this.onclick?.();}
+ contains(el){for(;el;el=el.parentElement)if(el===this)return true;return false;}
+ focus(){document.activeElement=this;}
+ click(){if(!this.disabled)return this.onclick?.({target:this});}
+ closest(tag){for(let el=this;el;el=el.parentElement)if(el.tag===tag)return el;return null;}
+ getBoundingClientRect(){return {left:0,top:0,right:0,bottom:0,width:0,height:0};}
  all(match,found=[]){for(const k of this.kids){if(match(k))found.push(k);k.all(match,found);}return found;}
  find(cls){return this.all(k=>k.is(cls))[0]||null;}
  every(cls){return this.all(k=>k.is(cls));}
 }
-globalThis.document={createElement:tag=>new El(tag),createElementNS:(ns,tag)=>new El(tag),activeElement:null};
+// The page's own listeners (the panel listens for a press anywhere and for Escape): `happen` is the page being told.
+globalThis.document={createElement:tag=>new El(tag),createElementNS:(ns,tag)=>new El(tag),activeElement:null,heard:{},addEventListener(type,fn,capture){assert.equal(capture,true);(this.heard[type]??=[]).push(fn);}};
+const happen=(type,e={})=>{const event={stopped:false,refused:false,preventDefault(){this.refused=true;},stopPropagation(){this.stopped=true;},...e};for(const fn of document.heard[type]||[])fn(event);return event;};
 const shared=await import('../public/quests.js'),{QUEST_WORDS,questsPanel,freeOdds,streakFree,badgeTag}=shared;
 const settle=()=>new Promise(r=>setTimeout(r,5));
 const nb=text=>String(text).replace(/[  ]/g,' '),num=n=>Number(n||0).toLocaleString('ru-RU'),esc=s=>String(s??'');
@@ -50,7 +55,7 @@ const BANNED=/заряд|[^а-яё]щит|\bHP\b|нажми|нажать/i;
 function desktop({now=NOON}={}){
  const els={},$=id=>els[id]??=new El('div'),timers=[];
  const o={els,$,clock:now,sent:[],balloons:[],fed:[],failed:[],opened:[],closed:[],reads:0,rules:0,front:null};
- $('#balanceButton').append($('#balanceValue'));$('#balloon').hidden=true;
+ $('#balanceButton').append($('#balanceValue'));$('#balloon').hidden=true;$('#w-quests').append($('#questsPanel'));
  const context={$,num,esc,QUEST_WORDS,...shared,Math,Promise,queueMicrotask,document:{hidden:false},performance:{now:()=>o.clock},wins:new Map([['quests',$('#w-quests')]]),onOpen:{},
   setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout:n=>{if(timers[n-1])timers[n-1].fn=null;},setInterval:(fn,ms)=>{o.every=[fn,ms];},
   now:()=>o.clock,action:(path,body)=>new Promise((resolve,reject)=>o.sent.push({path,body,resolve,reject})),acceptAccount:d=>{o.pane.update(d);},
@@ -69,6 +74,8 @@ function desktop({now=NOON}={}){
  o.rows=()=>o.box.every('quest-task').map(row);o.bonus=()=>row(o.box.find('quest-bonus'));o.groups=()=>o.box.every('quest-group').map(row);
  // Every piece of text in the window, in order: what a player reads.
  o.sheet=()=>o.box.all(k=>k.text).map(k=>nb(k.text));
+ // The note: what it says now (nothing: there is none), and a press on a thing by its name, as the page hears it.
+ o.note=()=>nb(o.box.find('quest-note').textContent);o.spot=name=>o.box.all(k=>k.dataset.spot===name)[0]||null;o.press=name=>{const el=o.spot(name);happen('pointerdown',{target:el});el.click();return o.note();};
  // Everything the window says: what is written, and what a hover or a screen reader is told.
  o.said=()=>nb([o.box.textContent,...o.box.all(()=>true).flatMap(k=>[k.title,k.attrs['aria-label']||''])].join(' | '));
  return o;
@@ -100,7 +107,7 @@ test('xp: the words of the window are this client\'s own and say the server\'s n
  for(const [key,of] of Object.entries(TASKS))all.push(words.task[key](of),words.hint[key]);
  for(const [key,steps] of Object.entries(ACHIEVEMENTS)){for(const [of,coins] of steps)for(const state of [0,1,2])all.push(shared.badgeLine(words,{key,n:3},[of,coins,state]),words.next[key]?.(of)??words.count(3,of));all.push(shared.groupRow(words,{key,n:3,steps:steps.map(step=>[...step,2])}).line);}
  for(const key of Object.keys(words))if(typeof words[key]==='string')all.push(words[key]);
- all.push(words.left('2 ч'),words.turn('2 ч 5 мин'),words.prize(words.pay(10)),words.coins(20),words.streak(0),words.streak(7),words.free(1),words.free(2),words.taken(3,19),words.chipSays(2,3,1),words.paidTask({coins:30,bonus:20,streak:3}),words.paidBadge({coins:50}),words.signIn,words.signInHint,words.all,words.allHint);
+ all.push(words.left('2 ч'),words.turn('2 ч 5 мин'),words.prize(words.pay(10)),words.coins(20),words.streak(0),words.streak(7),words.free(1),words.free(2),words.taken(3,19),words.chipSays(2,3,1),words.paidTask({coins:30,bonus:20,streak:3}),words.paidBadge({coins:50}),words.signIn,words.signInHint,words.signInWhy,words.prizeGot,words.all,words.allHint(words.pay(20)),words.allWhen);
  for(const text of all){assert.equal(typeof text,'string');assert.ok(!BANNED.test(text),text);}
  // The shared words do say «щит» and HP, in the two hints this client replaces: the reason it has its own.
  assert.ok(BANNED.test(QUEST_WORDS.hint.paste)&&BANNED.test(QUEST_WORDS.hint.win));
@@ -113,7 +120,7 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.deepEqual(d.rows().map(r=>[r.key,r.name,r.right]),q.tasks.map(t=>[t.key,QUEST_WORDS.task[t.key](t.of),t.key==='daily'?'войти':t.n>=t.of?`Забрать +${t.coins} ◎`:`${t.n} / ${t.of}`]));
  assert.deepEqual(d.rows().map(r=>r.parts),[['quest-name','quest-count'],['quest-name','quest-claim'],['quest-name','quest-link']]);
  // What counts for a task and what it pays is the row's tooltip, in this desktop's words.
- assert.deepEqual(d.rows().map(r=>r.hint),['Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается. Награда: +10 ◎.','Батарейка внизу справа, рядом с монетами: щёлкни по ней. Награда: +10 ◎.','Бесплатный кейс дня — раз в сутки. Награда: +10 ◎.']);
+ assert.deepEqual(d.rows().map(r=>r.hint),['Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.\nНаграда: +10 ◎.','Батарейка внизу справа, рядом с монетами: щёлкни по ней.\nНаграда: +10 ◎.','Бесплатный кейс дня — раз в сутки. Нужен сохранённый прогресс: войди через Google.\nНаграда: +10 ◎.']);
  assert.equal(d.rows()[2].button.title,'Кейс дня — для сохранённого прогресса. Щёлкни, чтобы войти через Google.');
  assert.deepEqual([d.bonus().name,d.bonus().right],['Все три',`+${q.bonus.coins} ◎`]);
  // The streak: its words and seven marks, each with the day's prize as its tooltip.
@@ -158,6 +165,31 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.ok(!BANNED.test(d.said()+d.balloons.join()+d.fed.join()));
 });
 
+test('xp: a press on a row, a check box of the streak or a heading says what its tooltip says, in a yellow note by it, in this desktop\'s words',()=>{
+ const d=desktop(),facts={got:62},q=k=>view({p:3,f:1,K:k,s:3,sb:3,sd:DAY,sp:2,c:8},{facts});
+ d.account(q(9));d.open();assert.equal(d.note(),'');
+ assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.ok(d.spot('group:fighter').is('noted'));
+ assert.equal(d.press('task:paste'),'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.\nНаграда: +10 ◎.');
+ assert.equal(d.press('task:free'),'Батарейка внизу справа, рядом с монетами: щёлкни по ней.\nНаграда получена.');
+ assert.equal(d.press('task:daily'),'Бесплатный кейс дня — раз в сутки. Нужен сохранённый прогресс: войди через Google.\nНаграда: +10 ◎.');
+ assert.equal(d.press('bonus'),'За все три задания дня — +20 ◎ сверху.\nПриходит вместе с наградой за третье.');
+ assert.deepEqual([2,3,4,7].map(day=>d.press(`mark:${day}`)),['День 2: +10 ◎ · получено','День 3: +15 ◎ · можно забрать','День 4: +20 ◎','День 7: бесплатный кейс за ◎ 249 на выбор']);
+ assert.equal(d.press('clock'),'Новые задания через 12 ч 0 мин.\nНезабранные награды сгорают.');
+ assert.equal(d.press('group:veteran'),'Долгожитель: продержи стикер на стене сутки\n0 из 24 ч · +100 ◎');
+ // Whatever is pressed, the note says none of the words this desktop does not use, and while it shows nothing has a tooltip.
+ const names=d.box.all(k=>k.dataset.spot).map(k=>k.dataset.spot);assert.equal(names.length,20);
+ for(const name of names){const said=d.press(name);assert.ok(said.length>8,name);assert.ok(!BANNED.test(said),said);assert.equal(d.box.all(k=>k.title).length,0);}
+ // Escape takes the note away and goes no further: this desktop's own Escape, which lets go of the sticker in hand, does not hear it.
+ let key=happen('keydown',{key:'Escape'});assert.deepEqual([d.note(),key.stopped,key.refused],['',true,true]);assert.ok(d.box.all(k=>k.title).length>=20);
+ key=happen('keydown',{key:'Escape'});assert.equal(key.stopped,false);
+ // The wall is beside the window: a paste that changes the sheet takes the note away; an answer that changes nothing of it leaves it.
+ d.press('group:fighter');d.account(q(9));assert.ok(d.note());d.account(q(10));assert.equal(d.note(),'');
+ assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n+50 ◎ · можно забрать');
+ // The note is this desktop's yellow one, laid out inside the window's sheet; the way to a free case is an ordinary button.
+ assert.match(css,/\.quests-panel\{position:relative;/);assert.match(css,/\.quest-note\{position:absolute;[^}]*border:1px solid #000;border-radius:3px;background:#ffffe1;/);assert.match(css,/\.quest-note:empty\{padding:0;border:0;box-shadow:none\}/);
+ assert.match(css,/\.quests-panel \.quest-free\{flex:none;min-height:23px;padding:3px 12px;border:1px solid #003c74;border-radius:3px;background:linear-gradient\(#fff,#ecebe5 86%,#d8d0c4\);color:#000;/);
+});
+
 test('xp: the third task brings the bonus; the seventh day gives a case, and the balloon and the button lead to the list of cases',async()=>{
  const d=desktop(),all={row:{daily_day:DAY},facts:{saved:true}};
  d.account(view({p:5,f:1,c:2|8,s:7,sd:DAY,sp:6},all));d.open();
@@ -170,7 +202,9 @@ test('xp: the third task brings the bonus; the seventh day gives a case, and the
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','Бесплатный кейс за ◎ 249 твой. Щёлкни здесь, чтобы выбрать.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>бесплатный кейс</b> за серию дней']);
  // The balloon is the way to the cases: the window goes, the list of cases comes.
  assert.equal(d.balloons.at(-1)[2],d.context.toFreeCase);d.closed.length=d.opened.length=0;d.balloons.at(-1)[2]();assert.deepEqual([d.closed,d.opened],[['quests'],['cases']]);
- const free=streak().find('quest-free');assert.equal(free.textContent,'Бесплатный кейс');assert.equal(nb(free.title),'Бесплатный кейс за серию: любой кейс за ◎ 249. Щёлкни, чтобы выбрать.');
+ // The case that waits is a button of this desktop where the streak's «Забрать» stood.
+ assert.deepEqual(streak().find('quest-acts').kids.map(k=>[k.tag,k.className]),[['button','quest-free']]);
+ const free=streak().find('quest-free');assert.equal(free.textContent,'Выбрать бесплатный кейс');assert.equal(nb(free.title),'Бесплатный кейс за серию: любой кейс за ◎ 249. Щёлкни, чтобы выбрать.');
  d.closed.length=d.opened.length=0;free.click();assert.deepEqual([d.closed,d.opened],[['quests'],['cases']]);
  // The free case that waits is one of the things the mark counts.
  assert.equal(d.mark().count,String(d.context.look().quests.waiting));assert.ok(d.context.look().quests.waiting>=1);

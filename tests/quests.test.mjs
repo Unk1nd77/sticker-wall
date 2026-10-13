@@ -8,7 +8,7 @@ import {RARITIES,DAILY_WEIGHTS,footprintSize} from '../public/rules.js';
 import {funnelDay} from '../worker/funnel.js';
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,nextDayAt} from '../worker/retention.js';
 import {AVATAR_PRICE} from '../worker/avatar.js';
-import {TASKS,TASK_COINS,BONUS_COINS,TASKS_A_DAY,STREAK,ACHIEVEMENTS,STOOD_MIN_MS,QUEST_WORDS,DAY_MS,tasksOf,streakDue,questTotals,questBadge,luckOf} from '../worker/quests.js';
+import {TASKS,TASK_COINS,BONUS_COINS,TASKS_A_DAY,STREAK,ACHIEVEMENTS,STOOD_MIN_MS,QUEST_WORDS,DAY_MS,HOUR_MS,LAST_DAYS,fourDays,stoodToday,tasksOf,streakDue,questTotals,questBadge,luckOf} from '../worker/quests.js';
 
 // Tasks of the day, the streak of days and achievements (the owner's decision of 10 October 2026, the modest budget).
 // The real code and SQL of the game's server and of the owner's tools on one SQLite with every migration applied, in
@@ -71,7 +71,7 @@ const did=({status,balance,inventory,quests,...rest})=>rest;
 const viewOf=async(w,player)=>(await get(w,player,'api/state')).quests;
 
 test('the numbers are the ones the owner approved: 50 coins a day, 100 and a case a week, achievements of 50 to 500',()=>{
- assert.deepEqual(TASKS,{win:1,paste:5,daily:1,free:1,destroy:2});assert.equal(TASK_COINS,10);assert.equal(BONUS_COINS,20);assert.equal(TASKS_A_DAY,3);
+ assert.deepEqual(TASKS,{win:1,paste:5,daily:1,free:1,destroy:2,paste10:10,kinds:3,open:1,win3:3,destroy5:5,rare:1,hour:1});assert.equal(HOUR_MS,3600000);assert.equal(TASK_COINS,10);assert.equal(BONUS_COINS,20);assert.equal(TASKS_A_DAY,3);
  assert.equal(TASKS_A_DAY*TASK_COINS+BONUS_COINS,50);
  assert.deepEqual(STREAK,[5,10,15,20,25,25,0]);assert.deepEqual(streakDue(0,7),{coins:100,cases:1});assert.deepEqual(streakDue(0,6),{coins:100,cases:0});
  // The ladder starts again while the length goes on: day 8 pays what day 1 paid, day 14 gives the second case.
@@ -83,23 +83,42 @@ test('the numbers are the ones the owner approved: 50 coins a day, 100 and a cas
  assert.equal(prices.length,5);assert.equal(prices[1],249);assert.ok(SECOND.cost>CHEAP.cost);
 });
 
-test('three tasks a day out of five, the same for everyone, from the date alone: two days running share one task and no more',()=>{
- const pool=Object.keys(TASKS),seen=Object.fromEntries(pool.map(k=>[k,0])),start=Date.UTC(2026,9,10);
- let before=null,twoBack=null;
- for(let i=0;i<400;i++){
+test('three tasks a day out of twelve, the same for everyone, from the date alone: three families, none of yesterday\'s, a plain one every day, each as often as any other',()=>{
+ const pool=Object.keys(TASKS),seen=Object.fromEntries(pool.map(k=>[k,0])),start=Date.UTC(2026,9,10),DAYS=3000,trios=new Set();
+ assert.equal(pool.length,12);
+ const family={paste:'paste',paste10:'paste',kinds:'kinds',open:'open',win:'win',win3:'win',destroy:'destroy',destroy5:'destroy',rare:'destroy',free:'free',daily:'daily',hour:'hour'},plain=['paste','paste10','kinds','open','free'];
+ const shown=['paste','paste10','kinds','open','free','daily','hour','destroy','destroy5','rare','win','win3'];
+ assert.deepEqual(Object.keys(family).sort(),[...pool].sort());assert.deepEqual([...shown].sort(),[...pool].sort());
+ let before=null;
+ for(let i=0;i<DAYS;i++){
   const day=funnelDay(start+i*DAY_MS),today=tasksOf(day);
-  assert.equal(today.length,3);assert.equal(new Set(today).size,3);assert.ok(today.every(k=>pool.includes(k)));assert.deepEqual(tasksOf(day),today);
-  // A task that asks for no fight every day: the day always can be put into the streak.
-  assert.ok(today.includes('paste')||today.includes('free'),day);
-  if(before){const shared=today.filter(k=>before.includes(k));assert.equal(shared.length,1,day);if(twoBack)assert.ok(!twoBack.includes(shared[0]),`${shared[0]} three days running, ${day}`);}
-  for(const k of today)seen[k]++;
-  twoBack=before;before=today;
+  assert.equal(today.length,TASKS_A_DAY);assert.ok(today.every(k=>pool.includes(k)));assert.deepEqual(tasksOf(day),today);
+  // Three families: never «Наклей 5» with «Наклей 10», two wins or two of the destroying ones on one day.
+  assert.equal(new Set(today.map(k=>family[k])).size,3,`${day}: ${today}`);
+  // A task that asks for no fight and no luck every day: the day always can be put into the streak.
+  assert.ok(today.some(k=>plain.includes(k)),`${day}: ${today}`);
+  // No task of yesterday's.
+  if(before)assert.deepEqual(today.filter(k=>before.includes(k)),[],day);
+  // The order they are shown in is always the same: the plain ones first.
+  assert.deepEqual(today,[...today].sort((a,b)=>shown.indexOf(a)-shown.indexOf(b)));
+  for(const k of today)seen[k]++;trios.add(today.join());
+  before=today;
  }
- // Every task comes as often as any other: three days out of five.
- for(const k of pool)assert.equal(seen[k],240,k);
- // The order they are shown in is always the same: the plain ones first.
+ // Every task comes as often as any other: once in four days, whichever days are counted from.
+ for(const k of pool)assert.equal(seen[k],DAYS/4,k);
+ // The days are not a short ring: many different threes come up.
+ assert.ok(trios.size>100,String(trios.size));
  assert.deepEqual(tasksOf(funnelDay(dayWith(['paste','daily','free']))),['paste','free','daily']);assert.deepEqual(tasksOf(funnelDay(dayWith(['destroy','win','paste']))),['paste','destroy','win']);
- assert.deepEqual(tasksOf('2026-10-10'),tasksOf('2026-10-15'));assert.notDeepEqual(tasksOf('2026-10-10'),tasksOf('2026-10-11'));
+ // Dates far from now, and before 1970, are days like any other.
+ for(const day of ['1969-12-31','1970-01-01','1999-12-31','2100-02-28','2400-02-29'])assert.equal(tasksOf(day).length,3,day);
+ // The deal inside a four never fails: whatever the last day of the four and of the four before it, the other nine
+ // tasks can be dealt to three days by the rules, the first of them with none of the day before.
+ assert.equal(LAST_DAYS.length,85);let n=0;
+ for(const last of LAST_DAYS)for(const prev of LAST_DAYS){
+  let seed=n++;const four=fourDays(last,prev,()=>{seed=seed*1103515245+12345&0x7fffffff;return seed/0x80000000;});
+  assert.ok(four,`${last} after ${prev}`);assert.deepEqual(four.flat().sort(),[...pool].sort());assert.deepEqual(four[0].filter(k=>prev.includes(k)),[]);
+  for(const day of four){assert.equal(new Set(day.map(k=>family[k])).size,3);assert.ok(day.some(k=>plain.includes(k)));}
+ }
 });
 
 test('migration 0017 adds two columns and one index, and touches nothing a player has',{skip:!sqlite},async()=>{
@@ -164,6 +183,136 @@ test('each task counts what its words say, inside the action that earns it',{ski
  }finally{back();}
 });
 
+// The place of every task in an account's record of what is paid today (`c`): the five there were keep theirs, the
+// bonus keeps the one after them, the seven added later come after the bonus.
+const PAID_BIT={win:1,paste:2,daily:4,free:8,destroy:16,paste10:64,kinds:128,open:256,win3:512,destroy5:1024,rare:2048,hour:4096},PAID_BONUS=32;
+
+test('each of the seven newer tasks is counted by the real paste, refuses a claim made early and pays once',{skip:!sqlite},async()=>{
+ const w=await wall(),rival='rival';
+ try{
+  assert.deepEqual(Object.keys(PAID_BIT),Object.keys(TASKS));
+  // A day that has the task, a player of its own, and what the task shows of it.
+  const begin=async(key,me,inventory)=>{at(dayWith([key]));await players(w,{[me]:inventory,[rival]:{}});const t=task(await viewOf(w,me),key);assert.deepEqual(t,{key,n:0,of:TASKS[key],coins:10,claimed:false});};
+  const early=async(key,me)=>{const balance=row(w,me).balance;assert.deepEqual(await claim(w,me,{kind:'task',key}),{status:409,error:QUEST_WORDS.early},key);assert.equal(row(w,me).balance,balance);};
+  // Paid once, into the task's own bit; a second press and a repeat of the first take nothing more.
+  const pays=async(key,me)=>{
+   const balance=row(w,me).balance,request=id(),view=await viewOf(w,me);assert.equal(task(view,key).n,TASKS[key],key);
+   const d=await claim(w,me,{kind:'task',key},request);assert.deepEqual(did(d),{kind:'quest',claim:'task',key,bonus:0,cases:0,coins:10,streak:1},`${key}: ${d.error}`);
+   assert.equal(record(w,me).c,PAID_BIT[key]);assert.equal(task(d.quests,key).claimed,true);
+   assert.deepEqual(did(await claim(w,me,{kind:'task',key},request)),did(d));assert.deepEqual(await claim(w,me,{kind:'task',key}),{status:409,error:QUEST_WORDS.paid});
+   assert.equal(row(w,me).balance,balance+10);
+  };
+  const over=async(me,sticker,theirs,owner=rival)=>{const p=spot();put(w,theirs,owner,p.x,p.y);return paste(w,me,sticker,p);};
+
+  // «Наклей 10 стикеров»: the same count as «Наклей 5».
+  await begin('paste10','ten',{[COMMON.id]:12});
+  for(let i=0;i<9;i++)await paste(w,'ten',COMMON);
+  assert.equal(task(await viewOf(w,'ten'),'paste10').n,9);await early('paste10','ten');
+  await paste(w,'ten',COMMON);await pays('paste10','ten');
+
+  // «Наклей 3 разных стикера»: the same sticker twice is one; the record keeps three ids and no more.
+  await begin('kinds','kinds',{[COMMON.id]:3,[RARE.id]:1,[EPIC.id]:1,[LEGENDARY.id]:1});
+  await paste(w,'kinds',COMMON);await paste(w,'kinds',COMMON);const two=await paste(w,'kinds',RARE);
+  assert.equal(task(two.quests,'kinds').n,2);assert.deepEqual(record(w,'kinds').u,[COMMON.id,RARE.id]);await early('kinds','kinds');
+  // A paste a shield refused pasted nothing.
+  const guarded=spot();put(w,COMMON,rival,guarded.x,guarded.y,{shieldUntil:Date.now()+HOUR_MS});assert.equal((await paste(w,'kinds',EPIC,guarded)).kind,'shield');assert.equal(record(w,'kinds').u.length,2);
+  await paste(w,'kinds',EPIC);await paste(w,'kinds',LEGENDARY);await paste(w,'kinds',COMMON);
+  assert.deepEqual(record(w,'kinds').u,[COMMON.id,RARE.id,EPIC.id]);await pays('kinds','kinds');
+
+  // «Наклей стикер на свободное место»: a paste that fought anybody, the player's own sticker too, is not one.
+  await begin('open','open',{[COMMON.id]:4,[RARE.id]:1});
+  assert.equal((await over('open',COMMON,COMMON)).kind,'attack');assert.equal((await over('open',RARE,COMMON,'open')).kind,'conquer');
+  assert.equal(record(w,'open').o,undefined);await early('open','open');
+  // Over a destroyed sticker the place is free.
+  const ruin=spot();put(w,COMMON,rival,ruin.x,ruin.y,{hp:0});const free=await paste(w,'open',COMMON,ruin);
+  assert.equal(free.kind,'place');assert.equal(task(free.quests,'open').n,1);await pays('open','open');
+
+  // «Выиграй 3 боя» and «Уничтожь 5 чужих стикеров»: the counts of «Победи в бою» and «Уничтожь 2».
+  await begin('win3','winner',{[COMMON.id]:4});
+  for(let i=0;i<2;i++)assert.equal((await over('winner',COMMON,COMMON)).destroyed,true);
+  await over('winner',COMMON,COMMON,'winner');assert.equal(task(await viewOf(w,'winner'),'win3').n,2);await early('win3','winner');
+  await over('winner',COMMON,COMMON);await pays('win3','winner');
+  await begin('destroy5','breaker',{[COMMON.id]:6});
+  for(let i=0;i<4;i++)await over('breaker',COMMON,COMMON);
+  await over('breaker',COMMON,COMMON,'breaker');assert.equal(task(await viewOf(w,'breaker'),'destroy5').n,4);await early('destroy5','breaker');
+  await over('breaker',COMMON,COMMON);await pays('destroy5','breaker');
+
+  // «Уничтожь чужой редкий стикер»: a common of another player is not one, nor is a rare of one's own; a rare and
+  // anything rarer is.
+  await begin('rare','hunter',{[COMMON.id]:1,[EPIC.id]:2,[LEGENDARY.id]:1});
+  assert.equal((await over('hunter',COMMON,COMMON)).destroyed,true);assert.equal((await over('hunter',EPIC,RARE,'hunter')).kind,'conquer');
+  assert.equal(record(w,'hunter').r,undefined);assert.equal(record(w,'hunter').k,1);await early('rare','hunter');
+  const dear=await over('hunter',EPIC,RARE);assert.equal(dear.kind,'conquer');assert.equal(task(dear.quests,'rare').n,1);
+  await over('hunter',LEGENDARY,EPIC);assert.equal(record(w,'hunter').r,2);await pays('rare','hunter');
+ }finally{back();}
+});
+
+test('«Продержи стикер на стене час»: a sticker pasted today that stood an hour, alive still or destroyed after it; shown and paid by one measure',{skip:!sqlite},async()=>{
+ const w=await wall(),rival='rival',T=dayWith(['hour']),day=funnelDay(T),MIN=60000;
+ try{
+  // The measure itself: today's sticker an hour old, or the mark of one destroyed after its hour.
+  const midnight=Date.parse(day);
+  assert.deepEqual([stoodToday({},day,T,0),stoodToday({},day,T,T-HOUR_MS+1),stoodToday({},day,T,T-HOUR_MS),stoodToday({},day,T,midnight-1),stoodToday({},day,midnight+HOUR_MS,midnight),stoodToday({h:1},day,T,0)],[0,0,1,0,1,1]);
+  at(T);
+  await players(w,{alive:{[COMMON.id]:1},young:{[COMMON.id]:1},fallen:{[COMMON.id]:2},own:{[COMMON.id]:1,[RARE.id]:1},old:{},[rival]:{[RARE.id]:4}});
+  const hour=async me=>task(await viewOf(w,me),'hour').n,early=async me=>{const balance=row(w,me).balance;assert.deepEqual(await claim(w,me,{kind:'task',key:'hour'}),{status:409,error:QUEST_WORDS.early},me);assert.equal(row(w,me).balance,balance);};
+  const pays=async me=>{const balance=row(w,me).balance;assert.equal(await hour(me),1,me);const d=await claim(w,me,{kind:'task',key:'hour'});assert.equal(d.coins,10,`${me}: ${d.error}`);assert.equal(task(d.quests,'hour').claimed,true);
+   assert.deepEqual(await claim(w,me,{kind:'task',key:'hour'}),{status:409,error:QUEST_WORDS.paid});assert.equal(row(w,me).balance,balance+10);assert.equal(record(w,me).c,PAID_BIT.hour);};
+  const places={};for(const me of ['alive','young','fallen','own']){places[me]=spot();const d=await paste(w,me,COMMON,places[me]);assert.equal(d.kind,'place');assert.equal(task(d.quests,'hour').n,0);await early(me);}
+  // A sticker that has stood since yesterday is not one pasted today, however long it has stood.
+  const since=spot();put(w,COMMON,'old',since.x,since.y,{age:13*HOUR_MS});assert.equal(await hour('old'),0);await early('old');
+  // Destroyed half an hour after it was pasted: it did not stand its hour, and no mark is made.
+  at(T+30*MIN);assert.equal((await paste(w,rival,RARE,places.young)).kind,'conquer');assert.equal(record(w,'young').h,undefined);
+  // A second short of the hour is not the hour.
+  at(T+HOUR_MS-1000);for(const me of ['alive','young','fallen','own'])assert.equal(await hour(me),0,me);await early('alive');
+  at(T+HOUR_MS);assert.equal(await hour('young'),0);await early('young');
+  // The hour is up: the page shows it and the claim is paid, once.
+  const shown=await viewOf(w,'alive');assert.equal(task(shown,'hour').n,1);await pays('alive');
+  // Destroyed after its hour, by another player while its owner is doing something of their own: the task stays
+  // done (the mark in the owner's record of the day), and nothing of what the owner did meanwhile is lost.
+  at(T+61*MIN);assert.equal(await hour('fallen'),1);const revision=row(w,'fallen').revision;
+  const [hit,mine]=await Promise.all([paste(w,rival,RARE,places.fallen),paste(w,'fallen',COMMON)]);
+  assert.equal(hit.kind,'conquer');assert.equal(mine.kind,'place');assert.equal(count(w,'placements','owner=? AND hp>0 AND placed_at<?','fallen',T+MIN),0);
+  const q=record(w,'fallen');assert.deepEqual([q.h,q.p,q.d],[1,2,day]);assert.ok(row(w,'fallen').revision>=revision+2);
+  await pays('fallen');
+  // Destroyed after its hour by its owner's own paste: the same.
+  assert.equal((await paste(w,'own',RARE,places.own)).kind,'conquer');assert.equal(record(w,'own').h,1);
+  assert.equal(count(w,'placements','owner=? AND hp>0 AND placed_at<?','own',T+MIN),0);await pays('own');
+  // A sticker that fell young changes nothing later, and the one who destroyed stickers has no mark for it.
+  await early('young');assert.equal(record(w,rival).h,undefined);
+  // The next day the mark is gone with the day's other counts.
+  at(T+DAY_MS);hand(w,'fallen',{[COMMON.id]:1});await paste(w,'fallen',COMMON);const next=record(w,'fallen');assert.deepEqual([next.d,next.p,next.h,next.u],[funnelDay(T+DAY_MS),1,undefined,[COMMON.id]]);
+ }finally{back();}
+});
+
+test('a record the code before the twelve tasks wrote reads as it was: what is paid stays paid, the bonus is not paid again',{skip:!sqlite},async()=>{
+ const w=await wall();
+ try{
+  // The day the pool grows, today's three change in the middle of the day. An account that had claimed two tasks, or
+  // all three with the bonus, has the record the old code wrote: five counts and the bits of the first five and the bonus.
+  const today=dayWith(['paste','daily','free']);at(today);const day=funnelDay(today);
+  await players(w,{half:{},whole:{},bonusOnly:{[COMMON.id]:1}});
+  const write=(me,q)=>w.db.prepare('UPDATE accounts SET quests=?,daily_day=?,revision=revision+1 WHERE id=?').run(JSON.stringify(q),day,me);
+  const old={v:1,d:day,p:5,k:2,w:1,f:1,s:1,sd:day,sp:0,sb:1,P:5,K:2,e:20};
+  // Two of today's three paid by the old code, the third done: the third is paid with the bonus, the two are not paid again.
+  write('half',{...old,c:PAID_BIT.paste|PAID_BIT.daily});
+  const half=await viewOf(w,'half');assert.deepEqual(half.tasks.map(t=>[t.key,t.n,t.claimed]),[['paste',5,true],['free',1,false],['daily',1,true]]);assert.deepEqual(half.bonus,{coins:20,claimed:false});
+  for(const key of ['paste','daily'])assert.deepEqual(await claim(w,'half',{kind:'task',key}),{status:409,error:QUEST_WORDS.paid});
+  const third=await claim(w,'half',{kind:'task',key:'free'});assert.deepEqual([third.coins,third.bonus],[30,20]);assert.equal(record(w,'half').c,PAID_BIT.paste|PAID_BIT.daily|PAID_BIT.free|PAID_BONUS);assert.equal(record(w,'half').e,50);
+  // All five of the old pool and the bonus marked paid (more than a day could have had): nothing of them is paid again.
+  write('whole',{...old,e:50,c:31|PAID_BONUS});const balance=row(w,'whole').balance;
+  const whole=await viewOf(w,'whole');assert.ok(whole.tasks.every(t=>t.claimed));assert.deepEqual(whole.bonus,{coins:20,claimed:true});
+  for(const key of Object.keys(TASKS))assert.equal((await claim(w,'whole',{kind:'task',key})).status,409,key);
+  assert.equal(row(w,'whole').balance,balance);
+  // The bonus taken before the tasks changed, and today's three are other tasks now: each pays its 10, the bonus does not come twice.
+  write('bonusOnly',{...old,e:50,c:PAID_BIT.win|PAID_BIT.destroy|PAID_BONUS});
+  const had=row(w,'bonusOnly').balance,paid=[];for(const key of ['paste','daily','free']){const d=await claim(w,'bonusOnly',{kind:'task',key});paid.push([d.coins,d.bonus]);}
+  assert.deepEqual(paid,[[10,0],[10,0],[10,0]]);assert.equal(row(w,'bonusOnly').balance,had+30);assert.equal(record(w,'bonusOnly').c,31|PAID_BONUS);
+  // The old record goes on being counted in: the newer counts begin beside the old ones.
+  const more=await paste(w,'bonusOnly',COMMON);assert.equal(more.kind,'place');const q=record(w,'bonusOnly');assert.deepEqual([q.p,q.P,q.o,q.u],[6,6,1,[COMMON.id]]);
+ }finally{back();}
+});
+
 test('the day turns: yesterday\'s counts and unclaimed tasks are gone, today\'s start from nothing',{skip:!sqlite},async()=>{
  const w=await wall(),me='sleeper';
  try{
@@ -178,10 +327,10 @@ test('the day turns: yesterday\'s counts and unclaimed tasks are gone, today\'s 
   const morning=await viewOf(w,me);
   assert.equal(morning.day,funnelDay(day+DAY_MS));assert.equal(morning.nextAt,nextDayAt(day)+DAY_MS);assert.deepEqual(tasksOf(morning.day),morning.tasks.map(t=>t.key));
   assert.ok(morning.tasks.every(t=>t.n===0&&!t.claimed));assert.equal(morning.waiting,1);assert.equal(morning.streak.n,0);
-  // Yesterday's finished task cannot be claimed today: the one that is a task today too is not done today, the other is not of today.
+  // Yesterday's finished tasks cannot be claimed today: none of them is a task today. And today's are not done today.
   const balance=row(w,me).balance,stored=count(w,'actions');
-  const [kept]=morning.tasks.map(t=>t.key).filter(k=>['paste','free'].includes(k)),[gone]=['paste','free'].filter(k=>k!==kept);
-  assert.deepEqual(await claim(w,me,{kind:'task',key:kept}),{status:409,error:QUEST_WORDS.early});assert.deepEqual(await claim(w,me,{kind:'task',key:gone}),{status:409,error:QUEST_WORDS.other});
+  for(const gone of ['paste','free'])assert.deepEqual(await claim(w,me,{kind:'task',key:gone}),{status:409,error:QUEST_WORDS.other});
+  for(const t of morning.tasks)assert.deepEqual(await claim(w,me,{kind:'task',key:t.key}),{status:409,error:QUEST_WORDS.early},t.key);
   assert.equal(row(w,me).balance,balance);assert.equal(count(w,'actions'),stored);
   // The record of the lifetime is not the day's: it goes on.
   await paste(w,me,COMMON);assert.deepEqual([record(w,me).p,record(w,me).P],[1,6]);
@@ -280,12 +429,13 @@ test('all three tasks of a day bring the bonus with the third claim: 50 coins a 
  }finally{back();}
 });
 
-// One easy task of the day done and claimed: the free stickers when they are a task today, five pastes otherwise.
+// One plain task of the day done and claimed (every day has one): the free stickers, or pastes on free places.
 async function countDay(w,me){
  const today=tasksOf(funnelDay(Date.now()));
  if(today.includes('free')){const got=await get(w,me,'api/charge',{requestId:id()});assert.equal(got.kind,'charge');return claim(w,me,{kind:'task',key:'free'});}
- hand(w,me,{[COMMON.id]:5});for(let i=0;i<5;i++)assert.equal((await paste(w,me,COMMON)).kind,'place');
- return claim(w,me,{kind:'task',key:'paste'});
+ const key=['open','paste','paste10','kinds'].find(k=>today.includes(k)),list=key==='kinds'?[COMMON,RARE,EPIC]:Array(key==='open'?1:TASKS[key]).fill(COMMON);
+ hand(w,me,{[COMMON.id]:10,[RARE.id]:1,[EPIC.id]:1});for(const s of list)assert.equal((await paste(w,me,s)).kind,'place');
+ return claim(w,me,{kind:'task',key});
 }
 
 test('the streak: 5, 10, 15, 20, 25, 25 coins and a free case on the seventh day, then again; a missed day ends it',{skip:!sqlite},async()=>{
@@ -360,8 +510,9 @@ test('the free opening of day seven: a case of the second price with the odds of
   assert.equal((await get(w,me,'api/state')).daily.available,true);
   const repeat=await get(w,me,'api/quests/open',{requestId:request,collectionId:SECOND.id});assert.deepEqual(did(repeat),did(drop));assert.equal(repeat.inventory[drop.sticker.id],1);
   assert.deepEqual(await get(w,me,'api/quests/open',{requestId:id(),collectionId:SECOND.id}),{status:409,error:QUEST_WORDS.noFree});
-  // The same roll in a paid case of the same price: a legendary, and the guarantee counts it.
-  await get(w,me,'api/sim-grant',{coins:1000});
+  // The same roll in a paid case of the same price: a legendary, and the guarantee counts it. (Not one of the
+  // account's first three paid cases, which give no legendary: worker/luck.js.)
+  await get(w,me,'api/sim-grant',{coins:1000});w.db.prepare("UPDATE accounts SET pity=json_set(COALESCE(NULLIF(pity,''),'{}'),'$.paid',40),revision=revision+1 WHERE id=?").run(me);
   const paid=await get(w,me,'api/open',{requestId:id(),collectionId:SECOND.id});assert.equal(paid.sticker.rarity,'legendary');assert.notEqual(row(w,me).pity,before.pity);
   crypto.getRandomValues=roll;
   // The case of the day is taken as always, with the opening or without.
@@ -416,8 +567,9 @@ test('every achievement: reached by what the account really has, paid once, 3 95
   await get(w,me,'api/sim-grant',{coins:1000});
   await early('luck','epic');await early('luck','legendary');await early('luck','mythic');
   // The rolls a paid case turns into each rarity (70 / 20 / 8 / 1.8 / 0.2 out of a hundred), and an account's first
-  // paid cases too: there the rare and the epic take more of the common's part (48 / 35 / 15, worker/luck.js), and a
-  // legendary and a mythic keep theirs.
+  // paid cases have other weights (worker/luck.js; the first three give no legendary and no mythic), so the account
+  // is put past them.
+  w.db.prepare("UPDATE accounts SET pity=json_set(COALESCE(NULLIF(pity,''),'{}'),'$.paid',40),revision=revision+1 WHERE id=?").run(me);
   const open=async(at,rarity)=>{crypto.getRandomValues=box=>{box[0]=Math.floor(at*4294967296);return box;};const d=await get(w,me,'api/open',{requestId:id(),collectionId:CHEAP.id});crypto.getRandomValues=roll;assert.equal(d.sticker.rarity,rarity,d.error);return d;};
   const leg=await open(.985,'legendary');assert.deepEqual(leg.quests.achievements.find(g=>g.key==='luck').steps.map(s=>s[2]),[0,1,0]);
   await early('luck','epic');await take('luck','legendary',200);
@@ -545,9 +697,13 @@ test('a diligent free player in thirty days: 1 500 coins for tasks, 415 and four
    at(now);const today=tasksOf(funnelDay(now)),before=row(w,me).balance;let bounty=0;
    // The second account pastes whatever the first needs to destroy and to beat; the first does today's three tasks and
    // more than they ask for, takes every prize, and goes on fighting to the day's limit of the old reward.
-   hand(w,me,{[COMMON.id]:30,[RARE.id]:3});
+   // (A sticker of the first that has stood since two hours ago, a third kind pasted, and a rare of the second
+   // destroyed: what the newer tasks ask for.)
+   hand(w,me,{[COMMON.id]:30,[RARE.id]:3,[EPIC.id]:1});
+   const early=spot();put(w,COMMON,me,early.x,early.y,{age:2*HOUR_MS});
    for(let i=0;i<5;i++)await paste(w,me,COMMON);
    for(let i=0;i<7;i++){const p=spot();put(w,COMMON,twin,p.x,p.y);const d=await paste(w,me,i<2?RARE:COMMON,p);bounty+=d.bounty||0;}
+   const dear=spot();put(w,RARE,twin,dear.x,dear.y);const rich=await paste(w,me,EPIC,dear);assert.equal(rich.kind,'conquer');bounty+=rich.bounty||0;
    await get(w,me,'api/charge',{requestId:id()});await get(w,me,'api/daily',{requestId:id()});
    for(const key of Object.keys(TASKS)){const d=await claim(w,me,{kind:'task',key});assert.equal(d.status,today.includes(key)?200:409,`${key} on day ${day}`);if(d.status===200)total.tasks+=d.coins;}
    const prize=await claim(w,me,{kind:'streak'});assert.equal(prize.status,200);total.streak+=prize.coins;total.cases+=prize.cases;total.bounty+=bounty;

@@ -26,7 +26,13 @@ class El{
  setAttribute(name,value){this.attrs[name]=String(value);}
  contains(el){for(;el;el=el.parentElement)if(el===this)return true;return false;}
  focus(){document.activeElement=this;}
- click(){if(!this.disabled)return this.onclick?.({target:this});}
+ // A press here is a finger's tap: the thing hears the finger go down, then the click.
+ click(){if(this.disabled)return;this.onpointerdown?.({pointerType:'touch',target:this});return this.onclick?.({target:this});}
+ // The keyboard's place, put there by the keyboard.
+ matches(sel){assert.equal(sel,':focus-visible');return document.activeElement===this;}
+ key(){document.activeElement=this;this.onfocus?.();}
+ // What the thing's note says: the keyboard comes to it, the note is read, the keyboard goes (a thing whose note shows is only read).
+ get said(){let box=this;while(box&&!box.kids.some(k=>k.is('quest-note')))box=box.parentElement;const note=box.kids.find(k=>k.is('quest-note')),open=this.is('noted'),at=document.activeElement;if(!open)this.key();const text=note.textContent;if(!open){this.onblur();document.activeElement=at;}return text;}
  closest(tag){for(let el=this;el;el=el.parentElement)if(el.tag===tag)return el;return null;}
  getBoundingClientRect(){return {left:0,top:0,right:0,bottom:0,width:0,height:0};}
  all(match,found=[]){for(const k of this.kids){if(match(k))found.push(k);k.all(match,found);}return found;}
@@ -38,6 +44,8 @@ globalThis.document={createElement:tag=>new El(tag),createElementNS:(ns,tag)=>ne
 const happen=(type,e={})=>{const event={stopped:false,refused:false,preventDefault(){this.refused=true;},stopPropagation(){this.stopped=true;},...e};for(const fn of document.heard[type]||[])fn(event);return event;};
 const shared=await import('../public/quests.js'),{QUEST_WORDS,questsPanel,freeOdds,streakFree,badgeTag}=shared;
 const settle=()=>new Promise(r=>setTimeout(r,5));
+// A thing that is pressed to take its reward: what its name says it takes, and whether it answers a press now.
+const asks=el=>el.attrs['aria-label'].replace(/[\u00a0\u202f]/g,' ').split('. ').at(el.is('streak-mark')?0:-1),off=el=>el.attrs['aria-disabled']==='true';
 const nb=text=>String(text).replace(/[  ]/g,' '),num=n=>Number(n||0).toLocaleString('ru-RU'),esc=s=>String(s??'');
 const plural=(n,one,few,many)=>{const a=n%10,b=n%100;return a===1&&b!==11?one:a>=2&&a<=4&&(b<10||b>=20)?few:many;};
 // NOON is a day whose tasks are «наклей», «бесплатные», «кейс дня».
@@ -70,12 +78,15 @@ function desktop({now=NOON}={}){
  o.mark=()=>({hidden:$('#questsButton').hidden,ready:$('#questsButton').is('ready'),count:$('#questsCount').textContent,title:$('#questsButton').title,label:$('#questsButton').attrs['aria-label'],item:$('#questsItemText').textContent,itemCount:$('#questsItemCount').textContent,itemHidden:$('#questsItem').hidden,iconHidden:$('#questsIcon').hidden});
  o.open=()=>{context.front('quests');context.onOpen.quests();};
  // A row is its words and ONE thing at its right end: `right` is that thing's words («✓» for the tick).
- const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),hint:nb(r.title),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
+ // A row whose reward waits is itself pressed. `button` is then the place at its end that says «Забрать»: here a press
+ // on it is a press on the row, and it is off when the row is.
+ const pressed=r=>{if(!r.is('press'))return null;const b=r.find('quest-claim');b.onclick=()=>r.onclick({target:r});b.disabled=r.attrs['aria-disabled']==='true';return b;};
+ const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':last.is('quest-pay')?nb(r.find('quest-count').textContent):nb(last.textContent),count:nb(r.find('quest-count').textContent),pay:last.is('quest-pay')?nb(last.textContent):'',fill:r.find('quest-bar').kids.map(k=>+(+k.style['--fill']).toFixed(2)),parts:r.kids.map(k=>k.className),button:pressed(r)||r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),hint:nb(r.said),pips:r.find('quest-bar').kids.map(k=>k.className||'-').join(' ')};};
  o.rows=()=>o.box.every('quest-task').map(row);o.bonus=()=>row(o.box.find('quest-bonus'));o.groups=()=>o.box.every('quest-group').map(row);
  // Every piece of text in the window, in order: what a player reads.
  o.sheet=()=>o.box.all(k=>k.text).map(k=>nb(k.text));
  // The note: what it says now (nothing: there is none), and a press on a thing by its name, as the page hears it.
- o.note=()=>nb(o.box.find('quest-note').textContent);o.spot=name=>o.box.all(k=>k.dataset.spot===name)[0]||null;o.press=name=>{const el=o.spot(name);happen('pointerdown',{target:el});el.click();return o.note();};
+ o.note=()=>nb(o.box.find('quest-note').textContent);o.spot=name=>o.box.all(k=>k.dataset.spot===name)[0]||null;o.press=name=>{const el=o.spot(name);happen('pointerdown',{target:el});if(el.is('press'))el.key();else el.click();return o.note();};
  // Everything the window says: what is written, and what a hover or a screen reader is told.
  o.said=()=>nb([o.box.textContent,...o.box.all(()=>true).flatMap(k=>[k.title,k.attrs['aria-label']||''])].join(' | '));
  return o;
@@ -101,7 +112,8 @@ test('xp: the words of the window are this client\'s own and say the server\'s n
  assert.equal(nb(says.finished([{key:'paste',of:5,coins:10}],words)),'«Наклей 5 стикеров». Щёлкни здесь, чтобы забрать +10 ◎.');assert.equal(says.finishedTitle([1]),'Задание выполнено');
  assert.equal(nb(says.finished([{key:'destroy',of:2,coins:10},{key:'win',of:1,coins:10}],words)),'Выполнено заданий: 2. Щёлкни здесь, чтобы забрать +20 ◎.');assert.equal(says.finishedTitle([1,2]),'Задания выполнены');
  // The three hints that would name the main client's things name this desktop's.
- assert.deepEqual({...says.hint},{...QUEST_WORDS.hint,paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',win:'Чужой стикер должен остаться без силы. Твой при этом может сгореть.',free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'});
+ const ownPaste='Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',ownWin='Чужой стикер должен остаться без силы. Твой при этом может сгореть.';
+ assert.deepEqual({...says.hint},{...QUEST_WORDS.hint,paste:ownPaste,paste10:ownPaste,win:ownWin,win3:ownWin,free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'});
  // Every word the window can show, of its own or shared, with every task and every step of every achievement.
  const all=[];
  for(const [key,of] of Object.entries(TASKS))all.push(words.task[key](of),words.hint[key]);
@@ -118,22 +130,22 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  d.account(q);d.open();
  // A row a task, its words and one thing: how far it is with the view's numbers, «Забрать» with what it pays, or the way to sign in.
  assert.deepEqual(d.rows().map(r=>[r.key,r.name,r.right]),q.tasks.map(t=>[t.key,QUEST_WORDS.task[t.key](t.of),t.key==='daily'?'войти':t.n>=t.of?`Забрать +${t.coins} ◎`:`${t.n} / ${t.of}`]));
- assert.deepEqual(d.rows().map(r=>r.parts),[['quest-name','quest-count'],['quest-name','quest-claim'],['quest-name','quest-link']]);
+ assert.deepEqual(d.rows().map(r=>r.parts),[['quest-name','quest-bar','quest-count','quest-pay'],['quest-name','quest-bar','quest-count','quest-claim'],['quest-name','quest-bar','quest-count','quest-link']]);
  // What counts for a task and what it pays is the row's tooltip, in this desktop's words.
  assert.deepEqual(d.rows().map(r=>r.hint),['Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.\nНаграда: +10 ◎.','Батарейка внизу справа, рядом с монетами: щёлкни по ней.\nНаграда: +10 ◎.','Бесплатный кейс дня — раз в сутки. Нужен сохранённый прогресс: войди через Google.\nНаграда: +10 ◎.']);
  assert.equal(d.rows()[2].button.title,'Кейс дня — для сохранённого прогресса. Щёлкни, чтобы войти через Google.');
- assert.deepEqual([d.bonus().name,d.bonus().right],['Все три',`+${q.bonus.coins} ◎`]);
+ assert.deepEqual([d.bonus().name,d.bonus().right,d.bonus().pay],['Все три','0 / 3',`+${q.bonus.coins} ◎`]);
  // The streak: its words and seven marks, each with the day's prize as its tooltip.
  const marks=d.box.find('quests-streak').find('streak-marks').kids;
- assert.deepEqual(marks.map(m=>nb(m.title)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
+ assert.deepEqual(marks.map(m=>nb(m.said)),q.streak.ladder.map((coins,i)=>coins?`День ${i+1}: +${coins} ◎`:`День ${i+1}: бесплатный кейс за ◎ ${q.streak.cost} на выбор`));
  // The achievements: a row a group, a pip a step. A group with a step that waits has «Забрать» with that step's coins.
  const groups=d.groups();
  assert.deepEqual(groups.map(g=>g.key),q.achievements.map(g=>g.key));assert.equal(groups.length,7);assert.equal(groups.reduce((n,g)=>n+g.pips.split(' ').length,0),19);
- for(const [i,g] of q.achievements.entries()){const {step,line}=shared.groupRow(words,g);assert.equal(groups[i].hint,nb(line));assert.equal(nb(groups[i].el.attrs['aria-label']),nb(line));if(step?.[2]===1)assert.equal(groups[i].right,`Забрать +${num(step[1])} ◎`);}
+ for(const [i,g] of q.achievements.entries()){const {step,line}=shared.groupRow(words,g);assert.equal(groups[i].hint,nb(line));assert.equal(nb(groups[i].el.attrs['aria-label']),step?.[2]===1?`${groups[i].name}. Забрать +${num(step[1])} ◎`:nb(line));if(step?.[2]===1)assert.equal(groups[i].right,`Забрать +${num(step[1])} ◎`);}
  assert.deepEqual(groups.map(g=>[g.name,g.pips,g.right]),[['Коллекционер','ready ready - -','Забрать +50 ◎'],['Наклейщик','ready - -','Забрать +50 ◎'],['Боец','- - -','0 / 10'],['Удача','ready - -','Забрать +50 ◎'],['Долгожитель','- -','сутки'],['Профиль','- -','вход'],['Серия','- -','0 / 7']]);
  // Everything the window says, top to bottom: no note about what is lost, no nick, no line of hints.
- assert.deepEqual(d.sheet(),['Сегодня','ещё 12 ч','Наклей 5 стикеров','3 / 5','Забери бесплатные стикеры','Забрать +10 ◎','Открой кейс дня','войти','Все три','+20 ◎','Серия','Достижения','0 из 19',
-  'Коллекционер','Забрать +50 ◎','Наклейщик','Забрать +50 ◎','Боец','0 / 10','Удача','Забрать +50 ◎','Долгожитель','сутки','Профиль','вход','Серия','0 / 7']);
+ assert.deepEqual(d.sheet(),['Задания','1','Достижения','3','Сегодня','ещё 12 ч','Наклей 5 стикеров','3 / 5','+10 ◎','Забери бесплатные стикеры','1 / 1','Забрать +10 ◎','Открой кейс дня','0 / 1','войти','Все три','0 / 3','+20 ◎','Серия','5 ◎','10 ◎','15 ◎','20 ◎','25 ◎','25 ◎',
+  'Получено','0 из 19','Коллекционер','10 / 10','Забрать +50 ◎','Наклейщик','10 / 10','Забрать +50 ◎','Боец','0 / 10','+50 ◎','Удача','Epic','Забрать +50 ◎','Долгожитель','сутки','+100 ◎','Профиль','вход','+100 ◎','Серия','0 / 7','+100 ◎']);
  assert.ok(!BANNED.test(d.said()),d.said());
  // The mark in the tray and the line in the Start menu say the same day.
  assert.deepEqual(d.mark(),{hidden:false,ready:true,count:String(q.waiting),title:`Задания дня: выполнено 1 из 3. Можно забрать: ${q.waiting}.`,label:`Задания дня: выполнено 1 из 3. Можно забрать: ${q.waiting}.`,item:'Задания: 1 из 3',itemCount:String(q.waiting),itemHidden:false,iconHidden:false});
@@ -151,8 +163,8 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.equal(nb(d.$('#balanceValue').textContent),'510');assert.equal(d.$('#balanceButton').dataset.gain,'+10');assert.ok(d.$('#balanceButton').is('gain'));
  assert.equal(d.rows()[1].got,true);
  // The streak has its prize now.
- const streak=()=>d.box.find('quests-streak');assert.equal(nb(streak().find('quest-claim').textContent),'Забрать +5 ◎');
- streak().find('quest-claim').click();assert.deepEqual(d.sent[1].body,{kind:'streak'});
+ const streak=()=>d.box.find('quests-streak');const due=()=>streak().find('press');assert.equal(asks(due()),'Забрать +5 ◎');assert.equal(streak().find('quest-acts'),null);
+ due().click();assert.deepEqual(d.sent[1].body,{kind:'streak'});
  d.sent[1].resolve({kind:'quest',claim:'streak',days:1,cases:0,coins:5,balance:515,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:1,e:15,P:12,l:1},{facts:{got:62}})});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','+5 ◎ за серию.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>+5 ◎</b> за серию дней']);assert.equal(d.$('#balanceButton').dataset.gain,'+5');
  // An achievement that waits is taken by the button of its group's row.
@@ -165,7 +177,7 @@ test('xp: the window shows today\'s tasks, the streak and the achievements as pl
  assert.ok(!BANNED.test(d.said()+d.balloons.join()+d.fed.join()));
 });
 
-test('xp: a press on a row, a check box of the streak or a heading says what its tooltip says, in a yellow note by it, in this desktop\'s words',()=>{
+test('xp: a press on a row, a check box of the streak or a heading says what its tooltip says, in a yellow note by it, in this desktop\'s words',async()=>{
  const d=desktop(),facts={got:62},q=k=>view({p:3,f:1,K:k,s:3,sb:3,sd:DAY,sp:2,c:8},{facts});
  d.account(q(9));d.open();assert.equal(d.note(),'');
  assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n9 из 10 · +50 ◎');assert.ok(d.spot('group:fighter').is('noted'));
@@ -177,11 +189,14 @@ test('xp: a press on a row, a check box of the streak or a heading says what its
  assert.equal(d.press('clock'),'Новые задания через 12 ч 0 мин.\nНезабранные награды сгорают.');
  assert.equal(d.press('group:veteran'),'Долгожитель: продержи стикер на стене сутки\n0 из 24 ч · +100 ◎');
  // Whatever is pressed, the note says none of the words this desktop does not use, and while it shows nothing has a tooltip.
- const names=d.box.all(k=>k.dataset.spot).map(k=>k.dataset.spot);assert.equal(names.length,20);
+ const names=d.box.all(k=>k.dataset.spot&&!k.is('quest-tab')).map(k=>k.dataset.spot);assert.equal(names.length,20);
  for(const name of names){const said=d.press(name);assert.ok(said.length>8,name);assert.ok(!BANNED.test(said),said);assert.equal(d.box.all(k=>k.title).length,0);}
  // Escape takes the note away and goes no further: this desktop's own Escape, which lets go of the sticker in hand, does not hear it.
- let key=happen('keydown',{key:'Escape'});assert.deepEqual([d.note(),key.stopped,key.refused],['',true,true]);assert.ok(d.box.all(k=>k.title).length>=20);
+ let key=happen('keydown',{key:'Escape'});assert.deepEqual([d.note(),key.stopped,key.refused],['',true,true]);assert.equal(d.box.all(k=>k.title).length,1);
  key=happen('keydown',{key:'Escape'});assert.equal(key.stopped,false);
+ // A mouse: a click does nothing; the pointer resting on the row shows the note, and leaving takes it away.
+ const row=d.spot('group:veteran'),mouse={pointerType:'mouse',target:row};row.onpointerdown(mouse);row.onclick({target:row});assert.equal(d.note(),'');
+ row.onpointerover(mouse);await new Promise(r=>setTimeout(r,190));assert.equal(d.note(),'Долгожитель: продержи стикер на стене сутки\n0 из 24 ч · +100 ◎');row.onpointerleave(mouse);assert.equal(d.note(),'');
  // The wall is beside the window: a paste that changes the sheet takes the note away; an answer that changes nothing of it leaves it.
  d.press('group:fighter');d.account(q(9));assert.ok(d.note());d.account(q(10));assert.equal(d.note(),'');
  assert.equal(d.press('group:fighter'),'Боец: уничтожь 10 чужих стикеров\n+50 ◎ · можно забрать');
@@ -197,7 +212,7 @@ test('xp: the third task brings the bonus; the seventh day gives a case, and the
  d.sent[0].resolve({kind:'quest',claim:'task',key:'daily',bonus:20,cases:0,coins:30,balance:530,quests:view({p:5,f:1,c:2|4|8|32,s:7,sd:DAY,sp:6},all)});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','+10 ◎ за задание и +20 ◎ за все три.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>+30 ◎</b> за задание и за все три']);assert.equal(d.$('#balanceButton').dataset.gain,'+30');
  const streak=()=>d.box.find('quests-streak');
- assert.equal(streak().find('quest-claim').textContent,'Забрать кейс');streak().find('quest-claim').click();
+ assert.equal(asks(streak().find('press')),'Забрать кейс');streak().find('press').click();
  d.sent[1].resolve({kind:'quest',claim:'streak',days:7,cases:1,coins:0,balance:530,quests:view({p:5,f:1,c:2|4|8|32,s:7,sd:DAY,sp:7,t:1},all)});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','Бесплатный кейс за ◎ 249 твой. Щёлкни здесь, чтобы выбрать.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>бесплатный кейс</b> за серию дней']);
  // The balloon is the way to the cases: the window goes, the list of cases comes.
@@ -209,7 +224,7 @@ test('xp: the third task brings the bonus; the seventh day gives a case, and the
  // The free case that waits is one of the things the mark counts.
  assert.equal(d.mark().count,String(d.context.look().quests.waiting));assert.ok(d.context.look().quests.waiting>=1);
  // Unpaid days of a living streak are paid together, coins and the case in one line of the feed.
- d.account(view({s:7,sd:DAY,sp:4},all));streak().find('quest-claim').click();assert.equal(nb(streak().find('quest-claim').textContent),'Секунду…');
+ d.account(view({s:7,sd:DAY,sp:4},all));streak().find('press').click();assert.ok(streak().find('press').is('going')&&off(streak().find('press')));
  d.sent[2].resolve({kind:'quest',claim:'streak',days:7,cases:1,coins:50,balance:580,quests:view({s:7,sd:DAY,sp:7,t:1},all)});await settle();
  assert.deepEqual(d.balloons.at(-1).slice(0,2),['Награда получена','+50 ◎ за серию. Бесплатный кейс за ◎ 249 твой. Щёлкни здесь, чтобы выбрать.']);assert.deepEqual(d.fed.at(-1),['Ты','получил <b>+50 ◎</b> и <b>бесплатный кейс</b> за серию дней']);
 });
@@ -257,7 +272,7 @@ test('xp: a refusal and a lost answer go to the window that says something did n
  assert.equal(button().disabled,true);assert.equal(d.box.find('quests-doubt').textContent,'Связь пропала, и неизвестно, прошло ли действие. Кнопки включатся, когда сервер ответит.');
  // The account read again says what is so, and the buttons are back.
  d.pane.update({owner:'me',nick:'Бобр_8420',balance:510,quests:view({f:1,c:8,s:1,sd:DAY,e:10})});
- assert.equal(d.box.find('quests-doubt'),null);assert.equal(d.rows()[1].got,true);assert.equal(d.box.find('quests-streak').find('quest-claim').disabled,false);
+ assert.equal(d.box.find('quests-doubt'),null);assert.equal(d.rows()[1].got,true);assert.equal(off(d.box.find('quests-streak').find('press')),false);
  // The same path the avatar's window has, and the same request path every action has.
  assert.ok(xp.includes("send:async body=>{const d=await action('quests/claim',body);acceptAccount(d);return d;},"));
  assert.equal(xp.split("failed:(e,title)=>{fail(failTitle(e,title),e.message);refreshState().catch(()=>{});},").length,3,'the avatar window and this one');
@@ -312,7 +327,9 @@ test('xp: the ways in are an icon, a line of the Start menu and a mark in the tr
  assert.match(css,/@media\(max-width:900px\)\{\n  #w-quests\{top:6px!important;max-height:calc\(100% - var\(--bar\) - 12px\);max-height:calc\(100dvh - var\(--bar\) - 12px\)\}/);
  assert.match(css,/@media\(max-width:420px\)\{\n  \.quests-mark b\{display:none\}/);
  // One column at every width: nothing of the window stands beside anything else, and nothing of the grid of badges is left.
- {const sheet=css.slice(css.indexOf('/* The window «Задания»:'));assert.ok(sheet.length>500);assert.ok(!sheet.includes('grid-template-columns'));assert.ok(!/quest-(badge|grid|about|nick|meter|bar|burn|foot)/.test(css));}
+ {const sheet=css.slice(css.indexOf('/* The window «Задания»:'));assert.ok(sheet.length>500);assert.ok(!/quest-(badge|grid|about|nick|meter|burn|foot|pips)/.test(css));
+  // This desktop's tab control with both pages in one place, and its progress bar in every row.
+  assert.match(sheet,/\.quest-panes\{display:grid;[^}]*border:1px solid #919b9c;background:#fcfcfe\}/);assert.match(sheet,/\.quest-pane\.off\{visibility:hidden\}/);assert.match(sheet,/\.quest-bar\{display:flex;[^}]*border:1px solid #686868;border-radius:3px;background:#fff;/);}
  assert.match(css,/\.nick-badge,\.leaders span\.nick-badge\{display:inline;/);
  assert.match(css,/#balanceButton\.gain::after\{content:attr\(data-gain\);position:absolute;inset:0 -3px;/);
  assert.match(html,/<link rel="stylesheet" href="\/xp\.css\?v=17">/);

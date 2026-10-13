@@ -6,7 +6,7 @@ export const RATE_BURST=20,RATE_BURST_MS=2000,RATE_MINUTE=120,RATE_MINUTE_MS=600
 // could take a new one for every request: the same two windows are therefore also kept per network address.
 // Actions from one address: five players at full speed, far above a home or an office behind one address.
 // New accounts from one address: a classroom joining at once passes, a script minting accounts does not.
-export const ACCOUNT_LIMITS=[RATE_BURST,RATE_BURST_MS,RATE_MINUTE,RATE_MINUTE_MS],IP_ACTION_LIMITS=[100,2000,600,60000],IP_ACCOUNT_LIMITS=[20,600000,100,86400000];
+export const ACCOUNT_LIMITS=[RATE_BURST,RATE_BURST_MS,RATE_MINUTE,RATE_MINUTE_MS],IP_ACTION_LIMITS=[100,2000,600,60000],IP_ACCOUNT_LIMITS=[20,600000,30,86400000];
 // The address a limit is kept for: IPv4 as it is, IPv6 by its /64 (one subscriber owns the whole /64).
 export function ipBlock(ip){
  ip=String(ip||'').trim().toLowerCase();if(!ip.includes(':'))return ip;

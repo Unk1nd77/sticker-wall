@@ -119,7 +119,9 @@ test('main client: the entry in the header is named by its words at every width,
 
 test('both clients carry the entry, the panel and the two reminders, and the page ids exist',async()=>{
  const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),html=await readFile('public/index.html','utf8'),xpHtml=await readFile('public/xp.html','utf8');
- for(const src of [app,xp]){assert.match(src,/import \{savePanel,hintDue,worthSaving\} from '\.\/save\.js'/);assert.match(src,/hintDue\('drop'\)/);assert.match(src,/hintDue\('return'\)/);assert.match(src,/\.update\(d\)/);}
+ for(const src of [app,xp]){assert.match(src,/import \{savePanel,hintDue(,worthSaving)?\} from '\.\/save\.js'/);assert.match(src,/hintDue\('return'\)/);assert.match(src,/\.update\(d\)/);}
+ // The case dialog of the main client has no link to saving (the owner's word of 13 October 2026); XP keeps its balloon.
+ assert.doesNotMatch(app,/hintDue\('drop'\)|save-inline/);assert.match(xp,/hintDue\('drop'\)/);
  for(const id of ['saveButton','saveLabel','saveDialog','saveClose','savePanel'])assert.ok(html.includes(`id="${id}"`),id);
  for(const id of ['saveItem','saveItemText','w-save','savePanel','loginSave','loginSavePanel'])assert.ok(xpHtml.includes(`id="${id}"`),id);
  // Hidden until the server offers sign-in.

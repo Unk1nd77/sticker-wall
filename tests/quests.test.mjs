@@ -510,8 +510,9 @@ test('the free opening of day seven: a case of the second price with the odds of
   assert.equal((await get(w,me,'api/state')).daily.available,true);
   const repeat=await get(w,me,'api/quests/open',{requestId:request,collectionId:SECOND.id});assert.deepEqual(did(repeat),did(drop));assert.equal(repeat.inventory[drop.sticker.id],1);
   assert.deepEqual(await get(w,me,'api/quests/open',{requestId:id(),collectionId:SECOND.id}),{status:409,error:QUEST_WORDS.noFree});
-  // The same roll in a paid case of the same price: a legendary, and the guarantee counts it.
-  await get(w,me,'api/sim-grant',{coins:1000});
+  // The same roll in a paid case of the same price: a legendary, and the guarantee counts it. (Not one of the
+  // account's first three paid cases, which give no legendary: worker/luck.js.)
+  await get(w,me,'api/sim-grant',{coins:1000});w.db.prepare("UPDATE accounts SET pity=json_set(COALESCE(NULLIF(pity,''),'{}'),'$.paid',40),revision=revision+1 WHERE id=?").run(me);
   const paid=await get(w,me,'api/open',{requestId:id(),collectionId:SECOND.id});assert.equal(paid.sticker.rarity,'legendary');assert.notEqual(row(w,me).pity,before.pity);
   crypto.getRandomValues=roll;
   // The case of the day is taken as always, with the opening or without.
@@ -566,8 +567,9 @@ test('every achievement: reached by what the account really has, paid once, 3 95
   await get(w,me,'api/sim-grant',{coins:1000});
   await early('luck','epic');await early('luck','legendary');await early('luck','mythic');
   // The rolls a paid case turns into each rarity (70 / 20 / 8 / 1.8 / 0.2 out of a hundred), and an account's first
-  // paid cases too: there the rare and the epic take more of the common's part (48 / 35 / 15, worker/luck.js), and a
-  // legendary and a mythic keep theirs.
+  // paid cases have other weights (worker/luck.js; the first three give no legendary and no mythic), so the account
+  // is put past them.
+  w.db.prepare("UPDATE accounts SET pity=json_set(COALESCE(NULLIF(pity,''),'{}'),'$.paid',40),revision=revision+1 WHERE id=?").run(me);
   const open=async(at,rarity)=>{crypto.getRandomValues=box=>{box[0]=Math.floor(at*4294967296);return box;};const d=await get(w,me,'api/open',{requestId:id(),collectionId:CHEAP.id});crypto.getRandomValues=roll;assert.equal(d.sticker.rarity,rarity,d.error);return d;};
   const leg=await open(.985,'legendary');assert.deepEqual(leg.quests.achievements.find(g=>g.key==='luck').steps.map(s=>s[2]),[0,1,0]);
   await early('luck','epic');await take('luck','legendary',200);

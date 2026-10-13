@@ -1117,6 +1117,12 @@ test('the arrows lie over the strip, outside everything a click can take a stick
  assert.match(css,/#view-wall \.favorite-all:hover\{color:#fff;border-color:#5b6b8c\}/);assert.match(css,/#view-wall \.strip-arrow:hover\{color:#fff\}\n#view-wall \.strip-arrow:hover::before\{border-color:#5b6b8c\}/);
  assert.match(css,/#view-wall \.favorite-all\{height:82px;margin-top:1px\}\n  #view-wall \.strip-arrow\{top:1px;bottom:auto;height:82px\}/);
  assert.match(css,/#view-wall \.favorite-card,#view-wall \.favorite-all,#view-wall \.strip-arrow\{height:60px\}/);
+ // Every tile is whole: the strip's inner height (its own, less the padding and the two 1px borders) holds the heading,
+ // the gap under it, the tile and the 1px the row keeps above and below it. The buttons of the heading are no taller than it.
+ assert.match(css,/#view-wall \.favorites-panel\{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var\(--strip\);min-height:0;margin:0;padding:9px 12px 10px;/);
+ assert.match(css,/#view-wall \.favorites-panel \.panel-heading\{height:20px;margin:0 0 7px;font-size:11px\}\n  #view-wall \.charge-button,#view-wall \.quests-chip\{box-sizing:border-box;height:20px;padding-top:0;padding-bottom:0\}/);
+ assert.ok(132-9-10-2>=20+7+82+2);
+ assert.match(css,/#view-wall \.favorites-panel\{display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:7px 10px\}/);assert.ok(78-7-7-2>=60+2);
  // The strip stops one gap clear of the left arrow; a finger gets a wider arrow.
  assert.match(css,/#view-wall \.favorite-strip \.favorite-grid\{scroll-padding-inline:calc\(var\(--arrow\) \+ 8px\)\}/);
  assert.match(css,/@media\(pointer:coarse\)\{#view-wall \.favorite-strip\{--arrow:32px\}#view-wall \.strip-arrow\{pointer-events:none\}\}/);

@@ -1,4 +1,4 @@
-import {WORLD_SIZE,REGION_SIZE,REGION_SPAN,RARITIES,guaranteeBar,CLUB_ZONE,SHIELDED_LIMIT,extendPrice,placementOutcome,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
+import {WORLD_SIZE,REGION_SIZE,REGION_SPAN,RARITIES,guaranteeBar,CLUB_ZONE,SHIELDED_LIMIT,extendPrice,pasteOutcome,ghostLook,corners,stickerImageRect,footprintSize,cleanNick,NICK_RULE} from './rules.js';
 import {caseArtwork,caseAccent,caseArtUrl} from './case-art.js?v=4';
 import {createCarouselAutoplay,CASE_CAROUSEL_INTERVAL} from './carousel-autoplay.js';
 import {joinAsHuman} from './join.js';
@@ -158,7 +158,7 @@ $('#avatarButton').onclick=openAvatar;$('#avatarClose').onclick=()=>$('#avatarDi
 // tick if that read was lost. Never before the day is over.
 let questNews=[],questNewsTimer,questsTurn,questsAsked=0,questsAskedAt=0;
 function questSaid(list){questNews=[...questNews.filter(old=>!list.some(t=>t.key===old.key)),...list];clearTimeout(questNewsTimer);questNewsTimer=setTimeout(function say(){if(!questNews.length)return;if($('#toast').classList.contains('show')){questNewsTimer=setTimeout(say,400);return;}const waiting=questNews.filter(old=>quests?.tasks.some(t=>t.key===old.key&&taskDone(t)&&!t.claimed));questNews=[];if(waiting.length)toast(QUEST_WORDS.finished(waiting,QUEST_WORDS),openQuests);},60);}
-function renderChip(){const b=$('#questsChip');b.hidden=!quests;if(!quests)return;const stale=questsStale(quests,now()),done=tasksDone(quests),of=quests.tasks.length,waiting=stale?0:quests.waiting;b.classList.toggle('ready',waiting>0);b.textContent=stale?QUEST_WORDS.chipStale:QUEST_WORDS.chip(done,of);b.title=stale?'':QUEST_WORDS.chipSays(done,of,waiting);b.setAttribute('aria-label',stale?QUEST_WORDS.chipStale:QUEST_WORDS.chipSays(done,of,waiting));}
+function renderChip(){const b=$('#questsChip');b.hidden=!quests;if(!quests)return;const stale=questsStale(quests,now()),done=tasksDone(quests),of=quests.tasks.length,waiting=stale?0:quests.waiting;b.classList.toggle('ready',waiting>0);$('#questsChipText').textContent=stale?QUEST_WORDS.chipStale:QUEST_WORDS.chip(done,of);b.title=stale?'':QUEST_WORDS.chipSays(done,of,waiting);b.setAttribute('aria-label',stale?QUEST_WORDS.chipStale:QUEST_WORDS.chipSays(done,of,waiting));}
 // The streak's free opening is written on every case it can open, for as long as one waits: a label on the corner of
 // the card's picture that the case of the day does not use, and a line on the home slide. A press on it opens that
 // case, whose button then says «Открыть бесплатно». The cards and the slide are drawn without it; it is put on and
@@ -257,6 +257,20 @@ const world=(x,y)=>({x:(x-viewWidth/2)/camera.zoom+camera.x,y:(y-viewHeight/2)/c
 function localPoint(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 function clampCamera(){camera.x=Math.max(0,Math.min(WORLD_SIZE,camera.x));camera.y=Math.max(0,Math.min(WORLD_SIZE,camera.y));}
 function drawImage(p,alpha=1){const s=stickers.get(p.stickerId),im=image(s),pos=screen(p),size=p.size*camera.zoom;if(pos.x+size<0||pos.y+size<0||pos.x-size>viewWidth||pos.y-size>viewHeight)return;ctx.save();ctx.translate(pos.x,pos.y);ctx.rotate((p.rotation||0)*Math.PI/180);ctx.globalAlpha=alpha;if(im?.complete&&im.naturalWidth){ctx.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,size));}else{ctx.fillStyle='#f4efff';ctx.fillRect(-size/2,-size/2,size,size);ctx.fillStyle='#836a9f';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(im?.failed?'Изображение недоступно':'…',0,4,size-5);}ctx.restore();}
+// The colours of the sticker in hand: see inked (draw).
+const GHOST={fine:'#45b585',refused:'#bd74f4',lost:'#e5484d'};
+// The sticker in hand over a place where it would burn. The red is laid on the picture itself (its own pixels, on a
+// canvas of its own), so a sticker with a clear background is not turned into a red square; the outline and the
+// cross are of the footprint, the cross drawn white under red so that it reads on any picture and on the white wall.
+let lostCanvas=null;
+function drawLost(p,color){
+ const s=stickers.get(p.stickerId),im=image(s),pos=screen(p),size=p.size*camera.zoom;
+ if(im?.complete&&im.naturalWidth){const c=lostCanvas||(lostCanvas=document.createElement('canvas')),n=Math.max(1,Math.min(512,Math.ceil(size*bakedDpr))),t=c.getContext('2d');c.width=c.height=n;t.translate(n/2,n/2);t.scale(n/size,n/size);t.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,size));t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-atop';t.globalAlpha=.5;t.fillStyle=color;t.fillRect(0,0,n,n);ctx.save();ctx.globalAlpha=.5;ctx.drawImage(c,pos.x-size/2,pos.y-size/2,size,size);ctx.restore();}else drawImage(p,.5);
+ ctx.save();ctx.setLineDash([]);footprint(p,color,true);ctx.lineWidth=2.5;ctx.stroke();
+ const q=corners(p).map(([x,y])=>screen({x,y})),mid={x:(q[0].x+q[2].x)/2,y:(q[0].y+q[2].y)/2},arm=q.map(c=>({x:mid.x+(c.x-mid.x)*.56,y:mid.y+(c.y-mid.y)*.56})),width=Math.max(3,Math.min(8,Math.hypot(q[1].x-q[0].x,q[2].y-q[1].y)*.045));
+ ctx.lineCap='round';for(const [stroke,w] of [['#fffffff0',width+3],[color,width]]){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);ctx.stroke();}
+ ctx.restore();
+}
 function footprint(p,color,fill=false){ctx.beginPath();corners(p).forEach(([x,y],i)=>{const q=screen({x,y});i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=1.5;if(fill){ctx.fillStyle=color+'18';ctx.fill();}ctx.stroke();}
 // The wall is baked into tiles: each tile is painted once into its own canvas and then only blitted.
 // A frame costs a handful of drawImage calls however many stickers sit under the cursor; a tile is
@@ -501,10 +515,15 @@ function draw(){
  ensureTiles();bakeTiles();drawTiles();
  {const a=screen({x:CLUB_ZONE.x0,y:CLUB_ZONE.y0}),b=screen({x:CLUB_ZONE.x1,y:CLUB_ZONE.y1});if(b.x>0&&b.y>0&&a.x<viewWidth&&a.y<viewHeight){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle='#c9a227';ctx.lineWidth=2;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.setLineDash([]);ctx.fillStyle='#a8861c';ctx.font='600 13px system-ui';ctx.textAlign='left';ctx.fillText(club?'Квартал клуба':'Квартал клуба · клеят только участники',a.x+10,a.y+20);ctx.restore();}}
  // The sticker in hand, and around it an outline of every sticker it would fight here, or of the one whose shield
- // turns it away. Nothing else is drawn to foretell the outcome. It is drawn under the pointer (inHand(), by the
- // wall's gestures) and at the place where a paste waits for its second tap (pin, there too).
+ // turns it away. It is drawn under the pointer (inHand(), by the wall's gestures) and at the place where a paste
+ // waits for its second tap (pin, there too). It has three looks (ghostLook of rules.js, GHOST):
+ // fine, green dashes: the sticker will be pasted, after its fights if there are any;
+ // refused, violet dashes: nothing will be pasted and the sticker stays (a shield, the club's quarter for one who is
+ // not a member: the server refuses that before anything else, and so does pasteOutcome);
+ // lost, red: the paste is taken and the sticker burns in its fight. It is drawn half transparent and tinted red,
+ // in a solid red outline with a cross over it (drawLost). Nothing else is put on the wall and no words are added.
  // Far out the page does not know what lies under the sticker: it is drawn alone, and a press there pastes nothing (comeNear).
- const inked=at=>{const s=stickers.get(armed),p=proposal(at),result=placementOutcome(p,placements,s,now());const color=result.kind==='shield'?'#bd74f4':result.kind==='attack'?'#f28043':'#45b585';drawImage(p,.65);if(farNow())return;ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([2,3]);for(const t of result.fights?result.fights.map(f=>f.target):[result.target])footprint(t,color);ctx.setLineDash([]);};
+ const inked=at=>{const p=proposal(at);if(farNow()){drawImage(p,.65);return;}const result=outcomeAt(at),look=ghostLook(result),color=GHOST[look];if(look==='lost')drawLost(p,color);else{drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);}ctx.setLineDash([2,3]);for(const f of result.fights||(result.target?[result]:[]))footprint(f.target,color);ctx.setLineDash([]);};
  if(armed&&pin)inked(pin);if(inHand())inked(world(pointer.x,pointer.y));
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
  drawMap();pumpPictures();
@@ -695,14 +714,14 @@ $('#cancelDraft').onclick=disarm;
 // for a turn. `rotation` stays a field of a sticker on the wall, 0 for every new one: one pasted before may lie turned,
 // and the drawing, hitTest and rules.js read it.
 const proposal=at=>{const s=stickers.get(armed);return {x:at.x,y:at.y,size:s.size,...footprintSize(s,s.size),rotation:0,stickerId:armed};};
-const outcomeAt=at=>placementOutcome(proposal(at),placements,stickers.get(armed),now());
+const outcomeAt=at=>pasteOutcome(proposal(at),placements,stickers.get(armed),now(),club);
 // What a paste will do, said before it in the words the toast says it in afterwards (place): the same sentences in
 // the future tense, without the reward, which only the server can count.
 function fightPlan(out,s){
  const fought=out.fights||[],fallen=fought.filter(f=>f.hp===0).length,last=fought.at(-1),after=out.untouched?.length?` Останутся нетронутые стикеры: ${num(out.untouched.length)}.`:'';
  if(out.kind==='conquer')return `Стикер встанет после победы: ${num(out.attackerHp)} / ${num(s.hp)} HP.`+(fallen>1?` Уничтожит стикеров: ${num(fallen)}.`:'');
  if(out.kind==='attack')return fought.length>1?`Твой стикер сгорит. Уничтожит стикеров: ${num(fallen)}.`+(last.hp===0?after:` Следующий потеряет ${num(last.damage)} HP, у него останется ${num(last.hp)} HP.`):last.hp===0?'Оба стикера потеряют все HP.'+after:`Твой стикер сгорит: −${num(last.damage)} HP цели. У неё останется ${num(last.hp)} HP.`;
- return out.kind==='shield'?`Здесь теперь щит ещё ${timeLeft(out.remaining)}: стикер не наклеится.`:'Здесь теперь свободно.';
+ return out.kind==='shield'?`Здесь теперь щит ещё ${timeLeft(out.remaining)}: стикер не наклеится.`:out.kind==='club'?'Это квартал клуба: стикер не наклеится.':'Здесь теперь свободно.';
 }
 // The bar of the sticker in hand while a paste waits for its second tap (pin): one more row, saying what the paste
 // will do and how to make it. Kept in step with the wall by the once-a-second redraw: what is under the pin may

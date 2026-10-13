@@ -92,7 +92,10 @@
 
   /* sticker strip: one row of small tiles along the bottom */
   #view-wall .favorites-panel{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var(--strip);min-height:0;margin:0;padding:9px 12px 10px;box-shadow:0 10px 30px #0007}
-  #view-wall .favorites-panel .panel-heading{margin:0 0 7px;font-size:11px}
+  /* The heading is as low as its words and the two buttons in it are no taller than it: with buttons of their own
+     height (25 and 27px) the heading took the room of the tiles, and the row under it cut 5 to 7px off their bottom. */
+  #view-wall .favorites-panel .panel-heading{height:20px;margin:0 0 7px;font-size:11px}
+  #view-wall .charge-button,#view-wall .quests-chip{box-sizing:border-box;height:20px;padding-top:0;padding-bottom:0}
   #view-wall .favorites-panel h2{font-size:12px;margin:0}
   #view-wall .favorite-grid{grid-auto-columns:calc((100% - (var(--fit,12) - 1)*8px)/var(--fit,12));gap:8px;padding:1px 0;scroll-snap-type:x mandatory}
   #view-wall .favorite-card{scroll-snap-align:start}
@@ -297,10 +300,12 @@ body.modal-open{overflow:hidden}
    the map, both clear of the case card. Below 901px the header is one row (--head) instead of two. */
 @media (min-width:560px) and (max-height:520px){
   body[data-view=wall]{--strip:78px}
-  #view-wall .favorites-panel{display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:8px 10px}
-  #view-wall .favorites-panel .panel-heading{flex:none;margin:0;align-items:center}
+  /* 7px above and below, not 8: the row is then 62px, the 60 of a tile and the 1px the strip keeps on either side
+     of it (with 8 the last pixel of every tile was cut). */
+  #view-wall .favorites-panel{display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:7px 10px}
+  #view-wall .favorites-panel .panel-heading{flex:none;height:auto;margin:0;align-items:center}
   #view-wall .favorites-panel h2{display:none}
-  #view-wall .charge-button{max-width:116px;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
+  #view-wall .charge-button{max-width:116px;height:auto;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
   #view-wall .favorite-card,#view-wall .favorite-all,#view-wall .strip-arrow{height:60px}
   #view-wall .favorite-all{width:58px;margin-top:1px}
   #view-wall .sidebar{top:10px;right:10px;max-height:calc(100% - var(--strip) - 34px)}

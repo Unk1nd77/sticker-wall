@@ -1,12 +1,15 @@
 /* Tasks of the day, the streak of days and achievements (quests.js): the chip in the heading of the sticker strip,
    the dialog, the mark by a nick, and the label of the streak's free opening on a case. */
 
-/* The chip stands next to «Забрать стикеры», at every width: how many of today's tasks are done, and a dot while
-   something waits to be taken. On a narrow phone the heading's words give it their room (they stay for a screen reader). */
-.favorites-panel .panel-heading .quests-chip{position:relative;flex:none;margin-left:auto;padding:6px 12px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff0a;color:var(--text,#edeef0);font:600 12px/1.2 inherit;white-space:nowrap;cursor:pointer}
+/* The chip stands next to «Забрать стикеры», at every width: a sheet with lines of text (the mark of the tasks, drawn
+   like the header's icons), how many of today's tasks are done, and a gold dot on the sheet's corner while something
+   waits to be taken. On a narrow phone the heading's words give it their room (they stay for a screen reader). */
+.favorites-panel .panel-heading .quests-chip{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto;padding:6px 12px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff0a;color:var(--text,#edeef0);font:600 12px/1.2 inherit;white-space:nowrap;cursor:pointer}
 .favorites-panel .panel-heading .quests-chip:hover{background:#ffffff17}
-.favorites-panel .panel-heading .quests-chip.ready{padding-right:26px;border-color:#e0a23c}
-.quests-chip.ready::after{content:"";position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ffb84d;box-shadow:0 0 0 3px #ffb84d33}
+.favorites-panel .panel-heading .quests-chip.ready{border-color:#e0a23c}
+.quests-sheet{position:relative;display:flex;flex:none}
+.quests-sheet svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quests-chip.ready .quests-sheet::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#ffb84d;box-shadow:0 0 0 2px #1b1d22}
 @media(max-width:480px){
   .favorites-panel .panel-heading{gap:8px}
   .favorites-panel .panel-heading:has(.quests-chip:not([hidden])) h2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -18,9 +21,7 @@
 /* A phone on its side: the strip is one low row with its buttons at the left; the chip is one more of them. */
 @media (min-width:560px) and (max-height:520px){
   #view-wall .favorites-panel .panel-heading{gap:6px}
-  #view-wall .favorites-panel .panel-heading .quests-chip{max-width:74px;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
-  #view-wall .favorites-panel .panel-heading .quests-chip.ready{padding-right:9px}
-  #view-wall .quests-chip.ready::after{right:-3px;top:-3px;margin:0}
+  #view-wall .favorites-panel .panel-heading .quests-chip{max-width:96px;height:auto;padding:5px 9px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
 }
 
 /* The mark by a nick: a sign and the number of achievements taken. */

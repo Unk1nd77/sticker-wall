@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {patched} from '../public/wall-data.js';
-import {placementOutcome,RARITIES} from '../public/rules.js';
+import {placementOutcome,pasteOutcome,ghostLook,CLUB_ZONE,RARITIES} from '../public/rules.js';
 
 // A paste fights every live sticker under it (the owner's rule of 9 October 2026). What both clients do with the
 // server's answer: the words the player reads, with the totals, and the wall corrected at once. Each client is read as
@@ -163,11 +163,30 @@ test('xp client: the same answers in its own words, and the same correction of t
  assert.equal((await desk(RARE,[on('rare',600),on('common',30)])).fresh,null);
 });
 
+test('the sticker in hand: refused in the club\'s quarter for one who is not a member, lost when its fight burns it, fine otherwise',()=>{
+ const at=(x,y)=>({x,y,size:100,rotation:0}),placed=(rarity,hp=RARITIES[rarity].hp,shieldUntil=0)=>[{...at(500,500),id:'t',rarity,layer:1,hp,maxHp:RARITIES[rarity].hp,shieldUntil}],common={rarity:'common',hp:RARITIES.common.hp},rare={rarity:'rare',hp:RARITIES.rare.hp};
+ const look=(spot,list,s,member)=>ghostLook(pasteOutcome(spot,list,s,10,member)),inside=at(CLUB_ZONE.x0+500,CLUB_ZONE.y0+500);
+ // The quarter: a non-member is refused whatever lies there, as the server refuses before it looks; a member is not.
+ assert.deepEqual(pasteOutcome(inside,[],common,10,false),{kind:'club'});assert.equal(look(inside,[],common,false),'refused');assert.equal(look(inside,[],common,true),'fine');
+ assert.equal(look(at(CLUB_ZONE.x0+20,CLUB_ZONE.y0+500),[],common,false),'refused');assert.equal(look(at(CLUB_ZONE.x0-50,CLUB_ZONE.y0+500),[],common,false),'fine');
+ // Outside it the look is the rules' own outcome: as much HP or more under the sticker burns it, a shield refuses.
+ assert.equal(look(at(500,500),[],common,false),'fine');
+ assert.equal(look(at(500,500),placed('common'),common,false),'lost');assert.equal(look(at(500,500),placed('rare'),common,false),'lost');
+ assert.equal(look(at(500,500),placed('common'),rare,false),'fine');assert.equal(look(at(500,500),placed('common',RARITIES.common.hp,99),rare,false),'refused');
+ for(const [list,s] of [[placed('common'),common],[placed('common'),rare],[[],common]])assert.deepEqual(pasteOutcome(at(500,500),list,s,10,false),placementOutcome(at(500,500),list,s,10));
+});
 test('with a sticker in hand both clients outline every sticker it would fight, and the xp status bar counts them',()=>{
  // Outlines only: one for each fight the rules foresee, in the colour of the outcome; with a shield, the one sticker whose shield it is.
- const inHand=cut(app,' const inked=at=>{const s=stickers.get(armed),p=proposal(at),','\n');
- assert.match(inHand,/result=placementOutcome\(p,placements,s,now\(\)\);const color=result\.kind==='shield'\?'#bd74f4':result\.kind==='attack'\?'#f28043':'#45b585';/);
- assert.match(inHand,/ctx\.setLineDash\(\[2,3\]\);for\(const t of result\.fights\?result\.fights\.map\(f=>f\.target\):\[result\.target\]\)footprint\(t,color\);ctx\.setLineDash\(\[\]\);\};$/);
+ // The main client has three looks (ghostLook): green, pasted; violet, refused (a shield, the club's quarter); red, the sticker burns.
+ const inHand=cut(app,' const inked=at=>{const p=proposal(at);','\n');
+ assert.ok(app.includes("const GHOST={fine:'#45b585',refused:'#bd74f4',lost:'#e5484d'};"));
+ assert.ok(app.includes("const outcomeAt=at=>pasteOutcome(proposal(at),placements,stickers.get(armed),now(),club);"));
+ assert.match(inHand,/const result=outcomeAt\(at\),look=ghostLook\(result\),color=GHOST\[look\];if\(look==='lost'\)drawLost\(p,color\);else\{drawImage\(p,\.65\);ctx\.setLineDash\(\[5,4\]\);footprint\(p,color,true\);\}/);
+ assert.match(inHand,/ctx\.setLineDash\(\[2,3\]\);for\(const f of result\.fights\|\|\(result\.target\?\[result\]:\[\]\)\)footprint\(f\.target,color\);ctx\.setLineDash\(\[\]\);\};$/);
+ // A sticker that will burn is drawn half transparent under a red tint, in a solid outline, with a cross and no words.
+ const lost=cut(app,'function drawLost(p,color){','\nfunction footprint(');
+ assert.ok(lost.includes("t.globalCompositeOperation='source-atop';")&&lost.includes('ctx.globalAlpha=.5;')&&lost.includes('ctx.setLineDash([]);footprint(p,color,true);'));
+ assert.ok(lost.includes('ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);'));assert.ok(!/fillText|strokeText/.test(lost));
  assert.match(xp,/if\(!closed\)\{ctx\.setLineDash\(\[2,3\]\);for\(const t of result\.fights\?result\.fights\.map\(f=>f\.target\):\[result\.target\]\)outline\(t,stroke\);\}/);
  // The owner's standing decision: nothing is drawn over the wall to foretell the outcome. No text is drawn with the sticker in hand.
  assert.ok(!/fillText|strokeText/.test(inHand));

@@ -140,6 +140,14 @@ export function placementOutcome(proposal,placed,sticker,now){
  if(!last)return {kind:'place',attackerHp:left,fights,untouched:[]};
  return {kind:left>0?'conquer':'attack',target:last.target,damage:last.damage,hp:last.hp,attackerHp:left,fights,untouched:live.slice(fights.length)};
 }
+// What the page foretells of a paste before it is sent, in the server's own order (/api/place): the club's quarter turns
+// a non-member away before anything else is looked at ({kind:'club'}); everything after is placementOutcome.
+// member: whether this player is in the club.
+export function pasteOutcome(proposal,placed,sticker,now,member){return !member&&inClubZone(proposal)?{kind:'club'}:placementOutcome(proposal,placed,sticker,now);}
+// How the sticker in hand looks over a place, from what a paste there would do. Three looks a newcomer has to tell
+// apart: 'refused', the server will paste nothing and the sticker stays in the inventory (a shield, the club's
+// quarter); 'lost', the paste is taken but the sticker burns in its fights; 'fine', it is pasted, after a fight or without one.
+export const ghostLook=out=>out.kind==='shield'||out.kind==='club'?'refused':out.kind==='attack'?'lost':'fine';
 // The free daily case: the two top rarities drop eight times more rarely than from a paid one.
 export const DAILY_WEIGHTS={common:71.75,rare:20,epic:8,legendary:.225,mythic:.025};
 // A rarity that has not dropped in this many paid cases of one price in a row drops in the next for certain. For a

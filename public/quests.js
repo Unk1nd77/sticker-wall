@@ -38,14 +38,19 @@ export const finishedSince=(before,after)=>!before||!after||before.day!==after.d
 
 // --- the words ------------------------------------------------------------------------------------------------------
 // The words of the main client; the XP client gives its own for the ones it says differently.
-const stickers=n=>`${num(n)} ${plural(n,['стикер','стикера','стикеров'])}`,theirs=n=>`${num(n)} ${plural(n,['чужой стикер','чужих стикера','чужих стикеров'])}`,days=n=>`${num(n)} ${plural(n,['день','дня','дней'])}`;
+const stickers=n=>`${num(n)} ${plural(n,['стикер','стикера','стикеров'])}`,kinds=n=>`${num(n)} ${plural(n,['разный стикер','разных стикера','разных стикеров'])}`,fights=n=>`${num(n)} ${plural(n,['бой','боя','боёв'])}`,theirs=n=>`${num(n)} ${plural(n,['чужой стикер','чужих стикера','чужих стикеров'])}`,days=n=>`${num(n)} ${plural(n,['день','дня','дней'])}`;
 export const QUEST_WORDS={
  // What a row, a mark or a heading has more to say is its tooltip and, on a press, a note by it (see the panel): these
  // are words a player reads, a line break where the note has two lines.
  // «Сегодня» has how long the day still is at the end of its heading; `turn` is what that word has more to say.
  today:'Сегодня',left:short=>`ещё ${short}`,turn:left=>`Новые задания через ${left}.\nНезабранные награды сгорают.`,stale:'Задания сменились. Читаю новые…',
- task:{paste:of=>`Наклей ${stickers(of)}`,destroy:of=>`Уничтожь ${theirs(of)}`,win:of=>of>1?`Победи в ${num(of)} боях`:'Победи в бою',daily:()=>'Открой кейс дня',free:()=>'Забери бесплатные стикеры'},
- hint:{paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановил щит, не считается.',destroy:'Свои стикеры не считаются.',win:'Чужой стикер должен остаться без HP. Твой при этом может сгореть.',daily:'Бесплатный кейс дня — раз в сутки.',free:'Кнопка «Забрать стикеры» над твоими стикерами.'},
+ // Tasks that count the same thing (5 and 10 pastes, 1 and 3 fights, 2 and 5 destroyed) have the same words and the same note.
+ task:{paste:of=>`Наклей ${stickers(of)}`,paste10:of=>`Наклей ${stickers(of)}`,kinds:of=>`Наклей ${kinds(of)}`,open:()=>'Наклей стикер на свободное место',
+  destroy:of=>`Уничтожь ${theirs(of)}`,destroy5:of=>`Уничтожь ${theirs(of)}`,rare:()=>'Уничтожь чужой редкий стикер',win:of=>of>1?`Выиграй ${fights(of)}`:'Победи в бою',win3:of=>of>1?`Выиграй ${fights(of)}`:'Победи в бою',
+  daily:()=>'Открой кейс дня',free:()=>'Забери бесплатные стикеры',hour:()=>'Продержи стикер на стене час'},
+ hint:(h=>({...h,paste10:h.paste,destroy5:h.destroy,win3:h.win}))({paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановил щит, не считается.',destroy:'Свои стикеры не считаются.',win:'Чужой стикер должен остаться без HP. Твой при этом может сгореть.',daily:'Бесплатный кейс дня — раз в сутки.',free:'Кнопка «Забрать стикеры» над твоими стикерами.',
+  kinds:'Считаются стикеры с разными картинками: два одинаковых — это один.',open:'Свободное место — где стикер не задевает ни одного целого стикера, ни чужого, ни своего. Уничтоженные не мешают.',
+  rare:'Подойдёт редкий и любой реже: эпический, легендарный, мифический. Свои не считаются.',hour:'Считается стикер, наклеенный сегодня: он должен простоять целым час.'}),
  signIn:'войти',signInHint:'Кейс дня — для сохранённого прогресса. Нажми, чтобы войти через Google.',signInWhy:'Нужен сохранённый прогресс: войди через Google.',
  // A row has one thing at its right end: how far the task is, the button that takes its coins, or a tick.
  count:(n,of)=>`${num(Math.min(n,of))} / ${num(of)}`,claim:coins=>`Забрать ${num(coins)} ◎`,pay:coins=>`${num(coins)} ◎`,prize:pay=>`Награда: ${pay}.`,prizeGot:'Награда получена.',got:'получено',wait:'Секунду…',

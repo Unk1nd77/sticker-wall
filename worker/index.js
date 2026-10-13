@@ -8,7 +8,7 @@ import {AVATAR_PRICE,AVATAR_PER_DAY,avatarPixels,avatarBmp,avatarView} from './a
 import {BOUNTY_DAILY_CAP,BOUNTY_PER_KILL,DAILY_PER_ADDRESS,nextDayAt,bountyToday,bountyFor,chargeView,collect,dailyTaken,dailyRoom,dailyCount} from './retention.js';
 import {squareRead} from './wall-read.js';
 import {overviewTick} from './overview.js';
-import {QUEST_WORDS,STOOD_MIN_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf} from './quests.js';
+import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
@@ -169,8 +169,12 @@ let signInOn=false;
 const setSignIn=env=>{signInOn=!!env.GOOGLE_CLIENT_ID;};
 // 0 when none of the account's stickers stands. Migration 0017 has an index that finds the row in one step.
 const oldestOf=(db,id)=>db.prepare('SELECT placed_at FROM placements WHERE owner=? AND hp>0 ORDER BY placed_at LIMIT 1').bind(id).first().then(r=>r?.placed_at||0);
+// When the oldest sticker the account pasted today that still stands was pasted, 0 when there is none: what the task
+// «Продержи стикер на стене час» is measured by (stoodToday of quests.js). The same index finds it.
+const dayStart=now=>Date.parse(funnelDay(now));
+const freshOf=(db,id,now)=>db.prepare('SELECT placed_at FROM placements WHERE owner=? AND hp>0 AND placed_at>=? ORDER BY placed_at LIMIT 1').bind(id,dayStart(now)).first().then(r=>r?.placed_at||0);
 const rarityIn=cat=>id=>cat.wallById.get(id)?.rarity;
-// What the pages are shown, or nothing for a database that has not had the migration. x: {got,oldest,saved,signIn}.
+// What the pages are shown, or nothing for a database that has not had the migration. x: {got,oldest,fresh,saved,signIn}.
 // A record that is not begun says nothing of luck yet, and the collection record does: `ids` when the caller has
 // read it, otherwise it is read here (once in an account's life: its first action that counts begins the record).
 async function questsOf(db,a,cat,now,x,ids){
@@ -188,9 +192,10 @@ async function counting(db,a,cat,now,count){
  const out=count(q);a.quests=JSON.stringify(q);
  return out;
 }
-// The same three things in one statement, for the handler that pays.
-const QUEST_FACTS="(SELECT count(*) FROM collected WHERE account=a.id) AS quest_got,(SELECT placed_at FROM placements WHERE owner=a.id AND hp>0 ORDER BY placed_at LIMIT 1) AS quest_oldest,(SELECT count(*) FROM identities WHERE provider='google' AND account=a.id) AS quest_saved";
-const factsIn=row=>({got:row?.quest_got||0,oldest:row?.quest_oldest||0,saved:signInOn&&row?.quest_saved>0,signIn:signInOn});
+// The same things in one statement, for the handler that pays and for the answer of an action. The day's first
+// millisecond is written into the statement as a number (it is the server's own, never a request's).
+const questFacts=now=>`(SELECT count(*) FROM collected WHERE account=a.id) AS quest_got,(SELECT placed_at FROM placements WHERE owner=a.id AND hp>0 ORDER BY placed_at LIMIT 1) AS quest_oldest,(SELECT placed_at FROM placements WHERE owner=a.id AND hp>0 AND placed_at>=${Number(dayStart(now))} ORDER BY placed_at LIMIT 1) AS quest_fresh,(SELECT count(*) FROM identities WHERE provider='google' AND account=a.id) AS quest_saved`;
+const factsIn=row=>({got:row?.quest_got||0,oldest:row?.quest_oldest||0,fresh:row?.quest_fresh||0,saved:signInOn&&row?.quest_saved>0,signIn:signInOn});
 const isCollected=(db,id,sticker)=>db.prepare('SELECT 1 AS yes FROM collected WHERE account=? AND sticker_id=?').bind(id,sticker).first();
 // For each case price there is: what its bar of the legendary guarantee needs (barOf of luck.js), and nothing else.
 // The mythic guarantee is silent, and no chance is told to a page here.
@@ -213,7 +218,7 @@ async function purchase(db,owner,cat,coins,starter){
 // signIn: sign-in is on; saved: this account has an identity. Without one, with sign-in on, the case of the day needs it.
 async function retentionView(db,a,cat,signIn,saved){
  const now=clock(),day=funnelDay(now),free=a.daily_day!==day,needsSignIn=signIn&&!saved;
- const [ids,oldest]=await Promise.all([collectedIds(db,a.id),quested(a)?oldestOf(db,a.id):0]),quests=await questsOf(db,a,cat,now,{got:ids.length,oldest,saved:signIn&&saved,signIn},ids);
+ const [ids,oldest,fresh]=await Promise.all([collectedIds(db,a.id),quested(a)?oldestOf(db,a.id):0,quested(a)?freshOf(db,a.id,now):0]),quests=await questsOf(db,a,cat,now,{got:ids.length,oldest,fresh,saved:signIn&&saved,signIn},ids);
  return {daily:{collectionId:cat.daily.id,available:free&&!needsSignIn,needsSignIn,nextAt:free?0:nextDayAt(now)},bounty:{today:bountyToday(a,day),cap:BOUNTY_DAILY_CAP,perKill:BOUNTY_PER_KILL},charge:(({from,...c})=>c)(chargeView(a.charge_at,now)),collected:collectedCounts(ids,cat),guarantee:guaranteeView(a.pity,cat),club:(a.purchased||0)>=CLUB_COINS,purchased:a.purchased||0,starterTaken:!!a.starter,...(quests?{quests}:{})};
 }
 async function findAccount(db,id,cat){
@@ -343,14 +348,14 @@ function hiddenBelow(proposal,placed,fallen,cover){
 // Answers stored before this carried both inside. They are read the same way and the account's own replace them.
 // The tasks of the day, the streak and the achievements (quests) come with the answer the same way, as the account
 // has them at that moment: an action that finished a task says so, and no handler stores a word about them. What the
-// account's row does not hold of them is read by the same statement (QUEST_FACTS), and only when there is an answer
+// account's row does not hold of them is read by the same statement (questFacts), and only when there is an answer
 // to give. A database without the tables that statement names gets its answers as before, without them.
 const REQUEST_ID=/^[a-zA-Z0-9-]{12,80}$/;
 async function mutate(db,owner,body,cat,operation,guarded=[]){
  if(typeof body.requestId!=='string'||!REQUEST_ID.test(body.requestId))fail('Не удалось подтвердить действие. Повтори попытку.');
  const key=owner+':'+body.requestId,marks=guarded.map(()=>'?').join(',');
  const answered=facts=>db.prepare(`SELECT s.result,a.*${facts} FROM actions s LEFT JOIN accounts a ON a.id=s.owner WHERE s.id=? AND s.owner=? AND s.applied=1`).bind(key,owner).first();
- const stored=async()=>{const row=await answered(','+QUEST_FACTS).catch(()=>answered(''));if(!row)return null;const quests=await questsOf(db,row,cat,clock(),factsIn(row));return {...JSON.parse(row.result),balance:row.balance??0,inventory:visibleInventory(canonicalInventory(JSON.parse(row.inventory||'{}'),cat.byId),cat),...(quests?{quests}:{})};};
+ const stored=async()=>{const at=clock(),row=await answered(','+questFacts(at)).catch(()=>answered(''));if(!row)return null;const quests=await questsOf(db,row,cat,at,factsIn(row));return {...JSON.parse(row.result),balance:row.balance??0,inventory:visibleInventory(canonicalInventory(JSON.parse(row.inventory||'{}'),cat.byId),cat),...(quests?{quests}:{})};};
  for(let attempt=0;attempt<6;attempt++){
   if(attempt)await sleep(Math.random()*15*attempt);
   const saved=await stored();if(saved)return saved;
@@ -693,8 +698,9 @@ async function handle(request,env,session,ctx){
    if(typeof kind!=='string'||!Object.hasOwn(shape,kind)||Object.keys(body).sort().join()!==shape[kind]||kind!=='streak'&&typeof body.key!=='string'||kind==='achievement'&&!['number','string'].includes(typeof body.of))fail('Неверный запрос');
    return json(await mutate(db,owner,body,cat,async a=>{
     if(!quested(a))fail(QUEST_WORDS.later,503);
-    // Only an achievement is measured by more than the account's own row (the statement needs nothing of that row but its id).
-    const now=clock(),facts=factsIn(kind==='achievement'?await db.prepare(`SELECT ${QUEST_FACTS} FROM (SELECT ? AS id) a`).bind(owner).first():null);
+    // An achievement and the task of the hour on the wall are measured by more than the account's own row (the
+    // statement needs nothing of that row but its id); the hour by the very thing the page was shown it by.
+    const now=clock(),facts=factsIn(kind==='achievement'||body.key==='hour'?await db.prepare(`SELECT ${questFacts(now)} FROM (SELECT ? AS id) a`).bind(owner).first():null);
     const done=await counting(db,a,cat,now,q=>questClaim(a,q,now,body,facts));
     if(done.refuse)fail(...done.refuse);
     a.balance+=done.coins;
@@ -788,7 +794,16 @@ async function handle(request,env,session,ctx){
     // one of theirs is a fight won, whether or not the new sticker stays (the owner's word of 11 October). And how long each sticker it destroyed had stood, when that is a day or
     // more, is written to that sticker's owner, whoever it is: one statement for all of them, only ever raising the
     // number, and none at all in an ordinary fight over fresh stickers.
-    await counting(db,a,cat,now,q=>countPaste(q,theirs,theirs>0));
+    // The newer tasks: which sticker it was (aliases of one picture are one), whether it touched no live sticker, how
+    // many of the destroyed stickers of others were rare or better. And «Продержи стикер на стене час»: a destroyed
+    // sticker that was pasted today and had stood its hour is written into its owner's record of the day (h), so the
+    // task its owner had met stays met: into this account's own record with the paste, into another's by one
+    // statement of the same batch, which moves that account's revision, so an action of its own decided meanwhile is
+    // decided again and writes nothing over it. Only a record of this very day is written to (the sticker is of today,
+    // so its owner's record is; a record that is no JSON is left alone).
+    const midnight=Date.parse(day),hourly=down.filter(t=>t.placedAt>=midnight&&now-t.placedAt>=HOUR_MS),others=[...new Set(hourly.filter(t=>t.owner!==owner).map(t=>t.owner))];
+    await counting(db,a,cat,now,q=>countPaste(q,theirs,theirs>0,{id:cat.canon(sticker.id),open:outcome.kind==='place',rare:down.filter(t=>t.owner!==owner&&isRare(t.rarity)).length,hour:hourly.some(t=>t.owner===owner)}));
+    const hour=(g,k)=>quested(a)&&others.length?[db.prepare(`UPDATE accounts SET quests=json_set(quests,'$.h',1),revision=revision+1 WHERE id IN (SELECT value FROM json_each(?)) AND CASE WHEN json_valid(quests) THEN json_extract(quests,'$.d') END=? AND ${g}`).bind(JSON.stringify(others),day,k)]:[];
     const old=quested(a)?down.filter(t=>now-t.placedAt>=STOOD_MIN_MS).map(t=>[t.owner,now-t.placedAt]):[],stood=(g,k)=>old.length?[db.prepare(`UPDATE accounts SET quest_stood=max(quest_stood,(SELECT max(json_extract(value,'$[1]')) FROM json_each(?) WHERE json_extract(value,'$[0]')=accounts.id)) WHERE id IN (SELECT json_extract(value,'$[0]') FROM json_each(?)) AND ${g}`).bind(JSON.stringify(old),JSON.stringify(old),k)]:[];
     // Destroyed stickers nothing of which can be seen any more are erased with the paste (hiddenBelow). `fallen`
     // are the stickers this paste destroys.
@@ -805,7 +820,7 @@ async function handle(request,env,session,ctx){
     // before there could be several fights). untouched: live stickers under the footprint it never reached.
     if(outcome.kind==='attack'){
      const gone=hiddenNow();
-     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,fights:told,untouched:outcome.untouched.length,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(...fights.map(f=>f.target),...gone),statements:(g,k)=>[...paid(g,k),...wounds(g,k),...erase(gone,g,k),...stood(g,k)]};
+     return {funnel:steps,result:{kind:'attack',targetId:outcome.target.id,damage:outcome.damage,hp:outcome.hp,maxHp:outcome.target.maxHp,destroyed:outcome.hp===0,fights:told,untouched:outcome.untouched.length,removed:gone.map(d=>d.id),...reward,serverNow:now},touched:touch(...fights.map(f=>f.target),...gone),statements:(g,k)=>[...paid(g,k),...wounds(g,k),...erase(gone,g,k),...stood(g,k),...hour(g,k)]};
     }
     // Past the limit of shielded stickers the new one goes up without a shield.
     const shielded=(await db.prepare('SELECT count(*) AS n FROM placements WHERE owner=? AND shield_until>? AND hp>0').bind(owner,now).first()).n,bare=shieldsOff||shielded>=SHIELDED_LIMIT;
@@ -817,7 +832,7 @@ async function handle(request,env,session,ctx){
     // The new sticker is one more cover: whatever it hides completely, together with everything above, is removed.
     const hidden=hiddenNow([p]);
     return {funnel:steps,result:{kind:outcome.kind,placement:p,damage:outcome.damage||0,fights:told,removed:hidden.map(d=>d.id),...reward,serverNow:now},layerPath:'$.placement.layer',touched:touch(p,...hidden,...down),statements:(g,k)=>[
-     ...paid(g,k),...wounds(g,k),...stood(g,k),
+     ...paid(g,k),...wounds(g,k),...stood(g,k),...hour(g,k),
      ...erase(hidden,g,k),
      db.prepare(`INSERT INTO placements (id,sticker_id,owner,x,y,size,rotation,hp,max_hp,shield_until,placed_at,layer) SELECT ?,?,?,?,?,?,?,?,?,?,?,${NEXT_LAYER} WHERE ${g}`).bind(p.id,p.stickerId,p.owner,p.x,p.y,p.size,p.rotation,p.hp,p.maxHp,p.shieldUntil,p.placedAt,k)
     ]};

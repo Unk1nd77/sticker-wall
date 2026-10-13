@@ -112,7 +112,8 @@ test('xp: the words of the window are this client\'s own and say the server\'s n
  assert.equal(nb(says.finished([{key:'paste',of:5,coins:10}],words)),'«Наклей 5 стикеров». Щёлкни здесь, чтобы забрать +10 ◎.');assert.equal(says.finishedTitle([1]),'Задание выполнено');
  assert.equal(nb(says.finished([{key:'destroy',of:2,coins:10},{key:'win',of:1,coins:10}],words)),'Выполнено заданий: 2. Щёлкни здесь, чтобы забрать +20 ◎.');assert.equal(says.finishedTitle([1,2]),'Задания выполнены');
  // The three hints that would name the main client's things name this desktop's.
- assert.deepEqual({...says.hint},{...QUEST_WORDS.hint,paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',win:'Чужой стикер должен остаться без силы. Твой при этом может сгореть.',free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'});
+ const ownPaste='Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',ownWin='Чужой стикер должен остаться без силы. Твой при этом может сгореть.';
+ assert.deepEqual({...says.hint},{...QUEST_WORDS.hint,paste:ownPaste,paste10:ownPaste,win:ownWin,win3:ownWin,free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'});
  // Every word the window can show, of its own or shared, with every task and every step of every achievement.
  const all=[];
  for(const [key,of] of Object.entries(TASKS))all.push(words.task[key](of),words.hint[key]);

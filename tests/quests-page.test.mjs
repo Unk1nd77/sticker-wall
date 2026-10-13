@@ -108,7 +108,11 @@ test('the seven marks of the streak: paid, waiting to be taken, the one today wi
 
 test('every task and every step of every achievement has its words, in plain Russian, and none says «заряд»',async()=>{
  for(const [key,of] of Object.entries(TASKS)){assert.ok(QUEST_WORDS.task[key](of).length>5,key);assert.ok(QUEST_WORDS.hint[key].length>10,key);}
- assert.deepEqual(Object.entries(TASKS).map(([key,of])=>QUEST_WORDS.task[key](of)),['Победи в бою','Наклей 5 стикеров','Открой кейс дня','Забери бесплатные стикеры','Уничтожь 2 чужих стикера']);
+ assert.deepEqual(Object.entries(TASKS).map(([key,of])=>QUEST_WORDS.task[key](of)),['Победи в бою','Наклей 5 стикеров','Открой кейс дня','Забери бесплатные стикеры','Уничтожь 2 чужих стикера','Наклей 10 стикеров','Наклей 3 разных стикера','Наклей стикер на свободное место','Выиграй 3 боя','Уничтожь 5 чужих стикеров','Уничтожь чужой редкий стикер','Продержи стикер на стене час']);
+ // Tasks that count one thing say it with the same words and have the same note; a note is one line (the reward is the second).
+ assert.deepEqual([QUEST_WORDS.task.win3(1),QUEST_WORDS.task.win(3),QUEST_WORDS.task.win(5),QUEST_WORDS.task.kinds(5),QUEST_WORDS.task.paste10(5)],['Победи в бою','Выиграй 3 боя','Выиграй 5 боёв','Наклей 5 разных стикеров','Наклей 5 стикеров']);
+ for(const [twin,of] of [['paste10','paste'],['win3','win'],['destroy5','destroy']])assert.equal(QUEST_WORDS.hint[twin],QUEST_WORDS.hint[of]);
+ for(const key of Object.keys(TASKS))assert.ok(!QUEST_WORDS.hint[key].includes('\n'),key);
  // The numbers are the server's: other numbers are said in correct Russian.
  assert.deepEqual([1,2,5,21].map(n=>QUEST_WORDS.task.paste(n)),['Наклей 1 стикер','Наклей 2 стикера','Наклей 5 стикеров','Наклей 21 стикер']);
  assert.deepEqual([1,3,5].map(n=>QUEST_WORDS.task.destroy(n)),['Уничтожь 1 чужой стикер','Уничтожь 3 чужих стикера','Уничтожь 5 чужих стикеров']);

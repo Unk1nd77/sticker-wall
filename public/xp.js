@@ -317,7 +317,7 @@ onOpen.avatar=()=>avatarPane.show();
 // come, «◎ 249» for a price), «щёлкни» for a press, «защита» and «сила» for the main client's «щит» and HP, and the
 // places named are this desktop's. Every number is still the server's.
 const QUEST_SAYS={
- hint:{...QUEST_WORDS.hint,paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',win:'Чужой стикер должен остаться без силы. Твой при этом может сгореть.',free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'},
+ hint:(h=>({...QUEST_WORDS.hint,...h,paste10:h.paste,win3:h.win}))({paste:'Считается и стикер, сгоревший в бою. Наклейка, которую остановила защита, не считается.',win:'Чужой стикер должен остаться без силы. Твой при этом может сгореть.',free:'Батарейка внизу справа, рядом с монетами: щёлкни по ней.'}),
  signInHint:'Кейс дня — для сохранённого прогресса. Щёлкни, чтобы войти через Google.',
  claim:coins=>`Забрать +${num(coins)} ◎`,pay:coins=>`+${num(coins)} ◎`,
  streakClaim:(coins,cases)=>coins&&cases?`Забрать +${num(coins)} ◎ и кейс`:cases?'Забрать кейс':`Забрать +${num(coins)} ◎`,

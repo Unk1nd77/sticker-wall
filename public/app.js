@@ -259,16 +259,12 @@ function clampCamera(){camera.x=Math.max(0,Math.min(WORLD_SIZE,camera.x));camera
 function drawImage(p,alpha=1){const s=stickers.get(p.stickerId),im=image(s),pos=screen(p),size=p.size*camera.zoom;if(pos.x+size<0||pos.y+size<0||pos.x-size>viewWidth||pos.y-size>viewHeight)return;ctx.save();ctx.translate(pos.x,pos.y);ctx.rotate((p.rotation||0)*Math.PI/180);ctx.globalAlpha=alpha;if(im?.complete&&im.naturalWidth){ctx.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,size));}else{ctx.fillStyle='#f4efff';ctx.fillRect(-size/2,-size/2,size,size);ctx.fillStyle='#836a9f';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(im?.failed?'Изображение недоступно':'…',0,4,size-5);}ctx.restore();}
 // The colours of the sticker in hand: see inked (draw).
 const GHOST={fine:'#45b585',refused:'#bd74f4',lost:'#e5484d'};
-// The sticker in hand over a place where it would burn. The red is laid on the picture itself (its own pixels, on a
-// canvas of its own), so a sticker with a clear background is not turned into a red square; the outline and the
-// cross are of the footprint, the cross drawn white under red so that it reads on any picture and on the white wall.
-let lostCanvas=null;
+// The sticker in hand over a place where it would burn: drawn like any sticker in hand, in red dashes, with a faint
+// cross over it (the owner's word: a strong cross read as «cannot be pasted», and it can).
 function drawLost(p,color){
- const s=stickers.get(p.stickerId),im=image(s),pos=screen(p),size=p.size*camera.zoom;
- if(im?.complete&&im.naturalWidth){const c=lostCanvas||(lostCanvas=document.createElement('canvas')),n=Math.max(1,Math.min(512,Math.ceil(size*bakedDpr))),t=c.getContext('2d');c.width=c.height=n;t.translate(n/2,n/2);t.scale(n/size,n/size);t.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,size));t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-atop';t.globalAlpha=.5;t.fillStyle=color;t.fillRect(0,0,n,n);ctx.save();ctx.globalAlpha=.5;ctx.drawImage(c,pos.x-size/2,pos.y-size/2,size,size);ctx.restore();}else drawImage(p,.5);
- ctx.save();ctx.setLineDash([]);footprint(p,color,true);ctx.lineWidth=2.5;ctx.stroke();
- const q=corners(p).map(([x,y])=>screen({x,y})),mid={x:(q[0].x+q[2].x)/2,y:(q[0].y+q[2].y)/2},arm=q.map(c=>({x:mid.x+(c.x-mid.x)*.56,y:mid.y+(c.y-mid.y)*.56})),width=Math.max(3,Math.min(8,Math.hypot(q[1].x-q[0].x,q[2].y-q[1].y)*.045));
- ctx.lineCap='round';for(const [stroke,w] of [['#fffffff0',width+3],[color,width]]){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);ctx.stroke();}
+ drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);
+ const q=corners(p).map(([x,y])=>screen({x,y})),mid={x:(q[0].x+q[2].x)/2,y:(q[0].y+q[2].y)/2},arm=q.map(c=>({x:mid.x+(c.x-mid.x)*.56,y:mid.y+(c.y-mid.y)*.56}));
+ ctx.setLineDash([]);ctx.lineCap='round';ctx.globalAlpha=.4;ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,Math.min(8,Math.hypot(q[1].x-q[0].x,q[2].y-q[1].y)*.045));ctx.beginPath();ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);ctx.stroke();
  ctx.restore();
 }
 function footprint(p,color,fill=false){ctx.beginPath();corners(p).forEach(([x,y],i)=>{const q=screen({x,y});i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=1.5;if(fill){ctx.fillStyle=color+'18';ctx.fill();}ctx.stroke();}
@@ -520,8 +516,8 @@ function draw(){
  // fine, green dashes: the sticker will be pasted, after its fights if there are any;
  // refused, violet dashes: nothing will be pasted and the sticker stays (a shield, the club's quarter for one who is
  // not a member: the server refuses that before anything else, and so does pasteOutcome);
- // lost, red: the paste is taken and the sticker burns in its fight. It is drawn half transparent and tinted red,
- // in a solid red outline with a cross over it (drawLost). Nothing else is put on the wall and no words are added.
+ // lost, red dashes with a faint cross over the sticker (drawLost): the paste is taken and the sticker burns in its
+ // fight. Nothing else is put on the wall and no words are added.
  // Far out the page does not know what lies under the sticker: it is drawn alone, and a press there pastes nothing (comeNear).
  const inked=at=>{const p=proposal(at);if(farNow()){drawImage(p,.65);return;}const result=outcomeAt(at),look=ghostLook(result),color=GHOST[look];if(look==='lost')drawLost(p,color);else{drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);}ctx.setLineDash([2,3]);for(const f of result.fights||(result.target?[result]:[]))footprint(f.target,color);ctx.setLineDash([]);};
  if(armed&&pin)inked(pin);if(inHand())inked(world(pointer.x,pointer.y));

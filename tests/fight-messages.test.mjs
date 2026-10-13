@@ -183,9 +183,9 @@ test('with a sticker in hand both clients outline every sticker it would fight, 
  assert.ok(app.includes("const outcomeAt=at=>pasteOutcome(proposal(at),placements,stickers.get(armed),now(),club);"));
  assert.match(inHand,/const result=outcomeAt\(at\),look=ghostLook\(result\),color=GHOST\[look\];if\(look==='lost'\)drawLost\(p,color\);else\{drawImage\(p,\.65\);ctx\.setLineDash\(\[5,4\]\);footprint\(p,color,true\);\}/);
  assert.match(inHand,/ctx\.setLineDash\(\[2,3\]\);for\(const f of result\.fights\|\|\(result\.target\?\[result\]:\[\]\)\)footprint\(f\.target,color\);ctx\.setLineDash\(\[\]\);\};$/);
- // A sticker that will burn is drawn half transparent under a red tint, in a solid outline, with a cross and no words.
+ // A sticker that will burn is drawn like any sticker in hand, in red dashes, with a faint cross and no words.
  const lost=cut(app,'function drawLost(p,color){','\nfunction footprint(');
- assert.ok(lost.includes("t.globalCompositeOperation='source-atop';")&&lost.includes('ctx.globalAlpha=.5;')&&lost.includes('ctx.setLineDash([]);footprint(p,color,true);'));
+ assert.ok(lost.includes('drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);')&&lost.includes('ctx.globalAlpha=.4;'));
  assert.ok(lost.includes('ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);'));assert.ok(!/fillText|strokeText/.test(lost));
  assert.match(xp,/if\(!closed\)\{ctx\.setLineDash\(\[2,3\]\);for\(const t of result\.fights\?result\.fights\.map\(f=>f\.target\):\[result\.target\]\)outline\(t,stroke\);\}/);
  // The owner's standing decision: nothing is drawn over the wall to foretell the outcome. No text is drawn with the sticker in hand.

@@ -30,133 +30,63 @@
    not use; on the home slide a line of its own. */
 .case-card .streak-entry{justify-self:end}
 
-/* The dialog. Wide enough, it is two columns (today and the streak; the achievements), so that a low window shows
-   all of it at once; narrow, one column. */
-.quests-dialog{width:min(520px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
-.quests-dialog .dialog-head{align-items:center;gap:10px;padding:14px 10px 10px 20px}
-.quests-dialog .dialog-head>div{flex:1;min-width:0}
-.quests-dialog .dialog-head h2{margin:2px 0 0;font-size:20px}
+/* The dialog: one narrow column, on a phone as wide as the screen. Three parts under one another (today, the
+   streak, the achievements) with a hairline between them. A part is a heading and plain rows; a row is its words and
+   one thing at its right end: how far it is, the button that takes its coins, or a tick. Nothing stands in a box, and
+   the only filled thing is that button. What a row has more to say is its tooltip. */
+.quests-dialog{width:min(440px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 12px)}
+.quests-dialog .dialog-head{align-items:center;gap:10px;padding:16px 12px 6px 24px}
+.quests-dialog .dialog-head h2{flex:1;min-width:0;margin:0;font-size:20px}
 .quests-dialog .dialog-close{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;line-height:1}
-.quests-wallet .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.quests-wallet{position:relative;flex:none;color:#ffcf61;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* Coins that have just arrived: the sum grows for a moment and what came floats up from under it. */
-.quests-wallet.gain{animation:quest-swell .7s ease-out}
-.quests-wallet.gain::after{content:attr(data-gain);position:absolute;right:0;top:100%;color:#7ee2a8;animation:quest-rise 1.6s ease-out forwards;pointer-events:none}
-@keyframes quest-swell{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
-@keyframes quest-rise{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
-.quests-panel.rules-content{display:grid;gap:14px;padding:0 20px 18px;line-height:1.35}
+.quests-panel.rules-content{padding:0 24px 18px;color:var(--text,#edeef0);font-size:14px;line-height:1.3}
 .quests-panel p{margin:0}
-.quests-none,.quests-doubt{font-size:13px;color:var(--muted,#b0b4ba)}
+.quests-none,.quests-doubt{padding:6px 0 10px;color:var(--muted,#b0b4ba);font-size:13px;line-height:1.4}
 .quests-doubt{color:#ffb86b}
-.quests-part{display:grid;align-content:start;gap:8px;min-width:0}
-.quests-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:30px;min-width:0}
-.quests-title h3{flex:none;margin:0;font-size:14px;font-weight:700;color:var(--text,#edeef0)}
-.quests-title small{margin-left:auto;min-width:0;color:var(--muted,#b0b4ba);font-size:11px;line-height:1.3;text-align:right}
-
-/* Today: a task is its words, how far it is, and what it pays; the pay becomes the button when the task is done. */
-.quest-tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.quest-task{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;align-items:center;gap:10px;min-height:42px;padding:4px 5px 4px 12px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08}
-.quest-name{color:var(--text,#edeef0);font-size:13px;line-height:1.25}
-.quest-meter{display:flex;align-items:center;gap:6px}
-.quest-bar{flex:1;display:block;height:5px;border-radius:3px;background:#ffffff1f;overflow:hidden}
-.quest-bar i{display:block;height:100%;border-radius:3px;background:var(--accent-text,#9eb1ff)}
-.quest-meter b{min-width:24px;color:var(--muted,#b0b4ba);font-size:11px;font-variant-numeric:tabular-nums;text-align:right}
-.quest-task.done .quest-bar i,.quest-task.claimed .quest-bar i{background:#57c98a}
-.quest-pay,.quest-task .quest-got,.quest-link{justify-self:stretch;text-align:center;font-size:12px;font-weight:700}
-.quest-pay{color:#ffcf61}
-.quest-got{color:#57c98a}
-.quest-task.claimed .quest-name{color:var(--muted,#b0b4ba)}
-.quests-panel .quest-claim{min-height:32px;padding:0 10px;border:0;border-radius:8px;background:var(--accent,#3e63dd);color:#fff;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.quests-part+.quests-part{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#363a3f)}
+.quests-title{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.quests-title h3{margin:0;color:var(--text,#edeef0);font-size:14px;font-weight:700}
+.quests-title small{color:var(--muted,#b0b4ba);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quest-rows{list-style:none;margin:0;padding:0}
+.quest-row{display:flex;align-items:center;gap:12px;min-height:38px}
+.quest-name{flex:1;min-width:0}
+.quest-row.claimed .quest-name,.quest-got{color:#8b9099}
+.quest-count{flex:none;color:var(--muted,#b0b4ba);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quest-got{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-right:-3px}
+.quest-got svg,.streak-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* The button keeps one width whatever it says, «Секунду…» too, so a press moves nothing. */
+.quests-panel .quest-claim{flex:none;min-width:124px;height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent,#3e63dd);color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .quests-panel .quest-claim:hover:enabled{background:var(--accent-hover,#5472e4)}
-.quest-task .quest-claim{justify-self:stretch}
-/* In a title's row the button is lower, so that the row stays a row; a finger gets the room around it as well. */
-.quests-panel .quests-title .quest-claim{position:relative;min-height:28px}
-.quests-title .quest-claim::before{content:"";position:absolute;inset:-5px 0}
-.quests-panel .quest-link{min-height:32px;padding:0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer}
-.quest-foot{display:flex;justify-content:space-between;gap:10px;color:var(--muted,#b0b4ba);font-size:12px}
-.quest-burn{font-size:11px}
-.quest-bonus{margin-left:auto;white-space:nowrap}
-.quest-bonus.claimed{color:#57c98a}
-
-/* The streak: seven marks, the days counted filled in, today's with a ring, the seventh a case. */
-.streak-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.streak-mark{display:grid;place-items:center;height:36px;border:1px solid #ffffff1a;border-radius:10px;background:#ffffff08;color:var(--muted,#b0b4ba);font-size:12px}
-.streak-mark b{font-weight:700;font-variant-numeric:tabular-nums}
-.streak-mark svg,.quest-badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
-.streak-mark.case{color:#ffcf61}
-.streak-mark.paid{border-color:#57c98a66;background:#57c98a26;color:#bff3d6}
-.streak-mark.due{border-color:var(--accent,#3e63dd);background:#3e63dd47;color:#fff}
-.streak-mark.next{border-style:dashed;border-color:#ffffff59;color:var(--text,#edeef0)}
-.streak-mark.today{box-shadow:0 0 0 2px var(--accent-text,#9eb1ff)}
-.quests-panel .quest-free{position:relative;min-height:28px;padding:0 12px;border:1px solid #3fae6d;border-radius:999px;background:#103a25f2;color:#c9f5da;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.quests-title .quest-free::before{content:"";position:absolute;inset:-5px 0}
-.quests-panel .quest-free:hover:enabled{border-color:#62d391;background:#14492ff2}
-.quests-panel .quest-free::after{content:" →"}
-
-/* Achievements: one small badge a step. The ones that wait are lit and carry what they pay; the ones taken are
-   ticked; the rest are dim, with how far they are. The line under the grid says what the pressed one is. */
-.quest-nick{min-width:0;overflow:hidden;color:var(--muted,#b0b4ba);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.quest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
-.quests-panel .quest-badge{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;height:50px;padding:2px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08;color:#8b929c;font:inherit;cursor:pointer}
-.quest-badge b{max-width:100%;overflow:hidden;font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
-.quest-badge[data-group=luck] b{color:var(--badge-color,inherit);font-size:10px;letter-spacing:-.02em}
-.quest-badge .quest-bar{position:absolute;left:9px;right:9px;bottom:4px;height:3px}
-.quest-badge:has(.quest-bar){padding-bottom:7px}
-.quests-panel .quest-badge.ready{border-color:#e0a23c;background:#e0a23c2e;color:#ffe3ad}
-.quest-badge.ready i{position:absolute;top:-6px;right:-3px;padding:1px 5px;border-radius:999px;background:#e0a23c;color:#1b1300;font-size:10px;font-style:normal;font-weight:800;line-height:1.3;white-space:nowrap}
-.quests-panel .quest-badge.got{border-color:#57c98a59;background:#57c98a1f;color:#bff3d6}
-.quest-badge.got::after{content:"✓";position:absolute;top:1px;right:5px;font-size:10px;font-weight:700}
-.quests-panel .quest-badge.picked{outline:2px solid var(--accent-text,#9eb1ff);outline-offset:1px}
-.quest-about{min-height:34px;color:var(--text,#edeef0);font-size:12px;line-height:1.4}
-.quest-about.plain{color:var(--muted,#b0b4ba)}
+.quests-panel .quest-link,.quests-panel .quest-free{flex:none;min-height:32px;padding:0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.quests-panel .quest-link:hover:enabled,.quests-panel .quest-free:hover:enabled{text-decoration:underline}
+.quest-free::after{content:" →"}
 .quests-panel button:disabled{opacity:.5;cursor:default}
-@media(pointer:coarse){.quests-panel .quest-task .quest-claim,.quests-panel .quest-link{min-height:36px}}
 
-@media(min-width:760px){
-  .quests-dialog{width:min(860px,calc(100% - 24px))}
-  .quests-panel.rules-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:22px}
-  .quests-badges{grid-column:2;grid-row:1/3}
-  .quests-none,.quests-doubt{grid-column:1/-1}
-}
-/* A narrow phone: no bar beside the count, no word over the title, everything a little closer: on the smallest
-   one (320 by 568) the whole dialog is on screen at once. */
+/* The streak: seven marks at the end of its heading. A day counted and paid is filled, one whose prize waits is in
+   the button's blue, today's has a ring (hollow until the day counts), the seventh is a case. Under them, only while
+   there is something to take, the button and the way to the cases. */
+.streak-marks{display:flex;align-items:center;gap:2px;list-style:none;margin:0 -2px 0 0;padding:0}
+.streak-mark{display:grid;place-items:center;width:18px;height:18px;color:#ffffff30}
+.streak-mark::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.streak-mark.case::before{content:none}
+.streak-mark.paid{color:#c9cdd3}
+.streak-mark.due{color:var(--accent-text,#9eb1ff)}
+.streak-mark.next{color:var(--text,#edeef0)}
+.streak-mark.next::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.streak-mark.today:not(.next)::before{box-shadow:0 0 0 2px var(--surface,#18191b),0 0 0 3.5px currentColor}
+.quest-acts{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:38px}
+
+/* Achievements: a row a group. The names stand in a column of their own, so the pips (one a step, filled when taken,
+   blue when it waits) stand under one another. */
+.quest-group .quest-name{flex:none;width:108px}
+.quest-pips{flex:1;display:flex;align-items:center;gap:5px;min-width:0}
+.quest-pips i{flex:none;width:6px;height:6px;border-radius:50%;background:#ffffff26}
+.quest-pips .got{background:#c9cdd3}
+.quest-pips .ready{background:var(--accent-text,#9eb1ff)}
+
+/* Under a finger a row is as high as a finger needs; a narrow phone gives the words the room of the margins. */
+@media(pointer:coarse){.quest-row,.quest-acts{min-height:44px}.quests-panel .quest-claim{height:36px}.quests-panel .quest-link,.quests-panel .quest-free{min-height:40px}}
 @media(max-width:420px){
   .quests-dialog{width:calc(100% - 12px)}
-  .quests-dialog .dialog-head{padding:10px 6px 6px 14px}
-  .quests-dialog .dialog-head .eyebrow{display:none}
-  .quests-dialog .dialog-head h2{margin:0;font-size:18px}
-  .quests-panel.rules-content{gap:7px;padding:0 14px 9px}
-  .quests-part{gap:5px}
-  .quests-title{min-height:24px}
-  .quest-tasks{gap:4px}
-  .quest-task{grid-template-columns:minmax(0,1fr) 30px 88px;gap:8px;min-height:36px;padding:3px 4px 3px 10px}
-  .quests-panel .quest-claim{padding:0 5px;font-size:11.5px}
-  .quest-name{font-size:12.5px}
-  .quest-meter .quest-bar{display:none}.quest-meter b{flex:1}
-  .quests-title small{font-size:10.5px}
-  .quest-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-  .quests-panel .quest-badge{height:38px;gap:1px;border-radius:8px}
-  .quest-badge svg{width:15px;height:15px}
-  .quest-badge b{font-size:9.5px}
-  .quest-badge[data-group=luck] b{font-size:8.5px}
-  .quest-badge .quest-bar{left:6px;right:6px;bottom:3px;height:2px}
-  .quest-badge:has(.quest-bar){padding-bottom:5px}
-  .quest-badge.ready i{top:-5px;right:-2px;padding:0 4px;font-size:9px}
-  .streak-marks{gap:4px}.streak-mark{height:30px}
-  .quest-about{min-height:31px;font-size:11.5px;line-height:1.35}
-}
-/* A low window (a phone on its side): everything is lower and closer, so that the dialog is whole at once. */
-@media(max-height:520px){
-  .quests-dialog{max-height:calc(100dvh - 8px)}
-  .quests-dialog .dialog-head{padding-top:8px;padding-bottom:4px}
-  .quests-dialog .dialog-head .eyebrow{display:none}
-  .quests-dialog .dialog-head h2{margin:0;font-size:17px}
-  .quests-panel.rules-content{gap:8px;padding-bottom:10px}
-  .quests-part{gap:6px}
-  .quests-title{min-height:26px}
-  .quest-task{min-height:36px}
-  .quest-tasks{gap:5px}
-  .streak-mark{height:30px}
-  .quests-panel .quest-badge{height:44px}
-  .quest-about{min-height:32px}
+  .quests-dialog .dialog-head{padding:12px 6px 4px 16px}
+  .quests-panel.rules-content{padding:0 16px 12px}
 }

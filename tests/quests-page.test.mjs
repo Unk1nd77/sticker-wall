@@ -8,26 +8,30 @@ import {funnelDay} from '../worker/funnel.js';
 // The page's side of the tasks of the day, the streak and the achievements (public/quests.js), without a browser:
 // what the server's view means for a page, the words, and the panel both clients show, on a stand-in page with just
 // enough of the DOM for it to draw into. The views are made by the server's own code (worker/quests.js), so the two
-// sides are held to one shape. What a real browser shows is checked by hand, at five sizes.
+// sides are held to one shape. What a real browser shows is checked by hand.
 class El{
  constructor(tag){this.tag=tag;this.kids=[];this.className='';this.text='';this.html='';this.attrs={};this.dataset={};this.isConnected=true;this.offsetParent={};this.disabled=false;this.title='';this.offsetWidth=0;
   const self=this;this.style={setProperty(k,v){this[k]=v;}};
   this.classList={add(c){if(!self.is(c))self.className=(self.className+' '+c).trim();},remove(c){self.className=self.className.split(' ').filter(x=>x&&x!==c).join(' ');},toggle(c,on){on?this.add(c):this.remove(c);},contains:c=>self.is(c)};}
  is(c){return this.className.split(' ').includes(c);}
- set textContent(v){this.kids=[];this.html='';this.text=String(v);}
+ // What is taken out of the page is no longer in it, and the keyboard's place does not stay on it.
+ set textContent(v){if(this.contains(document.activeElement))document.activeElement=null;for(const k of this.kids)k.parentElement=null;this.kids=[];this.html='';this.text=String(v);}
  get textContent(){return this.text+this.kids.map(k=>k.textContent).join('')+this.html.replace(/<[^>]*>/g,'');}
  append(...list){for(const k of list)if(typeof k!=='string'){k.parentElement=this;this.kids.push(k);}}
  get children(){return this.kids;}
  insertAdjacentHTML(where,html){assert.equal(where,'beforeend');this.html+=html;}
  setAttribute(name,value){this.attrs[name]=String(value);}
- contains(){return false;}
+ contains(el){for(;el;el=el.parentElement)if(el===this)return true;return false;}
+ focus(){document.activeElement=this;}
+ // Enough of a selector for the panel: a class or a tag, not switched off.
+ querySelector(sel){const [what,off]=sel.split(':not(:disabled)');assert.equal(off,'',sel);return this.all(k=>!k.disabled&&(what[0]==='.'?k.is(what.slice(1)):k.tag===what))[0]||null;}
  click(){if(!this.disabled)return this.onclick?.();}
  all(test,found=[]){for(const k of this.kids){if(test(k))found.push(k);k.all(test,found);}return found;}
  find(cls){return this.all(k=>k.is(cls))[0]||null;}
  every(cls){return this.all(k=>k.is(cls));}
 }
 globalThis.document={createElement:tag=>new El(tag),createElementNS:(ns,tag)=>new El(tag),activeElement:null};
-const {QUEST_WORDS,questsPanel,taskDone,tasksDone,questsStale,streakFree,freeOdds,badgeCount,badgeTag,badgeLine,streakMarks,finishedSince}=await import('../public/quests.js');
+const {QUEST_WORDS,questsPanel,taskDone,tasksDone,questsStale,streakFree,freeOdds,badgeCount,badgeTag,badgeLine,groupRow,streakMarks,finishedSince}=await import('../public/quests.js');
 const settle=()=>new Promise(r=>setTimeout(r,5));
 const nb=text=>text.replace(/[\u00a0\u202f]/g,' ');
 // A view as the server makes it: the account's record, what it has, and the day. NOON is a day whose tasks are
@@ -40,9 +44,12 @@ function page({now=NOON}={}){
  const o={box,wallet,head,sent:[],told:[],failed:[],shown:[],finished:[],refreshed:0,cases:0,signIns:0,clock:now};
  o.pane=questsPanel(box,{send:body=>new Promise((resolve,reject)=>o.sent.push({body,resolve,reject})),told:(text,title,d)=>o.told.push([nb(text),title,d]),failed:(e,title)=>o.failed.push([e.message,title]),
   shown:(q,owner)=>o.shown.push([q,owner]),finished:list=>o.finished.push(nb(QUEST_WORDS.finished(list,QUEST_WORDS))),now:()=>o.clock,refresh:()=>{o.refreshed++;},toCases:()=>{o.cases++;},toSignIn:()=>{o.signIns++;},guestNote:()=>'Секунду: проверяем, что ты не робот…',wallet});
- o.rows=()=>box.every('quest-task').map(r=>({key:r.dataset.key,cls:r.className.replace('quest-task','').trim(),name:r.find('quest-name').textContent,count:r.find('quest-meter').textContent,button:r.all(k=>k.tag==='button')[0]||null,pay:nb(r.find('quest-pay')?.textContent||''),got:!!r.find('quest-got')}));
- o.badges=()=>box.every('quest-badge').map(b=>({el:b,group:b.dataset.group,label:b.find('quest-bar')?b.kids.find(k=>k.tag==='b').textContent:b.kids.find(k=>k.tag==='b').textContent,cls:b.className.replace('quest-badge','').trim(),title:nb(b.title),off:b.disabled}));
+ // A row is its words and ONE thing at its right end: `right` is that thing's words («✓» for the tick).
+ const row=r=>{const last=r.kids.at(-1);return {el:r,key:r.dataset.key||r.dataset.group,cls:r.className.replace(/quest-(row|task|group|bonus)/g,'').trim(),name:r.find('quest-name').textContent,right:last.is('quest-got')?'✓':nb(last.textContent),parts:r.kids.map(k=>k.className),button:r.all(k=>k.tag==='button')[0]||null,got:!!r.find('quest-got'),title:nb(r.title),pips:r.find('quest-pips')?.kids.map(k=>k.className||'-').join(' ')};};
+ o.rows=()=>box.every('quest-task').map(row);o.bonus=()=>row(box.find('quest-bonus'));o.groups=()=>box.every('quest-group').map(row);
  o.text=cls=>nb(box.find(cls)?.textContent||'');
+ // Every piece of text on the sheet, in order: what a player reads.
+ o.sheet=()=>box.all(k=>k.text).map(k=>nb(k.text));
  return o;
 }
 
@@ -87,19 +94,25 @@ test('every task and every step of every achievement has its words, in plain Rus
  // The numbers are the server's: other numbers are said in correct Russian.
  assert.deepEqual([1,2,5,21].map(n=>QUEST_WORDS.task.paste(n)),['Наклей 1 стикер','Наклей 2 стикера','Наклей 5 стикеров','Наклей 21 стикер']);
  assert.deepEqual([1,3,5].map(n=>QUEST_WORDS.task.destroy(n)),['Уничтожь 1 чужой стикер','Уничтожь 3 чужих стикера','Уничтожь 5 чужих стикеров']);
- assert.deepEqual([0,1,2,5,7,21,30].map(n=>QUEST_WORDS.streak(n)),['Серия дней','Серия: 1 день','Серия: 2 дня','Серия: 5 дней','Серия: 7 дней','Серия: 21 день','Серия: 30 дней']);
+ assert.deepEqual([0,1,2,5,7,21,30].map(n=>QUEST_WORDS.streak(n)),['Серия','Серия · 1 день','Серия · 2 дня','Серия · 5 дней','Серия · 7 дней','Серия · 21 день','Серия · 30 дней']);
  const lines=[];
  for(const [key,steps] of Object.entries(ACHIEVEMENTS))for(const [of,coins] of steps){
-  assert.ok(QUEST_WORDS.group[key],key);const about=QUEST_WORDS.about[key](of),label=QUEST_WORDS.label[key](of);
-  assert.ok(typeof about==='string'&&about.length>5,`${key} ${of}`);assert.ok(typeof label==='string'&&label.length>0&&nb(label).length<=7,`${key} ${of}: «${label}» fits a small badge`);
+  assert.ok(QUEST_WORDS.group[key],key);const about=QUEST_WORDS.about[key](of);
+  assert.ok(typeof about==='string'&&about.length>5,`${key} ${of}`);
   lines.push(nb(badgeLine(QUEST_WORDS,{key,n:3},[of,coins,0])));
  }
  assert.deepEqual(lines,['Коллекционер: собери 10 разных стикеров · 3 из 10 · +50 ◎','Коллекционер: собери 50 разных стикеров · 3 из 50 · +100 ◎','Коллекционер: собери 200 разных стикеров · 3 из 200 · +200 ◎','Коллекционер: собери 1 000 разных стикеров · 3 из 1 000 · +500 ◎',
   'Наклейщик: наклей 10 стикеров · 3 из 10 · +50 ◎','Наклейщик: наклей 100 стикеров · 3 из 100 · +100 ◎','Наклейщик: наклей 1 000 стикеров · 3 из 1 000 · +300 ◎',
   'Боец: уничтожь 10 чужих стикеров · 3 из 10 · +50 ◎','Боец: уничтожь 100 чужих стикеров · 3 из 100 · +150 ◎','Боец: уничтожь 1 000 чужих стикеров · 3 из 1 000 · +500 ◎',
   'Удача: первый эпик из кейса · +50 ◎','Удача: первый легендарный из кейса · +200 ◎','Удача: первый мифический из кейса · +500 ◎',
-  'Долгожитель: твой стикер простоял живым сутки · 3 из 24 · +100 ◎','Долгожитель: твой стикер простоял живым 7 суток · 3 из 168 · +300 ◎',
+  'Долгожитель: твой стикер простоял живым сутки · 3 из 24 ч · +100 ◎','Долгожитель: твой стикер простоял живым 7 суток · 3 из 168 ч · +300 ◎',
   'Профиль: сохрани прогресс через Google · +100 ◎','Профиль: поставь свою аватарку · +100 ◎','Серия: 7 дней подряд · 3 из 7 · +100 ◎','Серия: 30 дней подряд · 3 из 30 · +500 ◎']);
+ // A group that has no count to show in its row says what is next in a word; every other group shows «n / of».
+ assert.deepEqual(Object.entries(ACHIEVEMENTS).flatMap(([key,steps])=>QUEST_WORDS.next[key]?steps.map(([of])=>QUEST_WORDS.next[key](of)):[]),['Epic','Legendary','Mythic','сутки','7 суток','вход','аватар']);
+ assert.deepEqual(Object.keys(ACHIEVEMENTS).filter(key=>!QUEST_WORDS.next[key]),['collector','paster','fighter','streak']);assert.deepEqual([[3,5],[0,1],[62,200],[1200,1000]].map(([n,of])=>nb(QUEST_WORDS.count(n,of))),['3 / 5','0 / 1','62 / 200','1 000 / 1 000']);
+ // The row of a group speaks of the step that waits, else of the next one ahead, else says that nothing is left.
+ assert.deepEqual([[[10,50,2],[100,100,1],[1000,300,1]],[[10,50,2],[100,100,0],[1000,300,0]],[[10,50,2],[100,100,2],[1000,300,2]]].map(steps=>{const r=groupRow(QUEST_WORDS,{key:'paster',n:150,steps});return [r.step?.[0]??null,nb(r.line)];}),
+  [[100,'Наклейщик: наклей 100 стикеров · +100 ◎ · можно забрать'],[100,'Наклейщик: наклей 100 стикеров · 100 из 100 · +100 ◎'],[null,'Наклейщик: всё получено']]);
  // Reached and waiting, and taken.
  assert.equal(nb(badgeLine(QUEST_WORDS,{key:'paster',n:12},[10,50,1])),'Наклейщик: наклей 10 стикеров · +50 ◎ · можно забрать');assert.equal(nb(badgeLine(QUEST_WORDS,{key:'paster',n:12},[10,50,2])),'Наклейщик: наклей 10 стикеров · получено');
  // What a claim says, and what playing says when it finishes a task.
@@ -120,39 +133,59 @@ test('an action that finishes a task is told once: the same day, not what was do
  assert.deepEqual(finishedSince(view({p:4},{now:NOON-DAY_MS}),after),[],'Another day is other tasks');
 });
 
-test('the panel: three tasks with what they pay, the pay becomes «Забрать» when the task is done, and a press claims it once',async()=>{
+test('the panel: a row a task with one thing at its right end: how far it is, then «Забрать», then a tick; a press claims once',async()=>{
  const p=page();
  p.pane.update({owner:'me',nick:'Краш_9536',balance:500,quests:view({p:3,f:1})});p.pane.show();
- assert.deepEqual(p.shown.at(-1)[1],'me');assert.equal(p.wallet.textContent,'500');
+ assert.deepEqual(p.shown.at(-1)[1],'me');
  let rows=p.rows();
- assert.deepEqual(rows.map(r=>[r.key,r.name,r.count,r.cls]),[['paste','Наклей 5 стикеров','3/5',''],['free','Забери бесплатные стикеры','1/1','done'],['daily','Открой кейс дня','0/1','']]);
- assert.equal(rows[0].pay,'10 ◎');assert.equal(rows[0].button,null);assert.equal(nb(rows[1].button.textContent),'Забрать 10 ◎');assert.equal(rows[1].button.is('quest-claim'),true);
- // The case of the day of a guest of a server with sign-in: the way to save the progress stands where the pay would.
- assert.equal(rows[2].button.textContent,'нужен вход');rows[2].button.click();assert.equal(p.signIns,1);assert.deepEqual(p.sent,[]);
- assert.equal(p.text('quests-title'),'Сегодняновые через 12 ч 0 мин');assert.equal(p.text('quest-burn'),'Незабранное сгорает');assert.equal(p.text('quest-bonus'),'Все три: +20 ◎');
+ assert.deepEqual(rows.map(r=>[r.key,r.name,r.right,r.cls]),[['paste','Наклей 5 стикеров','3 / 5',''],['free','Забери бесплатные стикеры','Забрать 10 ◎','done'],['daily','Открой кейс дня','войти','']]);
+ // Its words and one thing, nothing else: no bar, no second number, no pay beside the count.
+ assert.deepEqual(rows.map(r=>r.parts),[['quest-name','quest-count'],['quest-name','quest-claim'],['quest-name','quest-link']]);
+ assert.equal(rows[0].button,null);assert.equal(rows[1].button.is('quest-claim'),true);
+ // What a task pays and what counts for it is the row's tooltip.
+ assert.deepEqual(rows.map(r=>r.title),['Считается и стикер, сгоревший в бою. Наклейка, которую остановил щит, не считается. Награда: 10 ◎.','Кнопка «Забрать стикеры» над твоими стикерами. Награда: 10 ◎.','Бесплатный кейс дня — раз в сутки. Награда: 10 ◎.']);
+ // The case of the day of a guest of a server with sign-in: the way to save the progress stands where the count would.
+ assert.equal(rows[2].button.title,'Кейс дня — для сохранённого прогресса. Нажми, чтобы войти через Google.');rows[2].button.click();assert.equal(p.signIns,1);assert.deepEqual(p.sent,[]);
+ // The heading says how long the day still is, in a word; the sentence is the tooltip of that word.
+ const head=p.box.find('quests-today').find('quests-title');assert.deepEqual(head.kids.map(k=>[k.tag,k.textContent]),[['h3','Сегодня'],['small','ещё 12 ч']]);assert.equal(head.kids[1].title,'Новые задания через 12 ч 0 мин. Незабранная награда сгорает.');
+ // The fourth row, of the same kind, is what all three bring together.
+ assert.deepEqual([p.bonus().name,p.bonus().right,p.bonus().cls,p.bonus().parts,p.bonus().title],['Все три','+20 ◎','',['quest-name','quest-count'],'Приходит вместе с наградой за третье задание.']);
+ // Everything the sheet says, top to bottom. No word over the title, no balance, no nick, no caption under anything.
+ assert.deepEqual(p.sheet(),['Сегодня','ещё 12 ч','Наклей 5 стикеров','3 / 5','Забери бесплатные стикеры','Забрать 10 ◎','Открой кейс дня','войти','Все три','+20 ◎','Серия','Достижения','0 из 19',
+  'Коллекционер','Забрать 50 ◎','Наклейщик','0 / 10','Боец','0 / 10','Удача','Epic','Долгожитель','сутки','Профиль','вход','Серия','0 / 7']);
  // A press: one request, with what is claimed and nothing else; a second press while it is on its way sends nothing.
+ // The pressed button says that it is on its way; no other button answers meanwhile, and none changes its words.
  rows[1].button.click();p.rows()[1].button.click();
- assert.deepEqual(p.sent.map(s=>s.body),[{kind:'task',key:'free'}]);assert.equal(nb(p.rows()[1].button.textContent),'Секунду…');assert.ok(p.box.all(k=>k.tag==='button'&&k.is('quest-claim')).every(b=>b.disabled));
+ assert.deepEqual(p.sent.map(s=>s.body),[{kind:'task',key:'free'}]);assert.equal(nb(p.rows()[1].button.textContent),'Секунду…');
+ assert.deepEqual(p.box.all(k=>k.tag==='button').map(b=>[nb(b.textContent),b.disabled]),[['Секунду…',true],['войти',true],['Забрать 50 ◎',true]]);
  // The answer is an account answer: the client hands it to update(), as it does every answer, and then the claim is told.
  const answer={kind:'quest',claim:'task',key:'free',bonus:0,cases:0,streak:1,coins:10,balance:510,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:0,e:10})};
  p.pane.update(answer);p.sent[0].resolve(answer);await settle();
  assert.deepEqual(p.told,[['+10 ◎ за задание. Серия: 1 день','Задания выполнены',answer]]);
- rows=p.rows();assert.deepEqual([rows[1].cls,rows[1].got,rows[1].button],['claimed',true,null]);
- // The coins are seen arriving: the balance in the panel's head, and what came.
+ rows=p.rows();assert.deepEqual([rows[1].cls,rows[1].right,rows[1].button,rows[1].parts,rows[1].title],['claimed','✓',null,['quest-name','quest-got'],'Кнопка «Забрать стикеры» над твоими стикерами.']);
+ assert.equal(rows[1].el.find('quest-got').attrs['aria-label'],'получено');
+ // A client that gives the panel the place where it keeps the balance sees the coins arrive there (the XP tray).
  assert.equal(p.wallet.textContent,'510');assert.equal(nb(p.head.dataset.gain),'+10');assert.equal(p.head.is('gain'),true);
- // The streak has its own prize now, and its own button.
- const streak=p.box.find('quests-streak');assert.equal(streak.find('quests-title').kids[0].textContent,'Серия: 1 день');assert.equal(nb(streak.find('quest-claim').textContent),'Забрать 5 ◎');
- streak.find('quest-claim').click();assert.deepEqual(p.sent[1].body,{kind:'streak'});
+ // The streak is one row: its words, and seven marks at the end of it. Its prize has a button of its own, under them.
+ const streak=()=>p.box.find('quests-streak'),marks=()=>streak().find('quests-title').kids[1];
+ assert.deepEqual(streak().find('quests-title').kids.map(k=>[k.tag,k.className,k.textContent]),[['h3','','Серия · 1 день'],['ol','streak-marks','']]);
+ assert.equal(streak().find('quests-title').kids[0].title,'День идёт в серию, когда в этот день забрана награда хотя бы за одно задание. Пропущенный день обнуляет серию.');
+ assert.deepEqual(streak().kids.map(k=>k.className),['quests-title','quest-acts']);assert.deepEqual(streak().find('quest-acts').kids.map(k=>[k.className,nb(k.textContent)]),[['quest-claim','Забрать 5 ◎']]);
+ assert.deepEqual(marks().kids.map(m=>m.className.replace('streak-mark','').trim()),['due today','','','','','','case']);
+ streak().find('quest-claim').click();assert.deepEqual(p.sent[1].body,{kind:'streak'});assert.equal(nb(streak().find('quest-claim').textContent),'Секунду…');
  const paid={kind:'quest',claim:'streak',days:1,cases:0,coins:5,balance:515,quests:view({p:3,f:1,c:8,s:1,sd:DAY,sp:1,e:15})};p.pane.update(paid);p.sent[1].resolve(paid);await settle();
- assert.equal(p.told.at(-1)[0],'+5 ◎ за серию');assert.equal(p.box.find('quests-streak').find('quest-claim'),null);assert.equal(p.head.dataset.gain.replace(/\s/g,''),'+5');
- assert.deepEqual(p.box.every('streak-mark').map(m=>m.className.replace('streak-mark','').trim()),['paid today','','','','','','case']);
- assert.deepEqual(p.box.every('streak-mark').map(m=>nb(m.title)),['День 1: 5 ◎','День 2: 10 ◎','День 3: 15 ◎','День 4: 20 ◎','День 5: 25 ◎','День 6: 25 ◎','День 7: бесплатный кейс за 249 ◎ на выбор']);
+ // Nothing to take: the row of marks is all there is of the streak, with no sentence about how days are counted.
+ assert.equal(p.told.at(-1)[0],'+5 ◎ за серию');assert.deepEqual(streak().kids.map(k=>k.className),['quests-title']);assert.equal(p.head.dataset.gain.replace(/\s/g,''),'+5');
+ assert.deepEqual(marks().kids.map(m=>m.className.replace('streak-mark','').trim()),['paid today','','','','','','case']);
+ // What a day gives is its mark's tooltip, and what a screen reader says of the mark; the seventh is drawn as a case.
+ assert.deepEqual(marks().kids.map(m=>nb(m.title)),['День 1: 5 ◎','День 2: 10 ◎','День 3: 15 ◎','День 4: 20 ◎','День 5: 25 ◎','День 6: 25 ◎','День 7: бесплатный кейс за 249 ◎ на выбор']);
+ assert.deepEqual(marks().kids.map(m=>nb(m.attrs['aria-label'])).slice(0,2),['День 1: 5 ◎, получено','День 2: 10 ◎']);assert.deepEqual(marks().kids.map(m=>m.kids.length),[0,0,0,0,0,0,1]);
 });
 
 test('the panel: the third task brings the bonus; the seventh day gives the case, which waits one press from the cases',async()=>{
  const p=page();
  p.pane.update({owner:'me',nick:'Я',balance:0,quests:view({p:5,f:1,c:2|8,s:7,sd:DAY,sp:6},{row:{daily_day:DAY},facts:{saved:true}})});p.pane.show();
- assert.equal(nb(p.rows()[2].button.textContent),'Забрать 10 ◎');assert.equal(p.text('quest-bonus'),'Все три: +20 ◎');
+ assert.equal(nb(p.rows()[2].button.textContent),'Забрать 10 ◎');assert.deepEqual([p.bonus().right,p.bonus().cls],['+20 ◎','']);
  const streak=()=>p.box.find('quests-streak');
  assert.equal(streak().find('quest-claim').textContent,'Забрать кейс');assert.equal(streak().find('quest-free'),null);
  streak().find('quest-claim').click();
@@ -160,43 +193,55 @@ test('the panel: the third task brings the bonus; the seventh day gives the case
  assert.equal(p.told.at(-1)[0],'Бесплатный кейс за 249 ◎ твой: выбери любой');assert.equal(p.told.at(-1)[2].cases,1);
  // No coins came: nothing floats up by the balance.
  assert.equal(p.head.dataset.gain,undefined);
+ assert.deepEqual(streak().find('quest-acts').kids.map(k=>k.className),['quest-free']);
  const free=streak().find('quest-free');assert.equal(free.textContent,'Бесплатный кейс');assert.equal(nb(free.title),'Бесплатный кейс за серию: любой кейс за 249 ◎. Нажми, чтобы выбрать.');
  free.click();assert.equal(p.cases,1);assert.equal(p.sent.length,1);
  p.rows()[2].button.click();
  const third={kind:'quest',claim:'task',key:'daily',bonus:20,cases:0,coins:30,balance:30,quests:view({p:5,f:1,c:2|4|8|32,s:7,sd:DAY,sp:7,t:1},{row:{daily_day:DAY},facts:{saved:true}})};p.pane.update(third);p.sent[1].resolve(third);await settle();
- assert.equal(p.told.at(-1)[0],'+10 ◎ за задание и +20 ◎ за все три');assert.equal(p.text('quest-bonus'),'Все три: +20 ◎ ✓');assert.ok(p.box.find('quest-bonus').is('claimed'));assert.ok(p.rows().every(r=>r.got));
+ assert.equal(p.told.at(-1)[0],'+10 ◎ за задание и +20 ◎ за все три');assert.deepEqual([p.bonus().right,p.bonus().cls,p.bonus().parts],['✓','claimed',['quest-name','quest-got']]);assert.ok(p.rows().every(r=>r.got&&r.cls==='claimed'));
+ // Everything of today is taken and the case waits: ticks, the marks, the way to the cases. No button is left in the two parts.
+ assert.deepEqual(p.sheet().slice(0,8),['Сегодня','ещё 12 ч','Наклей 5 стикеров','Забери бесплатные стикеры','Открой кейс дня','Все три','Серия · 7 дней','Бесплатный кейс']);
  // Two free cases waiting are counted.
  p.pane.update({quests:view({t:2,s:14,sd:DAY,sp:14})});assert.equal(streak().find('quest-free').textContent,'Бесплатных кейсов: 2');
 });
 
-test('the panel: achievements as badges, the ones that wait first; a press takes one that waits and only tells of any other',async()=>{
- const p=page();
- p.pane.update({owner:'me',nick:'Краш_9536',balance:100,quests:view({P:12,K:4,l:1,sb:3,a:{collector:1}},{facts:{got:62,oldest:NOON-30*3600000}})});p.pane.show();
- const badges=p.badges();
- assert.equal(badges.length,19);
- // Waiting: 50 stickers, 10 pastes, the first epic, a sticker a day old. Then the ones ahead, then the one taken.
- assert.deepEqual(badges.map(b=>b.cls),[...Array(4).fill('ready'),...Array(14).fill(''),'got']);
- assert.deepEqual(badges.slice(0,4).map(b=>[b.group,b.label]),[['collector','50'],['paster','10'],['luck','Epic'],['veteran','24 ч']]);assert.deepEqual([badges.at(-1).group,badges.at(-1).label],['collector','10']);
- assert.equal(badges[0].title,'Коллекционер: собери 50 разных стикеров · +100 ◎ · можно забрать');assert.equal(badges[0].el.attrs['aria-label'],badges[0].el.title);
- assert.equal(nb(badges[0].el.kids.find(k=>k.tag==='i').textContent),'+100 ◎');
- // The colour of a rarity is the game's own.
- assert.equal(badges[2].el.style['--badge-color'],RARITIES.epic.color);
- // The nick as the lists of leaders show it, and how many are taken.
- assert.equal(p.text('quest-nick'),'Краш_9536✦1');assert.equal(p.box.find('quest-nick').html,badgeTag(1));assert.equal(p.box.find('quests-badges').find('quests-title').kids.at(-1).textContent,'1 из 19');
- // The line under the grid speaks of the first one that waits until a badge is pressed.
- assert.equal(p.text('quest-about'),'Коллекционер: собери 50 разных стикеров · +100 ◎ · можно забрать');
- const ahead=badges.find(b=>b.group==='fighter'&&b.label==='10');ahead.el.click();
- assert.deepEqual(p.sent,[]);assert.equal(p.text('quest-about'),'Боец: уничтожь 10 чужих стикеров · 4 из 10 · +50 ◎');assert.ok(ahead.el.is('picked'));
- badges.at(-1).el.click();assert.equal(p.text('quest-about'),'Коллекционер: собери 10 разных стикеров · получено');assert.ok(!ahead.el.is('picked'));assert.deepEqual(p.sent,[]);
- // One that waits is taken by the press: what is claimed is its group and what it takes.
- badges[2].el.click();assert.deepEqual(p.sent.map(s=>s.body),[{kind:'achievement',key:'luck',of:'epic'}]);
- // While the claim is on its way no other is sent; a badge that only tells still tells.
- p.badges()[0].el.click();assert.equal(p.sent.length,1);assert.ok(p.badges().slice(0,4).every(b=>b.off));assert.ok(p.badges().slice(4).every(b=>!b.off));
- const paid={kind:'quest',claim:'achievement',key:'luck',of:'epic',cases:0,coins:50,balance:150,quests:view({P:12,K:4,l:1,sb:3,a:{collector:1,luck:1}},{facts:{got:62,oldest:NOON-30*3600000}})};p.pane.update(paid);p.sent[0].resolve(paid);await settle();
- assert.equal(p.told.at(-1)[0],'+50 ◎ за достижение');assert.equal(p.wallet.textContent,'150');
- assert.deepEqual(p.badges().map(b=>b.cls.replace(' picked','')),[...Array(3).fill('ready'),...Array(14).fill(''),'got','got']);assert.equal(p.text('quest-nick'),'Краш_9536✦2');
- // A server without sign-in gives no «сохрани прогресс»: eighteen badges.
- p.pane.update({quests:view({},{facts:{signIn:false}})});assert.equal(p.badges().length,18);assert.ok(!p.badges().some(b=>b.label==='вход'));
+test('the panel: achievements are a row a group: its name, a pip a step, and the next step, «Забрать» or a tick',async()=>{
+ const p=page(),facts={got:62,oldest:NOON-30*3600000};
+ p.pane.update({owner:'me',nick:'Краш_9536',balance:100,quests:view({P:12,K:4,l:1,sb:3,a:{collector:1}},{facts})});p.pane.show();
+ let groups=p.groups();
+ // Seven rows in the server's order, whatever waits: 50 stickers, 10 pastes, the first epic and a sticker a day old
+ // wait to be taken; one step is taken; the rest is ahead, as a count or, where there is none to show, in a word.
+ assert.deepEqual(groups.map(g=>[g.key,g.name,g.pips,g.right,g.cls]),[['collector','Коллекционер','got ready - -','Забрать 100 ◎','done'],['paster','Наклейщик','ready - -','Забрать 50 ◎','done'],['fighter','Боец','- - -','4 / 10',''],
+  ['luck','Удача','ready - -','Забрать 50 ◎','done'],['veteran','Долгожитель','ready -','Забрать 100 ◎','done'],['profile','Профиль','- -','вход',''],['streak','Серия','- -','3 / 7','']]);
+ for(const g of groups){assert.deepEqual(g.parts.slice(0,2),['quest-name','quest-pips']);assert.equal(g.parts.length,3,'one thing at the right end');assert.equal(g.el.find('quest-pips').attrs['aria-hidden'],'true');}
+ // What a group is about and what its next step pays is the row's tooltip, and what a screen reader says of the row.
+ assert.deepEqual(groups.map(g=>g.title),['Коллекционер: собери 50 разных стикеров · +100 ◎ · можно забрать','Наклейщик: наклей 10 стикеров · +50 ◎ · можно забрать','Боец: уничтожь 10 чужих стикеров · 4 из 10 · +50 ◎',
+  'Удача: первый эпик из кейса · +50 ◎ · можно забрать','Долгожитель: твой стикер простоял живым сутки · +100 ◎ · можно забрать','Профиль: сохрани прогресс через Google · +100 ◎','Серия: 7 дней подряд · 3 из 7 · +100 ◎']);
+ for(const g of groups)assert.equal(nb(g.el.attrs['aria-label']),g.title);
+ // The heading says how many steps are taken, of how many. No nick, no mark with a number, no line of hints.
+ const head=p.box.find('quests-badges').find('quests-title');assert.deepEqual(head.kids.map(k=>[k.tag,k.textContent]),[['h3','Достижения'],['small','1 из 19']]);
+ assert.deepEqual(p.box.find('quests-badges').kids.map(k=>k.className),['quests-title','quest-rows']);assert.ok(!p.box.textContent.includes('Краш_9536'));assert.ok(!p.box.textContent.includes('✦'));
+ assert.equal(p.box.find('quests-badges').all(k=>k.tag==='button').length,4,'Only what can be taken is a button');
+ // A press takes the step that waits: what is claimed is its group and what the step takes.
+ groups[3].button.click();assert.deepEqual(p.sent.map(s=>s.body),[{kind:'achievement',key:'luck',of:'epic'}]);
+ // While the claim is on its way no other is sent.
+ p.groups()[0].button.click();assert.equal(p.sent.length,1);assert.deepEqual(p.groups().filter(g=>g.button).map(g=>[nb(g.button.textContent),g.button.disabled]),[['Забрать 100 ◎',true],['Забрать 50 ◎',true],['Секунду…',true],['Забрать 100 ◎',true]]);
+ const paid={kind:'quest',claim:'achievement',key:'luck',of:'epic',cases:0,coins:50,balance:150,quests:view({P:12,K:4,l:1,sb:3,a:{collector:1,luck:1}},{facts})};p.pane.update(paid);p.sent[0].resolve(paid);await settle();
+ assert.equal(p.told.at(-1)[0],'+50 ◎ за достижение');
+ // The row moves on to its next step, said in a word; its first pip is filled.
+ groups=p.groups();assert.deepEqual([groups[3].pips,groups[3].right,groups[3].cls,groups[3].title],['got - -','Legendary','','Удача: первый легендарный из кейса · +200 ◎']);assert.equal(p.box.find('quests-badges').find('quests-title').kids[1].textContent,'2 из 19');
+ // Two steps of a group wait: the row gives them one after another, the first one first.
+ p.pane.update({quests:view({P:120,a:{collector:1,luck:1}},{facts})});
+ assert.deepEqual([p.groups()[1].pips,p.groups()[1].right],['ready ready -','Забрать 50 ◎']);p.groups()[1].button.click();assert.deepEqual(p.sent.at(-1).body,{kind:'achievement',key:'paster',of:10});
+ const next={kind:'quest',claim:'achievement',key:'paster',of:10,cases:0,coins:50,balance:200,quests:view({P:120,a:{collector:1,luck:1,paster:1}},{facts})};p.pane.update(next);p.sent.at(-1).resolve(next);await settle();
+ assert.deepEqual([p.groups()[1].pips,p.groups()[1].right],['got ready -','Забрать 100 ◎']);
+ // A group with nothing left: every pip filled, a tick, its name dimmed like a task that is taken.
+ p.pane.update({quests:view({P:120,sb:30,a:{streak:3,luck:5}},{facts:{...facts,saved:true}})});
+ const done=p.groups().at(-1);assert.deepEqual([done.pips,done.right,done.cls,done.title,done.parts],['got got','✓','claimed','Серия: всё получено',['quest-name','quest-pips','quest-got']]);
+ // Steps taken out of order (a mythic before a legendary): the row speaks of the first one ahead.
+ assert.deepEqual([p.groups()[3].pips,p.groups()[3].right],['got - got','Legendary']);assert.deepEqual([p.groups()[5].pips,p.groups()[5].right],['ready -','Забрать 100 ◎']);
+ // A server without sign-in gives no «сохрани прогресс»: eighteen steps, and one pip in «Профиль».
+ p.pane.update({quests:view({},{facts:{signIn:false}})});assert.equal(p.groups().length,7);assert.deepEqual([p.groups()[5].pips,p.groups()[5].right],['-','аватар']);assert.equal(p.box.find('quests-badges').find('quests-title').kids[1].textContent,'0 из 18');
 });
 
 test('the panel: a refusal is said and the buttons come back; a lost answer keeps them off until the account is read',async()=>{
@@ -215,19 +260,40 @@ test('the panel: a refusal is said and the buttons come back; a lost answer keep
  assert.equal(p.box.find('quests-doubt'),null);assert.equal(p.rows()[1].got,true);assert.equal(p.box.find('quests-streak').find('quest-claim').disabled,false);
 });
 
+test('the panel: the keyboard\'s place stays in the sheet through a claim, on the next thing to press; a player elsewhere is not pulled in',async()=>{
+ const p=page(),facts={signIn:false};
+ p.pane.update({owner:'me',nick:'Я',balance:0,quests:view({f:1},{facts})});p.pane.show();
+ assert.deepEqual(p.box.all(k=>k.tag==='button').map(b=>nb(b.textContent)),['Забрать 10 ◎','Забрать 50 ◎']);
+ const first=p.rows()[1].button;first.focus();first.click();
+ // On its way: every button is off, so nothing has the place, and the answer of the account alone does not give it.
+ assert.equal(document.activeElement,null);
+ const answer={kind:'quest',claim:'task',key:'free',bonus:0,cases:0,streak:1,coins:10,balance:10,quests:view({f:1,c:8,s:1,sd:DAY,sp:0,e:10},{facts})};p.pane.update(answer);assert.equal(document.activeElement,null);
+ // The claim has ended: the next «Забрать», the streak's, has it. Enter after Enter takes everything.
+ p.sent[0].resolve(answer);await settle();
+ assert.equal(nb(document.activeElement.textContent),'Забрать 5 ◎');assert.equal(document.activeElement,p.box.find('quests-streak').find('quest-claim'));
+ // A refusal gives the place back as well.
+ document.activeElement.click();p.sent[1].reject(Error('Эта награда уже получена.'));await settle();assert.equal(nb(document.activeElement.textContent),'Забрать 5 ◎');
+ // Whoever is not in the sheet stays where they are, whatever is drawn.
+ document.activeElement=null;p.pane.update({balance:10,quests:view({f:1,p:2,c:8,s:1,sd:DAY,sp:0,e:10},{facts})});assert.equal(document.activeElement,null);
+ // A lost answer leaves nothing to press: the place is not kept for later.
+ const again=p.box.find('quests-streak').find('quest-claim');again.focus();again.click();p.sent[2].reject(new TypeError('Связь пропала.'));await settle();
+ assert.equal(document.activeElement,null);p.pane.update({owner:'me',nick:'Я',balance:10,quests:view({f:1,p:2,c:8,s:1,sd:DAY,sp:0,e:10},{facts})});assert.equal(document.activeElement,null);
+});
+
 test('the panel never shows yesterday\'s tasks as today\'s: at the turn of the day it says so and asks for the account once',()=>{
  const p=page(),q=view({p:5});
  p.pane.update({owner:'me',nick:'Я',balance:0,quests:q});p.pane.show();
  assert.equal(p.rows().length,3);const clock=p.box.find('quests-title').kids[1];
  // The countdown moves by itself, and nothing else is drawn anew for it.
- p.clock=q.nextAt-90000;p.pane.tick();assert.equal(clock.textContent,'новые через 2 мин');assert.equal(p.box.find('quests-title').kids[1],clock);
- p.clock=q.nextAt-1;p.pane.tick();assert.equal(clock.textContent,'новые через меньше минуты');assert.equal(p.refreshed,0);
+ p.clock=q.nextAt-(3*60+20)*60000;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 3 ч','Новые задания через 3 ч 20 мин. Незабранная награда сгорает.']);
+ p.clock=q.nextAt-90000;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 2 мин','Новые задания через 2 мин. Незабранная награда сгорает.']);assert.equal(p.box.find('quests-title').kids[1],clock);
+ p.clock=q.nextAt-1;p.pane.tick();assert.deepEqual([clock.textContent,clock.title],['ещё 1 мин','Новые задания через меньше минуты. Незабранная награда сгорает.']);assert.equal(p.refreshed,0);
  p.clock=q.nextAt;p.pane.tick();
  assert.equal(p.rows().length,0);assert.equal(p.text('quests-none'),'Задания сменились. Читаю новые…');assert.equal(p.refreshed,1);
  p.pane.tick();p.pane.show();assert.equal(p.refreshed,1,'Asked once for one turn');
  // The new day's view arrives: its tasks, from nothing.
  p.clock=q.nextAt+1000;p.pane.update({owner:'me',nick:'Я',balance:0,quests:questView({quests:JSON.stringify({v:1,d:DAY,p:5}),quest_stood:0,daily_day:''},p.clock,{got:15,cost:249})});
- assert.equal(p.rows().length,3);assert.ok(p.rows().every(r=>r.count.startsWith('0/')));
+ assert.equal(p.rows().length,3);assert.ok(p.rows().every(r=>r.right.startsWith('0 / ')));
 });
 
 test('the panel: a guest, a server without tasks, another account; and what playing has just finished is told only while the panel is away',()=>{
@@ -256,7 +322,12 @@ test('the page: a chip by «Забрать стикеры», a dialog of its own
  const [app,index,css]=await Promise.all(['public/app.js','public/index.html','public/quests.css'].map(f=>readFile(f,'utf8')));
  // The chip stands in the heading of the sticker strip, between its words and the free stickers; hidden until the server says there are tasks.
  assert.ok(index.includes('<h2 id="quickPickTitle">Быстрая наклейка</h2><button class="quests-chip" id="questsChip" type="button" hidden></button><button class="charge-button" id="chargeButton" type="button" hidden></button>'));
- assert.match(index,/<dialog class="rules-dialog quests-dialog" id="questsDialog"><div class="dialog-head">.*<span id="questsBalance">0<\/span> ◎<\/span><button class="dialog-close" id="questsClose" aria-label="Закрыть">×<\/button><\/div><div class="rules-content quests-panel" id="questsPanel"><\/div><\/dialog>/);
+ // The dialog's head is its title and the way out, nothing else: no word over the title, no balance.
+ assert.ok(index.includes('<dialog class="rules-dialog quests-dialog" id="questsDialog"><div class="dialog-head"><h2>Задания</h2><button class="dialog-close" id="questsClose" aria-label="Закрыть">×</button></div><div class="rules-content quests-panel" id="questsPanel"></div></dialog>'));
+ // One narrow column at every width, a hairline between its parts; nothing in it is a card, and nothing is filled but «Забрать».
+ assert.match(css,/\.quests-dialog\{width:min\(440px,calc\(100% - 20px\)\);/);assert.match(css,/\.quests-part\+\.quests-part\{margin-top:12px;padding-top:12px;border-top:1px solid var\(--line,#363a3f\)\}/);
+ {const sheet=css.slice(css.indexOf('/* The dialog:'));assert.ok(!/grid-template-columns|min-width:\d+px\)\{[^}]*quests-dialog/.test(sheet));assert.deepEqual(sheet.match(/[^{}]*\{[^}]*background:(?!none)[^}]*\}/g).map(rule=>rule.trim().split('{')[0]).filter(sel=>!/claim|mark|pips/.test(sel)),[]);
+  assert.ok(!/quest-(badge|grid|about|nick|meter|bar|burn|foot)|quests-wallet|eyebrow/.test(css));}
  assert.ok(index.includes('<link rel="stylesheet" href="/quests.css">'));
  // The header keeps its seven entries: no eighth for this.
  assert.equal(index.slice(index.indexOf('<nav class="nav"'),index.indexOf('</nav>')).match(/class="nav-link/g).length,7);

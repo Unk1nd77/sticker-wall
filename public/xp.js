@@ -323,7 +323,7 @@ const QUEST_SAYS={
  streakClaim:(coins,cases)=>coins&&cases?`Забрать +${num(coins)} ◎ и кейс`:cases?'Забрать кейс':`Забрать +${num(coins)} ◎`,
  mark:(day,coins)=>`День ${day}: +${num(coins)} ◎`,markCase:(day,cost)=>`День ${day}: бесплатный кейс за ◎ ${num(cost)} на выбор`,
  freeHint:cost=>`Бесплатный кейс за серию: любой кейс за ◎ ${num(cost)}. Щёлкни, чтобы выбрать.`,
- pick:'Щёлкни значок — скажу, за что он.',
+ 
  paidStreak:(d,cost)=>(d.coins?`+${num(d.coins)} ◎ за серию.`:'')+(d.coins&&d.cases?' ':'')+(d.cases?`Бесплатный кейс за ◎ ${num(cost)} твой. Щёлкни здесь, чтобы выбрать.`:''),
  finished:(list,w)=>list.length>1?`Выполнено заданий: ${list.length}. Щёлкни здесь, чтобы забрать +${num(list.reduce((n,t)=>n+t.coins,0))} ◎.`:`«${w.task[list[0].key](list[0].of)}». Щёлкни здесь, чтобы забрать +${num(list[0].coins)} ◎.`,
  finishedTitle:list=>list.length>1?'Задания выполнены':'Задание выполнено',

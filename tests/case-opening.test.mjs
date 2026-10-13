@@ -425,7 +425,7 @@ test('a prize is one line: its name, «новый» or the count, the shield and
  assert.ok(p.html.includes('<span class="prize-badge new" title="Бесплатный стикер дня добавлен в твой инвентарь. Завтра будет ещё один.">новый</span>'));
  assert.ok(p.says.includes('Бесплатный стикер дня добавлен в твой инвентарь. Завтра будет ещё один.'));
  // The line is put up when the reel has stopped, said to a screen reader, and the reminder to save may follow it.
- assert.match(app,/spinState='won';[^\n]*const prize=prizeLine\(win,d\);\$\('#winnerReveal'\)\.hidden=false;\$\('#winnerReveal'\)\.innerHTML=prize\.html;caseSays\(prize\.says\);dropHint\(win\);\$\('#revealButton'\)\.textContent='Забрать';\$\('#revealButton'\)\.title='Забрать в коллекцию: закрыть кейс и перейти к своим стикерам';/);
+ assert.match(app,/spinState='won';[^\n]*const prize=prizeLine\(win,d\);\$\('#winnerReveal'\)\.hidden=false;\$\('#winnerReveal'\)\.innerHTML=prize\.html;caseSays\(prize\.says\);\$\('#revealButton'\)\.textContent='Забрать';\$\('#revealButton'\)\.title='Забрать в коллекцию: закрыть кейс и перейти к своим стикерам';/);
  // A narrow phone keeps the line one line: the name and the rarity are read on the prize's own sticker, right over it,
  // where the name may take two lines; the line keeps the three marks. While the reel runs again the line keeps its room.
  const narrow=css.slice(css.indexOf('@media(max-width:480px){'),css.indexOf('@media(max-width:340px){'));

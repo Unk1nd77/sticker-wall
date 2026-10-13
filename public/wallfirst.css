@@ -135,7 +135,6 @@
 .save-panel button{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .save-panel .save-go,.save-panel .save-close{background:#8d46ff;border-color:#8d46ff;color:#fff}
 .save-panel .save-close{min-width:120px}
-.save-inline{border:0;background:none;padding:0;color:#ad6eff;font:inherit;text-decoration:underline;cursor:pointer}
 .toast.action.show{pointer-events:auto;cursor:pointer}
 /* Retention: collection progress and the free daily case on the case cards. */
 .case-progress{display:block;margin:0;color:var(--muted);font-size:11px}.featured-case .case-progress{margin-top:8px}

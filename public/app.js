@@ -3,7 +3,7 @@ import {caseArtwork,caseAccent,caseArtUrl} from './case-art.js?v=4';
 import {createCarouselAutoplay,CASE_CAROUSEL_INTERVAL} from './carousel-autoplay.js';
 import {joinAsHuman} from './join.js';
 import {createRetry} from './retry.js';
-import {savePanel,hintDue,worthSaving} from './save.js';
+import {savePanel,hintDue} from './save.js';
 import {avatarPanel,showAvatar,avatarTag} from './avatar.js';
 import {QUEST_WORDS,questsPanel,questsStale,streakFree,freeOdds,taskDone,tasksDone,badgeTag} from './quests.js';
 import {createWall,patched,nearView,nearZoom,cellsOver,cellIds,REACH,RING,OV_WORLD,OV_SPAN} from './wall-data.js';
@@ -182,8 +182,6 @@ setInterval(questsTick,30000);
 // The dialog stands alone: opened from a toast inside another dialog, it takes that one's place. Not while the reel runs.
 function openQuests(){if(spinState==='spinning')return;questNews=[];for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='questsDialog')d.close();showDialog($('#questsDialog'));questsPane.show();}
 $('#questsChip').onclick=openQuests;$('#questsClose').onclick=()=>$('#questsDialog').close();
-// One reminder a day, inside the case dialog, when a rare or better sticker drops for a guest.
-function dropHint(s){if(!save.clientId||save.linked||!worthSaving(s.rarity)||!hintDue('drop'))return;const b=document.createElement('button');b.type='button';b.className='save-inline';b.textContent='Сохранить прогресс, чтобы не потерять';b.onclick=()=>{dialog.close();openSave();};$('#caseDescription').append(' ',b);}
 $('#nickForm').addEventListener('submit',async e=>{e.preventDefault();const next=cleanNick($('#nickInput').value);if(!next)return toast(NICK_RULE);if(next===nick)return editNick(false);try{await asked(api('nick',{nick:next}));editNick(false);toast(`Теперь тебя зовут ${next}`);}catch(error){toast(error.message);}});
 function updateStats(){const total=Object.values(inventory).reduce((sum,n)=>sum+n,0);$('#balanceValue').textContent=num(balance);$('#collectionTotal').textContent=num(total);$('#collectionTotal').nextSibling.textContent=' '+plural(total,['экземпляр','экземпляра','экземпляров']);renderCaseWallet();}
 function eventLog(message){const list=$('#eventLog');if(!list)return;if(list.dataset.empty!=='false'){list.replaceChildren();list.dataset.empty='false';}const item=document.createElement('li');item.textContent=message;list.prepend(item);while(list.children.length>4)list.lastChild.remove();}
@@ -1050,7 +1048,7 @@ async function spinCurrentCase(again=false){
   await Promise.race([spinAnimation.finished.catch(()=>{}),sleep(duration+300)]);if(!dialog.open)dialog.showModal();track.style.transform=reelAt(REEL_STOP,stop);spinAnimation.cancel();spinAnimation=null;
   // A beat with the marker where the reel stopped; then the prize is lifted out and brought to the middle, and the rest dims.
   if(!reduced)await sleep(REEL_BEAT);
-  reelIndex=REEL_STOP;spinState='won';dialog.classList.remove('spinning');dialog.classList.add('won');dialog.dataset.drop=win.rarity;dialog.style.setProperty('--drop-color',RARITIES[win.rarity].color);track.style.transform=reelAt(REEL_STOP);track.children[REEL_STOP].classList.add('winning');const prize=prizeLine(win,d);$('#winnerReveal').hidden=false;$('#winnerReveal').innerHTML=prize.html;caseSays(prize.says);dropHint(win);$('#revealButton').textContent='Забрать';$('#revealButton').title='Забрать в коллекцию: закрыть кейс и перейти к своим стикерам';$('#openAgainButton').hidden=false;renderCaseWallet();renderCaseLuck(win.rarity==='legendary'&&!d.free);$('#revealButton').disabled=false;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;
+  reelIndex=REEL_STOP;spinState='won';dialog.classList.remove('spinning');dialog.classList.add('won');dialog.dataset.drop=win.rarity;dialog.style.setProperty('--drop-color',RARITIES[win.rarity].color);track.style.transform=reelAt(REEL_STOP);track.children[REEL_STOP].classList.add('winning');const prize=prizeLine(win,d);$('#winnerReveal').hidden=false;$('#winnerReveal').innerHTML=prize.html;caseSays(prize.says);$('#revealButton').textContent='Забрать';$('#revealButton').title='Забрать в коллекцию: закрыть кейс и перейти к своим стикерам';$('#openAgainButton').hidden=false;renderCaseWallet();renderCaseLuck(win.rarity==='legendary'&&!d.free);$('#revealButton').disabled=false;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;
   // The rarer the prize, the longer the chime: one note for a common sticker, five for a mythic one.
   [659,784,988,1319,1568].slice(0,Object.keys(RARITIES).indexOf(win.rarity)+1).forEach((note,k)=>setTimeout(()=>beep(note,.28,.04),k*95));
  }catch(e){spinState='idle';dialog.classList.remove('spinning');$('#openAgainButton').hidden=true;$('#winnerReveal').hidden=true;$('#caseDescription').textContent=e.message;$('#viewCaseContents').disabled=false;$('#dialogClose').disabled=false;armReveal();await refreshState().catch(()=>{});if(spinState==='idle'&&dialog.open)armReveal();}

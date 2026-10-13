@@ -77,8 +77,19 @@
 .quest-got svg,.streak-mark svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* The one strong button, in the legendary's gold: «Забрать», and the way to a free case that waits. It keeps one width
    whatever it says, «Секунду…» too, so a press moves nothing. */
-.quests-panel .quest-claim,.quests-panel .quest-free{justify-self:end;min-width:136px;height:36px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffd768,#f0b429);color:#1b1300;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
-.quests-panel .quest-claim:hover:enabled,.quests-panel .quest-free:hover:enabled{background:linear-gradient(180deg,#ffe28c,#f7c148)}
+.quests-panel .quest-free{justify-self:end;min-width:136px;height:36px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffd768,#f0b429);color:#1b1300;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
+.quests-panel .quest-free:hover:enabled{background:linear-gradient(180deg,#ffe28c,#f7c148)}
+/* A row whose reward waits is itself what is pressed (quests.js): it is gold, lighter under the pointer, a touch
+   smaller while pressed, and where a button would stand it says «Забрать 10 ◎» in a quiet gold pill of one width
+   («Секунду…» too). The day of the week whose prize waits is pressed the same way. */
+.quest-claim{justify-self:end;box-sizing:border-box;min-width:128px;padding:0 14px;border-radius:999px;background:#ffc7452e;color:#ffd768;font-size:13px;font-weight:800;line-height:32px;text-align:center;white-space:nowrap}
+.quests-panel .press[tabindex]{cursor:pointer;transition:transform .08s}
+.quest-row.press{box-shadow:inset 0 0 0 1px #ffc74559}
+.quest-row.press:active,.streak-mark.press:active{transform:scale(.985)}
+.streak-mark.press{box-shadow:inset 0 0 0 2px #ffc745}
+.streak-mark.going{opacity:.5}
+.quests-panel .press[aria-disabled=true]{cursor:default;opacity:.6;transform:none}
+@media(hover:hover){.quest-row.press:not([aria-disabled=true]):hover{background:linear-gradient(90deg,#ffc7453d,#ffc7451f 70%)}.quest-row.press:not([aria-disabled=true]):hover .quest-claim{background:#ffc74552}.streak-mark.press:not([aria-disabled=true]):hover{background:#ffc74540}}
 .quests-panel .quest-link{justify-self:end;min-height:32px;padding:0 8px 0 0;border:0;background:none;color:var(--accent-text,#9eb1ff);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .quests-panel .quest-link:hover:enabled{text-decoration:underline}
 .quests-panel button:disabled{opacity:.5;cursor:default}
@@ -120,7 +131,8 @@
   .quests-panel .quest-tab{font-size:18px}
   .quest-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;min-height:64px;padding:8px 8px 10px 14px}
   .quest-row>:nth-child(1){grid-area:1/1}.quest-row>:nth-child(2){grid-area:2/1/3/3;margin-right:96px}.quest-row>:nth-child(3){grid-area:2/2}.quest-row>:nth-child(4){grid-area:1/2;min-height:30px}
-  .quests-panel .quest-claim,.quests-panel .quest-free{min-width:0;height:32px;padding:0 12px}
+  .quests-panel .quest-free{min-width:0;height:32px;padding:0 12px}
+  .quest-claim{min-width:0;padding:0 12px;line-height:30px}
   .quest-pay,.quest-got,.quests-panel .quest-link{margin-right:0;padding-right:2px}
   .streak-marks{gap:4px}.streak-mark{height:46px;border-radius:10px;font-size:12px}
   .streak-mark.paid::after{top:2px;right:5px;font-size:9px}

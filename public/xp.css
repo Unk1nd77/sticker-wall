@@ -492,9 +492,18 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .quest-got{justify-self:end;display:grid;place-items:center;width:16px;height:16px;color:#21a121}
 .quest-got svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
 /* The button keeps one width whatever it says, «Секунду…» too, so a press moves nothing. */
-.quests-panel .quest-claim{justify-self:end;min-width:116px;min-height:23px;padding:2px 8px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);box-shadow:inset 0 0 0 2px #98b8ea;color:#000;font-weight:700;white-space:nowrap}
-.quests-panel .quest-claim:hover:not(:disabled){box-shadow:inset 0 0 0 2px #f8b636}
-.quests-panel .quest-claim:disabled{color:#aca899;border-color:#c9c7ba;box-shadow:none;cursor:default}
+/* A row whose reward waits is itself what is pressed (quests.js): it is lit the way a thing under the pointer is on
+   this desktop, selected while pressed, and where a button would stand it says «Забрать +10 ◎» as a link does. The
+   day of the week whose prize waits is pressed the same way. */
+.quest-claim{justify-self:end;min-width:108px;color:var(--link);font-weight:700;text-align:right;text-decoration:underline;white-space:nowrap}
+.quests-panel .press[tabindex]{cursor:pointer}
+.quest-row.press{background:#fff4c9;box-shadow:inset 0 0 0 1px #f8b636}
+.quest-row.press:active{background:var(--sel)}
+.quest-row.press:active>*{color:#fff}
+.streak-mark.press:active{background:var(--sel);color:#fff}
+.streak-mark.going{opacity:.5}
+.quests-panel .press[aria-disabled=true]{cursor:default;opacity:.6}
+@media(hover:hover){.quest-row.press:not([aria-disabled=true]):hover{box-shadow:inset 0 0 0 2px #f8b636}.streak-mark.press:not([aria-disabled=true]):hover{background:#ffe9a3}}
 /* The way to a free case that waits is an ordinary button of this desktop, in the streak's place for one. */
 .quests-panel .quest-free{flex:none;min-height:23px;padding:3px 12px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4);color:#000;white-space:nowrap}
 .quests-panel .quest-free:hover:not(:disabled){box-shadow:inset 0 0 0 2px #f8b636}
@@ -531,7 +540,7 @@ mark.club{background:none;color:#8a6d0b;font-weight:700;white-space:nowrap}
 .streak-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
 .streak-mark.case{color:#8a6d0b}
 .quest-acts{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:3px}
-@media(pointer:coarse){.quests-panel .quest-tab{min-height:30px}.quests-panel .quest-tab.on{min-height:33px}.quests-panel .quest-claim,.quests-panel .quest-free{min-height:30px}.quests-panel .quest-link{min-height:30px}}
+@media(pointer:coarse){.quests-panel .quest-tab{min-height:30px}.quests-panel .quest-tab.on{min-height:33px}.quests-panel .quest-free{min-height:30px}.quests-panel .quest-link{min-height:30px}}
 /* On a phone the window stands at the top of the screen and may take all of it above the taskbar, so that it is
    whole at once where the screen allows; where it does not, the window scrolls inside itself. On a wide one (a phone
    on its side, a tablet) it keeps the width it has on a desktop, in the middle of the screen. */

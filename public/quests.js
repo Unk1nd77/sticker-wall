@@ -110,14 +110,13 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
  // doubt: a claim of this panel was lost on the way (send threw a TypeError): nobody here knows whether it was paid.
  // Until the account has been read again the buttons stay off.
  // tab: which of the two tabs is in front ('tasks', 'badges'); front: its pane.
- let s={owner:'',nick:'',balance:0,guest:true},q=null,busy='',doubt=false,asked=0,clock=null,held=false,tab='tasks',front=null;
+ let s={owner:'',nick:'',balance:0,guest:true},q=null,busy='',doubt=false,asked=0,clock=null,held=false,onward=false,tab='tasks',front=null;
  const add=(to,tag,cls,text='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.append(el);return el;};
  const button=(to,cls,text,press,off=false)=>{const el=add(to,'button',cls,text);el.type='button';el.disabled=!!busy||doubt||off;el.onclick=press;return el;};
- const claim=(to,id,text,body,paid)=>button(to,'quest-claim',busy===id?w.wait:text,()=>run(id,body,paid));
  const taken=to=>{const el=add(to,'span','quest-got');el.setAttribute('role','img');el.setAttribute('aria-label',w.got);el.append(svg(TICK));return el;};
  const visible=()=>box.isConnected&&box.offsetParent!==null;
- // A row is one rectangle: its words, a bar, how far it is, and at its end what it pays, the button that takes that, or
- // a tick. The bar is one piece a step (a task has one, «Все три» three, a group of achievements one a step); a piece is
+ // A row is one rectangle: its words, a bar, how far it is, and at its end what it pays, «Забрать …» when the row
+ // itself is pressed to take it, or a tick. The bar is one piece a step (a task has one, «Все три» three, a group of achievements one a step); a piece is
  // [how full, 0 to 1, and 'got' (taken), 'ready' (waits to be taken) or '' (on its way)].
  const bar=(to,pieces)=>{const el=add(to,'span','quest-bar');el.setAttribute('aria-hidden','true');for(const [fill,cls] of pieces)add(el,'i',cls).style.setProperty('--fill',String(Math.max(0,Math.min(1,fill||0))));return el;};
  // What waits to be taken in each tab: the number its tab carries, and the tab that is in front when the sheet opens.
@@ -174,13 +173,25 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   el.onblur=()=>{if(noted===el)unnote();};
   return el;
  };
+ // A thing whose reward waits is itself what is pressed to take it (the owner's word of 14 October 2026: no «Забрать»
+ // button in a row): a click, a tap, Enter or Space on it sends the claim. A mouse resting on it still gets its note,
+ // and so does the keyboard's place; a finger's tap takes at once and shows none. To a screen reader it is a button
+ // whose name says what it takes. While any claim is on its way, or one is in doubt, it answers nothing.
+ const press=(el,id,label,body,paid)=>{
+  const go=()=>run(id,body,paid);
+  el.classList.add('press');el.setAttribute('role','button');el.setAttribute('aria-label',label);if(busy||doubt)el.setAttribute('aria-disabled','true');
+  el.onclick=go;el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go();}};
+  return el;
+ };
+ // Where a row's button stood: what a press on the row takes, or that the claim is on its way. It keeps its width.
+ const claim=(to,id,text)=>add(to,'span','quest-claim',busy===id?w.wait:text);
  document.addEventListener('pointerdown',e=>{if(noted&&!noted.contains(e.target))unnote();},true);
  document.addEventListener('keydown',e=>{if(noted&&e.key==='Escape'){e.preventDefault();e.stopPropagation();unnote();}},true);
  document.addEventListener('cancel',e=>{if(noted){e.preventDefault();unnote();}},true);
  const turn=()=>{clock.textContent=w.left(untilShort(q.nextAt-now()));if(noted===clock)note.textContent=word(clock);};
  async function run(id,body,done){
   if(busy||doubt)return;busy=id;draw();
-  try{const d=await send(body);busy='';draw();done(d);}
+  try{const d=await send(body);busy='';onward=true;draw();onward=false;done(d);}
   catch(e){busy='';doubt=e instanceof TypeError;draw();failed(e,w.failTitle);}
  }
  function today(to){
@@ -194,7 +205,7 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
    add(row,'span','quest-name',w.task[t.key]?.(t.of)||t.key);
    bar(row,[[t.n/t.of,t.claimed?'got':done?'ready':'']]);add(row,'span','quest-count',w.count(t.n,t.of));
    if(t.claimed)taken(row);
-   else if(done)claim(row,`task:${t.key}`,w.claim(t.coins),{kind:'task',key:t.key},d=>told(w.paidTask(d),w.title,d));
+   else if(done){claim(row,`task:${t.key}`,w.claim(t.coins));press(row,`task:${t.key}`,`${w.task[t.key]?.(t.of)||t.key}. ${w.claim(t.coins)}`,{kind:'task',key:t.key},d=>told(w.paidTask(d),w.title,d));}
    else if(t.needsSignIn)hint(button(row,'quest-link',w.signIn,()=>toSignIn?.()),w.signInHint);
    else add(row,'span','quest-pay',w.pay(t.coins));
   }
@@ -209,17 +220,20 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   spot(add(head,'h3','',w.streak(s.n)),'streak',w.streakHint);
   // The week: seven cells in a row, each with what its day gives in sight (the seventh a case); its note says the
   // same in words, and whether that is taken or waits.
-  const marks=add(part,'ol','streak-marks');
+  const marks=add(part,'ol','streak-marks');let due=false;
   for(const [i,m] of streakMarks(q).entries()){
    const el=add(marks,'li',['streak-mark',m.state,m.today?'today':'',m.coins?'':'case'].filter(Boolean).join(' '),m.coins?w.day(m.coins):''),day=[m.coins?w.mark(i+1,m.coins):w.markCase(i+1,s.cost),m.state==='paid'?w.got:m.state==='due'?w.ready:''].filter(Boolean).join(' · ');
    spot(el,`mark:${i+1}`,day).setAttribute('aria-label',day);
    if(!m.coins)el.append(svg(CASE_SIGN));
+   // The cell of a day whose prize waits is pressed to take what the streak has to give (every such day at once).
+   if(m.state==='due'&&s.claim){due=true;if(busy==='streak')el.classList.add('going');press(el,'streak',`${w.streakClaim(s.claim.coins,s.claim.cases)}. ${day}`,{kind:'streak'},d=>told(w.paidStreak(d,s.cost),w.title,d));}
   }
-  // Under them, only while there is something to take: the prize of the days counted, and, in the same place and
-  // of the same kind, the button that leads to the cases a free case that waits can open.
-  if(!s.claim&&!s.free)return;
+  // Under them, only while a free case waits: the button that leads to the cases it can open. (And, should the
+  // streak ever have a prize with no cell of this week to show it, a button for that prize.)
+  const stray=s.claim&&!due;
+  if(!stray&&!s.free)return;
   const acts=add(part,'div','quest-acts');
-  if(s.claim)claim(acts,'streak',w.streakClaim(s.claim.coins,s.claim.cases),{kind:'streak'},d=>told(w.paidStreak(d,s.cost),w.title,d));
+  if(stray)button(acts,'quest-free',busy==='streak'?w.wait:w.streakClaim(s.claim.coins,s.claim.cases),()=>run('streak',{kind:'streak'},d=>told(w.paidStreak(d,s.cost),w.title,d)));
   if(s.free>0)hint(button(acts,'quest-free',w.free(s.free),()=>toCases?.()),w.freeHint(s.cost));
  }
  function badges(to){
@@ -236,7 +250,7 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
    bar(row,g.steps.map(st=>st[2]===2?[1,'got']:st[2]===1?[1,'ready']:[st===ahead&&typeof st[0]==='number'&&g.n!==undefined?g.n/st[0]:0,'']));
    add(row,'span','quest-count',step?w.next[g.key]?.(step[0])??w.count(g.n,step[0]):'');
    if(!step)taken(row);
-   else if(step[2]===1)claim(row,`badge:${g.key}`,w.claim(step[1]),{kind:'achievement',key:g.key,of:step[0]},d=>told(w.paidBadge(d),w.title,d));
+   else if(step[2]===1){claim(row,`badge:${g.key}`,w.claim(step[1]));press(row,`badge:${g.key}`,`${w.group[g.key]||g.key}. ${w.claim(step[1])}`,{kind:'achievement',key:g.key,of:step[0]},d=>told(w.paidBadge(d),w.title,d));}
    else add(row,'span','quest-pay',w.coins(step[1]));
   }
  }
@@ -263,9 +277,10 @@ export function questsPanel(box,{send,told,failed,shown,finished,now,refresh,toC
   if(wallet)wallet.textContent=num(s.balance);
   box.textContent='';clock=null;front=null;texts=new Map();says=new Map();spots=new Map();
   fill();box.append(note);
-  if(was){spots.get(was)?.focus({preventScroll:true});return;}
+  // (After a claim that went through, a place on the thing just taken moves on to the next thing that waits.)
+  if(was){const el=spots.get(was),next=onward&&el&&!el.classList.contains('press')?front?.querySelector('.press:not(:disabled)'):null;(next||el)?.focus({preventScroll:true});return;}
   if(!held)return;
-  const next=front?.querySelector('.quest-claim:not(:disabled)')||front?.querySelector('button:not(:disabled)');
+  const next=front?.querySelector('.press:not(:disabled)')||front?.querySelector('button:not(:disabled)');
   if(next)next.focus({preventScroll:true});
   if(next||!busy)held=false;
  }

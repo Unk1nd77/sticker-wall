@@ -8,7 +8,7 @@ import {placementOutcome,pasteOutcome,ghostLook,CLUB_ZONE,RARITIES} from '../pub
 // A paste fights every live sticker under it (the owner's rule of 9 October 2026). What both clients do with the
 // server's answer: the words the player reads, with the totals, and the wall corrected at once. Each client is read as
 // text and its own place() is run on stand-ins, as in careless-player.test.mjs and xp-careless.test.mjs.
-const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),html=await readFile('public/index.html','utf8');
+const app=await readFile('public/app.js','utf8'),xp=await readFile('public/xp.js','utf8'),html=await readFile('public/index.html','utf8'),css=await readFile('public/wallfirst.css','utf8');
 const cut=(src,from,to)=>{const a=src.indexOf(from),b=src.indexOf(to,a+from.length);assert.ok(a>=0&&b>a,`still there: «${from}» … «${to}»`);return src.slice(a,b);};
 const num=n=>Number(n||0).toLocaleString('ru-RU');
 const fight=(id,damage,hp,maxHp,own)=>({id,damage,hp,maxHp,destroyed:hp===0,...(own?{own:true}:{})});
@@ -182,11 +182,17 @@ test('with a sticker in hand both clients outline every sticker it would fight, 
  assert.ok(app.includes("const GHOST={fine:'#45b585',refused:'#bd74f4',lost:'#e5484d'};"));
  assert.ok(app.includes("const outcomeAt=at=>pasteOutcome(proposal(at),placements,stickers.get(armed),now(),club);"));
  assert.match(inHand,/const result=outcomeAt\(at\),look=ghostLook\(result\),color=GHOST\[look\];if\(look==='lost'\)drawLost\(p,color\);else\{drawImage\(p,\.65\);ctx\.setLineDash\(\[5,4\]\);footprint\(p,color,true\);\}/);
- assert.match(inHand,/ctx\.setLineDash\(\[2,3\]\);for\(const f of result\.fights\|\|\(result\.target\?\[result\]:\[\]\)\)footprint\(f\.target,color\);ctx\.setLineDash\(\[\]\);\};$/);
- // A sticker that will burn is drawn like any sticker in hand, in red dashes, with a faint cross and no words.
+ assert.match(inHand,/ctx\.setLineDash\(\[2,3\]\);for\(const f of result\.fights\|\|\(result\.target\?\[result\]:\[\]\)\)footprint\(f\.target,color\);ctx\.setLineDash\(\[\]\);return result;\};$/);
+ // A sticker that will burn is drawn like any sticker in hand, in red dashes, with a small flame on its corner: a drawn path, no words, no tint.
  const lost=cut(app,'function drawLost(p,color){','\nfunction footprint(');
- assert.ok(lost.includes('drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);')&&lost.includes('ctx.globalAlpha=.4;'));
- assert.ok(lost.includes('ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);'));assert.ok(!/fillText|strokeText/.test(lost));
+ assert.ok(lost.includes('drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);'));
+ assert.ok(lost.includes('h=Math.max(16,Math.min(30,side/3))')&&lost.includes('flamePath(FLAME,x,y,w,h);')&&lost.includes("ctx.strokeStyle='#fff';"));
+ assert.ok(!/fillText|strokeText|globalAlpha|lineTo/.test(lost));
+ // Under a mouse the bar of the sticker in hand says it in a line of its own, written only when it changes, never while a paste is pinned.
+ assert.ok(app.includes("const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?fightPlan(held,stickers.get(armed)):'');"));
+ assert.ok(app.includes("function showBurn(text){const line=$('#armedBurn');if(line.textContent!==text)line.textContent=text;if(line.hidden!==!text)line.hidden=!text;}"));
+ assert.ok(app.includes("function disarm(){armed=null;pin=null;renderPlan();showBurn('');"));
+ assert.match(css,/\.placement-tools \.armed-burn\{position:absolute;left:0;right:0;bottom:calc\(100% \+ 6px\);/);
  assert.match(xp,/if\(!closed\)\{ctx\.setLineDash\(\[2,3\]\);for\(const t of result\.fights\?result\.fights\.map\(f=>f\.target\):\[result\.target\]\)outline\(t,stroke\);\}/);
  // The owner's standing decision: nothing is drawn over the wall to foretell the outcome. No text is drawn with the sticker in hand.
  assert.ok(!/fillText|strokeText/.test(inHand));

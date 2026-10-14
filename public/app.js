@@ -259,12 +259,18 @@ function clampCamera(){camera.x=Math.max(0,Math.min(WORLD_SIZE,camera.x));camera
 function drawImage(p,alpha=1){const s=stickers.get(p.stickerId),im=image(s),pos=screen(p),size=p.size*camera.zoom;if(pos.x+size<0||pos.y+size<0||pos.x-size>viewWidth||pos.y-size>viewHeight)return;ctx.save();ctx.translate(pos.x,pos.y);ctx.rotate((p.rotation||0)*Math.PI/180);ctx.globalAlpha=alpha;if(im?.complete&&im.naturalWidth){ctx.drawImage(im,...stickerImageRect(s,im.naturalWidth,im.naturalHeight,size));}else{ctx.fillStyle='#f4efff';ctx.fillRect(-size/2,-size/2,size,size);ctx.fillStyle='#836a9f';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(im?.failed?'Изображение недоступно':'…',0,4,size-5);}ctx.restore();}
 // The colours of the sticker in hand: see inked (draw).
 const GHOST={fine:'#45b585',refused:'#bd74f4',lost:'#e5484d'};
-// The sticker in hand over a place where it would burn: drawn like any sticker in hand, in red dashes, with a faint
-// cross over it (the owner's word: a strong cross read as «cannot be pasted», and it can).
+// The sticker in hand over a place where it would burn: drawn like any sticker in hand, in red dashes, with a small
+// flame on its top right corner (the owner's word: a cross, even a faint one, read as «cannot be pasted», and it can;
+// a flame says «it will burn»). The flame is a third of the sticker as drawn, never under 16px nor over 30px, so it reads
+// far out and does not cover the picture near; red with a yellow heart, in a thin white edge for any picture and the
+// white wall. It is a drawn path: no text is drawn with the sticker in hand.
+const FLAME=[[.5,0],[.58,.22,.88,.36,.88,.66],[.88,.87,.71,1,.5,1],[.29,1,.12,.87,.12,.66],[.12,.5,.22,.4,.3,.3],[.3,.42,.36,.5,.42,.52],[.4,.34,.44,.16,.5,0]],FLAME_HEART=[[.5,.48],[.55,.62,.68,.7,.68,.82],[.68,.93,.6,.98,.5,.98],[.4,.98,.32,.93,.32,.82],[.32,.7,.45,.62,.5,.48]];
+function flamePath(shape,x,y,w,h){ctx.beginPath();const at=(u,v)=>[x+u*w,y+v*h];ctx.moveTo(...at(...shape[0]));for(const [a,b,c,d,e,f] of shape.slice(1))ctx.bezierCurveTo(...at(a,b),...at(c,d),...at(e,f));ctx.closePath();}
 function drawLost(p,color){
- drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);
- const q=corners(p).map(([x,y])=>screen({x,y})),mid={x:(q[0].x+q[2].x)/2,y:(q[0].y+q[2].y)/2},arm=q.map(c=>({x:mid.x+(c.x-mid.x)*.56,y:mid.y+(c.y-mid.y)*.56}));
- ctx.setLineDash([]);ctx.lineCap='round';ctx.globalAlpha=.4;ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,Math.min(8,Math.hypot(q[1].x-q[0].x,q[2].y-q[1].y)*.045));ctx.beginPath();ctx.moveTo(arm[0].x,arm[0].y);ctx.lineTo(arm[2].x,arm[2].y);ctx.moveTo(arm[1].x,arm[1].y);ctx.lineTo(arm[3].x,arm[3].y);ctx.stroke();
+ drawImage(p,.65);ctx.save();ctx.setLineDash([5,4]);footprint(p,color,true);ctx.setLineDash([]);
+ const q=corners(p).map(([x,y])=>screen({x,y})),side=Math.min(Math.hypot(q[1].x-q[0].x,q[1].y-q[0].y),Math.hypot(q[2].x-q[1].x,q[2].y-q[1].y)),h=Math.max(16,Math.min(30,side/3)),w=h*.8,x=q[1].x-w*.7,y=q[1].y-h*.35;
+ flamePath(FLAME,x,y,w,h);ctx.lineJoin='round';ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#ea4a2a';ctx.fill();
+ flamePath(FLAME_HEART,x,y,w,h);ctx.fillStyle='#ffc23d';ctx.fill();
  ctx.restore();
 }
 function footprint(p,color,fill=false){ctx.beginPath();corners(p).forEach(([x,y],i)=>{const q=screen({x,y});i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=1.5;if(fill){ctx.fillStyle=color+'18';ctx.fill();}ctx.stroke();}
@@ -516,11 +522,12 @@ function draw(){
  // fine, green dashes: the sticker will be pasted, after its fights if there are any;
  // refused, violet dashes: nothing will be pasted and the sticker stays (a shield, the club's quarter for one who is
  // not a member: the server refuses that before anything else, and so does pasteOutcome);
- // lost, red dashes with a faint cross over the sticker (drawLost): the paste is taken and the sticker burns in its
- // fight. Nothing else is put on the wall and no words are added.
+ // lost, red dashes with a small flame on the sticker's corner (drawLost): the paste is taken and the sticker burns in
+ // its fight. Nothing else is put on the wall and no words are drawn; under a mouse the bar of the sticker in hand
+ // says it in a line of its own (showBurn).
  // Far out the page does not know what lies under the sticker: it is drawn alone, and a press there pastes nothing (comeNear).
- const inked=at=>{const p=proposal(at);if(farNow()){drawImage(p,.65);return;}const result=outcomeAt(at),look=ghostLook(result),color=GHOST[look];if(look==='lost')drawLost(p,color);else{drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);}ctx.setLineDash([2,3]);for(const f of result.fights||(result.target?[result]:[]))footprint(f.target,color);ctx.setLineDash([]);};
- if(armed&&pin)inked(pin);if(inHand())inked(world(pointer.x,pointer.y));
+ const inked=at=>{const p=proposal(at);if(farNow()){drawImage(p,.65);return null;}const result=outcomeAt(at),look=ghostLook(result),color=GHOST[look];if(look==='lost')drawLost(p,color);else{drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);}ctx.setLineDash([2,3]);for(const f of result.fights||(result.target?[result]:[]))footprint(f.target,color);ctx.setLineDash([]);return result;};
+ if(armed&&pin)inked(pin);const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?fightPlan(held,stickers.get(armed)):'');
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
  drawMap();pumpPictures();
 }
@@ -678,7 +685,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)unpin();});
 function pastedJust(w){const t=performance.now();if(!fresh||t>=fresh.until||hitTest(w)?.id!==fresh.id)return false;fresh.until=Math.max(fresh.until,t+TAP_AGAIN);return true;}
 function dropGesture(){gesture=null;pinch=null;touches.clear();canvas.classList.remove('panning');}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);const p=localPoint(e);touches.set(e.pointerId,p);drawSoon();if(touches.size>1){if(touches.size===2)startPinch();return;}gesture={x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:false,id:e.pointerId,at:performance.now(),finger:e.pointerType!=='mouse',slop:e.pointerType==='mouse'?TAP_SLOP:TOUCH_SLOP};pointer=p;});
-canvas.addEventListener('pointermove',e=>{const p=localPoint(e);pointer=p;if(gesture&&gesture.id===e.pointerId&&e.pointerType==='mouse'&&!(e.buttons&1))dropGesture();if(touches.has(e.pointerId))touches.set(e.pointerId,p);if(pinch){if(touches.size>1){const m=twoFingers(),w=world(m.x,m.y);camera.x+=pinch.at.x-w.x;camera.y+=pinch.at.y-w.y;zoomTo(pinch.zoom*m.distance/pinch.distance,m);}return;}if(gesture){const dx=p.x-gesture.x,dy=p.y-gesture.y;if(Math.hypot(dx,dy)>gesture.slop)gesture.moved=true;if(gesture.moved){camera.x=gesture.cx-dx/camera.zoom;camera.y=gesture.cy-dy/camera.zoom;clampCamera();canvas.classList.add('panning');queueWall();}}hover=hitTest(world(p.x,p.y))?.id||null;showTarget();drawSoon();});
+canvas.addEventListener('pointermove',e=>{const p=localPoint(e);pointer=p;mouseHand=e.pointerType==='mouse';if(gesture&&gesture.id===e.pointerId&&e.pointerType==='mouse'&&!(e.buttons&1))dropGesture();if(touches.has(e.pointerId))touches.set(e.pointerId,p);if(pinch){if(touches.size>1){const m=twoFingers(),w=world(m.x,m.y);camera.x+=pinch.at.x-w.x;camera.y+=pinch.at.y-w.y;zoomTo(pinch.zoom*m.distance/pinch.distance,m);}return;}if(gesture){const dx=p.x-gesture.x,dy=p.y-gesture.y;if(Math.hypot(dx,dy)>gesture.slop)gesture.moved=true;if(gesture.moved){camera.x=gesture.cx-dx/camera.zoom;camera.y=gesture.cy-dy/camera.zoom;clampCamera();canvas.classList.add('panning');queueWall();}}hover=hitTest(world(p.x,p.y))?.id||null;showTarget();drawSoon();});
 // When a pinch ends, the finger that stays down drags on from where it is; its gesture is born "moved", so lifting it never pastes.
 canvas.addEventListener('pointerup',e=>{if(!touches.delete(e.pointerId))return;if(pinch){if(touches.size>1)startPinch();else{pinch=null;const [p]=touches.values();gesture=p?{x:p.x,y:p.y,cx:camera.x,cy:camera.y,moved:true,finger:true}:null;if(!p)canvas.classList.remove('panning');}return;}const g=gesture;gesture=null;canvas.classList.remove('panning');if(g&&!g.moved){const p=localPoint(e),w=world(p.x,p.y);if(armed){if(tooSoon(g,e))armedAt=Math.max(armedAt,performance.now()-ARM_GUARD+TAP_AGAIN);else if(farNow())comeNear(p);else if(!pastedJust(w)){if(g.finger)tapPaste(w);else place(w);}}else{selected=hitTest(w)?.id||null;showTarget();drawSoon();}}});
 canvas.addEventListener('pointercancel',dropGesture);canvas.addEventListener('lostpointercapture',e=>{if(touches.has(e.pointerId))dropGesture();});window.addEventListener('blur',dropGesture);
@@ -702,7 +709,7 @@ const EXTEND_PAUSE=1500;let targetHtml='',extending=null,extendFree=0,waited=nul
 function showTarget(){const p=placements.find(p=>p.id===(hover||selected));const box=$('#targetInfo');if(!p){box.hidden=true;waited=null;return;}const s=stickers.get(p.stickerId),by=p.owner===owner?null:p.ownerNick!==undefined?{n:p.ownerNick,c:p.ownerClub,a:p.ownerAvatar}:wall.who(p.owner);if(by===undefined)waited=p.id;else if(waited!==p.id)waited=null;box.hidden=false;box.dataset.rarity=s?.rarity||'common';const html=`<strong>${esc(s?.name)}</strong><p${waited===p.id?' style="min-height:2.8em"':''}>${p.owner===owner?`${avatarTag(owner,myAvatar)}Твой стикер`:by===undefined?'Наклеил <span class="nick-avatar"></span>…':by?.n?`Наклеил ${avatarTag(p.owner,by.a)}${esc(by.n)}${by.c?' ★ клуб':''}`:'Стикер на стене'} · ${esc(RARITIES[s?.rarity||'common'].label)}</p><p>${shieldLine(p)}</p><div class="hp-track" style="--rarity-color:${RARITIES[s?.rarity||'common'].color}"><i style="width:${p.hp/p.maxHp*100}%"></i></div><b>${num(p.hp)} / ${num(p.maxHp)} HP</b>${s&&p.owner===owner&&p.hp>0&&p.shieldUntil>now()?`<button class="extend-button" data-extend="${esc(p.id)}"${extending===p.id||performance.now()<extendFree?' disabled':''} title="Добавляет ещё один срок щита. Каждое следующее продление этого стикера вдвое дороже.">Продлить щит · ${num(extendPrice(s.rarity,s.caseCost||cheapestCase,p.extensions||0))} ◎</button>`:''}`;if(html===targetHtml||box.querySelector('button:active'))return;const focused=box.contains(document.activeElement);targetHtml=box.innerHTML=html;if(focused)box.querySelector('button:not(:disabled)')?.focus();}
 $('#targetInfo').addEventListener('click',async e=>{const b=e.target.closest('[data-extend]');if(!b||extending||performance.now()<extendFree)return;const focused=document.activeElement===b;extending=b.dataset.extend;b.disabled=true;try{const d=await asked(action('extend',{placementId:extending}));const p=placements.find(p=>p.id===d.placementId);if(p){p.shieldUntil=d.shieldUntil;p.extensions=d.extensions;}if(!wall.legacy)wall.extended(d.placementId,d.shieldUntil,d.extensions);extendFree=performance.now()+EXTEND_PAUSE;setTimeout(showTarget,EXTEND_PAUSE+30);toast(`Щит продлён за ${num(d.price)} ◎. Следующее продление — ${num(d.nextPrice)} ◎.`);}catch(err){toast(err.message);refused(err);}finally{extending=null;targetHtml='';showTarget();if(focused&&document.activeElement===document.body)$('#targetInfo').querySelector('[data-extend]')?.focus();}});
 function armSticker(id,from=null){if(!(inventory[id]>0))return toast('Этот стикер нужно сначала получить из кейса');armed=id;armedAt=performance.now();armedFrom=from;selected=null;setTab('wall');const s=stickers.get(id);$('#armedImage').src=s.url;$('#armedName').textContent=s.name;$('#armedStats').textContent=`${num(s.hp)} HP · ${num(s.hp)} урона · ×${inventory[id]}`;$('#placementTools').hidden=false;pin=null;renderPlan();canvas.classList.add('armed');renderFavorites();renderWholeScreen();canvas.focus({preventScroll:true});drawSoon();}
-function disarm(){armed=null;pin=null;renderPlan();$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
+function disarm(){armed=null;pin=null;renderPlan();showBurn('');$('#placementTools').hidden=true;canvas.classList.remove('armed');renderFavorites();renderWholeScreen();drawSoon();}
 $('#cancelDraft').onclick=disarm;
 // The sticker in hand as it would lie at a place of the wall, and what pasting it there would do (rules.js).
 // It lies straight, always: stickers are not turned (the owner's decision of 10 October 2026: pasted at every angle
@@ -729,6 +736,13 @@ function fightPlan(out,s){
 // the wall has come and the next press pastes (NEAR_CALL).
 const PIN_CALL='Коснись стикера ещё раз, чтобы наклеить.',FAR_CALL='Отсюда стикер не наклеить: стена слишком далеко. Нажми на неё — она приблизится к этому месту.',NEAR_CALL='Стена приблизилась. Теперь нажми туда, куда наклеить стикер.';
 function renderPlan(){const waits=!!armed&&!!pin&&!farNow(),text=!armed?'':farNow()?FAR_CALL:pin?`${fightPlan(outcomeAt(pin),stickers.get(armed))} ${PIN_CALL}`:performance.now()<nearSaid?NEAR_CALL:'',bar=$('#placementTools'),line=$('#armedPlan');bar.classList.toggle('pinned',!!text);line.hidden=!text;if(line.textContent!==text)line.textContent=text;bar.classList.remove('aloft');if(waits&&overPin(bar)){bar.classList.add('aloft');if(overPin(bar))bar.classList.remove('aloft');}}
+// While a mouse holds the sticker over a place where it would burn, the bar of the sticker in hand says so in a line of
+// its own, the sentence fightPlan makes for it, in a quiet red. The line stands above the bar, over the wall (wallfirst.css):
+// the bar itself never changes its height as the pointer moves. It is written only when what it says changes, and goes
+// over a place that is fine or refused, when the pointer leaves the wall and when the sticker is put away. A finger
+// has the plan row of its pinned paste instead (renderPlan), and the line is not shown while a paste is pinned.
+let mouseHand=false;
+function showBurn(text){const line=$('#armedBurn');if(line.textContent!==text)line.textContent=text;if(line.hidden!==!text)line.hidden=!text;}
 const PASTE_POLL=2500;let pasteTimer;
 async function place(p){
  if(busy||!armed)return;

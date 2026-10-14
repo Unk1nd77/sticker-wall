@@ -379,3 +379,6 @@ body.modal-open{overflow:hidden}
 @media(max-width:380px){.topbar .nav{gap:5px}}
 @media(max-width:359px){.topbar .nav{gap:3px}}
 @media(max-width:339px){.nav-link{font-size:10px}}
+/* The line that says the sticker in hand will burn here (showBurn): a strip of the bar standing on its top edge, over
+   the wall, so the bar keeps its height while the pointer moves. A quiet red, the bar's own dark ground. */
+.placement-tools .armed-burn{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;padding:6px 10px;border:1px solid #e5484d66;border-radius:10px;background:#18191bf5;color:#ff9a9d;font-size:12px;line-height:1.35;pointer-events:none}

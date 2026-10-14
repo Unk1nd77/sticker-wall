@@ -179,7 +179,7 @@ test('the sticker in hand is drawn the moment a finger goes down; not while a fi
  // With an empty hand there is nothing to draw.
  w=wall();w.fire('pointerdown',{pointerType:'touch'});assert.equal(w.context.inHand(),false);
  // draw() asks the wall's gestures, and draws what it drew before.
- assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);const held=inHand\(\)\?inked\(world\(pointer\.x,pointer\.y\)\):null;/);
 });
 
 test('under a finger a paste into a fight takes two taps, and the second pastes where the first was shown; a free place, a mouse and the keyboard paste at once',()=>{
@@ -254,8 +254,8 @@ test('under a finger a paste into a fight takes two taps, and the second pastes 
  assert.match(app,/function showTab\(name,fill=true\)\{[^\n]*featuredAutoplay\.refresh\(\);if\(name!=='wall'\)unpin\(\);\}\n/);
  // The wait is drawn on the wall as the sticker in hand is, and said in the bar. The bar holds the sticker, its name
  // and numbers, the one button that puts it down, and that row: nothing in it turns the sticker.
- assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
- assert.match(html,/<div id="placementTools" class="placement-tools" hidden><img id="armedImage" alt=""><div><strong id="armedName"><\/strong><small id="armedStats"><\/small><\/div><button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);const held=inHand\(\)\?inked\(world\(pointer\.x,pointer\.y\)\):null;/);
+ assert.match(html,/<div id="placementTools" class="placement-tools" hidden><img id="armedImage" alt=""><div><strong id="armedName"><\/strong><small id="armedStats"><\/small><\/div><button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedBurn" class="armed-burn" role="status" hidden><\/p><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
  // The row is as wide as the bar and under its first row; the bar is given a width to hold it. On a phone held
  // sideways, where the bar is narrow and stands beside the map, it takes the map's place for as long as it says this.
  assert.match(css,/\.placement-plan\{flex:1 1 100%;margin:0;/);assert.match(css,/\.placement-tools\.pinned\{flex-wrap:wrap;width:420px\}/);

@@ -457,7 +457,7 @@ test('the panel: a guest, a server without tasks, another account; and what play
 test('the page: a chip by «Забрать стикеры», a dialog of its own that Back closes, and the streak\'s free opening in the case dialog',async()=>{
  const [app,index,css]=await Promise.all(['public/app.js','public/index.html','public/quests.css'].map(f=>readFile(f,'utf8')));
  // The chip stands in the heading of the sticker strip, between its words and the free stickers; hidden until the server says there are tasks.
- assert.ok(index.includes('<h2 id="quickPickTitle">Быстрая наклейка</h2><button class="quests-chip" id="questsChip" type="button" hidden></button><button class="charge-button" id="chargeButton" type="button" hidden></button>'));
+ assert.ok(index.includes('<h2 id="quickPickTitle">Быстрая наклейка</h2><button class="quests-chip" id="questsChip" type="button" hidden><span class="quests-sheet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span id="questsChipText"></span></button><button class="charge-button" id="chargeButton" type="button" hidden></button>'));
  // The dialog's head is its title and the way out, nothing else: no word over the title, no balance.
  assert.ok(index.includes('<dialog class="rules-dialog quests-dialog" id="questsDialog"><div class="dialog-head"><h2>Задания</h2><button class="dialog-close" id="questsClose" aria-label="Закрыть">×</button></div><div class="rules-content quests-panel" id="questsPanel"></div></dialog>'));
  // A wide sheet, on a phone the screen's width.
@@ -481,7 +481,7 @@ test('the page: a chip by «Забрать стикеры», a dialog of its own
  // Every account answer reaches the panel, in the page's own order of answers; the chip and the labels follow it.
  assert.match(app,/savePane\.update\(d\);avatarPane\.update\(d\);if\(d\.serverNow\)serverOffset=d\.serverNow-Date\.now\(\);questsPane\.update\(d\);/);
  assert.match(app,/shown:q=>\{const had=quests\?\.streak;quests=q;renderChip\(\);if\(had\?\.free!==q\?\.streak\.free\|\|had\?\.cost!==q\?\.streak\.cost\)renderFreeCases\(\);/);
- assert.ok(app.includes("b.textContent=stale?QUEST_WORDS.chipStale:QUEST_WORDS.chip(done,of);"));assert.ok(app.includes("b.classList.toggle('ready',waiting>0);"));
+ assert.ok(app.includes("$('#questsChipText').textContent=stale?QUEST_WORDS.chipStale:QUEST_WORDS.chip(done,of);"));assert.ok(app.includes("b.classList.toggle('ready',waiting>0);"));
  // A claim is an action like any other: one request id, one retry, the answer shown in the order of the page.
  assert.ok(app.includes("send:body=>asked(action('quests/claim',body))"));
  // A lost answer: the account is read at once (and again with the wall's next good read, by accountStale).
@@ -527,4 +527,8 @@ test('the page: a chip by «Забрать стикеры», a dialog of its own
  // Where the chip is at every width: in the strip's heading, the heading's words giving way on a narrow phone.
  assert.match(css,/@media\(max-width:480px\)\{[^@]*\.favorites-panel \.panel-heading:has\(\.quests-chip:not\(\[hidden\]\)\) h2\{position:absolute;width:1px;height:1px;/);
  assert.match(css,/@media \(min-width:560px\) and \(max-height:520px\)\{[^@]*#view-wall \.favorites-panel \.panel-heading \.quests-chip\{/);
+ // The chip's mark is a sheet with lines of text; what waits to be taken is a gold dot on the sheet's corner.
+ assert.match(css,/\.quests-sheet svg\{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1\.8;stroke-linecap:round;stroke-linejoin:round\}/);
+ assert.match(css,/\.quests-chip\.ready \.quests-sheet::after\{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#ffb84d;/);
+ assert.ok(!css.includes('.quests-chip.ready::after'));
 });

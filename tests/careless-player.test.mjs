@@ -179,7 +179,7 @@ test('the sticker in hand is drawn the moment a finger goes down; not while a fi
  // With an empty hand there is nothing to draw.
  w=wall();w.fire('pointerdown',{pointerType:'touch'});assert.equal(w.context.inHand(),false);
  // draw() asks the wall's gestures, and draws what it drew before.
- assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);const held=inHand\(\)\?inked\(world\(pointer\.x,pointer\.y\)\):null;/);
 });
 
 test('under a finger a paste into a fight takes two taps, and the second pastes where the first was shown; a free place, a mouse and the keyboard paste at once',()=>{
@@ -254,8 +254,8 @@ test('under a finger a paste into a fight takes two taps, and the second pastes 
  assert.match(app,/function showTab\(name,fill=true\)\{[^\n]*featuredAutoplay\.refresh\(\);if\(name!=='wall'\)unpin\(\);\}\n/);
  // The wait is drawn on the wall as the sticker in hand is, and said in the bar. The bar holds the sticker, its name
  // and numbers, the one button that puts it down, and that row: nothing in it turns the sticker.
- assert.match(app,/\n if\(armed&&pin\)inked\(pin\);if\(inHand\(\)\)inked\(world\(pointer\.x,pointer\.y\)\);\n/);
- assert.match(html,/<div id="placementTools" class="placement-tools" hidden><img id="armedImage" alt=""><div><strong id="armedName"><\/strong><small id="armedStats"><\/small><\/div><button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
+ assert.match(app,/\n if\(armed&&pin\)inked\(pin\);const held=inHand\(\)\?inked\(world\(pointer\.x,pointer\.y\)\):null;/);
+ assert.match(html,/<div id="placementTools" class="placement-tools" hidden><img id="armedImage" alt=""><div><strong id="armedName"><\/strong><small id="armedStats"><\/small><span id="armedBurn" class="armed-burn" role="status" hidden><\/span><\/div><button id="cancelDraft" aria-label="Отменить наклейку">×<\/button><p id="armedPlan" class="placement-plan" role="status" hidden><\/p><\/div>/);
  // The row is as wide as the bar and under its first row; the bar is given a width to hold it. On a phone held
  // sideways, where the bar is narrow and stands beside the map, it takes the map's place for as long as it says this.
  assert.match(css,/\.placement-plan\{flex:1 1 100%;margin:0;/);assert.match(css,/\.placement-tools\.pinned\{flex-wrap:wrap;width:420px\}/);
@@ -1117,6 +1117,12 @@ test('the arrows lie over the strip, outside everything a click can take a stick
  assert.match(css,/#view-wall \.favorite-all:hover\{color:#fff;border-color:#5b6b8c\}/);assert.match(css,/#view-wall \.strip-arrow:hover\{color:#fff\}\n#view-wall \.strip-arrow:hover::before\{border-color:#5b6b8c\}/);
  assert.match(css,/#view-wall \.favorite-all\{height:82px;margin-top:1px\}\n  #view-wall \.strip-arrow\{top:1px;bottom:auto;height:82px\}/);
  assert.match(css,/#view-wall \.favorite-card,#view-wall \.favorite-all,#view-wall \.strip-arrow\{height:60px\}/);
+ // Every tile is whole: the strip's inner height (its own, less the padding and the two 1px borders) holds the heading,
+ // the gap under it, the tile and the 1px the row keeps above and below it. The buttons of the heading are no taller than it.
+ assert.match(css,/#view-wall \.favorites-panel\{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;height:var\(--strip\);min-height:0;margin:0;padding:9px 12px 10px;/);
+ assert.match(css,/#view-wall \.favorites-panel \.panel-heading\{height:20px;margin:0 0 7px;font-size:11px\}\n  #view-wall \.charge-button,#view-wall \.quests-chip\{box-sizing:border-box;height:20px;padding-top:0;padding-bottom:0\}/);
+ assert.ok(132-9-10-2>=20+7+82+2);
+ assert.match(css,/#view-wall \.favorites-panel\{display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:7px 10px\}/);assert.ok(78-7-7-2>=60+2);
  // The strip stops one gap clear of the left arrow; a finger gets a wider arrow.
  assert.match(css,/#view-wall \.favorite-strip \.favorite-grid\{scroll-padding-inline:calc\(var\(--arrow\) \+ 8px\)\}/);
  assert.match(css,/@media\(pointer:coarse\)\{#view-wall \.favorite-strip\{--arrow:32px\}#view-wall \.strip-arrow\{pointer-events:none\}\}/);

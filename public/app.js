@@ -527,7 +527,7 @@ function draw(){
  // says it in a line of its own (showBurn).
  // Far out the page does not know what lies under the sticker: it is drawn alone, and a press there pastes nothing (comeNear).
  const inked=at=>{const p=proposal(at);if(farNow()){drawImage(p,.65);return null;}const result=outcomeAt(at),look=ghostLook(result),color=GHOST[look];if(look==='lost')drawLost(p,color);else{drawImage(p,.65);ctx.setLineDash([5,4]);footprint(p,color,true);}ctx.setLineDash([2,3]);for(const f of result.fights||(result.target?[result]:[]))footprint(f.target,color);ctx.setLineDash([]);return result;};
- if(armed&&pin)inked(pin);const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?fightPlan(held,stickers.get(armed)):'');
+ if(armed&&pin)inked(pin);const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?'Стикер сгорит':'');
  const ts=performance.now();for(let i=fx.length-1;i>=0;i--){const f=fx[i],age=(ts-f.start)/900;if(age>=1){fx.splice(i,1);continue;}const q=screen(f);ctx.save();ctx.globalAlpha=1-age;ctx.fillStyle=f.color;ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(f.text,q.x,q.y-20-age*55);ctx.beginPath();ctx.arc(q.x,q.y,25+age*65,0,Math.PI*2);ctx.strokeStyle=f.color;ctx.lineWidth=3*(1-age);ctx.stroke();ctx.restore();}if(fx.length)drawSoon();
  drawMap();pumpPictures();
 }

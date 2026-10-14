@@ -189,10 +189,10 @@ test('with a sticker in hand both clients outline every sticker it would fight, 
  assert.ok(lost.includes('h=Math.max(16,Math.min(30,side/3))')&&lost.includes('flamePath(FLAME,x,y,w,h);')&&lost.includes("ctx.strokeStyle='#fff';"));
  assert.ok(!/fillText|strokeText|globalAlpha|lineTo/.test(lost));
  // Under a mouse the bar of the sticker in hand says it in a line of its own, written only when it changes, never while a paste is pinned.
- assert.ok(app.includes("const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?fightPlan(held,stickers.get(armed)):'');"));
+ assert.ok(app.includes("const held=inHand()?inked(world(pointer.x,pointer.y)):null;showBurn(held&&mouseHand&&!pin&&ghostLook(held)==='lost'?'Стикер сгорит':'');"));
  assert.ok(app.includes("function showBurn(text){const line=$('#armedBurn');if(line.textContent!==text)line.textContent=text;if(line.hidden!==!text)line.hidden=!text;}"));
  assert.ok(app.includes("function disarm(){armed=null;pin=null;renderPlan();showBurn('');"));
- assert.match(css,/\.placement-tools \.armed-burn\{position:absolute;left:0;right:0;bottom:calc\(100% \+ 6px\);/);
+ assert.match(css,/\.placement-tools \.armed-burn\{margin-top:3px;color:#ff7b7f;/);assert.match(css,/\.placement-tools>div\{display:flex;flex-direction:column;justify-content:center;min-height:50px\}/);
  assert.match(xp,/if\(!closed\)\{ctx\.setLineDash\(\[2,3\]\);for\(const t of result\.fights\?result\.fights\.map\(f=>f\.target\):\[result\.target\]\)outline\(t,stroke\);\}/);
  // The owner's standing decision: nothing is drawn over the wall to foretell the outcome. No text is drawn with the sticker in hand.
  assert.ok(!/fillText|strokeText/.test(inHand));

@@ -268,7 +268,7 @@ test('the build stops, and leaves no folder behind, when a page is not what it e
 test('publishing builds first and takes dist; the local site and the owner\'s tools still serve the sources',async()=>{
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts,strip=text=>JSON.parse(text.replace(/^\s*\/\/.*$/gm,''));
  // The build, then the migrations, then the code with dist as its folder. A failed build stops the chain before the database is touched.
- assert.equal(scripts.deploy,'node scripts/build.mjs && wrangler d1 migrations apply sticker-wall --remote && wrangler deploy --assets ./dist');
+ assert.equal(scripts.deploy,'node scripts/build.mjs && wrangler d1 migrations apply sticker-wall --remote && node scripts/deploy-worker.mjs');
  assert.equal(scripts.build,'node scripts/build.mjs');
  // With a route in the configuration `wrangler dev` would tell the worker it runs on the domain, and the local preview
  // mode (it asks for localhost) would switch off without a word: both local commands name localhost themselves.
@@ -278,7 +278,7 @@ test('publishing builds first and takes dist; the local site and the owner\'s to
  // --assets replaces only the folder: the binding and "the worker answers /api first" come from the configuration,
  // which goes on naming public/, so `wrangler dev` and the launch configurations serve the sources as before.
  const main=strip(await readFile('wrangler.jsonc','utf8')),own=strip(await readFile('admin/wrangler.jsonc','utf8'));
- assert.deepEqual(main.assets,{directory:'./public',binding:'ASSETS',run_worker_first:['/api/*']});
+ assert.deepEqual(main.assets,{directory:'./public',binding:'ASSETS',run_worker_first:['/api/*','/p/*']});
  assert.equal(own.assets.directory,'../public');
  // With routes in the configuration wrangler switches workers.dev off unless told otherwise.
  assert.ok(main.routes.length);assert.equal(main.workers_dev,true);

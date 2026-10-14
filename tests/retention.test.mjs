@@ -212,7 +212,7 @@ test('a database still waiting for the newest migrations keeps the wall and the 
  }finally{console.error=log;}
  // Publishing is one command that migrates first; the bare deploy is not what the README tells anyone to run.
  const pkg=JSON.parse(await readFile('package.json','utf8')),readme=await readFile('README.md','utf8');
- assert.match(pkg.scripts.deploy,/(^|&& )wrangler d1 migrations apply sticker-wall --remote && wrangler deploy( |$)/);assert.match(readme,/Публикация: `npm run deploy`/);assert.ok(!/Публикация: `npx wrangler deploy`/.test(readme));
+ assert.match(pkg.scripts.deploy,/(^|&& )wrangler d1 migrations apply sticker-wall --remote && node scripts\/deploy-worker\.mjs( |$)/);assert.match(readme,/Публикация: `npm run deploy`/);assert.ok(!/Публикация: `npx wrangler deploy`/.test(readme));
 });
 
 test('eight copies of one killing request pay once',{skip:!sqlite},async()=>{

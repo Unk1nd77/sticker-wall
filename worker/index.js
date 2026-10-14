@@ -10,6 +10,7 @@ import {squareRead} from './wall-read.js';
 import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
+import {PICTURE_PATH,ownPictures,pictureKey,pictureUrl,servePicture} from './pictures.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -45,13 +46,18 @@ async function catalog(env,request){
   // store neither: both are set here, for retired stickers too.
   const cheapest=Math.min(...collections.map(c=>c.cost)),costOf=new Map(collections.map(c=>[c.id,c.cost]));
   for(const s of [...stickers,...retired]){s.hp=RARITIES[s.rarity].hp;s.caseCost=costOf.get(s.collectionId)||cheapest;s.shieldHours=shieldHoursFor(s.rarity,s.caseCost,cheapest);}
+  // Every picture on another site gets its address on this one (worker/pictures.js), before anything below copies a
+  // sticker anywhere: no answer hands a page an address on cdn.7tv.app. pictures: key → the original address.
+  const pictures=ownPictures([...stickers,...retired]);
   // Names do not establish image identity or collection relevance. Only recorded
   // visual decisions and confirmed aliases affect case eligibility.
   const available=stickers.filter(s=>!s.caseExcluded),byCollection=new Map(collections.map(c=>[c.id,[]]));
   for(const s of available)byCollection.get(s.collectionId)?.push(s);
   for(const c of collections){const list=byCollection.get(c.id);c.count=list.length;c.preview=Object.keys(RARITIES).map(r=>list.find(s=>s.rarity===r)).filter(Boolean);c.rarityCounts=Object.fromEntries(Object.keys(RARITIES).map(r=>[r,list.filter(s=>s.rarity===r).length]));const weight=Object.entries(c.rarityCounts).reduce((sum,[r,n])=>sum+(n?RARITIES[r].weight:0),0);c.odds=Object.fromEntries(Object.entries(c.rarityCounts).filter(([,n])=>n).map(([r])=>[r,+(RARITIES[r].weight/weight*100).toFixed(4)]));}
   // A cover must advertise a sticker that can actually drop from this case.
-  for(const c of collections){const hero=CASE_HEROES[c.id];c.hero=hero&&byCollection.get(c.id).some(s=>s.id===hero.id)?hero:null;}
+  // Its record names the picture's original address too; a page is given ours (no page loads it today).
+  const own=url=>{const key=pictureKey(url);return key?pictureUrl(key):url;};
+  for(const c of collections){const hero=CASE_HEROES[c.id];c.hero=hero&&byCollection.get(c.id).some(s=>s.id===hero.id)?{...hero,catalogUrl:own(hero.catalogUrl),sourceUrl:own(hero.sourceUrl)}:null;}
   const byId=new Map(stickers.map(s=>[s.id,s])),live=collections.filter(c=>c.count);
   // What a search is compared with: each name as searchText leaves it, made once.
   const names=new Map(available.map(s=>[s.id,searchText(s.name)]));
@@ -63,7 +69,7 @@ async function catalog(env,request){
   const dailyOf=c=>{const w=Object.entries(c.rarityCounts).reduce((n,[r,k])=>n+(k?DAILY_WEIGHTS[r]:0),0);return Object.fromEntries(Object.entries(c.rarityCounts).filter(([,k])=>k).map(([r])=>[r,+(DAILY_WEIGHTS[r]/w*100).toFixed(4)]));};
   // Commons by the price of their case, lowest price first: all of one step are equal in strength and in shield.
   const steps=[...new Set(live.map(c=>c.cost))].sort((a,b)=>a-b),commonsAt=cost=>live.filter(c=>c.cost===cost).flatMap(c=>byCollection.get(c.id)).filter(s=>s.rarity==='common');
-  return {stickers,available,collections:live,byId,names,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
+  return {stickers,available,collections:live,byId,names,pictures,wallById:new Map([...retired,...stickers].map(s=>[s.id,s])),byCollection,canon,collectionsOf,cheapest,
    // The prices cases are sold at, lowest first: each has its own bar of the legendary guarantee (guaranteeView).
    costs:steps,
    // The free opening a streak of seven days gives is for any case of the second price (quests.js); with one price only, of that one.
@@ -846,6 +852,9 @@ async function handle(request,env,session,ctx){
 export default {async fetch(request,env,ctx){
  try{
   setClock(env);setStart(env);setSignIn(env);
+  // The stickers' pictures (worker/pictures.js): no player behind them and no limit per player or address, a view of
+  // the wall asks for dozens at once. Only the catalog's keys are answered.
+  if(new URL(request.url).pathname.startsWith(PICTURE_PATH))return await servePicture(request,env,ctx,(await catalog(env,request)).pictures);
   // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
   // would otherwise keep the 404 in a browser after the picture has been added.
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}

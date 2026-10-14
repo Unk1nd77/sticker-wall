@@ -20,6 +20,12 @@
  "vars":{"START_BALANCE":"50000","OVERVIEW":"on","WALL_EPOCH":"1"},
  // Every minute: the overview's run. A change of this line takes up to fifteen minutes to reach Cloudflare's schedule.
  "triggers":{"crons":["* * * * *"]},
- "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
- "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}]
+ // /p/*: the stickers' pictures (worker/pictures.js), answered by the worker, never looked for in the folder.
+ "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*","/p/*"]},
+ "d1_databases":[{"binding":"DB","database_name":"sticker-wall","database_id":"93a6ddc2-5ee5-47a1-a195-4388181d6507","migrations_dir":"drizzle"}],
+ // The stickers' pictures, kept by the game itself (worker/pictures.js, filled by scripts/backfill-pictures.mjs).
+ // The bucket is made once by hand (`npx wrangler r2 bucket create sticker-pictures`, after R2 is switched on in the
+ // dashboard). Until it exists, `npm run deploy` publishes without this binding (scripts/deploy-worker.mjs) and the
+ // worker takes each picture from its original site through the edge cache. `wrangler dev` keeps a local bucket.
+ "r2_buckets":[{"binding":"PICTURES","bucket_name":"sticker-pictures"}]
 }

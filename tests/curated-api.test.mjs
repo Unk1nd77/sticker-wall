@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import worker from '../worker/index.js';
 import {RARITIES,shieldHoursFor} from '../public/rules.js';
+import {pictureKey} from '../worker/pictures.js';
 
 test('curated API pools exclude retired stickers but old wall images remain resolvable',async()=>{
  const catalog=JSON.parse(await readFile('public/catalog.json'));
@@ -24,5 +25,5 @@ test('curated API pools exclude retired stickers but old wall images remain reso
   // Strength by rarity alone, shield by rarity and the price of the case; no older copies of the number travel along.
   assert.ok(pool.stickers.every(s=>s.hp===RARITIES[s.rarity].hp&&s.caseCost===c.cost&&s.shieldHours===shieldHoursFor(s.rarity,c.cost,data.cheapestCase)&&!('value' in s)&&!('damage' in s)),c.id);}
  const state=await request('state');assert.deepEqual(state.inventory,expectedInventory);assert.equal(state.stickers.length,Object.keys(expectedInventory).length);assert.ok(!state.inventory[alias.id]);assert.equal(state.nick,'Пепе_4821');assert.equal(state.mine,1);
- const wall=await request('wall');assert.equal(wall.placements[0].stickerId,old.id);assert.equal(wall.stickers[0].id,old.id);assert.equal(wall.stickers[0].url,old.url);assert.equal(wall.stickers[0].hp,RARITIES[old.rarity].hp);assert.equal(wall.stickers[0].shieldHours,RARITIES[old.rarity].shieldHours);assert.equal(wall.placements[0].ownerNick,'Пепе_4821');
+ const wall=await request('wall');assert.equal(wall.placements[0].stickerId,old.id);assert.equal(wall.stickers[0].id,old.id);assert.equal(wall.stickers[0].url,'/p/'+pictureKey(old.url));assert.equal(wall.stickers[0].hp,RARITIES[old.rarity].hp);assert.equal(wall.stickers[0].shieldHours,RARITIES[old.rarity].shieldHours);assert.equal(wall.placements[0].ownerNick,'Пепе_4821');
 });

@@ -9,6 +9,7 @@ import {readSquares,squareRead,forgetWall,SQUARE_FALLEN,SNAPSHOT_MS,BATCH_MAX,CA
 import {overviewTick,overviewTile,overviewList} from '../worker/overview.js';
 import {READ_LIMIT,READ_WINDOW_MS} from '../worker/rate-limit.js';
 import {RARITIES,CLUB_COINS,REGION_SIZE,REGION_SPAN,regionOf,footprintSize,extendPrice} from '../public/rules.js';
+import {ownPictures} from '../worker/pictures.js';
 
 // The wall read by squares (worker/wall-read.js): /api/wall/rev, /api/wall/sq and /api/wall/who on the real worker,
 // with the owner's tools on the same database. SQLite with every migration applied, in D1's shape: each call yields,
@@ -67,6 +68,8 @@ function owner(w){
  return async(route,body)=>{if(!cookie)await signIn();let r=await call(w,route,{body,cookie});if(r.status===401){await signIn();r=await call(w,route,{body,cookie});}assert.equal(r.status,200,route+' '+await r.clone().text());return r.json();};
 }
 const catalog=JSON.parse(await readFile('public/catalog.json','utf8')),retired=JSON.parse(await readFile('public/retired-catalog.json','utf8')),cases=JSON.parse(await readFile('public/collections.json','utf8')).sort((a,b)=>a.cost-b.cost);
+// The server hands out its own address of every picture on another site (worker/pictures.js): so do the files here.
+ownPictures([...catalog,...retired]);
 const costOf=new Map(cases.map(c=>[c.id,c.cost])),caseCost=s=>costOf.get(s.collectionId)||cases[0].cost;
 // One sticker of each rarity from the cheapest case, none of them an alias of another picture; more of a kind with n.
 const of=(rarity,n=0,from=cases[0])=>catalog.filter(s=>!s.caseExcluded&&s.collectionId===from.id&&s.rarity===rarity&&(!s.visualIdentity||s.visualIdentity===s.id))[n];

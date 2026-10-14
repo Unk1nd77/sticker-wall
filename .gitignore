@@ -30,6 +30,11 @@ curator/sheets*/
 /.overview-cache/
 /.overview-atlas.new/
 
+# Sticker pictures downloaded for the picture bucket (scripts/backfill-pictures.mjs) and the record of what was uploaded
+/.picture-cache/
+# The configuration without the picture bucket, written by scripts/deploy-worker.mjs only while wrangler runs
+/wrangler.no-pictures.jsonc
+
 # Night simulation output
 /sim-report/
 /sim-night.log

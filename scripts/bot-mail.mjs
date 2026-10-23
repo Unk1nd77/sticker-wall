@@ -73,6 +73,9 @@ const plain=html=>String(html||'').replace(/<(script|style)[\s\S]*?<\/\1>/gi,'')
  .replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
  .replace(/\n{3,}/g,'\n\n').trim();
 
+// 1 письмо, 2 письма, 5 писем, 11 писем, 21 письмо.
+export const letterWord=n=>n%10===1&&n%100!==11?'письмо':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'письма':'писем';
+
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  const [command,bot,...rest]=process.argv.slice(2);
  try{
@@ -87,7 +90,7 @@ if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
     console.log(`\n── ${new Date(l.created_at).toLocaleString('ru-RU')} · от ${l.from}\n   Тема: ${l.subject||'(без темы)'}\n`);
     console.log((l.text||plain(l.html)||'(пустое письмо)').trim());
    }
-   if(letters.length)console.log(`\n(${letters.length} писем для ${address}, новые сверху)`);
+   if(letters.length)console.log(`\n(${letters.length} ${letterWord(letters.length)} для ${address}, новые сверху)`);
   }else{
    console.log('Как пользоваться:\n  npm run mail -- send 3 кому@почта.ру "Тема" "Текст"\n  npm run mail -- read 3 [сколько]');
    process.exitCode=1;

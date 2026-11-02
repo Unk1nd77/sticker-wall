@@ -267,6 +267,8 @@ document.addEventListener('click',e=>{
  if(pick)showCase(pick.dataset.case);
  if(e.target.closest('[data-daily]')){if(daily?.needsSignIn)openWin('save');else if(daily?.available)showCase(daily.collectionId);}
  if(e.target.closest('[data-free-case]'))toFreeCase();
+ // Coins are bought in the classic version: its window of the shop (public/pay.js) opens on this address.
+ if(e.target.closest('[data-buy]'))location.assign('/?buy=1');
  const browse=e.target.closest('[data-browse]');
  if(browse)browseCollection(browse.dataset.browse);
  const report=e.target.closest('[data-report]');

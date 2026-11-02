@@ -138,6 +138,17 @@
 .save-panel button{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .save-panel .save-go,.save-panel .save-close{background:#8d46ff;border-color:#8d46ff;color:#fff}
 .save-panel .save-close{min-width:120px}
+.pay-dialog{width:min(540px,calc(100% - 32px))}
+.pay-panel{display:grid;gap:12px}.pay-panel p{margin:0}.pay-panel .pay-note{color:var(--muted);font-size:11px}.pay-panel .pay-error{color:#ff8f8f}.pay-panel .pay-test{color:#ffc745}.pay-panel .pay-heading{margin:4px 0 0;font-size:13px}
+.pay-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pay-pack{display:grid;gap:3px;align-content:start;padding:12px;border:1px solid var(--control-line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.pay-pack b{font-size:18px}.pay-pack span{font-size:12px;color:var(--muted)}.pay-pack em{font-style:normal;font-weight:700;font-size:15px;color:#ffc745}.pay-pack small{font-size:11px;color:var(--muted);line-height:1.3}
+.pay-pack.starter{border-color:#ffc745;grid-column:1/-1}.pay-pack:not(:disabled):hover{border-color:#8d46ff}.pay-pack:disabled{opacity:.5;cursor:default}
+.pay-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12px}.pay-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pay-list .st-paid{color:#58b97a}.pay-list .st-failed,.pay-list .st-refunded{color:#ff8f8f}.pay-list .st-pending{color:var(--muted)}
+.pay-panel .pay-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pay-panel .pay-action,.pay-panel .pay-quiet{height:34px;padding:0 14px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.pay-panel .pay-action{background:#8d46ff;border-color:#8d46ff;color:#fff}.pay-panel .pay-action:disabled,.pay-panel .pay-quiet:disabled{opacity:.5;cursor:default}
+.pay-panel .pay-link{border:0;background:none;color:#b78aff;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 .toast.action.show{pointer-events:auto;cursor:pointer}
 /* Retention: collection progress and the free daily case on the case cards. */
 .case-progress{display:block;margin:0;color:var(--muted);font-size:11px}.featured-case .case-progress{margin-top:8px}

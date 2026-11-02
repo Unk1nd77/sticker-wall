@@ -11,6 +11,7 @@ import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 import {PICTURE_PATH,ownPictures,pictureKey,pictureUrl,servePicture} from './pictures.js';
+import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf} from './pay.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -408,7 +409,7 @@ async function handle(request,env,session,ctx){
    let list=collection?cat.byCollection.get(collection)||[]:cat.available;
    if(q)list=list.filter(s=>cat.names.get(s.id).includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
-   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds});
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds,pay:payView(payConfig(env),!!env.GOOGLE_CLIENT_ID)});
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
@@ -489,6 +490,15 @@ async function handle(request,env,session,ctx){
    const rows=p.results.map(r=>r.owner_avatar?{...mapPlacement(r,cat),ownerAvatar:r.owner_avatar}:mapPlacement(r,cat)),ids=[...new Set(rows.map(p=>p.stickerId))];
    return json({placements:rows,stickers:ids.map(id=>cat.wallById.get(id)).filter(Boolean),serverNow:clock(),revision:(await db.prepare('SELECT revision FROM world WHERE id=1').first())?.revision||0});
   }
+  // The shop (pay.js): the player's own payments and the state of the one the page waits for. Read with the account,
+  // never written here; under the same ceiling per address as the other reads.
+  if(request.method==='GET'&&(u.pathname==='/api/pay/status'||u.pathname==='/api/pay/list')){
+   if(client)ceiling(readLimit(client,Date.now()));
+   if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
+   if(u.pathname==='/api/pay/list')return json({payments:await paymentsOf(db,owner),...payView(payConfig(env),!!google),starterTaken:!!a.starter});
+   const inv=u.searchParams.get('inv')||'';if(!/^[1-9]\d{0,11}$/.test(inv))fail('Такой оплаты нет.',404);
+   return json({payment:await paymentState(db,payConfig(env),owner,Number(inv),cat,clock(),{log:trace})});
+  }
   if(request.method!=='POST')return json({error:'Не найдено'},404);
   if(!ours)fail('Недопустимый источник запроса',403);
   const body=await readBody(request);
@@ -558,6 +568,11 @@ async function handle(request,env,session,ctx){
   // An account the owner has blocked (accounts.blocked, set by the owner's tools in admin/) still reads the wall, its
   // state and the lists, but cannot act. A database not migrated yet has no such column and blocks nobody.
   if(a.blocked&&u.pathname!=='/api/leaders')fail('Этот аккаунт заблокирован за нарушение правил. Смотреть стену можно, клеить и открывать кейсы — нельзя.',403);
+  // Starting a purchase (pay.js): a row and the address of the payment page. The coins come later, with Robokassa's
+  // notice, never here. Prices are the server's own; the body names only the pack.
+  if(u.pathname==='/api/pay/create'){
+   return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner)}));
+  }
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
    // The account version moves like on any other account write: a placement of this player decided meanwhile is
@@ -855,6 +870,11 @@ export default {async fetch(request,env,ctx){
   // The stickers' pictures (worker/pictures.js): no player behind them and no limit per player or address, a view of
   // the wall asks for dozens at once. Only the catalog's keys are answered.
   if(new URL(request.url).pathname.startsWith(PICTURE_PATH))return await servePicture(request,env,ctx,(await catalog(env,request)).pictures);
+  // The shop's two doors for Robokassa (pay.js): its notice of a payment, which credits the coins, and the way back
+  // for the player. Neither has a session, a cookie or an origin of this site behind it, and neither counts anywhere.
+  {const path=new URL(request.url).pathname;
+   if(path==='/api/pay/result')return await payNotice(request,env,await catalog(env,request).catch(()=>null),{now:clock(),log:trace});
+   if(path==='/api/pay/back')return payBack(request);}
   // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
   // would otherwise keep the 404 in a browser after the picture has been added.
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}
@@ -868,5 +888,11 @@ export default {async fetch(request,env,ctx){
  }catch(e){let where='';try{where=new URL(request.url).pathname;}catch{}return errorResponse(e,where);}
 },
 // The cron of the overview picture (overview.js). A run that fails is logged and the next one starts anew.
-async scheduled(event,env,ctx){try{setClock(env);await overviewTick(env,ctx);}catch(e){trace('overview',e);}}
+async scheduled(event,env,ctx){
+ setClock(env);
+ // The open payments nobody told us about (pay.js) are settled first: a lost notice must not wait for a long run of
+ // the overview. Either failing is logged and the other runs; the next minute starts both anew.
+ try{await payTick(env,await catalog(env,new Request('https://assets.invalid/')).catch(()=>null),{now:clock(),log:trace});}catch(e){trace('pay',e);}
+ try{await overviewTick(env,ctx);}catch(e){trace('overview',e);}
+}
 };

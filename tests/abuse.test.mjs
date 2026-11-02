@@ -153,7 +153,7 @@ test('every action is a POST with JSON from the site\'s own pages; another origi
  // Every address the server knows, read from its own source: one added later is checked here without anyone remembering to.
  const source=await readFile('worker/index.js','utf8'),routes=[...new Set([...source.matchAll(/u\.pathname==='\/(api\/[\w\/-]+)'/g)].map(m=>m[1]))];
  // (The reads of the wall by squares are answered in worker/wall-read.js; a POST to one of them finds nothing.)
- const reads=['api/catalog','api/alive','api/state','api/wall','api/wall/rev','api/wall/sq','api/wall/who'],actions=routes.filter(r=>!reads.includes(r));
+ const reads=['api/catalog','api/alive','api/state','api/wall','api/wall/rev','api/wall/sq','api/wall/who','api/pay/status','api/pay/list'],actions=routes.filter(r=>!reads.includes(r));
  for(const read of reads.filter(r=>r.startsWith('api/wall/')))assert.equal((await worker.fetch(new Request('https://wall.example/'+read,{method:'POST',headers:{'CF-Connecting-IP':ip,'Content-Type':'application/json',Origin:'https://wall.example',Cookie:'sw_session='+cookie},body:'{}'}),w.env,w.ctx)).status,404,read);
  for(const known of ['api/join','api/nick','api/report','api/open','api/daily','api/charge','api/extend','api/place','api/leaders','api/login/google','api/logout','api/sim-grant'])assert.ok(actions.includes(known),known);
  const body={requestId:crypto.randomUUID(),nick:'Чужой',stickerId:'legacy-peepo-sad',reason:'duplicate',collectionId:'pepe-1',x:16000,y:16000,placementId:'x',coins:5,token:'t',credential:'a.b.c',everywhere:true};

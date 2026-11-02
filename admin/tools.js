@@ -26,7 +26,7 @@ const attempts=new Map();
 export const forgetAttempts=()=>attempts.clear();
 // Where sticker pictures may come from besides this worker's own /assets/. A catalog picture from anywhere else is not shown.
 export const IMAGE_HOSTS=['https://cdn.7tv.app'];
-export const LIMITS={complaints:100,complainers:50,placements:200,near:50,players:20,blocked:100,stickers:50,names:200};
+export const LIMITS={complaints:100,complainers:50,placements:200,near:50,players:20,blocked:100,stickers:50,names:200,payments:100};
 // How far around a point of the wall a sticker is looked for: the biggest sticker, turned, reaches about this far.
 export const NEAR_REACH=300;
 
@@ -120,6 +120,10 @@ export const removal=(db,column,value)=>[
  db.prepare(`DELETE FROM placements WHERE ${column}=?`).bind(value)];
 export const removePlacements=async(db,column,value)=>(await db.batch(removal(db,column,value)))[0].results[0].n;
 
+// A payment (the game's shop, worker/pay.js), as the page shows it: the row with the player's nick; what the provider
+// said of it is read as JSON and given as an object, or left out when it is none.
+const PAY_STATUSES=['pending','paid','failed','refunded'];
+const paymentRow=p=>{let detail=null;try{detail=p.detail?JSON.parse(p.detail):null;}catch{}return {invId:p.inv_id,account:p.account,nick:p.nick||'',blocked:p.blocked||0,pack:p.pack,coins:p.coins,amount:p.amount,currency:p.currency,provider:p.provider,status:p.status,createdAt:p.created_at,paidAt:p.paid_at||0,...(detail&&typeof detail==='object'?{detail}:{})};};
 const ACCOUNT_ID=/^[\w.:@-]{1,80}$/,STICKER_ID=/^[\w:.-]{1,120}$/,PLACEMENT_ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const likeText=s=>'%'+s.replace(/[\\%_]/g,'\\$&')+'%';
 const PLACED='SELECT p.id,p.sticker_id,p.owner,p.x,p.y,p.hp,p.max_hp,p.shield_until,p.placed_at,a.nick AS owner_nick,a.blocked AS owner_blocked FROM placements p LEFT JOIN accounts a ON a.id=p.owner';
@@ -215,6 +219,18 @@ async function api(request,env,u,now,post){
    if(!kept||!avatarPixels(kept.pixels))return json({error:'Не найдено'},404);
    return new Response(avatarBmp(kept.pixels),{headers:{...BASE,'Content-Type':'image/bmp'}});
   }
+  // Payments of the shop (worker/pay.js): the newest first, all of them or those of one state or one player, with the
+  // sums by state, in all and for today (UTC). The state is one of the four written here, never anything from the request.
+  if(route==='payments'){
+   const status=PAY_STATUSES.includes(q('status'))?q('status'):'',account=q('account');
+   if(account&&!ACCOUNT_ID.test(account))fail('Игрок не найден.');
+   const where=[status&&'p.status=?',account&&'p.account=?'].filter(Boolean).join(' AND ')||'1',binds=[status,account].filter(Boolean);
+   const start=Date.parse(new Date(now).toISOString().slice(0,10));
+   const [rows,totals]=await Promise.all([
+    db.prepare(`SELECT p.*,a.nick,a.blocked FROM payments p LEFT JOIN accounts a ON a.id=p.account WHERE ${where} ORDER BY p.created_at DESC,p.inv_id DESC LIMIT ?`).bind(...binds,LIMITS.payments).all(),
+    db.prepare('SELECT status,count(*) AS n,coalesce(sum(CAST(amount AS REAL)),0) AS rub,coalesce(sum(coins),0) AS coins,sum(CASE WHEN paid_at>=? THEN 1 ELSE 0 END) AS n_today,coalesce(sum(CASE WHEN paid_at>=? THEN CAST(amount AS REAL) ELSE 0 END),0) AS rub_today FROM payments GROUP BY status').bind(start,start).all()]);
+   return json({payments:rows.results.map(paymentRow),totals:totals.results,status,account,limit:LIMITS.payments,now});
+  }
   // The step counters the game keeps (worker/funnel.js): this is the only place they are shown.
   if(route==='funnel')return json(await funnelReport(db,now));
   if(route==='health')return json(await healthView(env,now));
@@ -260,6 +276,21 @@ async function api(request,env,u,now,post){
   if(!await db.prepare('SELECT 1 AS yes FROM accounts WHERE id=?').bind(id).first())fail('Игрок не найден.');
   const done=await db.batch([db.prepare('SELECT avatar FROM accounts WHERE id=?').bind(id),db.prepare('UPDATE accounts SET avatar=0 WHERE id=?').bind(id),db.prepare('DELETE FROM avatars WHERE account=?').bind(id)]);
   return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),reset:done[0].results[0].avatar>0});
+ }
+ // A refund, marked: the money itself goes back in the provider's own cabinet, by the owner's hand. Here the payment is
+ // closed as refunded and its coins are taken off the player (never below zero; the purchase no longer counts for the
+ // club), in one transaction, under the mark this very call writes: a second press changes nothing. The account's
+ // version moves, so an action of the player decided meanwhile is decided again.
+ if(route==='payments/refund'){
+  const inv=body.invId;if(!Number.isInteger(inv)||inv<1)fail('Платёж не найден.');
+  const p=await db.prepare('SELECT * FROM payments WHERE inv_id=?').bind(inv).first();if(!p)fail('Платёж не найден.');
+  if(p.status!=='paid')fail('Возврат отмечается только у зачисленного платежа.',409);
+  const token=crypto.randomUUID();
+  await db.batch([db.prepare("UPDATE payments SET status='refunded',token=?,detail=json_set(CASE WHEN json_valid(detail) AND json_type(detail)='object' THEN detail ELSE '{}' END,'$.refundedAt',?) WHERE inv_id=? AND status='paid'").bind(token,now,inv),
+   db.prepare('UPDATE accounts SET balance=max(0,balance-?),purchased=max(0,purchased-?),revision=revision+1 WHERE id=? AND EXISTS (SELECT 1 FROM payments WHERE inv_id=? AND token=?)').bind(p.coins,p.coins,p.account,inv,token)]);
+  const after=await db.prepare('SELECT p.*,a.nick,a.blocked FROM payments p LEFT JOIN accounts a ON a.id=p.account WHERE p.inv_id=?').bind(inv).first();
+  if(after.token!==token)fail('Платёж уже изменился. Обнови список.',409);
+  return json({payment:paymentRow(after)});
  }
  if(route==='health/check'){await healthTick(env);return json(await healthView(env,Date.now()));}
  // A trial alert goes the same way as a real one. If it does not go, the page is told why in words.

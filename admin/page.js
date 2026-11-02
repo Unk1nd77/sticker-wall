@@ -343,6 +343,28 @@ const openPlayer=id=>{show('players');$('playersQuery').value=id;showPlayers({q:
 $('playersForm').addEventListener('submit',event=>{event.preventDefault();const q=$('playersQuery').value.trim();if(q)act($('playersGo'),()=>showPlayers({q}));});
 $('playersBlocked').addEventListener('click',()=>act($('playersBlocked'),()=>showPlayers({blocked:true})));
 
+// Payments of the shop.
+const PAY_STATUS={pending:'ждёт оплату',paid:'зачислен',failed:'не прошёл',refunded:'возврат'},money=n=>num(Math.round(Number(n)||0))+' ₽';
+let paymentsStatus='';
+const showPayments=async()=>{
+ const box=$('paymentsList'),note=$('paymentsNote');
+ try{
+  const account=$('paymentsAccount').value.trim(),d=await api('/api/payments?status='+encodeURIComponent(paymentsStatus)+'&account='+encodeURIComponent(account));
+  const t=s=>d.totals.find(r=>r.status===s)||{n:0,rub:0,coins:0,n_today:0,rub_today:0},paid=t('paid');
+  fill($('paymentsTotals'),el('div',{class:'chips'},el('span',{class:'chip',text:'Зачислено: '+num(paid.n)+' на '+money(paid.rub)}),el('span',{class:'chip',text:'Сегодня: '+num(paid.n_today)+' на '+money(paid.rub_today)}),el('span',{class:'chip',text:'Ждут оплату: '+num(t('pending').n)}),el('span',{class:'chip',text:'Не прошли: '+num(t('failed').n)}),el('span',{class:'chip',text:'Возвраты: '+num(t('refunded').n)})));
+  note.textContent=d.payments.length?'Показаны последние: '+num(d.payments.length)+(d.payments.length>=d.limit?' (есть и старше)':'')+'.':'Таких платежей нет.';
+  fill(box,...d.payments.map(p=>el('article',{class:'card'},el('div',{class:'body'},
+   el('h3',{text:'№ '+p.invId+' · '+money(p.amount)+' · '+num(p.coins)+' ◎ · '+(PAY_STATUS[p.status]||p.status)}),
+   el('p',{class:'meta',text:when(p.createdAt)+(p.paidAt?' → зачислен '+when(p.paidAt):'')+' · набор '+p.pack+(p.detail&&p.detail.method?' · '+p.detail.method:'')+(p.detail&&p.detail.by==='state'?' · по запросу состояния':'')}),
+   el('p',{class:'meta'},'Игрок: ',el('button',{class:'link',text:(p.nick||'без ника')+' · '+p.account,click:()=>openPlayer(p.account)}),p.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
+   p.status==='paid'?el('div',{class:'actions'},el('button',{class:'danger',text:'Отметить возврат',click:event=>act(event.currentTarget,async()=>{if(!await ask('Отметить возврат платежа № '+p.invId+'? У игрока спишутся '+num(p.coins)+' монет (не ниже нуля), покупка перестанет считаться. Сами деньги верни в кабинете Robokassa.','Отметить возврат'))return;await api('/api/payments/refund',{invId:p.invId});toast('Возврат отмечен.');showPayments();})})):null))));
+ }catch(e){note.textContent='';failed(box,e);}
+};
+const loadPayments=()=>showPayments();
+for(const [id,status] of [['paymentsAll',''],['paymentsPaid','paid'],['paymentsPending','pending'],['paymentsFailed','failed'],['paymentsRefunded','refunded']])$(id).addEventListener('click',()=>{paymentsStatus=status;for(const [other,s] of [['paymentsAll',''],['paymentsPaid','paid'],['paymentsPending','pending'],['paymentsFailed','failed'],['paymentsRefunded','refunded']])$(other).setAttribute('aria-pressed',String(s===status));showPayments();});
+$('paymentsForm').addEventListener('submit',event=>{event.preventDefault();act($('paymentsGo'),showPayments);});
+$('paymentsReload').addEventListener('click',()=>act($('paymentsReload'),showPayments));
+
 // Steps of the funnel.
 const STEPS={visited:'Зашли на сайт',verified:'Начали играть',first_sticker:'Наклеили первый стикер',nick_changed:'Сменили ник',returned_next_day:'Вернулись в другой день',account_linked:'Сохранили прогресс',purchased:'Купили монеты',daily_claimed:'Открыли кейс дня',first_bounty:'Получили монеты за чужой стикер'};
 const loadFunnel=async()=>{
@@ -386,7 +408,7 @@ $('alertTest').addEventListener('click',()=>act($('alertTest'),async()=>{const d
 $('sitePill').addEventListener('click',()=>show('site'));
 
 // Tabs.
-const TABS=['complaints','wall','players','funnel','site'],onOpen={complaints:loadComplaints,funnel:loadFunnel,site:loadHealth};
+const TABS=['complaints','wall','players','payments','funnel','site'],onOpen={complaints:loadComplaints,payments:loadPayments,funnel:loadFunnel,site:loadHealth};
 let tab='';
 function show(name){
  if(!TABS.includes(name))name='complaints';
@@ -413,6 +435,7 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 <button id="nav-complaints" role="tab" type="button">Жалобы<span id="navCount" class="count" hidden></span></button>
 <button id="nav-wall" role="tab" type="button">Стена</button>
 <button id="nav-players" role="tab" type="button">Игроки</button>
+<button id="nav-payments" role="tab" type="button">Платежи</button>
 <button id="nav-funnel" role="tab" type="button">Шаги</button>
 <button id="nav-site" role="tab" type="button">Сайт</button>
 </nav>
@@ -439,6 +462,15 @@ export const appPage=nonce=>`${head('Инструменты владельца',
 <p class="hint">Ник виден в игре, когда наводишь на стикер игрока. Один ник может быть у нескольких игроков — сверяйся по стикерам на стене.</p>
 <div class="bar"><p id="playersNote" class="meta"></p><button id="playersBlocked" class="quiet" type="button">Показать заблокированных</button></div>
 <div id="playersList" class="list"></div>
+</section>
+<section id="tab-payments" hidden>
+<div class="bar"><h2>Платежи</h2><button id="paymentsReload" class="quiet" type="button">Обновить</button></div>
+<p class="hint">Покупки монет через Robokassa. Деньги возвращаются в кабинете Robokassa; здесь возврат только отмечается: монеты списываются с игрока, покупка перестаёт считаться.</p>
+<div class="switch" role="group" aria-label="Какие платежи"><button id="paymentsAll" type="button" aria-pressed="true">Все</button><button id="paymentsPaid" type="button" aria-pressed="false">Зачисленные</button><button id="paymentsPending" type="button" aria-pressed="false">Ждут оплату</button><button id="paymentsFailed" type="button" aria-pressed="false">Не прошли</button><button id="paymentsRefunded" type="button" aria-pressed="false">Возвраты</button></div>
+<form id="paymentsForm" method="post"><label for="paymentsAccount">Номер игрока</label><div class="row"><input id="paymentsAccount" type="search" maxlength="80" placeholder="Пусто — все игроки" autocomplete="off"><button id="paymentsGo" class="primary" type="submit">Показать</button></div></form>
+<p id="paymentsNote" class="meta">Загружаю…</p>
+<div id="paymentsTotals"></div>
+<div id="paymentsList" class="list"></div>
 </section>
 <section id="tab-funnel" hidden>
 <h2>Шаги игроков</h2>

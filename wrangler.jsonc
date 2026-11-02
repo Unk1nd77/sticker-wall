@@ -17,6 +17,8 @@
  // the Workers Paid plan (one run draws for longer than the free plan allows) and migration 0018.
  // WALL_EPOCH: raised by one with the launch wipe (scripts/wipe-wall.sql), so that no browser and no data centre goes
  // on showing what it kept of the wall before it.
+ // The shop (worker/pay.js) is off until the owner types its secrets: ROBOKASSA_LOGIN, ROBOKASSA_PASSWORD1,
+ // ROBOKASSA_PASSWORD2 (wrangler secret put <name> --name sticker-wall); ROBOKASSA_TEST=1 for Robokassa's test mode.
  "vars":{"START_BALANCE":"50000","OVERVIEW":"on","WALL_EPOCH":"1"},
  // Every minute: the overview's run. A change of this line takes up to fifteen minutes to reach Cloudflare's schedule.
  "triggers":{"crons":["* * * * *"]},

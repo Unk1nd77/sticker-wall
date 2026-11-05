@@ -251,3 +251,55 @@ test('the owner sees the payments with their sums and marks a refund, which take
  // Nothing of this without the owner's session.
  assert.equal((await adminWorker.fetch(new Request(ORIGIN+'/api/payments'),admin)).status,401);
 });
+
+test('the test cashier (PAY_TEST=on): the whole way of a purchase without money, credited once, and only until Robokassa',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({PAY_TEST:'on'}),me='tester',other='stranger';
+ const cat=await (await ask(env,me,'api/catalog')).json();
+ assert.equal(cat.pay.on,true);assert.equal(cat.pay.kind,'test');assert.equal(cat.pay.test,true);
+ const before=(await (await ask(env,me,'api/state')).json()).balance;await ask(env,other,'api/state');
+ const made=await (await ask(env,me,'api/pay/create',{pack:'coins-3000'})).json();
+ assert.equal(made.url,'/testpay?inv='+made.invId);assert.equal(made.test,true);
+ assert.equal(payment(db,made.invId).provider,'test');assert.equal(payment(db,made.invId).status,'pending');
+ // The page reads the order; it is marked as the test cashier's.
+ const seen=await (await ask(env,me,'api/pay/status?inv='+made.invId)).json();assert.equal(seen.payment.test,true);assert.equal(seen.payment.amount,'279.00');
+ // Robokassa's door stays shut: a notice signed with anything credits nothing.
+ assert.equal((await paidNotice(env,made.invId,'279.00','')).status,404);
+ // Somebody else cannot pay it, a strange answer is refused, a number that is none is not found.
+ assert.equal((await ask(env,other,'api/pay/test',{inv:String(made.invId),outcome:'paid'})).status,404);
+ assert.equal((await ask(env,me,'api/pay/test',{inv:String(made.invId),outcome:'free-coins'})).status,400);
+ assert.equal((await ask(env,me,'api/pay/test',{inv:'abc',outcome:'paid'})).status,404);
+ assert.equal(account(db,me).balance,before);
+ // Paid: the coins, the purchase, the row closed; the way back is the real cashier's.
+ const paid=await (await ask(env,me,'api/pay/test',{inv:String(made.invId),outcome:'paid',method:'sbp'})).json();
+ assert.equal(paid.payment.status,'paid');assert.equal(paid.back,'/api/pay/back?InvId='+made.invId);
+ assert.equal(account(db,me).balance,before+3000);assert.equal(account(db,me).purchased,3000);
+ assert.deepEqual(JSON.parse(payment(db,made.invId).detail),{test:true,method:'sbp'});
+ // Twice, or twice at once, or «declined» after: nothing more.
+ await Promise.all([1,2,3].map(()=>ask(env,me,'api/pay/test',{inv:String(made.invId),outcome:'paid'})));
+ await ask(env,me,'api/pay/test',{inv:String(made.invId),outcome:'declined'});
+ assert.equal(account(db,me).balance,before+3000);assert.equal(payment(db,made.invId).status,'paid');
+ // Declined and cancelled close the payment and pay nothing; it cannot be paid after.
+ for(const outcome of ['declined','cancelled']){
+  const m=await (await ask(env,me,'api/pay/create',{pack:'coins-1000'})).json();
+  const d=await (await ask(env,me,'api/pay/test',{inv:String(m.invId),outcome,method:'card'})).json();
+  assert.equal(d.payment.status,'failed');assert.equal(JSON.parse(payment(db,m.invId).detail).outcome,outcome);
+  await ask(env,me,'api/pay/test',{inv:String(m.invId),outcome:'paid'});assert.equal(payment(db,m.invId).status,'failed');
+ }
+ assert.equal(account(db,me).balance,before+3000);
+ // The schedule never asks Robokassa about test payments.
+ assert.deepEqual(await payTick(env,null,{now:Date.now()+RECONCILE_AFTER_MS*2,fetcher:()=>{throw Error('asked');}}),{ran:false});
+ // The starter pack through the test cashier: coins, the mark, never twice.
+ const s=await (await ask(env,me,'api/pay/create',{pack:'starter'})).json();
+ await ask(env,me,'api/pay/test',{inv:String(s.invId),outcome:'paid',method:'wallet'});
+ assert.equal(account(db,me).starter,1);assert.equal((await ask(env,me,'api/pay/create',{pack:'starter'})).status,409);
+ // Robokassa's secrets typed: Robokassa takes over, the test door shuts, an open test payment is not asked about.
+ const left=await (await ask(env,me,'api/pay/create',{pack:'coins-1000'})).json();
+ const real={...env,...SHOP};
+ assert.equal(payConfig(real).kind,'robokassa');assert.equal(payView(payConfig(real),false).kind,'robokassa');
+ assert.equal((await ask(real,me,'api/pay/test',{inv:String(left.invId),outcome:'paid'})).status,404);
+ assert.equal(payment(db,left.invId).status,'pending');
+ let asked=0;const r=await payTick(real,null,{now:Date.now()+RECONCILE_AFTER_MS*2,fetcher:async()=>{asked++;return new Response('');}});
+ assert.equal(r.asked,0);assert.equal(asked,0);
+ // The site's page and its script are there, and the page says it is a test.
+ const page=await readFile('public/testpay.html','utf8');assert.match(page,/Деньги не списываются/);assert.match(page,/testpay\.js/);
+});

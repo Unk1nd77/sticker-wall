@@ -11,7 +11,7 @@ import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 import {PICTURE_PATH,ownPictures,pictureKey,pictureUrl,servePicture} from './pictures.js';
-import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf} from './pay.js';
+import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf,testPay} from './pay.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -572,6 +572,10 @@ async function handle(request,env,session,ctx){
   // notice, never here. Prices are the server's own; the body names only the pack.
   if(u.pathname==='/api/pay/create'){
    return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner)}));
+  }
+  // The test cashier (pay.js, PAY_TEST=on until Robokassa is connected): the player's answer on its page.
+  if(u.pathname==='/api/pay/test'){
+   return json(await testPay(db,payConfig(env),owner,body,cat,clock(),{log:trace}));
   }
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.

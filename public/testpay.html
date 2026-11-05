@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f4f6">
+<title>Тестовая касса — СтикерСтена</title>
+<link rel="stylesheet" href="/testpay.css">
+</head>
+<body>
+<!-- The test cashier of the server (PAY_TEST=on): the page a player is sent to instead of the real payment page
+     until a provider is connected. Nothing typed here leaves the page; no money moves. -->
+<main class="tp">
+  <p class="tp-banner" role="note"><b>ТЕСТ</b> Это тестовая касса СтикерСтены. Деньги не списываются. Данные настоящей карты сюда не вводи.</p>
+  <section class="tp-card" aria-labelledby="tpTitle">
+    <header class="tp-head">
+      <div><small>Получатель</small><h1 id="tpTitle">СтикерСтена</h1></div>
+      <div class="tp-sum"><small>К оплате</small><b id="tpSum">…</b></div>
+    </header>
+    <p class="tp-what" id="tpWhat">Загружаю заказ…</p>
+    <div id="tpBody"></div>
+  </section>
+  <p class="tp-foot">Тестовая касса работает, пока не подключена настоящая оплата. Монеты придут на твой игровой счёт, как после настоящей покупки.</p>
+</main>
+<script type="module" src="/testpay.js"></script>
+</body>
+</html>

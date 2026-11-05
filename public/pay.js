@@ -25,8 +25,8 @@ export function payPanel(box,{api,told,refresh,openSave}){
   if(!shop){add('p','pay-text','Загружаю…');return;}
   if(waiting)return drawWaiting();
   if(!shop.on){add('p','pay-text','Покупка монет пока не включена. Монеты можно заработать: кейс дня, задания и бой за чужие стикеры.');return drawList();}
-  add('p','pay-text','Монеты покупаются через Robokassa: банковская карта или СБП. Оплату принимает Robokassa, сайт не видит данных карты.');
-  if(shop.test)add('p','pay-note pay-test','Тестовый режим: настоящие деньги не списываются.');
+  if(shop.kind==='test')add('p','pay-note pay-test','Тестовая касса: настоящие деньги не списываются. Можно пройти всю оплату — картой, по QR через СБП или кошельком — и монеты придут на счёт.');
+  else{add('p','pay-text','Монеты покупаются через Robokassa: банковская карта или СБП. Оплату принимает Robokassa, сайт не видит данных карты.');if(shop.test)add('p','pay-note pay-test','Тестовый режим: настоящие деньги не списываются.');}
   if(s.guest)add('p','pay-text pay-error','Сначала пройди проверку «не робот» на странице: без неё покупать некуда.');
   else if(shop.needsSignIn&&!s.linked){add('p','pay-text','Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.');if(openSave)add('div','pay-actions').append(button('pay-action','Сохранить прогресс',openSave));}
   const grid=add('div','pay-packs');
@@ -36,7 +36,7 @@ export function payPanel(box,{api,told,refresh,openSave}){
    add('b','',`${num(p.coins)} ◎`,b);add('span','',p.title,b);add('em','',`${num(p.rub)} ₽`,b);if(p.note)add('small','',p.note,b);
    b.setAttribute('aria-label',`${p.title}: ${num(p.coins)} монет за ${num(p.rub)} рублей`);
   }
-  add('small','pay-note','После оплаты монеты приходят в течение минуты. Чек пришлёт Robokassa на почту, которую ты укажешь при оплате. Монеты и стикеры обратно в деньги не меняются.');
+  add('small','pay-note',shop.kind==='test'?'После оплаты монеты приходят сразу. Монеты и стикеры обратно в деньги не меняются.':'После оплаты монеты приходят в течение минуты. Чек пришлёт Robokassa на почту, которую ты укажешь при оплате. Монеты и стикеры обратно в деньги не меняются.');
   if(error)add('p','pay-text pay-error',error);
   if(busy)add('p','pay-text pay-busy','Секунду…');
   drawList();
@@ -55,7 +55,7 @@ export function payPanel(box,{api,told,refresh,openSave}){
   if(!list.length)return;
   add('h3','pay-heading','Мои покупки');
   const ul=add('ul','pay-list');
-  for(const p of list.slice(0,10)){const li=add('li','',undefined,ul);add('span','',`№ ${p.invId} · ${when(p.createdAt)} · ${num(p.coins)} ◎ за ${num(Number(p.amount))} ₽`,li);const st=add('span','st-'+p.status,STATUS[p.status]||p.status,li);if(p.status==='pending'){const again=button('pay-link','проверить',()=>wait(p.invId),li);again.setAttribute('aria-label',`Проверить оплату № ${p.invId}`);st.after(again);}}
+  for(const p of list.slice(0,10)){const li=add('li','',undefined,ul);add('span','',`№ ${p.invId} · ${when(p.createdAt)} · ${num(p.coins)} ◎ за ${num(Number(p.amount))} ₽`,li);const st=add('span','st-'+p.status,STATUS[p.status]||p.status,li);if(p.status==='pending'){const open=p.test&&shop?.kind==='test',again=button('pay-link',open?'оплатить':'проверить',open?()=>{leaveFor(p.invId);location.assign('/testpay?inv='+p.invId);}:()=>wait(p.invId),li);again.setAttribute('aria-label',`${open?'Оплатить':'Проверить оплату'} № ${p.invId}`);st.after(again);}}
  }
  async function buy(id){
   if(locked())return;busy=true;error='';draw();

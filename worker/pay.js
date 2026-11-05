@@ -16,6 +16,14 @@
 // the hash algorithm must be SHA256 and the Result URL https://memesticker.win/api/pay/result (POST), the Success and
 // Fail URLs https://memesticker.win/api/pay/back. ROBOKASSA_IPS (optional, comma-separated): when set, a notice from
 // any other address is refused before anything is read; the signature is the real check either way.
+//
+// The test cashier (the owner's word of 5 November 2026: «как в Бурмалде»). Until Robokassa is connected, PAY_TEST=on
+// (wrangler.jsonc) switches the shop on with a cashier of the game's own: the player goes through the same window,
+// the same row in `payments` (provider 'test'), and is sent to /testpay (public/testpay.html) instead of Robokassa's page. There he
+// picks a card, СБП or a wallet, presses «Оплатить», and the server credits the coins with the same creditPayment.
+// No money moves and nothing the player types there leaves the page: the page only says which way was chosen and
+// whether it was paid or refused (POST /api/pay/test). The moment Robokassa's three secrets are typed, the real
+// cashier takes over and the test one is shut (its door answers 404). Before launch: PAY_TEST off, test rows wiped.
 import {STARTER_COINS,weightedPick} from '../public/rules.js';
 import {funnelDay,funnelMark,sameKey} from './funnel.js';
 import {collect} from './retention.js';
@@ -40,7 +48,10 @@ export const PAYMENTS_PER_HOUR=12;
 export const RECONCILE_AFTER_MS=3*60000,RECONCILE_UNTIL_MS=3*86400000,RECONCILE_BATCH=10;
 // The page asks about its own waiting payment this often at most, whatever it does; the schedule asks on its own.
 export const ASK_EVERY_MS=20000;
-export const PROVIDER='robokassa';
+export const PROVIDER='robokassa',TEST_PROVIDER='test';
+// The test cashier's page, and the ways of paying it plays: a card, СБП (a QR), a wallet.
+export const TEST_PAGE='/testpay';
+export const TEST_METHODS=['card','sbp','wallet'];
 export const PAY_PAGE='https://auth.robokassa.ru/Merchant/Index.aspx';
 export const STATE_URL='https://auth.robokassa.ru/Merchant/WebService/Service.asmx/OpStateExt';
 // Robokassa's codes of a payment's state (OpStateExt): 100 is paid; 10 is cancelled; the rest is on its way.
@@ -58,14 +69,15 @@ export const amountOf=text=>{const n=Number(text);return typeof text==='string'&
 
 export function payConfig(env){
  const login=typeof env?.ROBOKASSA_LOGIN==='string'?env.ROBOKASSA_LOGIN.trim():'',pass1=env?.ROBOKASSA_PASSWORD1||'',pass2=env?.ROBOKASSA_PASSWORD2||'';
- const local=env?.LOCAL_PREVIEW==='true';
- return {on:!!(login&&pass1&&pass2),login,pass1,pass2,test:['1','true'].includes(String(env?.ROBOKASSA_TEST||'')),
+ const local=env?.LOCAL_PREVIEW==='true',robokassa=!!(login&&pass1&&pass2),testShop=!robokassa&&String(env?.PAY_TEST||'')==='on';
+ // kind: 'robokassa' (the real cashier), 'test' (the game's own, no money) or null (the shop is off).
+ return {on:robokassa||testShop,kind:robokassa?'robokassa':testShop?'test':null,login,pass1,pass2,test:testShop||['1','true'].includes(String(env?.ROBOKASSA_TEST||'')),
   // The two addresses of Robokassa can be replaced in local preview only, for tests.
   page:local&&env.ROBOKASSA_PAGE_URL||PAY_PAGE,state:local&&env.ROBOKASSA_STATE_URL||STATE_URL,
   ips:String(env?.ROBOKASSA_IPS||'').split(',').map(s=>s.trim()).filter(Boolean)};
 }
 // What a page is told of the shop: whether it is on, whether it needs a saved account, and the list.
-export const payView=(cfg,signIn)=>({on:cfg.on,test:cfg.on&&cfg.test,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
+export const payView=(cfg,signIn)=>({on:cfg.on,kind:cfg.kind,test:cfg.on&&cfg.test,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
 
 // Robokassa's signatures (the shop's algorithm set to SHA256): the payment page is signed with password №1, the
 // notice with password №2, the question about a payment's state with password №2 as well. The sum goes in exactly as
@@ -81,7 +93,7 @@ export async function payUrl(cfg,{invId,amount,description}){
 }
 
 // A row of the price list as the page sees it: a payment of this account, its state, what it pays.
-export const paymentView=p=>({invId:p.inv_id,pack:p.pack,coins:p.coins,amount:p.amount,currency:p.currency,status:p.status,createdAt:p.created_at,paidAt:p.paid_at||0});
+export const paymentView=p=>({invId:p.inv_id,pack:p.pack,coins:p.coins,amount:p.amount,currency:p.currency,status:p.status,...(p.provider===TEST_PROVIDER?{test:true}:{}),createdAt:p.created_at,paidAt:p.paid_at||0});
 
 // Starts a payment: the row, and the address to send the player to. identity: the account has a saved identity;
 // signIn: sign-in is on at all. The number comes from the row itself (AUTOINCREMENT), so no two payments ever share one.
@@ -93,9 +105,28 @@ export async function createPayment(db,cfg,a,packId,now,{signIn,identity}){
  const recent=(await db.prepare('SELECT count(*) AS n FROM payments WHERE account=? AND created_at>?').bind(a.id,now-3600000).first()).n;
  if(recent>=PAYMENTS_PER_HOUR)fail('Слишком много попыток оплаты за час. Попробуй позже.',429);
  const amount=amountText(pack.rub);
- const row=await db.prepare('INSERT INTO payments (account,pack,coins,amount,currency,provider,status,created_at) VALUES (?,?,?,?,?,?,?,?) RETURNING inv_id').bind(a.id,pack.id,pack.coins,amount,'RUB',PROVIDER,'pending',now).first();
+ const testShop=cfg.kind==='test';
+ const row=await db.prepare('INSERT INTO payments (account,pack,coins,amount,currency,provider,status,created_at) VALUES (?,?,?,?,?,?,?,?) RETURNING inv_id').bind(a.id,pack.id,pack.coins,amount,'RUB',testShop?TEST_PROVIDER:PROVIDER,'pending',now).first();
  const invId=row.inv_id;
- return {invId,pack:pack.id,coins:pack.coins,amount,currency:'RUB',url:await payUrl(cfg,{invId,amount,description:`СтикерСтена: ${pack.title}, ${pack.coins} монет`})};
+ return {invId,pack:pack.id,coins:pack.coins,amount,currency:'RUB',...(testShop?{test:true}:{}),url:testShop?`${TEST_PAGE}?inv=${invId}`:await payUrl(cfg,{invId,amount,description:`СтикерСтена: ${pack.title}, ${pack.coins} монет`})};
+}
+
+// The test cashier's answer for one payment of this account (POST /api/pay/test {inv, outcome, method}): 'paid'
+// credits it exactly as Robokassa's notice would, 'declined' (the bank said no) and 'cancelled' (the player gave up)
+// close it as failed. Only an open test payment of the player himself; anything else changes nothing. Answers the
+// payment as it is now and the address of the way back, the same as Robokassa sends the player to.
+export async function testPay(db,cfg,owner,body,cat,now,{log}={}){
+ if(cfg.kind!=='test')fail('Тестовая касса выключена.',404);
+ const inv=String(body?.inv??'');if(!/^[1-9]\d{0,11}$/.test(inv))fail('Такой оплаты нет.',404);
+ const outcome=body?.outcome,method=TEST_METHODS.includes(body?.method)?body.method:'card';
+ if(!['paid','declined','cancelled'].includes(outcome))fail('Непонятный ответ кассы.');
+ const invId=Number(inv),p=await db.prepare('SELECT * FROM payments WHERE inv_id=? AND account=?').bind(invId,owner).first();
+ if(!p||p.provider!==TEST_PROVIDER)fail('Такой оплаты нет.',404);
+ if(p.status==='pending'){
+  if(outcome==='paid')await creditPayment(db,invId,cat,now,{detail:{test:true,method},log});
+  else await db.prepare("UPDATE payments SET status='failed',detail=? WHERE inv_id=? AND status='pending'").bind(JSON.stringify({test:true,method,outcome}),invId).run();
+ }
+ return {payment:paymentView(await db.prepare('SELECT * FROM payments WHERE inv_id=?').bind(invId).first()),back:`/api/pay/back?InvId=${invId}`};
 }
 
 // Credits a payment to its account, once. The account's balance and purchased grow, the account's version moves (so
@@ -156,7 +187,7 @@ const plain=(text,status=200)=>new Response(text,{status,headers:{'Content-Type'
 // OK<InvId>; anything else makes it send the notice again later, which is right for every refusal below.
 export async function payNotice(request,env,cat,{now=Date.now(),log}={}){
  const cfg=payConfig(env),db=env.DB;
- if(!cfg.on||!db)return plain('payments are off',404);
+ if(cfg.kind!=='robokassa'||!db)return plain('payments are off',404);
  if(cfg.ips.length&&!cfg.ips.includes(request.headers.get('CF-Connecting-IP')||''))return plain('forbidden',403);
  try{
   const f=await noticeFields(request);
@@ -210,8 +241,9 @@ export async function settle(db,cfg,p,cat,now,{fetcher,log}={}){
 // The schedule's run: the open payments that have waited longer than RECONCILE_AFTER_MS, the oldest first, asked
 // about one by one. Says what it did, for the tests.
 export async function payTick(env,cat,{now=Date.now(),fetcher,log}={}){
- const cfg=payConfig(env),db=env.DB;if(!cfg.on||!db)return {ran:false};
- const rows=(await db.prepare("SELECT * FROM payments WHERE status='pending' AND created_at<? AND created_at>? ORDER BY created_at LIMIT ?").bind(now-RECONCILE_AFTER_MS,now-RECONCILE_UNTIL_MS,RECONCILE_BATCH).all()).results;
+ const cfg=payConfig(env),db=env.DB;if(cfg.kind!=='robokassa'||!db)return {ran:false};
+ // Only Robokassa's own payments are asked about: a test one left open is not Robokassa's to know.
+ const rows=(await db.prepare("SELECT * FROM payments WHERE status='pending' AND provider=? AND created_at<? AND created_at>? ORDER BY created_at LIMIT ?").bind(PROVIDER,now-RECONCILE_AFTER_MS,now-RECONCILE_UNTIL_MS,RECONCILE_BATCH).all()).results;
  const done={};
  for(const p of rows){try{done[p.inv_id]=await settle(db,cfg,p,cat,now,{fetcher,log});}catch(e){log?.('pay tick',e);done[p.inv_id]='error';}}
  return {ran:true,asked:rows.length,done};
@@ -225,7 +257,7 @@ export const forgetAsked=()=>asked.clear();
 export async function paymentState(db,cfg,owner,invId,cat,now,{fetcher,log}={}){
  const p=await db.prepare('SELECT * FROM payments WHERE inv_id=? AND account=?').bind(invId,owner).first();
  if(!p)fail('Такой оплаты нет.',404);
- if(p.status==='pending'&&cfg.on&&now-p.created_at>=RECONCILE_AFTER_MS&&!(asked.has(invId)&&now-asked.get(invId)<ASK_EVERY_MS)){
+ if(p.status==='pending'&&cfg.kind==='robokassa'&&p.provider===PROVIDER&&now-p.created_at>=RECONCILE_AFTER_MS&&!(asked.has(invId)&&now-asked.get(invId)<ASK_EVERY_MS)){
   asked.set(invId,now);if(asked.size>5000)asked.clear();
   await settle(db,cfg,p,cat,now,{fetcher,log}).catch(e=>log?.('pay state',e));
   return paymentView(await db.prepare('SELECT * FROM payments WHERE inv_id=?').bind(invId).first());

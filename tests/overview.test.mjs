@@ -689,9 +689,9 @@ test('the migration adds three tables and nothing else; the switch is on (the pa
  assert.deepEqual(columns('overview_state'),[['id','INTEGER',1,null,1],['pass','INTEGER',1,'0',0],['started_at','INTEGER',1,'0',0],['mark','TEXT',1,"''",0]]);
  const schema=await readFile('db/schema.ts','utf8');
  for(const piece of ["sqliteTable('overview_tiles'","sqliteTable('overview_png'","sqliteTable('overview_state'","integer('drawn_at')","integer('started_at')"])assert.ok(schema.includes(piece),piece);
- // The configuration: every minute, switched off, epoch one, and the test period's balance left as it was.
+ // The configuration: every minute, switched off, epoch one, the test period's balance left as it was, and the test cashier on until Robokassa (pay.js).
  const config=JSON.parse((await readFile('wrangler.jsonc','utf8')).replace(/^\s*\/\/.*$/gm,''));
- assert.deepEqual(config.vars,{START_BALANCE:'50000',OVERVIEW:'on',WALL_EPOCH:'1'});assert.deepEqual(config.triggers,{crons:['* * * * *']});
+ assert.deepEqual(config.vars,{START_BALANCE:'50000',OVERVIEW:'on',WALL_EPOCH:'1',PAY_TEST:'on'});assert.deepEqual(config.triggers,{crons:['* * * * *']});
  assert.equal(overviewOn(config.vars),true);
  // The wipe: the design's statements, a warning, and no command, script or test that runs the file on a real database.
  const wipe=await readFile('scripts/wipe-wall.sql','utf8'),statements=wipe.replace(/^--.*$/gm,'').split(';').map(s=>s.trim()).filter(Boolean);

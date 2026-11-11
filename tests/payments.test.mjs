@@ -401,3 +401,34 @@ test('the owner refunds stars through Telegram before marking the refund; withou
   assert.equal(payment(db,made.invId).status,'refunded');assert.equal(account(db,me).purchased,0);
  }finally{tg.restore();}
 });
+
+test('after the review: a second payment of one invoice is refunded at once; an old refund is no error; Robokassa credits only its own',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({PAY_TEST:'on',...BOT}),me='star-twice';
+ let refundFails=false;
+ const tg=fakeTelegram((method,body)=>method==='createInvoiceLink'?{ok:true,result:'https://t.me/$y'}:method==='refundStarPayment'?(refundFails?{ok:false,description:'Bad Request: CHARGE_ALREADY_REFUNDED'}:{ok:true,result:true}):{ok:true,result:true});
+ try{
+  const before=(await (await ask(env,me,'api/state')).json()).balance;
+  const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'})).json();
+  await update(env,starsPaid(made.invId,75,'charge-A'));
+  // Telegram repeating the same payment: no refund, the usual answer.
+  assert.match((await (await update(env,starsPaid(made.invId,75,'charge-A'))).json()).text,/Оплата прошла/);
+  assert.equal(tg.calls.filter(c=>c.method==='refundStarPayment').length,0);
+  // The same invoice paid again with another charge: coins once, those stars given back.
+  const second=await (await update(env,starsPaid(made.invId,75,'charge-B'))).json();assert.match(second.text,/вернули/);
+  assert.deepEqual(tg.calls.filter(c=>c.method==='refundStarPayment').map(c=>c.body),[{user_id:777,telegram_payment_charge_id:'charge-B'}]);
+  assert.equal(account(db,me).balance,before+1000);assert.equal(JSON.parse(payment(db,made.invId).detail).charge,'charge-A');
+  // The owner's refund that Telegram made before (its marking failed): marked now instead of refused for ever.
+  refundFails=true;
+  const admin={ADMIN_KEY:KEY,ASSETS:env.ASSETS,DB:env.DB,MAIN_URL:'https://wall.example',TELEGRAM_BOT_TOKEN:BOT.TELEGRAM_BOT_TOKEN},cookie=await signIn(admin);
+  assert.equal((await tool(admin,cookie,'/api/payments/refund',{invId:made.invId})).status,200);assert.equal(payment(db,made.invId).status,'refunded');
+  // A Robokassa notice, correctly signed, for a test order: refused, nothing credited.
+  const shop={...env,...SHOP},t=await (await ask(env,me,'api/pay/create',{pack:'coins-1000'})).json();
+  assert.equal(payment(db,t.invId).provider,'test');
+  const bal=account(db,me).balance;
+  assert.equal((await paidNotice(shop,t.invId,'99.00')).status,409);assert.equal(account(db,me).balance,bal);assert.equal(payment(db,t.invId).status,'pending');
+  // A body sent in pieces, bigger than an update can be, is refused unread.
+  const big=new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('{"x":"'+'a'.repeat(70000)+'"}'));c.close();}});
+  const r=await worker.fetch(new Request('http://127.0.0.1/api/pay/telegram',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':BOT.TELEGRAM_WEBHOOK_SECRET},body:big,duplex:'half'}),env);
+  assert.equal(r.status,413);
+ }finally{tg.restore();}
+});

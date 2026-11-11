@@ -207,6 +207,8 @@ export async function payNotice(request,env,cat,{now=Date.now(),log}={}){
   if(!/^[1-9]\d{0,11}$/.test(f.invId||''))return plain('bad invoice',400);
   const invId=Number(f.invId),p=await db.prepare('SELECT * FROM payments WHERE inv_id=?').bind(invId).first();
   if(!p)return plain('unknown invoice',404);
+  // Only Robokassa's own payments: a test or stars order left open is not Robokassa's to credit.
+  if(p.provider!==PROVIDER)return plain('not a robokassa invoice',409);
   const expected=await noticeSignature(cfg,f.outSum||'',invId);
   if(!sameKey(String(f.signature||'').toLowerCase(),expected))return plain('bad signature',403);
   if(amountOf(f.outSum)!==p.amount){log?.('pay notice',`payment ${invId}: sum ${f.outSum} is not ${p.amount}`);return plain('wrong sum',409);}

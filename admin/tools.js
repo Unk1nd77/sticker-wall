@@ -8,7 +8,7 @@ import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {avatarPixels,avatarBmp} from '../worker/avatar.js';
 import {questTotals} from '../worker/quests.js';
-import {starsConfig,refundStars,STARS_PROVIDER} from '../worker/stars.js';
+import {starsConfig,refundStars,alreadyRefunded,STARS_PROVIDER} from '../worker/stars.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {sweepTick} from './sweep.js';
 import {signInPage,appPage} from './page.js';
@@ -291,7 +291,7 @@ async function api(request,env,u,now,post){
   if(p.provider===STARS_PROVIDER){
    const cfg=starsConfig({...env,TELEGRAM_WEBHOOK_SECRET:'x'.repeat(16)});if(!cfg.on)fail('Чтобы вернуть звёзды, введи токен бота и для панели: wrangler secret put TELEGRAM_BOT_TOKEN -c admin/wrangler.jsonc.',503);
    let detail={};try{detail=JSON.parse(p.detail||'{}')||{};}catch{}
-   try{await refundStars(cfg,detail);}catch(e){fail('Telegram не вернул звёзды: '+String(e.message).replace(/bot\S+/g,'bot…').slice(0,200),502);}
+   try{await refundStars(cfg,detail);}catch(e){if(!alreadyRefunded(e))fail('Telegram не вернул звёзды: '+String(e.message).replace(/bot\S+/g,'bot…').slice(0,200),502);}
   }
   const token=crypto.randomUUID();
   await db.batch([db.prepare("UPDATE payments SET status='refunded',token=?,detail=json_set(CASE WHEN json_valid(detail) AND json_type(detail)='object' THEN detail ELSE '{}' END,'$.refundedAt',?) WHERE inv_id=? AND status='paid'").bind(token,now,inv),

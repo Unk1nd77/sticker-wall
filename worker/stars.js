@@ -58,6 +58,15 @@ export async function refundStars(cfg,detail,fetcher){
  return telegram(cfg,'refundStarPayment',{user_id:user,telegram_payment_charge_id:charge},fetcher);
 }
 
+// The body, read up to `max` bytes: null when it is longer (a body sent in chunks has no Content-Length to trust).
+async function readLimited(request,max){
+ const reader=request.body?.getReader();if(!reader)return '';
+ const decoder=new TextDecoder();let text='',size=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel().catch(()=>{});return null;}text+=decoder.decode(value,{stream:true});}
+ return text+decoder.decode();
+}
+// Telegram's answer to a refund of a charge it has refunded before: the stars are back already.
+export const alreadyRefunded=e=>/CHARGE_ALREADY_REFUNDED/i.test(String(e?.telegram?.description||e?.message||''));
 const reply=body=>new Response(JSON.stringify(body),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const plain=(text,status)=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 const invOf=payload=>/^[1-9]\d{0,11}$/.test(String(payload??''))?Number(payload):null;
@@ -66,13 +75,14 @@ const matches=(p,currency,total)=>!!p&&p.provider===STARS_PROVIDER&&currency===S
 
 // Telegram → the server (the bot's webhook). credit(invId, detail) credits a payment once (pay.js creditPayment).
 // Answers 404 while stars are off, 403 without the secret; a refusal that Telegram should retry answers 500.
-export async function starsWebhook(request,env,{now=Date.now(),credit,log}={}){
+export async function starsWebhook(request,env,{now=Date.now(),credit,log,fetcher}={}){
  const cfg=starsConfig(env),db=env.DB;
  if(!cfg.on||!db)return plain('stars are off',404);
  if(request.method!=='POST')return plain('POST only',405);
  if(!sameKey(request.headers.get('X-Telegram-Bot-Api-Secret-Token')||'',cfg.secret))return plain('forbidden',403);
  if(Number(request.headers.get('Content-Length')||0)>UPDATE_MAX)return plain('too big',413);
- let update;try{const text=await request.text();if(text.length>UPDATE_MAX)return plain('too big',413);update=JSON.parse(text);}catch{return plain('bad update',400);}
+ const raw=await readLimited(request,UPDATE_MAX);if(raw===null)return plain('too big',413);
+ let update;try{update=JSON.parse(raw);}catch{return plain('bad update',400);}
 
  // Before the stars are taken: is this order still open, at this price, and not too old? The answer rides on the
  // reply itself, no extra request to Telegram.
@@ -90,7 +100,17 @@ export async function starsWebhook(request,env,{now=Date.now(),credit,log}={}){
   const detail={charge:String(paid.telegram_payment_charge_id||'').slice(0,200),user:Number(message.from?.id)||0,stars:paid.total_amount};
   // Stars taken for a row that is not this one: nothing is credited, the owner sees it in the log and refunds by hand.
   if(!matches(p,paid.currency,paid.total_amount)||!detail.charge){log?.('stars',`paid stars do not match a payment: payload ${String(paid.invoice_payload).slice(0,40)}, ${paid.total_amount} ${paid.currency}, charge ${detail.charge}`);return reply({ok:true});}
-  try{await credit(inv,detail);}catch(e){log?.('stars credit',e);return plain('retry',500);}
+  let done;try{done=await credit(inv,detail);}catch(e){log?.('stars credit',e);return plain('retry',500);}
+  // The same invoice paid a second time (two devices, a double tap): its coins were credited once already, so these
+  // stars are given back at once. Telegram sending the same payment again (same charge) is not a second payment.
+  if(done==='already'){
+   let kept={};try{kept=JSON.parse((await db.prepare('SELECT detail FROM payments WHERE inv_id=?').bind(inv).first())?.detail||'{}')||{};}catch{}
+   if(kept.charge!==detail.charge){
+    let back=true;try{await refundStars(cfg,detail,fetcher);}catch(e){back=false;}
+    log?.('stars',`order ${inv} paid twice: charge ${detail.charge} of user ${detail.user}, ${detail.stars} stars ${back?'refunded':'NOT refunded, refund by hand'}`);
+    return reply({method:'sendMessage',chat_id:message.chat?.id,text:back?`Заказ № ${inv} уже был оплачен, монеты пришли один раз. Звёзды за повторную оплату вернули.`:`Заказ № ${inv} уже был оплачен. Звёзды за повторную оплату вернём вручную: напиши /paysupport.`});
+   }
+  }
   return reply({method:'sendMessage',chat_id:message.chat?.id,text:`Оплата прошла: ${p.coins.toLocaleString('ru-RU')} монет уже на счету в игре. Заказ № ${inv}.`});
  }
 

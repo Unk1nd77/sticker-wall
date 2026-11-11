@@ -44,7 +44,7 @@ export function payPanel(box,{api,told,refresh,openSave,closeForCheck}){
   // The «не робот» check lives on the page under this window: a check that asks for a tick cannot be reached while the
   // window is open, so the window offers to step aside.
   if(s.guest){add('p','pay-text pay-busy','Сначала сайт проверяет, что ты не робот. Обычно это несколько секунд. Если слева вверху просят поставить галочку — закрой это окно и поставь её, потом снова нажми «+».');if(closeForCheck)add('div','pay-actions').append(button('pay-action','Закрыть и пройти проверку',closeForCheck));}
-  else if(shop.needsSignIn&&!s.linked){add('p','pay-text','Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.');if(openSave)add('div','pay-actions').append(button('pay-action','Сохранить прогресс',openSave));}
+  else if(shop.needsSignIn&&!s.linked){add('p','pay-text','Покупка — для сохранённого прогресса: войди через Google или Telegram, чтобы монеты остались за тобой на любом устройстве.');if(openSave)add('div','pay-actions').append(button('pay-action','Сохранить прогресс',openSave));}
   const grid=add('div','pay-packs');
   for(const p of shop.packs){
    if(p.starter&&s.starterTaken)continue;

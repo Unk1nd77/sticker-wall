@@ -59,7 +59,7 @@ const freeNow=c=>!!c&&!!daily?.available&&daily.collectionId===c.id;
 // drawn by them, and no player is shown them.
 let quests=null;
 const freeWay=c=>freeNow(c)?'daily':streakFree(quests,c)?'streak':'',freeOddsOf=c=>{const way=freeWay(c);return way==='daily'?dailyOdds:way?freeOdds(c):null;};
-const dailyText=()=>!daily?'':daily.needsSignIn?'Бесплатный кейс дня — войди через Google':daily.available?'Открыть бесплатный кейс дня':`Бесплатный кейс — через ${untilNext(daily.nextAt-now())}`;
+const dailyText=()=>!daily?'':daily.needsSignIn?'Бесплатный кейс дня — войди через Google или Telegram':daily.available?'Открыть бесплатный кейс дня':`Бесплатный кейс — через ${untilNext(daily.nextAt-now())}`;
 // The same three states as the label on the card of today's case: short, one line; the sentence is its tooltip.
 const dailyLabel=()=>!daily?'':daily.needsSignIn?'Кейс дня · нужен вход':daily.available?'Кейс дня · бесплатно':`Кейс дня · через ${untilNext(daily.nextAt-now())}`;
 // The case cards are drawn with empty slots; this fills them and keeps them current (the countdown, a new sticker).

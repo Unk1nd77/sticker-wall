@@ -35,6 +35,8 @@ export const funnel = sqliteTable('funnel',{day:text('day').notNull(),step:text(
 export const identities = sqliteTable('identities',{provider:text('provider').notNull(),subject:text('subject').notNull(),account:text('account').notNull(),linkedAt:integer('linked_at').notNull()},(t)=>[primaryKey({columns:[t.provider,t.subject]}),uniqueIndex('identities_account').on(t.provider,t.account)]);
 // A signed-in browser session pointing at an account that is not its own guest account. An empty account: a closed session.
 export const sessionLinks = sqliteTable('session_links',{session:text('session').primaryKey(),account:text('account').notNull(),since:integer('since').notNull()},(t)=>[index('session_links_account').on(t.account)]);
+// One-time sign-in links the Telegram bot gave out: the SHA-256 of the link's secret, whose Telegram user, when; used_at 0 until the site takes it.
+export const telegramLogins = sqliteTable('telegram_logins',{token:text('token').primaryKey(),user:text('user').notNull(),createdAt:integer('created_at').notNull(),usedAt:integer('used_at').notNull().default(0)},(t)=>[index('telegram_logins_user').on(t.user,t.createdAt)]);
 // Every sticker an account has ever obtained: collection progress survives using the last copy.
 export const collected = sqliteTable('collected',{account:text('account').notNull(),stickerId:text('sticker_id').notNull(),firstAt:integer('first_at').notNull()},(t)=>[primaryKey({columns:[t.account,t.stickerId]})]);
 // Owner's tools (admin/). siteHealth: the main site as the scheduled check last saw it, one row (id 1); notified is the state the owner was last told about.

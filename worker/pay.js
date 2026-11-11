@@ -108,7 +108,7 @@ export async function createPayment(db,cfg,a,packId,now,{signIn,identity,method,
  const inStars=method==='stars';
  if(inStars?!stars?.on:!cfg.on)fail(inStars?'Оплата звёздами пока не включена.':cfg.paused?'Тестовая касса приостановлена.':'Покупка монет пока не включена.',503);
  const pack=packOf(typeof packId==='string'?packId:'');if(!pack)fail('Такого набора нет.');
- if(signIn&&PAY_NEEDS_SIGN_IN&&!identity)fail('Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.',403);
+ if(signIn&&PAY_NEEDS_SIGN_IN&&!identity)fail('Покупка — для сохранённого прогресса: войди через Google или Telegram, чтобы монеты остались за тобой на любом устройстве.',403);
  if(pack.starter&&a.starter)fail('Стартовый набор уже куплен.',409);
  const recent=(await db.prepare('SELECT count(*) AS n FROM payments WHERE account=? AND created_at>?').bind(a.id,now-3600000).first()).n;
  if(recent>=PAYMENTS_PER_HOUR)fail('Слишком много попыток оплаты за час. Попробуй позже.',429);

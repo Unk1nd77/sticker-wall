@@ -495,7 +495,8 @@ test('blocking a player: the game refuses every action with a plain message, rea
 
 test('the game\'s server has one check for a blocked account, and a database without the column blocks nobody',{skip:!sqlite},async()=>{
  const source=await readFile('worker/index.js','utf8');
- assert.equal(source.match(/blocked/g).length,3);
+ // Two checks since 11 November 2026: the site's actions, and a purchase started from the Telegram bot (no session).
+ assert.equal(source.match(/blocked/g).length,4);assert.match(source,/if\(a\.blocked\)return \{error:'Этот аккаунт заблокирован/);
  assert.match(source,/await limited\(owner\);\n(?:\s*\/\/[^\n]*\n)*\s*if\(a\.blocked&&u\.pathname!=='\/api\/leaders'\)fail\('Этот аккаунт заблокирован[^']+',403\);/);
  const w=await wall();await play(w,'early','api/state');
  w.db.exec('DROP INDEX accounts_blocked');w.db.exec('ALTER TABLE accounts DROP COLUMN blocked');

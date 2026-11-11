@@ -40,6 +40,7 @@ export const PAGES=[
  {page:'xp.html',script:'xp.js',name:'xp'},
  {page:'privacy.html',script:null,name:'privacy'},
  {page:'testpay.html',script:'testpay.js',name:'testpay'},
+ {page:'tg.html',script:'tg.js',name:'tg'},
 ];
 // What the workers ask the folder for by name (worker/index.js, admin/tools.js), besides the pictures.
 export const SERVER_FILES=['catalog.json','collections.json','retired-catalog.json'];

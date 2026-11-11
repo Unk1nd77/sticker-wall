@@ -1,4 +1,4 @@
-// "Сохранить прогресс": sign-in with Google, shared by both clients. A guest keeps playing as before; signing in
+// "Сохранить прогресс": sign-in with Google or the Telegram bot, shared by both clients. A guest keeps playing as before; signing in
 // attaches the account this browser already has to a Google account, or opens the one saved earlier.
 // The server gets the ID token Google hands to the browser and keeps only Google's account number from it.
 const SCRIPT='https://accounts.google.com/gsi/client';
@@ -32,7 +32,7 @@ const mark=()=>{try{localStorage.setItem(KNOWN,'1');}catch{}};
 // linked (a saved account is open here), known (this browser has held one before).
 // close(), when the panel sits in a window of its own, shuts that window: a saved account is then offered «Готово».
 export function savePanel(box,{api,changed,state,close}){
- let s={clientId:'',linked:false,signedIn:false,known:false},pending=null,busy=false,error='';
+ let s={clientId:'',telegramBot:'',linked:false,signedIn:false,known:false},pending=null,busy=false,error='';
  const add=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.append(el);return el;};
  const button=(cls,text,press)=>{const el=add('button',cls,text);el.type='button';el.disabled=busy;el.onclick=press;return el;};
  async function run(work){
@@ -59,7 +59,7 @@ export function savePanel(box,{api,changed,state,close}){
    const row=add('div','save-actions','');
    row.append(button('save-go','Перейти к сохранённому',()=>signIn(pending.credential,true)),button('save-stay','Остаться здесь',()=>{pending=null;error='';draw();}));
   }else if(s.linked){
-   add('p','save-text save-done','✓ Прогресс сохранён. Войди через Google на другом устройстве — стикеры, монеты и ник будут там же.');
+   add('p','save-text save-done',`✓ Прогресс сохранён. Войди через Google${s.telegramBot?' или Telegram':''} на другом устройстве — стикеры, монеты и ник будут там же.`);
    // The way out that most players want comes first: without it the window offered two ways to leave the account and none to just go on playing.
    if(close)add('div','save-actions','').append(button('save-close','Готово',close));
    // Any browser of a saved account can leave it: one that signed in returns to its own guest, the one the account
@@ -67,11 +67,14 @@ export function savePanel(box,{api,changed,state,close}){
    const out=everywhere=>run(async()=>{await api('logout',everywhere?{everywhere:true}:{});await changed(null,'out');});
    const row=add('div','save-actions','');
    row.append(button('save-out','Выйти из аккаунта',()=>out(false)),button('save-out-all','Выйти на всех устройствах',()=>out(true)));
-   add('small','save-note',s.signedIn?'Этот браузер вернётся к своему гостевому прогрессу. Сохранённое никуда не денется.':'В этом браузере начнётся новая гостевая игра. Сохранённое никуда не денется: войди через Google снова, и оно вернётся.');
+   add('small','save-note',s.signedIn?'Этот браузер вернётся к своему гостевому прогрессу. Сохранённое никуда не денется.':'В этом браузере начнётся новая гостевая игра. Сохранённое никуда не денется: войди снова через Google'+(s.telegramBot?' или Telegram':'')+', и оно вернётся.');
   }else{
-   add('p','save-text','Войди через Google — стикеры, монеты и ник останутся за тобой и откроются на любом устройстве. Играть можно и без входа.');
+   add('p','save-text',`Войди через Google${s.telegramBot?' или Telegram':''} — стикеры, монеты и ник останутся за тобой и откроются на любом устройстве. Играть можно и без входа.`);
    const slot=add('div','save-google','');
-   add('small','save-note','Мы запоминаем только номер аккаунта Google. Почту, имя и фото не сохраняем.');
+   // Telegram: the bot sends a one-time link that opens the site signed in (worker/telegram-login.js).
+   if(s.telegramBot){const tg=add('a','save-telegram','Войти через Telegram');tg.href=`https://t.me/${s.telegramBot}?start=login`;tg.target='_blank';tg.rel='noopener';
+    add('small','save-note','Откроется бот СтикерСтены: нажми там «Войти на сайт». Через бота же можно купить монеты за звёзды.');}
+   add('small','save-note',`Мы запоминаем только номер аккаунта Google${s.telegramBot?' или Telegram':''}. Почту, имя и фото не сохраняем.`);
    waiting.add(take);
    gsi(s.clientId).then(id=>{if(slot.isConnected)id.renderButton(slot,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',locale:'ru'});}).catch(e=>{if(slot.isConnected)slot.textContent=e.message;});
   }
@@ -85,8 +88,8 @@ export function savePanel(box,{api,changed,state,close}){
   update(d){
    if(!d||d.linked===undefined)return;
    if(d.linked)mark();
-   const next={clientId:d.googleClientId||'',linked:!!d.linked,signedIn:!!d.signedIn,known:!!d.linked||known()};
-   const same=next.clientId===s.clientId&&next.linked===s.linked&&next.signedIn===s.signedIn;
+   const next={clientId:d.googleClientId||'',telegramBot:/^[A-Za-z0-9_]{5,64}$/.test(d.telegramBot||'')?d.telegramBot:'',linked:!!d.linked,signedIn:!!d.signedIn,known:!!d.linked||known()};
+   const same=next.clientId===s.clientId&&next.telegramBot===s.telegramBot&&next.linked===s.linked&&next.signedIn===s.signedIn;
    s=next;state?.(s);if(same)return;if(s.linked)pending=null;
    // Off screen nothing is drawn, so Google's script is fetched only for a player who opens the panel.
    if(visible())draw();else{box.textContent='';waiting.delete(take);}

@@ -25,7 +25,7 @@ const TELEGRAM='https://api.telegram.org';
 const UPDATE_MAX=65536;
 // What the bot says to a message: what it is for, and where a payer turns for help (Telegram asks every bot that
 // takes stars to answer /paysupport).
-const ABOUT='Этот бот принимает оплату звёздами за монеты в игре СтикерСтена (memesticker.win). Покупка начинается на сайте: кнопка «+» у баланса.';
+const ABOUT='Это бот игры СтикерСтена: вход на сайт через Telegram и монеты за звёзды.';
 const SUPPORT='Вопрос по оплате звёздами: напиши здесь номер заказа (он есть в окне «Купить монеты» на сайте) и что случилось. Если монеты не пришли, звёзды вернём.';
 
 export function starsConfig(env){
@@ -73,9 +73,45 @@ const invOf=payload=>/^[1-9]\d{0,11}$/.test(String(payload??''))?Number(payload)
 // Whether a payment's row is the one Telegram names, at the price it names.
 const matches=(p,currency,total)=>!!p&&p.provider===STARS_PROVIDER&&currency===STARS_CURRENCY&&Number.isInteger(total)&&p.amount===String(total);
 
-// Telegram → the server (the bot's webhook). credit(invId, detail) credits a payment once (pay.js creditPayment).
+// The bot's own @name, asked of Telegram once per instance (getMe): the site's «Войти через Telegram» button and the
+// bot's pack buttons are links to it. A failed ask is tried again after a minute; null meanwhile.
+let bot={name:null,at:-Infinity};
+export const forgetBot=()=>{bot={name:null,at:-Infinity};};
+export async function botName(cfg,fetcher){
+ if(!cfg.on)return null;if(bot.name)return bot.name;
+ if(Date.now()-bot.at<60000)return null;bot.at=Date.now();
+ try{const me=await telegram(cfg,'getMe',{},fetcher);if(typeof me?.username==='string'&&/^[A-Za-z0-9_]{5,64}$/.test(me.username))bot.name=me.username;}catch{}
+ return bot.name;
+}
+const button=(text,url)=>({text,url});
+const keyboard=rows=>({reply_markup:{inline_keyboard:rows}});
+
+// What the bot says to a message that is not a payment. /paysupport: where to ask. /start buy-<pack>: an invoice for
+// that pack, paid to the account this Telegram user is tied to (buy). Anything else: a one-time link that signs the
+// site in to this user's account (login), and the packs as buttons.
+async function talk(message,{site,packs=[],login,buy,cfg,fetcher}){
+ const chat=message.chat?.id,user=message.from?.id,text=typeof message.text==='string'?message.text.trim():'';
+ if(!chat||message.chat?.type&&message.chat.type!=='private')return {ok:true};
+ if(/^\/(paysupport|support)\b/.test(text))return {method:'sendMessage',chat_id:chat,text:SUPPORT};
+ const signIn=async()=>{const secret=user?await login?.(user):null;return secret?[[button('Войти на сайт',`${site}/tg?t=${secret}`)]]:[];};
+ const wanted=text.match(/^\/start\s+buy-([a-z0-9-]{1,40})$/);
+ if(wanted&&buy){
+  const got=await buy(user,wanted[1]);
+  if(got?.url){const pack=packs.find(p=>p.id===got.pack);return {method:'sendMessage',chat_id:chat,text:`Заказ № ${got.invId}: ${pack?.title||'монеты'}, ${Number(got.coins).toLocaleString('ru-RU')} монет за ${got.amount} ⭐. Монеты придут на твой аккаунт на сайте сразу после оплаты.`,...keyboard([[button(`Оплатить ${got.amount} ⭐`,got.url)]])};}
+  if(got?.needLogin)return {method:'sendMessage',chat_id:chat,text:'Сначала войди на сайт через этого бота: так монеты придут на твой аккаунт. Нажми «Войти на сайт», потом снова выбери набор.',...keyboard(await signIn())};
+  return {method:'sendMessage',chat_id:chat,text:got?.error||'Не получилось начать покупку. Попробуй ещё раз.'};
+ }
+ const name=await botName(cfg,fetcher);
+ const shop=name?packs.map(p=>[button(`${p.title}: ${p.coins.toLocaleString('ru-RU')} монет — ${p.stars} ⭐`,`https://t.me/${name}?start=buy-${p.id}`)]):[];
+ const rows=await signIn();
+ return {method:'sendMessage',chat_id:chat,text:`${ABOUT}\n\n«Войти на сайт» откроет СтикерСтену уже в твоём аккаунте (ссылка одноразовая, работает 10 минут). Купить монеты можно и прямо здесь:`,...keyboard([...rows,...shop])};
+}
+
+// Telegram → the server (the bot's webhook). credit(invId, detail) credits a payment once (pay.js creditPayment);
+// login(user) makes a one-time sign-in link (telegram-login.js); buy(user, pack) starts a purchase for the account the
+// user is tied to; site: the site's address for the links; packs: the price list.
 // Answers 404 while stars are off, 403 without the secret; a refusal that Telegram should retry answers 500.
-export async function starsWebhook(request,env,{now=Date.now(),credit,log,fetcher}={}){
+export async function starsWebhook(request,env,{now=Date.now(),credit,log,fetcher,login,buy,site='',packs}={}){
  const cfg=starsConfig(env),db=env.DB;
  if(!cfg.on||!db)return plain('stars are off',404);
  if(request.method!=='POST')return plain('POST only',405);
@@ -114,8 +150,8 @@ export async function starsWebhook(request,env,{now=Date.now(),credit,log,fetche
   return reply({method:'sendMessage',chat_id:message.chat?.id,text:`Оплата прошла: ${p.coins.toLocaleString('ru-RU')} монет уже на счету в игре. Заказ № ${inv}.`});
  }
 
- // A message to the bot: who it is, or where to ask about a payment.
- const text=typeof message?.text==='string'?message.text.trim():'';
- if(message?.chat?.id&&text.startsWith('/'))return reply({method:'sendMessage',chat_id:message.chat.id,text:/^\/(paysupport|support)\b/.test(text)?SUPPORT:ABOUT});
+ if(message&&typeof message==='object'&&typeof message.text==='string'){
+  try{return reply(await talk(message,{site,packs,login,buy,cfg,fetcher}));}catch(e){log?.('bot',e);return reply({ok:true});}
+ }
  return reply({ok:true});
 }

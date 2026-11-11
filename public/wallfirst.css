@@ -400,3 +400,6 @@ body.modal-open{overflow:hidden}
 .pay-way:disabled{opacity:.45;cursor:default}
 .pay-way[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--control-line)}
 .pay-panel a.pay-action{display:inline-flex;align-items:center;text-decoration:none;border-color:#2aabee;background:#2aabee;color:#fff}
+/* «Войти через Telegram» in the save window (public/save.js): Telegram's own blue. */
+.save-panel .save-telegram{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:8px;padding:0 18px;border-radius:6px;background:#2aabee;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.save-panel .save-telegram:hover{background:#229ed9}

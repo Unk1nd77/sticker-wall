@@ -13,8 +13,9 @@ export function paymentLeft(){try{const v=sessionStorage.getItem(LEFT);return v&
 const leaveFor=inv=>{try{sessionStorage.setItem(LEFT,String(inv));}catch{}};
 const forgetLeft=()=>{try{sessionStorage.removeItem(LEFT);}catch{}};
 // Draws the window into `box`. api(path,body) is the client's own call; told(text) shows a toast; refresh() reads the
-// account again (the coins show at once); openSave() opens the window that saves progress, when a purchase needs it.
-export function payPanel(box,{api,told,refresh,openSave}){
+// account again (the coins show at once); openSave() opens the window that saves progress, when a purchase needs it;
+// closeForCheck() steps the window aside for the «не робот» check of a guest.
+export function payPanel(box,{api,told,refresh,openSave,closeForCheck}){
  let shop=null,s={linked:false,starterTaken:false,guest:false},list=null,listFor=0,waiting=null,busy=false,error='',timer=null,seq=0;
  const add=(tag,cls,text,parent=box)=>{const el=document.createElement(tag);el.className=cls;if(text!==undefined)el.textContent=text;parent.append(el);return el;};
  const button=(cls,text,press,parent)=>{const el=add('button',cls,text,parent);el.type='button';el.onclick=press;return el;};
@@ -27,7 +28,9 @@ export function payPanel(box,{api,told,refresh,openSave}){
   if(!shop.on){add('p','pay-text','Покупка монет пока не включена. Монеты можно заработать: кейс дня, задания и бой за чужие стикеры.');return drawList();}
   if(shop.kind==='test')add('p','pay-note pay-test','Тестовая касса: настоящие деньги не списываются. Можно пройти всю оплату — картой, по QR через СБП или кошельком — и монеты придут на счёт.');
   else{add('p','pay-text','Монеты покупаются через Robokassa: банковская карта или СБП. Оплату принимает Robokassa, сайт не видит данных карты.');if(shop.test)add('p','pay-note pay-test','Тестовый режим: настоящие деньги не списываются.');}
-  if(s.guest)add('p','pay-text pay-error','Сначала пройди проверку «не робот» на странице: без неё покупать некуда.');
+  // The «не робот» check lives on the page under this window: a check that asks for a tick cannot be reached while the
+  // window is open, so the window offers to step aside.
+  if(s.guest){add('p','pay-text pay-busy','Сначала сайт проверяет, что ты не робот. Обычно это несколько секунд. Если слева вверху просят поставить галочку — закрой это окно и поставь её, потом снова нажми «+».');if(closeForCheck)add('div','pay-actions').append(button('pay-action','Закрыть и пройти проверку',closeForCheck));}
   else if(shop.needsSignIn&&!s.linked){add('p','pay-text','Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.');if(openSave)add('div','pay-actions').append(button('pay-action','Сохранить прогресс',openSave));}
   const grid=add('div','pay-packs');
   for(const p of shop.packs){

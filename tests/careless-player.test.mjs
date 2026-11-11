@@ -1140,3 +1140,11 @@ test('the arrows lie over the strip, outside everything a click can take a stick
  const wallBox=html.slice(html.indexOf('<div id="wallViewport"'),html.indexOf('<aside class="sidebar">'));
  assert.ok(!wallBox.includes('strip-arrow')&&!wallBox.includes('featuredStickers'));
 });
+
+test('the shop window hears that a guest became a player: the join answer has no guest field, the window is told guest:false',()=>{
+ const a=account(),c=a.context,told=[];c.payPane.update=d=>told.push(d.guest);
+ c.acceptAccount({guest:true,owner:'visitor-1',balance:0,inventory:{}});
+ // The «не робот» step answers with the new account, which says nothing of being a guest.
+ c.acceptAccount({owner:'visitor-1',balance:50000,inventory:{}});
+ assert.deepEqual(told,[true,false]);assert.equal(a.see().guest,false);
+});

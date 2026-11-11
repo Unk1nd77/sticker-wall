@@ -564,7 +564,7 @@ async function handle(request,env,session,ctx){
    if(!user)fail('Ссылка для входа устарела или уже использована. Попроси у бота новую: /start.',410);
    // A sign-in that stops to ask the player, or is refused for a reason the player can fix (a browser signed in to
    // another account), gives the link back: the same page sends it again.
-   let done;try{done=await signInWith(TELEGRAM_PROVIDER,user,{create:true,who:'Telegram'});}catch(e){await releaseLogin(db,token);throw e;}
+   let done;try{done=await signInWith(TELEGRAM_PROVIDER,user,{create:true,who:'Telegram'});}catch(e){if(e?.shown)await releaseLogin(db,token);throw e;}
    if(done.confirm)await releaseLogin(db,token);
    return json(done);
   }

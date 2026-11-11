@@ -6,6 +6,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#11111
 .tg h1{margin:10px 0 14px;font-size:20px}
 .tg p{margin:0 0 12px;color:#b0b4ba}
 .tg .tg-error{color:#ff8f8f}
+.tg .tg-warn{font-size:13px;color:#ffc745}
 .tg-actions{display:grid;gap:8px;margin-top:6px}
 .tg-go,.tg-stay{min-height:44px;padding:0 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:grid;place-items:center}
 .tg-go{border:0;background:#3e63dd;color:#fff}.tg-go:hover{background:#5472e4}

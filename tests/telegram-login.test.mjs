@@ -112,6 +112,8 @@ test('without the bot the Telegram sign-in does not exist, and the page offers n
  const s=await (await ask(env,'p','api/state')).json();assert.ok(!('telegramBot' in s));
  const save=await readFile('public/save.js','utf8');assert.match(save,/if\(s\.telegramBot\)/);
  const page=await readFile('public/tg.js','utf8');assert.match(page,/history\.replaceState/);
+ // The page sends nothing until the player presses «Войти» (a link from a stranger must not sign anyone in by itself).
+ assert.match(page,/else ask\(\);/);assert.ok(!/else send\(false\);/.test(page));
 });
 
 test('with the «не робот» check on, the bot vouches for the person: a new browser gets its account through the link',{skip:!sqlite},async()=>{

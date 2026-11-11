@@ -35,7 +35,9 @@ import {STARS_PROVIDER,STARS_CURRENCY,starsConfig,starsInvoiceLink} from './star
 // owner on 11 November 2026); coins what the pack pays. A bigger pack pays a little more per ruble.
 export const PACKS=[
  {id:'starter',title:'Стартовый набор',coins:STARTER_COINS,rub:199,stars:150,starter:true,note:'2 000 монет и один легендарный стикер. Один раз на аккаунт.'},
- {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99,stars:75},
+ // ВРЕМЕННО: 1 звезда, чтобы владелец проверил оплату звёздами почти бесплатно (его слово 11 ноября 2026).
+ // Вернуть 75 перед открытием игрокам.
+ {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99,stars:1},
  {id:'coins-3000',title:'Мешок монет',coins:3000,rub:279,stars:200},
  {id:'coins-10000',title:'Сундук монет',coins:10000,rub:849,stars:600},
 ];

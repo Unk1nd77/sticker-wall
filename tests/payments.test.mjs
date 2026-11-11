@@ -304,6 +304,7 @@ test('the test cashier (PAY_TEST=on): the whole way of a purchase without money,
  const page=await readFile('public/testpay.html','utf8');assert.match(page,/Деньги не списываются/);assert.match(page,/testpay\.js/);
 });
 
+const S1=PACKS.find(p=>p.id==='coins-1000').stars;
 // Telegram Stars (worker/stars.js): the Bot API is a stand-in that records what it was asked.
 const BOT={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabc',TELEGRAM_WEBHOOK_SECRET:'hook-secret-0123456789'};
 function fakeTelegram(answer=()=>({ok:true,result:true})){
@@ -321,7 +322,7 @@ test('stars are off without the bot: not offered, a purchase in stars is refused
  await ask(env,me,'api/state');
  const r=await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'});assert.equal(r.status,503);assert.match((await r.json()).error,/звёздами/);
  assert.equal(db.prepare('SELECT count(*) AS n FROM payments').get().n,0);
- assert.equal((await update(env,precheck(1,75))).status,404);
+ assert.equal((await update(env,precheck(1,S1))).status,404);
  // A token without the webhook's secret is not enough.
  const half=await wall({TELEGRAM_BOT_TOKEN:BOT.TELEGRAM_BOT_TOKEN});assert.equal((await (await ask(half.env,me,'api/catalog')).json()).pay.stars,false);
 });
@@ -330,32 +331,32 @@ test('a purchase in stars: the invoice, Telegram\'s check, the payment credited 
  const {db,env}=await wall({PAY_TEST:'on',...BOT}),me='star-buyer';
  const tg=fakeTelegram((method,body)=>method==='createInvoiceLink'?{ok:true,result:'https://t.me/$invoice'+body.payload}:{ok:true,result:true});
  try{
-  const cat=await (await ask(env,me,'api/catalog')).json();assert.equal(cat.pay.stars,true);assert.equal(cat.pay.packs.find(p=>p.id==='coins-1000').stars,75);
+  const cat=await (await ask(env,me,'api/catalog')).json();assert.equal(cat.pay.stars,true);assert.equal(cat.pay.packs.find(p=>p.id==='coins-1000').stars,S1);
   const before=(await (await ask(env,me,'api/state')).json()).balance;
-  // The body's own price and coins are ignored: the list on the server says 75 stars for 1 000 coins.
-  const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars',stars:1,coins:999999})).json();
-  assert.equal(made.url,'https://t.me/$invoice'+made.invId);assert.equal(made.amount,'75');assert.equal(made.currency,'XTR');
-  const row=payment(db,made.invId);assert.equal(row.provider,'stars');assert.equal(row.amount,'75');assert.equal(row.status,'pending');
+  // The body's own price and coins are ignored: the list on the server says S1 stars for 1 000 coins.
+  const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars',stars:S1+5,coins:999999})).json();
+  assert.equal(made.url,'https://t.me/$invoice'+made.invId);assert.equal(made.amount,String(S1));assert.equal(made.currency,'XTR');
+  const row=payment(db,made.invId);assert.equal(row.provider,'stars');assert.equal(row.amount,String(S1));assert.equal(row.status,'pending');
   const asked=tg.calls.find(c=>c.method==='createInvoiceLink');assert.ok(asked.token);
-  assert.equal(asked.body.currency,'XTR');assert.equal(asked.body.payload,String(made.invId));assert.deepEqual(asked.body.prices.map(p=>p.amount),[75]);assert.ok(!('provider_token' in asked.body));
+  assert.equal(asked.body.currency,'XTR');assert.equal(asked.body.payload,String(made.invId));assert.deepEqual(asked.body.prices.map(p=>p.amount),[S1]);assert.ok(!('provider_token' in asked.body));
   // Without the secret, or with a wrong one, Telegram's door is shut.
-  assert.equal((await update(env,starsPaid(made.invId,75),'')).status,403);
-  assert.equal((await update(env,starsPaid(made.invId,75),'wrong-secret-0123456789')).status,403);
+  assert.equal((await update(env,starsPaid(made.invId,S1),'')).status,403);
+  assert.equal((await update(env,starsPaid(made.invId,S1),'wrong-secret-0123456789')).status,403);
   assert.equal(account(db,me).balance,before);
   // The check before the stars are taken: yes for this order at this price; no for another price, currency or order.
-  const yes=await (await update(env,precheck(made.invId,75))).json();assert.deepEqual(yes,{method:'answerPreCheckoutQuery',pre_checkout_query_id:'q1',ok:true});
-  for(const q of [precheck(made.invId,1),precheck(made.invId,75,'USD'),precheck(made.invId+50,75),precheck('abc',75)])assert.equal((await (await update(env,q)).json()).ok,false);
+  const yes=await (await update(env,precheck(made.invId,S1))).json();assert.deepEqual(yes,{method:'answerPreCheckoutQuery',pre_checkout_query_id:'q1',ok:true});
+  for(const q of [precheck(made.invId,S1+1),precheck(made.invId,S1,'USD'),precheck(made.invId+50,S1),precheck('abc',S1)])assert.equal((await (await update(env,q)).json()).ok,false);
   // Stars taken for another sum or currency credit nothing.
-  await update(env,starsPaid(made.invId,1));await update(env,starsPaid(made.invId,75,'c','USD'));
+  await update(env,starsPaid(made.invId,S1+1));await update(env,starsPaid(made.invId,S1,'c','USD'));
   assert.equal(account(db,me).balance,before);assert.equal(payment(db,made.invId).status,'pending');
   // The payment: coins once, the purchase counted, what Telegram needs for a refund kept; the bot says so to the payer.
-  const said=await (await update(env,starsPaid(made.invId,75))).json();
+  const said=await (await update(env,starsPaid(made.invId,S1))).json();
   assert.equal(said.method,'sendMessage');assert.equal(said.chat_id,777);assert.match(said.text,/1\s000 монет/);
-  await Promise.all([1,2,3].map(()=>update(env,starsPaid(made.invId,75))));
+  await Promise.all([1,2,3].map(()=>update(env,starsPaid(made.invId,S1))));
   assert.equal(account(db,me).balance,before+1000);assert.equal(account(db,me).purchased,1000);
-  assert.deepEqual(JSON.parse(payment(db,made.invId).detail),{charge:'charge-1',user:777,stars:75});
+  assert.deepEqual(JSON.parse(payment(db,made.invId).detail),{charge:'charge-1',user:777,stars:S1});
   // A paid order is not paid twice.
-  assert.equal((await (await update(env,precheck(made.invId,75))).json()).ok,false);
+  assert.equal((await (await update(env,precheck(made.invId,S1))).json()).ok,false);
   // The page that waits sees it; the list shows the price in stars.
   const seen=await (await ask(env,me,'api/pay/status?inv='+made.invId)).json();assert.equal(seen.payment.status,'paid');assert.equal(seen.payment.currency,'XTR');
   // An invoice older than an hour is refused before the stars are taken.
@@ -389,10 +390,10 @@ test('the owner refunds stars through Telegram before marking the refund; withou
  try{
   await ask(env,me,'api/state');
   const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'})).json();
-  await update(env,starsPaid(made.invId,75,'charge-9'));assert.equal(payment(db,made.invId).status,'paid');
+  await update(env,starsPaid(made.invId,S1,'charge-9'));assert.equal(payment(db,made.invId).status,'paid');
   const bare={ADMIN_KEY:KEY,ASSETS:env.ASSETS,DB:env.DB,MAIN_URL:'https://wall.example'};
   let cookie=await signIn(bare);
-  const totals=(await (await tool(bare,cookie,'/api/payments')).json()).totals.find(t=>t.status==='paid');assert.equal(totals.stars,75);assert.equal(totals.rub,0);
+  const totals=(await (await tool(bare,cookie,'/api/payments')).json()).totals.find(t=>t.status==='paid');assert.equal(totals.stars,S1);assert.equal(totals.rub,0);
   const no=await tool(bare,cookie,'/api/payments/refund',{invId:made.invId});assert.equal(no.status,503);assert.match((await no.json()).error,/токен бота/);
   assert.equal(payment(db,made.invId).status,'paid');
   const admin={...bare,TELEGRAM_BOT_TOKEN:BOT.TELEGRAM_BOT_TOKEN};cookie=await signIn(admin);
@@ -409,12 +410,12 @@ test('after the review: a second payment of one invoice is refunded at once; an 
  try{
   const before=(await (await ask(env,me,'api/state')).json()).balance;
   const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'})).json();
-  await update(env,starsPaid(made.invId,75,'charge-A'));
+  await update(env,starsPaid(made.invId,S1,'charge-A'));
   // Telegram repeating the same payment: no refund, the usual answer.
-  assert.match((await (await update(env,starsPaid(made.invId,75,'charge-A'))).json()).text,/Оплата прошла/);
+  assert.match((await (await update(env,starsPaid(made.invId,S1,'charge-A'))).json()).text,/Оплата прошла/);
   assert.equal(tg.calls.filter(c=>c.method==='refundStarPayment').length,0);
   // The same invoice paid again with another charge: coins once, those stars given back.
-  const second=await (await update(env,starsPaid(made.invId,75,'charge-B'))).json();assert.match(second.text,/вернули/);
+  const second=await (await update(env,starsPaid(made.invId,S1,'charge-B'))).json();assert.match(second.text,/вернули/);
   assert.deepEqual(tg.calls.filter(c=>c.method==='refundStarPayment').map(c=>c.body),[{user_id:777,telegram_payment_charge_id:'charge-B'}]);
   assert.equal(account(db,me).balance,before+1000);assert.equal(JSON.parse(payment(db,made.invId).detail).charge,'charge-A');
   // The owner's refund that Telegram made before (its marking failed): marked now instead of refused for ever.

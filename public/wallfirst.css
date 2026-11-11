@@ -397,5 +397,6 @@ body.modal-open{overflow:hidden}
 /* The shop's two ways of paying (public/pay.js): the cashier in rubles and Telegram Stars. */
 .pay-ways{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 10px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
 .pay-way{min-height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.pay-way:disabled{opacity:.45;cursor:default}
 .pay-way[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--control-line)}
 .pay-panel a.pay-action{display:inline-flex;align-items:center;text-decoration:none;border-color:#2aabee;background:#2aabee;color:#fff}

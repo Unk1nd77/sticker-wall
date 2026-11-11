@@ -19,10 +19,10 @@
  // on showing what it kept of the wall before it.
  // The shop (worker/pay.js) is off until the owner types its secrets: ROBOKASSA_LOGIN, ROBOKASSA_PASSWORD1,
  // ROBOKASSA_PASSWORD2 (wrangler secret put <name> --name sticker-wall); ROBOKASSA_TEST=1 for Robokassa's test mode.
- // PAY_TEST:"on" — until then the shop works with the game's own test cashier (/testpay): the whole way of a purchase,
+ // PAY_TEST:"on" (since 11 November 2026 "paused": the button is shown switched off, nothing is taken) — until then the shop works with the game's own test cashier (/testpay): the whole way of a purchase,
  // no money. The owner's word of 5 November 2026. Once Robokassa's secrets are typed, Robokassa takes over by itself.
  // Before launch: remove PAY_TEST and wipe the test payments (provider 'test') with the rest of the test data.
- "vars":{"START_BALANCE":"50000","OVERVIEW":"on","WALL_EPOCH":"1","PAY_TEST":"on"},
+ "vars":{"OVERVIEW":"on","WALL_EPOCH":"1","PAY_TEST":"paused"},
  // Every minute: the overview's run. A change of this line takes up to fifteen minutes to reach Cloudflare's schedule.
  "triggers":{"crons":["* * * * *"]},
  // /p/*: the stickers' pictures (worker/pictures.js), answered by the worker, never looked for in the folder.

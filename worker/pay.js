@@ -35,9 +35,7 @@ import {STARS_PROVIDER,STARS_CURRENCY,starsConfig,starsInvoiceLink} from './star
 // owner on 11 November 2026); coins what the pack pays. A bigger pack pays a little more per ruble.
 export const PACKS=[
  {id:'starter',title:'Стартовый набор',coins:STARTER_COINS,rub:199,stars:150,starter:true,note:'2 000 монет и один легендарный стикер. Один раз на аккаунт.'},
- // ВРЕМЕННО: 1 звезда, чтобы владелец проверил оплату звёздами почти бесплатно (его слово 11 ноября 2026).
- // Вернуть 75 перед открытием игрокам.
- {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99,stars:1},
+ {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99,stars:75},
  {id:'coins-3000',title:'Мешок монет',coins:3000,rub:279,stars:200},
  {id:'coins-10000',title:'Сундук монет',coins:10000,rub:849,stars:600},
 ];
@@ -73,16 +71,19 @@ export const amountOf=text=>{const n=Number(text);return typeof text==='string'&
 
 export function payConfig(env){
  const login=typeof env?.ROBOKASSA_LOGIN==='string'?env.ROBOKASSA_LOGIN.trim():'',pass1=env?.ROBOKASSA_PASSWORD1||'',pass2=env?.ROBOKASSA_PASSWORD2||'';
- const local=env?.LOCAL_PREVIEW==='true',robokassa=!!(login&&pass1&&pass2),testShop=!robokassa&&String(env?.PAY_TEST||'')==='on';
- // kind: 'robokassa' (the real cashier), 'test' (the game's own, no money) or null (the shop is off).
- return {on:robokassa||testShop,kind:robokassa?'robokassa':testShop?'test':null,login,pass1,pass2,test:testShop||['1','true'].includes(String(env?.ROBOKASSA_TEST||'')),
+ const local=env?.LOCAL_PREVIEW==='true',robokassa=!!(login&&pass1&&pass2),mode=String(env?.PAY_TEST||''),testShop=!robokassa&&['on','paused'].includes(mode);
+ // kind: 'robokassa' (the real cashier), 'test' (the game's own, no money) or null (the shop is off). PAY_TEST=paused
+ // (the owner's word of 11 November 2026) keeps the test cashier in the window but takes nothing: its button is there,
+ // switched off, and its doors refuse.
+ const paused=testShop&&mode==='paused';
+ return {on:robokassa||testShop&&!paused,kind:robokassa?'robokassa':testShop?'test':null,paused,login,pass1,pass2,test:testShop||['1','true'].includes(String(env?.ROBOKASSA_TEST||'')),
   // The two addresses of Robokassa can be replaced in local preview only, for tests.
   page:local&&env.ROBOKASSA_PAGE_URL||PAY_PAGE,state:local&&env.ROBOKASSA_STATE_URL||STATE_URL,
   ips:String(env?.ROBOKASSA_IPS||'').split(',').map(s=>s.trim()).filter(Boolean)};
 }
 // What a page is told of the shop: whether it is on, whether it needs a saved account, and the list.
 // on: a cashier in rubles (Robokassa or the test one) is on; stars: Telegram Stars are on. Either may be on alone.
-export const payView=(cfg,signIn,stars=false)=>({on:cfg.on,kind:cfg.kind,test:cfg.on&&cfg.test,stars:!!stars,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,stars:p.stars,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
+export const payView=(cfg,signIn,stars=false)=>({on:cfg.on,kind:cfg.kind,...(cfg.paused?{paused:true}:{}),test:cfg.on&&cfg.test,stars:!!stars,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,stars:p.stars,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
 
 // Robokassa's signatures (the shop's algorithm set to SHA256): the payment page is signed with password №1, the
 // notice with password №2, the question about a payment's state with password №2 as well. The sum goes in exactly as
@@ -105,7 +106,7 @@ export const paymentView=p=>({invId:p.inv_id,pack:p.pack,coins:p.coins,amount:p.
 // method: 'stars' pays in Telegram Stars (stars: their config, stars.js), anything else with the cashier in rubles.
 export async function createPayment(db,cfg,a,packId,now,{signIn,identity,method,stars,fetcher}){
  const inStars=method==='stars';
- if(inStars?!stars?.on:!cfg.on)fail(inStars?'Оплата звёздами пока не включена.':'Покупка монет пока не включена.',503);
+ if(inStars?!stars?.on:!cfg.on)fail(inStars?'Оплата звёздами пока не включена.':cfg.paused?'Тестовая касса приостановлена.':'Покупка монет пока не включена.',503);
  const pack=packOf(typeof packId==='string'?packId:'');if(!pack)fail('Такого набора нет.');
  if(signIn&&PAY_NEEDS_SIGN_IN&&!identity)fail('Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.',403);
  if(pack.starter&&a.starter)fail('Стартовый набор уже куплен.',409);
@@ -132,6 +133,7 @@ export async function createPayment(db,cfg,a,packId,now,{signIn,identity,method,
 // payment as it is now and the address of the way back, the same as Robokassa sends the player to.
 export async function testPay(db,cfg,owner,body,cat,now,{log}={}){
  if(cfg.kind!=='test')fail('Тестовая касса выключена.',404);
+ if(cfg.paused)fail('Тестовая касса приостановлена.',503);
  const inv=String(body?.inv??'');if(!/^[1-9]\d{0,11}$/.test(inv))fail('Такой оплаты нет.',404);
  const outcome=body?.outcome,method=TEST_METHODS.includes(body?.method)?body.method:'card';
  if(!['paid','declined','cancelled'].includes(outcome))fail('Непонятный ответ кассы.');

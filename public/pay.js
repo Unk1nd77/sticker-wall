@@ -18,8 +18,10 @@ const forgetLeft=()=>{try{sessionStorage.removeItem(LEFT);}catch{}};
 export function payPanel(box,{api,told,refresh,openSave,closeForCheck}){
  let shop=null,s={linked:false,starterTaken:false,guest:false},list=null,listFor=0,waiting=null,busy=false,error='',timer=null,seq=0,way=null;
  // way: how the packs are paid, 'cash' (Robokassa or the test cashier, in rubles) or 'stars' (Telegram Stars).
+ // A paused test cashier keeps its button in the window, switched off: it is shown, never chosen.
  const ways=()=>[...(shop?.on?['cash']:[]),...(shop?.stars?['stars']:[])];
  const wayNow=()=>ways().includes(way)?way:ways()[0]||null;
+ const shownWays=()=>[...(shop?.on||shop?.paused?['cash']:[]),...(shop?.stars?['stars']:[])];
  const priceOf=(p,w)=>w==='stars'?`${num(p.stars)} ⭐`:`${num(p.rub)} ₽`;
  const paidText=p=>p.currency==='XTR'?`${num(Number(p.amount))} ⭐`:`${num(Number(p.amount))} ₽`;
  const add=(tag,cls,text,parent=box)=>{const el=document.createElement(tag);el.className=cls;if(text!==undefined)el.textContent=text;parent.append(el);return el;};
@@ -32,9 +34,9 @@ export function payPanel(box,{api,told,refresh,openSave,closeForCheck}){
   if(waiting)return drawWaiting();
   const w=wayNow();
   if(!w){add('p','pay-text','Покупка монет пока не включена. Монеты можно заработать: кейс дня, задания и бой за чужие стикеры.');return drawList();}
-  if(ways().length>1){
+  if(shownWays().length>1){
    const tabs=add('div','pay-ways');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Как платить');
-   for(const [id,name] of [['cash',shop.kind==='test'?'Тестовая касса':'Карта или СБП'],['stars','Звёзды Telegram']]){const b=button('pay-way',name,()=>{way=id;error='';draw();},tabs);b.setAttribute('aria-pressed',String(id===w));}
+   for(const [id,name] of [['cash',shop.kind==='test'?'Тестовая касса':'Карта или СБП'],['stars','Звёзды Telegram']]){const off=id==='cash'&&!shop.on,b=button('pay-way',off?name+' (приостановлена)':name,()=>{way=id;error='';draw();},tabs);b.disabled=off;b.setAttribute('aria-pressed',String(id===w));}
   }
   if(w==='stars')add('p','pay-text','Оплата звёздами Telegram: откроется счёт в Telegram, там нажми «Оплатить». Монеты придут, как только Telegram подтвердит оплату.');
   else if(shop.kind==='test')add('p','pay-note pay-test','Тестовая касса: настоящие деньги не списываются. Можно пройти всю оплату — картой, по QR через СБП или кошельком — и монеты придут на счёт.');
@@ -71,7 +73,7 @@ export function payPanel(box,{api,told,refresh,openSave,closeForCheck}){
   if(!list.length)return;
   add('h3','pay-heading','Мои покупки');
   const ul=add('ul','pay-list');
-  for(const p of list.slice(0,10)){const li=add('li','',undefined,ul);add('span','',`№ ${p.invId} · ${when(p.createdAt)} · ${num(p.coins)} ◎ за ${paidText(p)}`,li);const st=add('span','st-'+p.status,STATUS[p.status]||p.status,li);if(p.status==='pending'&&p.currency!=='XTR'){const open=p.test&&shop?.kind==='test',again=button('pay-link',open?'оплатить':'проверить',open?()=>{leaveFor(p.invId);location.assign('/testpay?inv='+p.invId);}:()=>wait(p.invId),li);again.setAttribute('aria-label',`${open?'Оплатить':'Проверить оплату'} № ${p.invId}`);st.after(again);}}
+  for(const p of list.slice(0,10)){const li=add('li','',undefined,ul);add('span','',`№ ${p.invId} · ${when(p.createdAt)} · ${num(p.coins)} ◎ за ${paidText(p)}`,li);const st=add('span','st-'+p.status,STATUS[p.status]||p.status,li);if(p.status==='pending'&&p.currency!=='XTR'){const open=p.test&&shop?.kind==='test'&&shop.on,again=button('pay-link',open?'оплатить':'проверить',open?()=>{leaveFor(p.invId);location.assign('/testpay?inv='+p.invId);}:()=>wait(p.invId),li);again.setAttribute('aria-label',`${open?'Оплатить':'Проверить оплату'} № ${p.invId}`);st.after(again);}}
  }
  // Stars: the invoice opens in a new tab (Telegram's page, which hands it to the app), opened at the press itself so no
  // browser takes it for a popup; this window stays and waits. A browser that gave no tab is sent to the invoice itself.

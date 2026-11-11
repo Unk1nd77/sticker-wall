@@ -433,3 +433,21 @@ test('after the review: a second payment of one invoice is refunded at once; an 
   assert.equal(r.status,413);
  }finally{tg.restore();}
 });
+
+test('a paused test cashier (PAY_TEST=paused) is shown switched off: nothing is started or paid there, stars go on',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({PAY_TEST:'on',...BOT}),me='paused';
+ await ask(env,me,'api/state');
+ const left=await (await ask(env,me,'api/pay/create',{pack:'coins-1000'})).json();
+ const off={...env,PAY_TEST:'paused'};
+ const cat=await (await ask(off,me,'api/catalog')).json();
+ assert.equal(cat.pay.on,false);assert.equal(cat.pay.kind,'test');assert.equal(cat.pay.paused,true);assert.equal(cat.pay.stars,true);
+ const r=await ask(off,me,'api/pay/create',{pack:'coins-1000'});assert.equal(r.status,503);assert.match((await r.json()).error,/приостановлена/);
+ // An order started before the pause cannot be paid on the test page now.
+ const t=await ask(off,me,'api/pay/test',{inv:String(left.invId),outcome:'paid'});assert.equal(t.status,503);
+ assert.equal(payment(db,left.invId).status,'pending');
+ // Stars are not touched by the pause.
+ const tg=fakeTelegram((m,b)=>m==='createInvoiceLink'?{ok:true,result:'https://t.me/$p'}:{ok:true,result:true});
+ try{assert.equal((await ask(off,me,'api/pay/create',{pack:'coins-1000',method:'stars'})).status,200);}finally{tg.restore();}
+ // The window keeps the button, switched off.
+ const page=await readFile('public/pay.js','utf8');assert.match(page,/приостановлена/);assert.match(page,/b\.disabled=off/);
+});

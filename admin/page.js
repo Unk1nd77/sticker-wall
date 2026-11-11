@@ -344,20 +344,20 @@ $('playersForm').addEventListener('submit',event=>{event.preventDefault();const 
 $('playersBlocked').addEventListener('click',()=>act($('playersBlocked'),()=>showPlayers({blocked:true})));
 
 // Payments of the shop.
-const PAY_STATUS={pending:'ждёт оплату',paid:'зачислен',failed:'не прошёл',refunded:'возврат'},money=n=>num(Math.round(Number(n)||0))+' ₽';
+const PAY_STATUS={pending:'ждёт оплату',paid:'зачислен',failed:'не прошёл',refunded:'возврат'},money=n=>num(Math.round(Number(n)||0))+' ₽',price=p=>p.currency==='XTR'?num(Number(p.amount)||0)+' ⭐':money(p.amount);
 let paymentsStatus='';
 const showPayments=async()=>{
  const box=$('paymentsList'),note=$('paymentsNote');
  try{
   const account=$('paymentsAccount').value.trim(),d=await api('/api/payments?status='+encodeURIComponent(paymentsStatus)+'&account='+encodeURIComponent(account));
-  const t=s=>d.totals.find(r=>r.status===s)||{n:0,rub:0,coins:0,n_today:0,rub_today:0},paid=t('paid');
-  fill($('paymentsTotals'),el('div',{class:'chips'},el('span',{class:'chip',text:'Зачислено: '+num(paid.n)+' на '+money(paid.rub)}),el('span',{class:'chip',text:'Сегодня: '+num(paid.n_today)+' на '+money(paid.rub_today)}),el('span',{class:'chip',text:'Ждут оплату: '+num(t('pending').n)}),el('span',{class:'chip',text:'Не прошли: '+num(t('failed').n)}),el('span',{class:'chip',text:'Возвраты: '+num(t('refunded').n)})));
+  const t=s=>d.totals.find(r=>r.status===s)||{n:0,rub:0,stars:0,coins:0,n_today:0,rub_today:0,stars_today:0},paid=t('paid'),both=(rub,stars)=>money(rub)+(stars?' и '+num(stars)+' ⭐':'');
+  fill($('paymentsTotals'),el('div',{class:'chips'},el('span',{class:'chip',text:'Зачислено: '+num(paid.n)+' на '+both(paid.rub,paid.stars)}),el('span',{class:'chip',text:'Сегодня: '+num(paid.n_today)+' на '+both(paid.rub_today,paid.stars_today)}),el('span',{class:'chip',text:'Ждут оплату: '+num(t('pending').n)}),el('span',{class:'chip',text:'Не прошли: '+num(t('failed').n)}),el('span',{class:'chip',text:'Возвраты: '+num(t('refunded').n)})));
   note.textContent=d.payments.length?'Показаны последние: '+num(d.payments.length)+(d.payments.length>=d.limit?' (есть и старше)':'')+'.':'Таких платежей нет.';
   fill(box,...d.payments.map(p=>el('article',{class:'card'},el('div',{class:'body'},
-   el('h3',{text:'№ '+p.invId+' · '+money(p.amount)+' · '+num(p.coins)+' ◎ · '+(PAY_STATUS[p.status]||p.status)}),
-   el('p',{class:'meta',text:when(p.createdAt)+(p.paidAt?' → зачислен '+when(p.paidAt):'')+' · набор '+p.pack+(p.provider==='test'?' · ТЕСТОВАЯ КАССА':'')+(p.detail&&p.detail.method?' · '+p.detail.method:'')+(p.detail&&p.detail.by==='state'?' · по запросу состояния':'')}),
+   el('h3',{text:'№ '+p.invId+' · '+price(p)+' · '+num(p.coins)+' ◎ · '+(PAY_STATUS[p.status]||p.status)}),
+   el('p',{class:'meta',text:when(p.createdAt)+(p.paidAt?' → зачислен '+when(p.paidAt):'')+' · набор '+p.pack+(p.provider==='test'?' · ТЕСТОВАЯ КАССА':p.provider==='stars'?' · ЗВЁЗДЫ TELEGRAM':'')+(p.detail&&p.detail.method?' · '+p.detail.method:'')+(p.detail&&p.detail.by==='state'?' · по запросу состояния':'')}),
    el('p',{class:'meta'},'Игрок: ',el('button',{class:'link',text:(p.nick||'без ника')+' · '+p.account,click:()=>openPlayer(p.account)}),p.blocked?el('span',{class:'badge bad',text:'заблокирован'}):null),
-   p.status==='paid'?el('div',{class:'actions'},el('button',{class:'danger',text:'Отметить возврат',click:event=>act(event.currentTarget,async()=>{if(!await ask('Отметить возврат платежа № '+p.invId+'? У игрока спишутся '+num(p.coins)+' монет (не ниже нуля), покупка перестанет считаться. Сами деньги верни в кабинете Robokassa.','Отметить возврат'))return;await api('/api/payments/refund',{invId:p.invId});toast('Возврат отмечен.');showPayments();})})):null))));
+   p.status==='paid'?el('div',{class:'actions'},el('button',{class:'danger',text:'Отметить возврат',click:event=>act(event.currentTarget,async()=>{if(!await ask('Отметить возврат платежа № '+p.invId+'? У игрока спишутся '+num(p.coins)+' монет (не ниже нуля), покупка перестанет считаться. '+(p.provider==='stars'?'Звёзды вернутся покупателю в Telegram сразу.':p.provider==='test'?'Это тестовый платёж, денег не было.':'Сами деньги верни в кабинете Robokassa.'),'Отметить возврат'))return;await api('/api/payments/refund',{invId:p.invId});toast('Возврат отмечен.');showPayments();})})):null))));
  }catch(e){note.textContent='';failed(box,e);}
 };
 const loadPayments=()=>showPayments();

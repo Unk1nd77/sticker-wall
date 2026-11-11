@@ -303,3 +303,101 @@ test('the test cashier (PAY_TEST=on): the whole way of a purchase without money,
  // The site's page and its script are there, and the page says it is a test.
  const page=await readFile('public/testpay.html','utf8');assert.match(page,/Деньги не списываются/);assert.match(page,/testpay\.js/);
 });
+
+// Telegram Stars (worker/stars.js): the Bot API is a stand-in that records what it was asked.
+const BOT={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabc',TELEGRAM_WEBHOOK_SECRET:'hook-secret-0123456789'};
+function fakeTelegram(answer=()=>({ok:true,result:true})){
+ const calls=[],real=globalThis.fetch;
+ globalThis.fetch=async(url,init)=>{const u=String(url);if(!u.startsWith('https://api.telegram.org/'))return real(url,init);const method=u.split('/').pop(),body=JSON.parse(init.body);calls.push({method,body,token:u.includes(BOT.TELEGRAM_BOT_TOKEN)});const a=answer(method,body);return new Response(JSON.stringify(a),{status:a.ok?200:400});};
+ return {calls,restore:()=>{globalThis.fetch=real;}};
+}
+const update=(env,body,secret=BOT.TELEGRAM_WEBHOOK_SECRET)=>worker.fetch(new Request('http://127.0.0.1/api/pay/telegram',{method:'POST',headers:{'Content-Type':'application/json',...(secret?{'X-Telegram-Bot-Api-Secret-Token':secret}:{})},body:JSON.stringify(body)}),env);
+const precheck=(inv,stars,currency='XTR')=>({update_id:1,pre_checkout_query:{id:'q1',from:{id:777},currency,total_amount:stars,invoice_payload:String(inv)}});
+const starsPaid=(inv,stars,charge='charge-1',currency='XTR')=>({update_id:2,message:{message_id:5,chat:{id:777},from:{id:777},successful_payment:{currency,total_amount:stars,invoice_payload:String(inv),telegram_payment_charge_id:charge,provider_payment_charge_id:''}}});
+
+test('stars are off without the bot: not offered, a purchase in stars is refused, the bot door is shut',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({PAY_TEST:'on'}),me='no-stars';
+ const cat=await (await ask(env,me,'api/catalog')).json();assert.equal(cat.pay.stars,false);assert.equal(cat.pay.on,true);
+ await ask(env,me,'api/state');
+ const r=await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'});assert.equal(r.status,503);assert.match((await r.json()).error,/звёздами/);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM payments').get().n,0);
+ assert.equal((await update(env,precheck(1,75))).status,404);
+ // A token without the webhook's secret is not enough.
+ const half=await wall({TELEGRAM_BOT_TOKEN:BOT.TELEGRAM_BOT_TOKEN});assert.equal((await (await ask(half.env,me,'api/catalog')).json()).pay.stars,false);
+});
+
+test('a purchase in stars: the invoice, Telegram\'s check, the payment credited once, and nothing for a stranger',{skip:!sqlite},async()=>{
+ const {db,env}=await wall({PAY_TEST:'on',...BOT}),me='star-buyer';
+ const tg=fakeTelegram((method,body)=>method==='createInvoiceLink'?{ok:true,result:'https://t.me/$invoice'+body.payload}:{ok:true,result:true});
+ try{
+  const cat=await (await ask(env,me,'api/catalog')).json();assert.equal(cat.pay.stars,true);assert.equal(cat.pay.packs.find(p=>p.id==='coins-1000').stars,75);
+  const before=(await (await ask(env,me,'api/state')).json()).balance;
+  // The body's own price and coins are ignored: the list on the server says 75 stars for 1 000 coins.
+  const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars',stars:1,coins:999999})).json();
+  assert.equal(made.url,'https://t.me/$invoice'+made.invId);assert.equal(made.amount,'75');assert.equal(made.currency,'XTR');
+  const row=payment(db,made.invId);assert.equal(row.provider,'stars');assert.equal(row.amount,'75');assert.equal(row.status,'pending');
+  const asked=tg.calls.find(c=>c.method==='createInvoiceLink');assert.ok(asked.token);
+  assert.equal(asked.body.currency,'XTR');assert.equal(asked.body.payload,String(made.invId));assert.deepEqual(asked.body.prices.map(p=>p.amount),[75]);assert.ok(!('provider_token' in asked.body));
+  // Without the secret, or with a wrong one, Telegram's door is shut.
+  assert.equal((await update(env,starsPaid(made.invId,75),'')).status,403);
+  assert.equal((await update(env,starsPaid(made.invId,75),'wrong-secret-0123456789')).status,403);
+  assert.equal(account(db,me).balance,before);
+  // The check before the stars are taken: yes for this order at this price; no for another price, currency or order.
+  const yes=await (await update(env,precheck(made.invId,75))).json();assert.deepEqual(yes,{method:'answerPreCheckoutQuery',pre_checkout_query_id:'q1',ok:true});
+  for(const q of [precheck(made.invId,1),precheck(made.invId,75,'USD'),precheck(made.invId+50,75),precheck('abc',75)])assert.equal((await (await update(env,q)).json()).ok,false);
+  // Stars taken for another sum or currency credit nothing.
+  await update(env,starsPaid(made.invId,1));await update(env,starsPaid(made.invId,75,'c','USD'));
+  assert.equal(account(db,me).balance,before);assert.equal(payment(db,made.invId).status,'pending');
+  // The payment: coins once, the purchase counted, what Telegram needs for a refund kept; the bot says so to the payer.
+  const said=await (await update(env,starsPaid(made.invId,75))).json();
+  assert.equal(said.method,'sendMessage');assert.equal(said.chat_id,777);assert.match(said.text,/1\s000 монет/);
+  await Promise.all([1,2,3].map(()=>update(env,starsPaid(made.invId,75))));
+  assert.equal(account(db,me).balance,before+1000);assert.equal(account(db,me).purchased,1000);
+  assert.deepEqual(JSON.parse(payment(db,made.invId).detail),{charge:'charge-1',user:777,stars:75});
+  // A paid order is not paid twice.
+  assert.equal((await (await update(env,precheck(made.invId,75))).json()).ok,false);
+  // The page that waits sees it; the list shows the price in stars.
+  const seen=await (await ask(env,me,'api/pay/status?inv='+made.invId)).json();assert.equal(seen.payment.status,'paid');assert.equal(seen.payment.currency,'XTR');
+  // An invoice older than an hour is refused before the stars are taken.
+  const old=await (await ask(env,me,'api/pay/create',{pack:'coins-3000',method:'stars'})).json();
+  db.prepare('UPDATE payments SET created_at=created_at-? WHERE inv_id=?').run(3600001,old.invId);
+  assert.equal((await (await update(env,precheck(old.invId,200))).json()).ok,false);
+  // A message to the bot: who it is; /paysupport: where to ask.
+  assert.match((await (await update(env,{message:{chat:{id:9},text:'/start'}})).json()).text,/СтикерСтена/);
+  assert.match((await (await update(env,{message:{chat:{id:9},text:'/paysupport'}})).json()).text,/номер заказа/);
+  // The schedule never asks Robokassa about stars.
+  assert.deepEqual(await payTick(env,null,{now:Date.now()+RECONCILE_AFTER_MS*2}),{ran:false});
+ }finally{tg.restore();}
+});
+
+test('no invoice, no payment: when Telegram gives no link the row is closed at once',{skip:!sqlite},async()=>{
+ const {db,env}=await wall(BOT),me='star-fail';
+ const tg=fakeTelegram(()=>({ok:false,description:'Bad Request'}));
+ try{
+  await ask(env,me,'api/state');
+  const r=await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'});assert.equal(r.status,503);
+  const body=await r.json();assert.match(body.error,/Telegram не выдал счёт/);assert.ok(!JSON.stringify(body).includes(BOT.TELEGRAM_BOT_TOKEN));
+  assert.equal(db.prepare("SELECT status FROM payments WHERE account=?").get(me).status,'failed');
+  // With stars alone on, the ruble cashier is still off.
+  assert.equal((await ask(env,me,'api/pay/create',{pack:'coins-1000'})).status,503);
+ }finally{tg.restore();}
+});
+
+test('the owner refunds stars through Telegram before marking the refund; without the bot on the tools nothing is marked',{skip:!sqlite},async()=>{
+ const {db,env}=await wall(BOT),me='star-refund';
+ const tg=fakeTelegram((method,body)=>method==='createInvoiceLink'?{ok:true,result:'https://t.me/$x'}:method==='refundStarPayment'&&body.user_id===777?{ok:true,result:true}:{ok:false,description:'nope'});
+ try{
+  await ask(env,me,'api/state');
+  const made=await (await ask(env,me,'api/pay/create',{pack:'coins-1000',method:'stars'})).json();
+  await update(env,starsPaid(made.invId,75,'charge-9'));assert.equal(payment(db,made.invId).status,'paid');
+  const bare={ADMIN_KEY:KEY,ASSETS:env.ASSETS,DB:env.DB,MAIN_URL:'https://wall.example'};
+  let cookie=await signIn(bare);
+  const totals=(await (await tool(bare,cookie,'/api/payments')).json()).totals.find(t=>t.status==='paid');assert.equal(totals.stars,75);assert.equal(totals.rub,0);
+  const no=await tool(bare,cookie,'/api/payments/refund',{invId:made.invId});assert.equal(no.status,503);assert.match((await no.json()).error,/токен бота/);
+  assert.equal(payment(db,made.invId).status,'paid');
+  const admin={...bare,TELEGRAM_BOT_TOKEN:BOT.TELEGRAM_BOT_TOKEN};cookie=await signIn(admin);
+  const r=await tool(admin,cookie,'/api/payments/refund',{invId:made.invId});assert.equal(r.status,200);
+  const call=tg.calls.find(c=>c.method==='refundStarPayment');assert.deepEqual(call.body,{user_id:777,telegram_payment_charge_id:'charge-9'});
+  assert.equal(payment(db,made.invId).status,'refunded');assert.equal(account(db,me).purchased,0);
+ }finally{tg.restore();}
+});

@@ -72,10 +72,11 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: six small modules without requests in them. Never its server.
+ // What the tools take from the game at build time: small modules, never its server. The only one that makes a request
+ // is stars.js, and only to Telegram, to give stars back on the owner's refund.
  const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/quests.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/quests.js','../worker/rate-limit.js','../worker/stars.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
  // The newest of them, the reader of an account's tasks and streak, brings nothing along but the game's day.
  assert.deepEqual([...(await readFile('worker/quests.js','utf8')).matchAll(/^import .* from '([^']+)';$/gm)].map(m=>m[1]),['./funnel.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.

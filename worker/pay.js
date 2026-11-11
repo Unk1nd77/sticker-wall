@@ -27,15 +27,17 @@
 import {STARTER_COINS,weightedPick} from '../public/rules.js';
 import {funnelDay,funnelMark,sameKey} from './funnel.js';
 import {collect} from './retention.js';
+import {STARS_PROVIDER,STARS_CURRENCY,starsConfig,starsInvoiceLink} from './stars.js';
 
 // The price list. PLACEHOLDER PRICES, to be agreed with the owner before the shop is switched on: the game's rate is
 // 1 $ = 1 000 coins (rules.js), the starter pack is 2 $ (STARTER_COINS and one legendary, once per account). rub is
-// the price in rubles as a whole number; coins what the pack pays. A bigger pack pays a little more per ruble.
+// the price in rubles as a whole number; stars the price in Telegram Stars (stars.js; placeholders too, offered to the
+// owner on 11 November 2026); coins what the pack pays. A bigger pack pays a little more per ruble.
 export const PACKS=[
- {id:'starter',title:'Стартовый набор',coins:STARTER_COINS,rub:199,starter:true,note:'2 000 монет и один легендарный стикер. Один раз на аккаунт.'},
- {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99},
- {id:'coins-3000',title:'Мешок монет',coins:3000,rub:279},
- {id:'coins-10000',title:'Сундук монет',coins:10000,rub:849},
+ {id:'starter',title:'Стартовый набор',coins:STARTER_COINS,rub:199,stars:150,starter:true,note:'2 000 монет и один легендарный стикер. Один раз на аккаунт.'},
+ {id:'coins-1000',title:'Горсть монет',coins:1000,rub:99,stars:75},
+ {id:'coins-3000',title:'Мешок монет',coins:3000,rub:279,stars:200},
+ {id:'coins-10000',title:'Сундук монет',coins:10000,rub:849,stars:600},
 ];
 export const packOf=id=>PACKS.find(p=>p.id===id)||null;
 // With sign-in on, a purchase is for a saved account only: a guest is a cookie, and a cookie lost would be money lost,
@@ -77,7 +79,8 @@ export function payConfig(env){
   ips:String(env?.ROBOKASSA_IPS||'').split(',').map(s=>s.trim()).filter(Boolean)};
 }
 // What a page is told of the shop: whether it is on, whether it needs a saved account, and the list.
-export const payView=(cfg,signIn)=>({on:cfg.on,kind:cfg.kind,test:cfg.on&&cfg.test,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
+// on: a cashier in rubles (Robokassa or the test one) is on; stars: Telegram Stars are on. Either may be on alone.
+export const payView=(cfg,signIn,stars=false)=>({on:cfg.on,kind:cfg.kind,test:cfg.on&&cfg.test,stars:!!stars,needsSignIn:!!signIn&&PAY_NEEDS_SIGN_IN,packs:PACKS.map(p=>({id:p.id,title:p.title,coins:p.coins,rub:p.rub,stars:p.stars,...(p.starter?{starter:true}:{}),...(p.note?{note:p.note}:{})}))});
 
 // Robokassa's signatures (the shop's algorithm set to SHA256): the payment page is signed with password №1, the
 // notice with password №2, the question about a payment's state with password №2 as well. The sum goes in exactly as
@@ -97,13 +100,23 @@ export const paymentView=p=>({invId:p.inv_id,pack:p.pack,coins:p.coins,amount:p.
 
 // Starts a payment: the row, and the address to send the player to. identity: the account has a saved identity;
 // signIn: sign-in is on at all. The number comes from the row itself (AUTOINCREMENT), so no two payments ever share one.
-export async function createPayment(db,cfg,a,packId,now,{signIn,identity}){
- if(!cfg.on)fail('Покупка монет пока не включена.',503);
+// method: 'stars' pays in Telegram Stars (stars: their config, stars.js), anything else with the cashier in rubles.
+export async function createPayment(db,cfg,a,packId,now,{signIn,identity,method,stars,fetcher}){
+ const inStars=method==='stars';
+ if(inStars?!stars?.on:!cfg.on)fail(inStars?'Оплата звёздами пока не включена.':'Покупка монет пока не включена.',503);
  const pack=packOf(typeof packId==='string'?packId:'');if(!pack)fail('Такого набора нет.');
  if(signIn&&PAY_NEEDS_SIGN_IN&&!identity)fail('Покупка — для сохранённого прогресса: войди через Google, чтобы монеты остались за тобой на любом устройстве.',403);
  if(pack.starter&&a.starter)fail('Стартовый набор уже куплен.',409);
  const recent=(await db.prepare('SELECT count(*) AS n FROM payments WHERE account=? AND created_at>?').bind(a.id,now-3600000).first()).n;
  if(recent>=PAYMENTS_PER_HOUR)fail('Слишком много попыток оплаты за час. Попробуй позже.',429);
+ if(inStars){
+  const row=await db.prepare('INSERT INTO payments (account,pack,coins,amount,currency,provider,status,created_at) VALUES (?,?,?,?,?,?,?,?) RETURNING inv_id').bind(a.id,pack.id,pack.coins,String(pack.stars),STARS_CURRENCY,STARS_PROVIDER,'pending',now).first();
+  const invId=row.inv_id;let url;
+  // No invoice, no payment: the row is closed at once, so it never waits for stars nobody can pay.
+  try{url=await starsInvoiceLink(stars,{invId,stars:pack.stars,title:pack.title,coins:pack.coins},fetcher);}
+  catch(e){await db.prepare("UPDATE payments SET status='failed',detail=? WHERE inv_id=? AND status='pending'").bind(JSON.stringify({invoice:'not issued'}),invId).run();throw Object.assign(Error('Telegram не выдал счёт. Попробуй ещё раз.'),{status:503,shown:true,cause:e});}
+  return {invId,pack:pack.id,coins:pack.coins,amount:String(pack.stars),currency:STARS_CURRENCY,url};
+ }
  const amount=amountText(pack.rub);
  const testShop=cfg.kind==='test';
  const row=await db.prepare('INSERT INTO payments (account,pack,coins,amount,currency,provider,status,created_at) VALUES (?,?,?,?,?,?,?,?) RETURNING inv_id').bind(a.id,pack.id,pack.coins,amount,'RUB',testShop?TEST_PROVIDER:PROVIDER,'pending',now).first();

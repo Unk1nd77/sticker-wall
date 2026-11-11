@@ -50,8 +50,8 @@
 
 | Worker | Имена |
 |---|---|
-| `sticker-wall` | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`; магазин (пока не введены — магазин выключен): `ROBOKASSA_LOGIN`, `ROBOKASSA_PASSWORD1`, `ROBOKASSA_PASSWORD2`, по желанию `ROBOKASSA_TEST`=`1` (тестовый режим: тогда два пароля — тестовые) и `ROBOKASSA_IPS` (адреса Robokassa через запятую, если хочется проверять и отправителя) |
-| `sticker-wall-admin` | `ADMIN_KEY` (вход в панель, не короче 24 символов), `RESEND_API_KEY`, `ALERT_EMAIL` |
+| `sticker-wall` | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`; магазин (пока не введены — магазин выключен): `ROBOKASSA_LOGIN`, `ROBOKASSA_PASSWORD1`, `ROBOKASSA_PASSWORD2`, по желанию `ROBOKASSA_TEST`=`1` (тестовый режим: тогда два пароля — тестовые) и `ROBOKASSA_IPS` (адреса Robokassa через запятую, если хочется проверять и отправителя); звёзды Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` |
+| `sticker-wall-admin` | `ADMIN_KEY` (вход в панель, не короче 24 символов), `RESEND_API_KEY`, `ALERT_EMAIL`, `TELEGRAM_BOT_TOKEN` (только для возврата звёзд) |
 
 - `TURNSTILE_SECRET` теперь ещё и ключ для отпечатка сетевого адреса: без него отпечаток снова обратим, и обещание на странице приватности нарушается. На боевом он должен быть всегда.
 - Письма идут через Resend без своего домена: так он шлёт только на почту самого аккаунта Resend. С доменом — добавить `ALERT_FROM` в `vars` в `admin/wrangler.jsonc`.
@@ -131,6 +131,20 @@
 - В «Моих покупках» у неоплаченного тестового платежа кнопка «оплатить» ведёт обратно на тестовую страницу.
 - **Перед открытием игрокам:** убрать `PAY_TEST` и стереть тестовые платежи (`provider='test'`) вместе с остальными тестовыми данными. Купленное через тестовую кассу растит `purchased`, то есть открывает клуб: эти счётчики тоже обнулить.
 - Проверено 5 ноября на локальном стенде `test-desktop`: карта + SMS → +3 000 ◎ и строка `test/paid/card`; СБП и кошелёк на телефонной ширине; карта отказа → «не прошла», монет нет. Тест: `tests/payments.test.mjs` («the test cashier»), всего 518.
+
+## Что сделано 11 ноября: оплата звёздами Telegram
+
+Решение владельца от 11 ноября 2026: QIWI Kazakhstan требует ИП/ТОО (магазин) или «профессиональную» идентификацию и ручные ссылки без API (режим самозанятого), поэтому пока — звёзды Telegram. Тестовая касса остаётся рядом.
+
+- `worker/stars.js`. Включается двумя секретами: `TELEGRAM_BOT_TOKEN` (бот из @BotFather) и `TELEGRAM_WEBHOOK_SECRET` (16–256 символов: буквы, цифры, `_`, `-`). Без них окно звёзды не предлагает, `/api/pay/telegram` отвечает 404.
+- Цены в звёздах — поле `stars` в `PACKS` (`worker/pay.js`), **заглушки**: 150 ⭐ стартовый, 75 / 200 / 600 ⭐ за 1 000 / 3 000 / 10 000 монет.
+- Покупка: `POST /api/pay/create {pack, method:'stars'}` → строка `payments` (`provider='stars'`, `currency='XTR'`, `amount` — число звёзд) → `createInvoiceLink` с номером заказа в payload. Telegram не выдал ссылку — строка сразу `failed`.
+- Окно: переключатель «Тестовая касса / Звёзды Telegram»; счёт открывается в новой вкладке (если браузер не дал вкладку — в этой же), окно ждёт и опрашивает статус.
+- Вебхук `/api/pay/telegram` — до сессии и проверки Origin, только с заголовком секрета. `pre_checkout_query`: да, если заказ открыт, цена и валюта совпадают и счёту меньше часа. `successful_payment`: тот же `creditPayment` (один раз), в `detail` — `charge` и `user` для возврата; бот пишет покупателю «Оплата прошла». На `/start` и `/paysupport` бот отвечает (Telegram требует `/paysupport`).
+- Возврат в панели: для звёзд сначала `refundStarPayment`, потом отметка. Для этого `TELEGRAM_BOT_TOKEN` нужен и панели (`wrangler secret put TELEGRAM_BOT_TOKEN -c admin/wrangler.jsonc`); без него возврат не отмечается. Итоги «Платежей» считают рубли и звёзды отдельно.
+- Вебхук ставит владелец один раз, открыв в браузере: `https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://memesticker.win/api/pay/telegram&secret_token=<СЕКРЕТ>&allowed_updates=["pre_checkout_query","message"]`.
+- Не проверено: разрешают ли правила Telegram продавать за звёзды товар сайта (а не бота или мини-приложения) — решение владельца. Звёзды выводятся через Fragment в TON спустя 21 день.
+- Проверено 11 ноября на стенде `pay-stars` (`.claude/launch.json`, локальный; Bot API подменён заглушкой на `TELEGRAM_API_URL`): счёт на 75 ⭐ → проверка Telegram «да» → оплата → +1 000 ◎, строка `stars/paid`, тост и «за 75 ⭐ — зачислено» в окне. Тесты: 4 новых в `tests/payments.test.mjs`, всего 523.
 
 ## Что сделано 13–14 октября (PR #22–#24)
 

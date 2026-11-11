@@ -11,7 +11,8 @@ import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 import {PICTURE_PATH,ownPictures,pictureKey,pictureUrl,servePicture} from './pictures.js';
-import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf,testPay} from './pay.js';
+import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf,testPay,creditPayment} from './pay.js';
+import {starsConfig,starsWebhook} from './stars.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -409,7 +410,7 @@ async function handle(request,env,session,ctx){
    let list=collection?cat.byCollection.get(collection)||[]:cat.available;
    if(q)list=list.filter(s=>cat.names.get(s.id).includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
-   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds,pay:payView(payConfig(env),!!env.GOOGLE_CLIENT_ID)});
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds,pay:payView(payConfig(env),!!env.GOOGLE_CLIENT_ID,starsConfig(env).on)});
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
@@ -495,7 +496,7 @@ async function handle(request,env,session,ctx){
   if(request.method==='GET'&&(u.pathname==='/api/pay/status'||u.pathname==='/api/pay/list')){
    if(client)ceiling(readLimit(client,Date.now()));
    if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
-   if(u.pathname==='/api/pay/list')return json({payments:await paymentsOf(db,owner),...payView(payConfig(env),!!google),starterTaken:!!a.starter});
+   if(u.pathname==='/api/pay/list')return json({payments:await paymentsOf(db,owner),...payView(payConfig(env),!!google,starsConfig(env).on),starterTaken:!!a.starter});
    const inv=u.searchParams.get('inv')||'';if(!/^[1-9]\d{0,11}$/.test(inv))fail('Такой оплаты нет.',404);
    return json({payment:await paymentState(db,payConfig(env),owner,Number(inv),cat,clock(),{log:trace})});
   }
@@ -571,7 +572,7 @@ async function handle(request,env,session,ctx){
   // Starting a purchase (pay.js): a row and the address of the payment page. The coins come later, with Robokassa's
   // notice, never here. Prices are the server's own; the body names only the pack.
   if(u.pathname==='/api/pay/create'){
-   return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner)}));
+   return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner),method:body.method,stars:starsConfig(env)}));
   }
   // The test cashier (pay.js, PAY_TEST=on until Robokassa is connected): the player's answer on its page.
   if(u.pathname==='/api/pay/test'){
@@ -878,7 +879,9 @@ export default {async fetch(request,env,ctx){
   // for the player. Neither has a session, a cookie or an origin of this site behind it, and neither counts anywhere.
   {const path=new URL(request.url).pathname;
    if(path==='/api/pay/result')return await payNotice(request,env,await catalog(env,request).catch(()=>null),{now:clock(),log:trace});
-   if(path==='/api/pay/back')return payBack(request);}
+   if(path==='/api/pay/back')return payBack(request);
+   // Telegram's updates for the bot that takes stars (stars.js): answered before any session, like Robokassa's notice.
+   if(path==='/api/pay/telegram'){const cat=await catalog(env,request).catch(()=>null);return await starsWebhook(request,env,{now:clock(),log:trace,credit:(inv,detail)=>creditPayment(env.DB,inv,cat,clock(),{detail,log:trace})});}}
   // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
   // would otherwise keep the 404 in a browser after the picture has been added.
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}

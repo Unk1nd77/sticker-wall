@@ -135,10 +135,10 @@ function readHeaders(text){
 test('_headers: a year for the fingerprinted files, a week for pictures, nothing for pages, catalog files and /api',async()=>{
  const {to,fingerprinted}=await real(),text=await readFile(path.join(to,'_headers'),'utf8'),headers=readHeaders(text);
  assert.equal(CACHE_FOREVER,'public, max-age=31536000, immutable');assert.equal(CACHE_PICTURE,'public, max-age=604800');
- assert.equal(fingerprinted.length,5);
+ assert.equal(fingerprinted.length,9);
  for(const file of fingerprinted)assert.equal(headers.of('/'+file)['cache-control'],CACHE_FOREVER,file);
  // Pages and the catalog files are asked for every time, as before: no rule gives them a Cache-Control at all.
- for(const address of ['/','/index.html','/xp','/xp.html','/privacy','/privacy.html','/catalog.json','/collections.json','/retired-catalog.json','/curation-report.json','/case-heroes.js','/favicon.ico','/app.js','/app.css'])
+ for(const address of ['/','/index.html','/xp','/xp.html','/privacy','/privacy.html','/testpay','/testpay.html','/tg','/tg.html','/catalog.json','/collections.json','/retired-catalog.json','/curation-report.json','/case-heroes.js','/favicon.ico','/app.js','/app.css'])
   assert.equal(headers.of(address)['cache-control'],undefined,address);
  // The game's answers are made by the worker and do not pass through this file; still, no rule is aimed at them.
  for(const address of ['/api/state','/api/wall','/api/join','/api/assets/x.png'])assert.equal(headers.of(address)['cache-control'],undefined,address);

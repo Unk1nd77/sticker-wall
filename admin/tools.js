@@ -1,13 +1,14 @@
 // The owner's tools: a separate worker with its own address, on the same database as the game. It never calls the
 // game's server for its own work and shares none of its request code: six small pure modules come along at build
 // time (the size of a wall region, the limiter's statements, the funnel report, the statement that trims the log of
-// answers, the writer of an avatar's picture, the reader of an account's record of tasks and streak), and the catalog
+// answers, the writer of an avatar's picture, the reader of an account's record of tasks and streak, the Telegram Stars refund), and the catalog
 // files are this worker's own copy, deployed with it. If the game is down, this still opens.
 import {REGION_SIZE,REGION_SPAN} from '../public/rules.js';
 import {rateLimit,addressKey,memoryLimit} from '../worker/rate-limit.js';
 import {funnelReport,sameKey} from '../worker/funnel.js';
 import {avatarPixels,avatarBmp} from '../worker/avatar.js';
 import {questTotals} from '../worker/quests.js';
+import {starsConfig,refundStars,alreadyRefunded,STARS_PROVIDER} from '../worker/stars.js';
 import {healthTick,healthView,sendAlert,alertChannel,alertProblem,TEST_SUBJECT,TEST_TEXT} from './health.js';
 import {sweepTick} from './sweep.js';
 import {signInPage,appPage} from './page.js';
@@ -228,7 +229,7 @@ async function api(request,env,u,now,post){
    const start=Date.parse(new Date(now).toISOString().slice(0,10));
    const [rows,totals]=await Promise.all([
     db.prepare(`SELECT p.*,a.nick,a.blocked FROM payments p LEFT JOIN accounts a ON a.id=p.account WHERE ${where} ORDER BY p.created_at DESC,p.inv_id DESC LIMIT ?`).bind(...binds,LIMITS.payments).all(),
-    db.prepare('SELECT status,count(*) AS n,coalesce(sum(CAST(amount AS REAL)),0) AS rub,coalesce(sum(coins),0) AS coins,sum(CASE WHEN paid_at>=? THEN 1 ELSE 0 END) AS n_today,coalesce(sum(CASE WHEN paid_at>=? THEN CAST(amount AS REAL) ELSE 0 END),0) AS rub_today FROM payments GROUP BY status').bind(start,start).all()]);
+    db.prepare("SELECT status,count(*) AS n,coalesce(sum(CASE WHEN currency='RUB' THEN CAST(amount AS REAL) END),0) AS rub,coalesce(sum(CASE WHEN currency='XTR' THEN CAST(amount AS INTEGER) END),0) AS stars,coalesce(sum(coins),0) AS coins,sum(CASE WHEN paid_at>=? THEN 1 ELSE 0 END) AS n_today,coalesce(sum(CASE WHEN paid_at>=? AND currency='RUB' THEN CAST(amount AS REAL) ELSE 0 END),0) AS rub_today,coalesce(sum(CASE WHEN paid_at>=? AND currency='XTR' THEN CAST(amount AS INTEGER) ELSE 0 END),0) AS stars_today FROM payments GROUP BY status").bind(start,start,start).all()]);
    return json({payments:rows.results.map(paymentRow),totals:totals.results,status,account,limit:LIMITS.payments,now});
   }
   // The step counters the game keeps (worker/funnel.js): this is the only place they are shown.
@@ -277,7 +278,9 @@ async function api(request,env,u,now,post){
   const done=await db.batch([db.prepare('SELECT avatar FROM accounts WHERE id=?').bind(id),db.prepare('UPDATE accounts SET avatar=0 WHERE id=?').bind(id),db.prepare('DELETE FROM avatars WHERE account=?').bind(id)]);
   return json({player:playerView(await db.prepare(`${PLAYER} WHERE a.id=?`).bind(id).first()),reset:done[0].results[0].avatar>0});
  }
- // A refund, marked: the money itself goes back in the provider's own cabinet, by the owner's hand. Here the payment is
+ // A refund, marked: the money itself goes back in the provider's own cabinet, by the owner's hand; stars go back
+ // through Telegram from here (refundStarPayment, which needs TELEGRAM_BOT_TOKEN on this worker too), before anything
+ // is marked: stars Telegram did not give back are not marked as given back. Here the payment is
  // closed as refunded and its coins are taken off the player (never below zero; the purchase no longer counts for the
  // club), in one transaction, under the mark this very call writes: a second press changes nothing. The account's
  // version moves, so an action of the player decided meanwhile is decided again.
@@ -285,6 +288,11 @@ async function api(request,env,u,now,post){
   const inv=body.invId;if(!Number.isInteger(inv)||inv<1)fail('Платёж не найден.');
   const p=await db.prepare('SELECT * FROM payments WHERE inv_id=?').bind(inv).first();if(!p)fail('Платёж не найден.');
   if(p.status!=='paid')fail('Возврат отмечается только у зачисленного платежа.',409);
+  if(p.provider===STARS_PROVIDER){
+   const cfg=starsConfig({...env,TELEGRAM_WEBHOOK_SECRET:'x'.repeat(16)});if(!cfg.on)fail('Чтобы вернуть звёзды, введи токен бота и для панели: wrangler secret put TELEGRAM_BOT_TOKEN -c admin/wrangler.jsonc.',503);
+   let detail={};try{detail=JSON.parse(p.detail||'{}')||{};}catch{}
+   try{await refundStars(cfg,detail);}catch(e){if(!alreadyRefunded(e))fail('Telegram не вернул звёзды: '+String(e.message).replace(/bot\S+/g,'bot…').slice(0,200),502);}
+  }
   const token=crypto.randomUUID();
   await db.batch([db.prepare("UPDATE payments SET status='refunded',token=?,detail=json_set(CASE WHEN json_valid(detail) AND json_type(detail)='object' THEN detail ELSE '{}' END,'$.refundedAt',?) WHERE inv_id=? AND status='paid'").bind(token,now,inv),
    db.prepare('UPDATE accounts SET balance=max(0,balance-?),purchased=max(0,purchased-?),revision=revision+1 WHERE id=? AND EXISTS (SELECT 1 FROM payments WHERE inv_id=? AND token=?)').bind(p.coins,p.coins,p.account,inv,token)]);

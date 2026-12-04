@@ -72,10 +72,11 @@ test('the tools are a worker of their own: same database, own address, own sched
  const scripts=JSON.parse(await readFile('package.json','utf8')).scripts;
  assert.equal(scripts['deploy:admin'],'wrangler d1 migrations apply sticker-wall --remote && wrangler deploy -c admin/wrangler.jsonc');
  assert.match(scripts['admin:dev'],/^wrangler dev -c admin\/wrangler\.jsonc/);
- // What the tools take from the game at build time: six small modules without requests in them. Never its server.
+ // What the tools take from the game at build time: small modules, never its server. The only one that makes a request
+ // is stars.js, and only to Telegram, to give stars back on the owner's refund.
  const files=(await readdir('admin')).filter(f=>f.endsWith('.js')).sort(),imports=new Set();assert.deepEqual(files,['health.js','index.js','page.js','sweep.js','tools.js']);
  for(const file of files)for(const [,from] of (await readFile('admin/'+file,'utf8')).matchAll(/^import .* from '([^']+)';$/gm))imports.add(from);
- assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/quests.js','../worker/rate-limit.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
+ assert.deepEqual([...imports].sort(),['../public/rules.js','../worker/avatar.js','../worker/funnel.js','../worker/quests.js','../worker/rate-limit.js','../worker/stars.js','../worker/sweep.js','./health.js','./page.js','./sweep.js','./tools.js']);
  // The newest of them, the reader of an account's tasks and streak, brings nothing along but the game's day.
  assert.deepEqual([...(await readFile('worker/quests.js','utf8')).matchAll(/^import .* from '([^']+)';$/gm)].map(m=>m[1]),['./funnel.js']);
  // The runtime refuses to start a worker whose entry module exports anything but handlers.
@@ -494,7 +495,8 @@ test('blocking a player: the game refuses every action with a plain message, rea
 
 test('the game\'s server has one check for a blocked account, and a database without the column blocks nobody',{skip:!sqlite},async()=>{
  const source=await readFile('worker/index.js','utf8');
- assert.equal(source.match(/blocked/g).length,3);
+ // Two checks since 11 November 2026: the site's actions, and a purchase started from the Telegram bot (no session).
+ assert.equal(source.match(/blocked/g).length,4);assert.match(source,/if\(a\.blocked\)return \{error:'Этот аккаунт заблокирован/);
  assert.match(source,/await limited\(owner\);\n(?:\s*\/\/[^\n]*\n)*\s*if\(a\.blocked&&u\.pathname!=='\/api\/leaders'\)fail\('Этот аккаунт заблокирован[^']+',403\);/);
  const w=await wall();await play(w,'early','api/state');
  w.db.exec('DROP INDEX accounts_blocked');w.db.exec('ALTER TABLE accounts DROP COLUMN blocked');

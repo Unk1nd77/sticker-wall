@@ -11,7 +11,9 @@ import {overviewTick} from './overview.js';
 import {QUEST_WORDS,STOOD_MIN_MS,HOUR_MS,quested,questRecord,questView,questClaim,questBadge,countPaste,countFree,countDrop,luckOf,isRare} from './quests.js';
 import {legendaryWithin,paidWeights,luckRecord,runOf,barOf} from './luck.js';
 import {PICTURE_PATH,ownPictures,pictureKey,pictureUrl,servePicture} from './pictures.js';
-import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf} from './pay.js';
+import {payConfig,payView,createPayment,payNotice,payBack,payTick,paymentState,paymentsOf,testPay,creditPayment,PACKS} from './pay.js';
+import {starsConfig,starsWebhook,botName} from './stars.js';
+import {loginLink,takeLogin,releaseLogin,sweepLogins,accountOfTelegram,TELEGRAM_PROVIDER} from './telegram-login.js';
 let catalogPromise;
 // Every answer of the API is JSON and says so: a browser must not take it for anything else, whatever is inside.
 const HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -274,11 +276,14 @@ const visibleInventory=(inventory,cat)=>Object.fromEntries(Object.entries(invent
 // Sign-in (GOOGLE_CLIENT_ID set). What the page needs to offer it: the public client id, whether this account has an
 // identity (linked), whether this browser reached it by signing in (signedIn: signing out returns it to its own guest
 // account; the browser the account was made in signs out to a new guest), and whether to remind a guest who came back on a later day (saveHint). No identity ever leaves the server.
-const identityOf=(db,account)=>db.prepare("SELECT subject FROM identities WHERE provider='google' AND account=?").bind(account).first();
-async function signView(db,google,a,self){
+// An account is saved when it has an identity of any provider: Google, or Telegram (since 11 November 2026).
+// provider: one provider only.
+const identityOf=(db,account,provider)=>provider?db.prepare('SELECT subject FROM identities WHERE provider=? AND account=?').bind(provider,account).first():db.prepare('SELECT subject FROM identities WHERE account=? LIMIT 1').bind(account).first();
+// telegramBot: the bot's @name, when the Telegram bot is on (stars.js): the page offers «Войти через Telegram».
+async function signView(db,google,a,self,env){
  if(!google)return {};
- const linked=!!a&&!!await identityOf(db,a.id);
- return {googleClientId:google,linked,signedIn:!!a&&a.id!==self,saveHint:!!a&&!linked&&funnelDay(clock())>a.created_day};
+ const linked=!!a&&!!await identityOf(db,a.id),tg=starsConfig(env),telegramBot=tg.on?await botName(tg):null;
+ return {googleClientId:google,linked,signedIn:!!a&&a.id!==self,saveHint:!!a&&!linked&&funnelDay(clock())>a.created_day,...(telegramBot?{telegramBot}:{})};
 }
 // Something a guest would be sorry to leave behind: stickers on the wall, coins spent, a nickname of their own.
 async function guestProgress(db,a){
@@ -409,7 +414,7 @@ async function handle(request,env,session,ctx){
    let list=collection?cat.byCollection.get(collection)||[]:cat.available;
    if(q)list=list.filter(s=>cat.names.get(s.id).includes(q));if(rarity&&rarity!=='all')list=list.filter(s=>s.rarity===rarity);
    const page=Math.max(0,parseInt(u.searchParams.get('page'))||0),limit=48;
-   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds,pay:payView(payConfig(env),!!env.GOOGLE_CLIENT_ID)});
+   return json({stickers:list.slice(page*limit,(page+1)*limit),total:list.length,page,pages:Math.ceil(list.length/limit),collections:cat.collections,catalogTotal:cat.available.length,rarities:RARITIES,worldSize:WORLD_SIZE,cheapestCase:cat.cheapest,dailyOdds:cat.dailyOdds,pay:payView(payConfig(env),!!env.GOOGLE_CLIENT_ID,starsConfig(env).on)});
   }
   const db=env.DB,google=env.GOOGLE_CLIENT_ID||'';
   if(!db)fail('Стена временно недоступна. Попробуй чуть позже.',503);
@@ -451,7 +456,7 @@ async function handle(request,env,session,ctx){
   // Sign-in and sign-out have a ceiling per address too, in memory as well (see signLimit): a request over it is
   // answered here, before the database is asked or told anything. Only the site's own requests are counted, so a page
   // of another site cannot spend a visitor's.
-  if(client&&ours&&google&&(u.pathname==='/api/login/google'||u.pathname==='/api/logout'))ceiling(signLimit(client,Date.now()));
+  if(client&&ours&&google&&(u.pathname==='/api/login/google'||u.pathname==='/api/login/telegram'||u.pathname==='/api/logout'))ceiling(signLimit(client,Date.now()));
   // A browser that signed in acts as the account of its identity. The pointer is written in one place only, after a
   // verified sign-in, and always to the account that identity owns: a session can never be aimed at anyone else.
   let link=google?await db.prepare('SELECT account FROM session_links WHERE session=?').bind(session.id).first():null;
@@ -475,7 +480,7 @@ async function handle(request,env,session,ctx){
    // mine: how many stickers of this player are on the wall, found by the owner index. Nothing here counts the whole
    // wall or every account: no page shows those numbers, and counting them on every state read cost a full pass.
    const mine=a?(await db.prepare('SELECT count(*) AS mine FROM placements WHERE owner=?').bind(owner).first()).mine:0;
-   const sign=await signView(db,google,a,self);
+   const sign=await signView(db,google,a,self,env);
    if(!a)return json({guest:true,siteKey:env.TURNSTILE_SITE_KEY||'',nick:'',balance:0,avatar:avatarView(),inventory:{},stickers:[],owner,serverNow:clock(),mine,...sign});
    return json({...accountView(a,cat),owner,serverNow:clock(),mine,...sign,...await retentionView(db,a,cat,!!google,!!sign.linked)});
   }
@@ -495,7 +500,7 @@ async function handle(request,env,session,ctx){
   if(request.method==='GET'&&(u.pathname==='/api/pay/status'||u.pathname==='/api/pay/list')){
    if(client)ceiling(readLimit(client,Date.now()));
    if(!a)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
-   if(u.pathname==='/api/pay/list')return json({payments:await paymentsOf(db,owner),...payView(payConfig(env),!!google),starterTaken:!!a.starter});
+   if(u.pathname==='/api/pay/list')return json({payments:await paymentsOf(db,owner),...payView(payConfig(env),!!google,starsConfig(env).on),starterTaken:!!a.starter});
    const inv=u.searchParams.get('inv')||'';if(!/^[1-9]\d{0,11}$/.test(inv))fail('Такой оплаты нет.',404);
    return json({payment:await paymentState(db,payConfig(env),owner,Number(inv),cat,clock(),{log:trace})});
   }
@@ -517,34 +522,51 @@ async function handle(request,env,session,ctx){
   // Each of these counts is a row written, also for a request it refuses: the ceiling in memory above keeps their
   // number per address small, and a sign-out with nothing to sign out of never gets here.
   const limitedSession=async()=>{let wait=client?await rateLimit(db,'ip-act:'+client,clock(),clockScale,IP_ACTION_LIMITS):0;if(!wait&&(a||link))wait=await rateLimit(db,self,clock(),clockScale);if(wait)fail(rateMessage(wait),429,{'Retry-After':String(Math.ceil(wait/1000))});};
+  // Signs this browser in to the account of an identity (provider, subject) already verified by the caller. An identity
+  // seen for the first time is attached to what this browser already has, so nothing is lost; with create (Telegram:
+  // the bot vouches for a person), a browser with no account yet gets a new one for it. An identity that owns another
+  // account switches the browser to it; the guest account stays as it is and is not merged (merging would turn every
+  // new guest into a free starter kit); if it holds anything, the player is asked first.
+  const signInWith=async(provider,subject,{create=false,who}={})=>{
+   const identity=()=>db.prepare('SELECT account FROM identities WHERE provider=? AND subject=?').bind(provider,subject).first();
+   let guest=await findAccount(db,self,cat),found=await identity();
+   if(!found){
+    if(owner!==self)fail('Этот браузер уже вошёл в сохранённый аккаунт. Сначала выйди из него.',409);
+    if(!guest&&create)guest=await account(db,self,cat,session.preview,client);
+    if(!guest)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
+    if(await identityOf(db,self,provider))fail(`Этот прогресс уже сохранён в другом аккаунте ${who}. Войди в него.`,409);
+    const day=funnelDay(clock());
+    // The step is counted only if this very row went in: of two sign-ins racing for one identity, one account gets it.
+    await counted(db,[db.prepare('INSERT OR IGNORE INTO identities (provider,subject,account,linked_at) VALUES (?,?,?,?)').bind(provider,subject,self,clock())],funnelMark(db,self,'account_linked',day,'EXISTS (SELECT 1 FROM identities WHERE provider=? AND subject=? AND account=?)',[provider,subject,self]));
+    found=await identity();if(!found)fail('Не удалось сохранить прогресс. Попробуй войти ещё раз.',409);
+   }
+   if(found.account!==owner){
+    const leaving=owner===self&&guest&&!await identityOf(db,self)?await guestProgress(db,guest):null;
+    if(leaving&&body?.confirm!==true)return {confirm:true,guest:leaving};
+    const point=db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock());
+    // One account keeps a limited number of signed-in browsers: a token replayed from new cookies cannot pile up pointers.
+    await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run():db.batch([point,db.prepare('DELETE FROM session_links WHERE account=? AND session NOT IN (SELECT session FROM session_links WHERE account=? ORDER BY since DESC,rowid DESC LIMIT ?)').bind(found.account,found.account,SESSIONS_PER_ACCOUNT)]));
+   }
+   const b=await findAccount(db,found.account,cat),sign=await signView(db,google,b,self,env);
+   return {...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,true,!!sign.linked)};
+  };
   if(google&&u.pathname==='/api/login/google'){
    // Counted before the token is even read: checking a signature is not free.
    await limitedSession();
    // Real time and Google's own key set. The key set address can be replaced in local preview only, for tests.
    const subject=await googleSubject(body?.credential,google,{now:Date.now(),certs:env.LOCAL_PREVIEW==='true'&&env.GOOGLE_CERTS_URL||GOOGLE_CERTS}).catch(e=>e?.google==='keys'?fail('Не удалось связаться с Google. Попробуй чуть позже.',503):e?.google?fail('Google не подтвердил вход. Попробуй войти ещё раз.',401):Promise.reject(e));
-   const identity=()=>db.prepare("SELECT account FROM identities WHERE provider='google' AND subject=?").bind(subject).first();
-   const guest=await findAccount(db,self,cat);let found=await identity();
-   if(!found){
-    // A Google account seen for the first time is attached to what this browser already has: nothing is lost.
-    if(owner!==self)fail('Этот браузер уже вошёл в сохранённый аккаунт. Сначала выйди из него.',409);
-    if(!guest)fail(gated?'Сначала подтверди, что ты не робот. Обнови страницу, если проверка не появилась.':'Игрок не найден. Обнови страницу и попробуй ещё раз.',401);
-    if(await identityOf(db,self))fail('Этот прогресс уже сохранён в другом аккаунте Google. Войди в него.',409);
-    const day=funnelDay(clock());
-    // The step is counted only if this very row went in: of two sign-ins racing for one identity, one account gets it.
-    await counted(db,[db.prepare("INSERT OR IGNORE INTO identities (provider,subject,account,linked_at) VALUES ('google',?,?,?)").bind(subject,self,clock())],funnelMark(db,self,'account_linked',day,"EXISTS (SELECT 1 FROM identities WHERE provider='google' AND subject=? AND account=?)",[subject,self]));
-    found=await identity();if(!found)fail('Не удалось сохранить прогресс. Попробуй войти ещё раз.',409);
-   }
-   if(found.account!==owner){
-    // The identity already owns another account: this browser switches to it. The guest account stays as it is and
-    // is not merged (merging would turn every new guest into a free starter kit); if it holds anything, ask first.
-    const leaving=owner===self&&guest&&!await identityOf(db,self)?await guestProgress(db,guest):null;
-    if(leaving&&body?.confirm!==true)return json({confirm:true,guest:leaving});
-    const point=db.prepare('INSERT INTO session_links (session,account,since) VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET account=excluded.account,since=excluded.since').bind(self,found.account,clock());
-    // One account keeps a limited number of signed-in browsers: a token replayed from new cookies cannot pile up pointers.
-    await (found.account===self?db.prepare('DELETE FROM session_links WHERE session=?').bind(self).run():db.batch([point,db.prepare('DELETE FROM session_links WHERE account=? AND session NOT IN (SELECT session FROM session_links WHERE account=? ORDER BY since DESC,rowid DESC LIMIT ?)').bind(found.account,found.account,SESSIONS_PER_ACCOUNT)]));
-   }
-   const b=await findAccount(db,found.account,cat),sign=await signView(db,google,b,self);
-   return json({...accountView(b,cat),owner:b.id,serverNow:clock(),...sign,...await retentionView(db,b,cat,true,!!sign.linked)});
+   return json(await signInWith('google',subject,{who:'Google'}));
+  }
+  // Sign-in through the Telegram bot (telegram-login.js): the one-time link the bot gave, taken once.
+  if(google&&u.pathname==='/api/login/telegram'&&starsConfig(env).on){
+   await limitedSession();
+   const token=body?.token,user=await takeLogin(db,token,clock());
+   if(!user)fail('Ссылка для входа устарела или уже использована. Попроси у бота новую: /start.',410);
+   // A sign-in that stops to ask the player, or is refused for a reason the player can fix (a browser signed in to
+   // another account), gives the link back: the same page sends it again.
+   let done;try{done=await signInWith(TELEGRAM_PROVIDER,user,{create:true,who:'Telegram'});}catch(e){if(e?.shown)await releaseLogin(db,token);throw e;}
+   if(done.confirm)await releaseLogin(db,token);
+   return json(done);
   }
   if(google&&u.pathname==='/api/logout'){
    // The saved account is untouched and one sign-in away. A browser that came in by signing in goes back to its own
@@ -571,7 +593,11 @@ async function handle(request,env,session,ctx){
   // Starting a purchase (pay.js): a row and the address of the payment page. The coins come later, with Robokassa's
   // notice, never here. Prices are the server's own; the body names only the pack.
   if(u.pathname==='/api/pay/create'){
-   return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner)}));
+   return json(await createPayment(db,payConfig(env),a,body.pack,clock(),{signIn:!!google,identity:!!google&&!!await identityOf(db,owner),method:body.method,stars:starsConfig(env)}));
+  }
+  // The test cashier (pay.js, PAY_TEST=on until Robokassa is connected): the player's answer on its page.
+  if(u.pathname==='/api/pay/test'){
+   return json(await testPay(db,payConfig(env),owner,body,cat,clock(),{log:trace}));
   }
   if(u.pathname==='/api/nick'){
    // Not unique on purpose: a nickname is a label, the account is still the secret cookie.
@@ -629,7 +655,7 @@ async function handle(request,env,session,ctx){
    // One free opening of the cheapest case per UTC day. With sign-in on, only for an account with an identity: a
    // guest is a cookie, and clearing it would give another case. Without sign-in, every account, a few per address.
    const c=cat.daily;
-   if(google&&!await identityOf(db,owner))fail('Бесплатный кейс дня — для сохранённого прогресса. Войди через Google, и он твой каждый день.',403);
+   if(google&&!await identityOf(db,owner))fail('Бесплатный кейс дня — для сохранённого прогресса. Войди через Google или Telegram, и он твой каждый день.',403);
    const capped=!google&&client;
    // The same commit path as a paid opening. The day is written with the account's version, so of any number of
    // simultaneous claims one commits and the rest are decided again and see today's case already taken.
@@ -874,7 +900,22 @@ export default {async fetch(request,env,ctx){
   // for the player. Neither has a session, a cookie or an origin of this site behind it, and neither counts anywhere.
   {const path=new URL(request.url).pathname;
    if(path==='/api/pay/result')return await payNotice(request,env,await catalog(env,request).catch(()=>null),{now:clock(),log:trace});
-   if(path==='/api/pay/back')return payBack(request);}
+   if(path==='/api/pay/back')return payBack(request);
+   // Telegram's updates for the bot that takes stars (stars.js): answered before any session, like Robokassa's notice.
+   if(path==='/api/pay/telegram'){
+    const cat=await catalog(env,request).catch(()=>null),db=env.DB;
+    return await starsWebhook(request,env,{now:clock(),log:trace,site:new URL(request.url).origin,packs:PACKS,
+     credit:(inv,detail)=>creditPayment(db,inv,cat,clock(),{detail,log:trace}),
+     login:user=>loginLink(db,user,clock()),
+     // A purchase from the bot: for the account this Telegram user is tied to, with every rule of a purchase on the site.
+     buy:async(user,packId)=>{
+      const id=await accountOfTelegram(db,user),a=id&&await db.prepare('SELECT * FROM accounts WHERE id=?').bind(id).first();
+      if(!a)return {needLogin:true};
+      if(a.blocked)return {error:'Этот аккаунт заблокирован за нарушение правил.'};
+      try{return await createPayment(db,payConfig(env),a,packId,clock(),{signIn:true,identity:true,method:'stars',stars:starsConfig(env)});}
+      catch(e){if(e?.shown)return {error:e.message};throw e;}
+     }});
+   }}
   // A file that is not there must not be remembered as missing: the week-long rule for pictures (see scripts/build.mjs)
   // would otherwise keep the 404 in a browser after the picture has been added.
   if(!new URL(request.url).pathname.startsWith('/api/')){const r=await env.ASSETS.fetch(request);if(r.status<400)return r;const h=new Headers(r.headers);h.set('Cache-Control','no-store');return new Response(r.body,{status:r.status,headers:h});}
@@ -892,6 +933,8 @@ async scheduled(event,env,ctx){
  setClock(env);
  // The open payments nobody told us about (pay.js) are settled first: a lost notice must not wait for a long run of
  // the overview. Either failing is logged and the other runs; the next minute starts both anew.
+ // Used and stale sign-in links of the Telegram bot: once an hour is enough.
+ if(new Date(clock()).getUTCMinutes()===7)try{await sweepLogins(env.DB,clock());}catch(e){trace('tg logins',e);}
  try{await payTick(env,await catalog(env,new Request('https://assets.invalid/')).catch(()=>null),{now:clock(),log:trace});}catch(e){trace('pay',e);}
  try{await overviewTick(env,ctx);}catch(e){trace('overview',e);}
 }

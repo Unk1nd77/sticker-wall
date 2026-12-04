@@ -93,7 +93,7 @@ test('the free case of the day is a label on its card, outside the picture, and 
   const context={document:{querySelectorAll:sel=>sel==='[data-daily]'?[el]:[]},daily,collections:[],now:()=>1000,dialog:{open:false},currentCase:null,untilNext:()=>'5 ч 12 мин'};
   runInNewContext(piece('const dailyText=','function pressDaily(){')+';renderRetention();',context);return {text:el.textContent,title:el.title,hidden:el.hidden,cls:[...el.classList.on].join(' ')};};
  assert.deepEqual(slot({collectionId:'pepe-2',available:true}),{text:'Кейс дня · бесплатно',title:'Открыть бесплатный кейс дня',hidden:false,cls:'ready'});
- assert.deepEqual(slot({collectionId:'pepe-2',available:false,needsSignIn:true}),{text:'Кейс дня · нужен вход',title:'Бесплатный кейс дня — войди через Google',hidden:false,cls:''});
+ assert.deepEqual(slot({collectionId:'pepe-2',available:false,needsSignIn:true}),{text:'Кейс дня · нужен вход',title:'Бесплатный кейс дня — войди через Google или Telegram',hidden:false,cls:''});
  assert.deepEqual(slot({collectionId:'pepe-2',available:false,nextAt:99999}),{text:'Кейс дня · через 5 ч 12 мин',title:'Бесплатный кейс — через 5 ч 12 мин',hidden:false,cls:'waiting'});
  assert.equal(slot(null).hidden,true);
  assert.match(app,/function pressDaily\(\)\{if\(!daily\)return;if\(daily\.needsSignIn\)return openSave\(\);if\(daily\.available\)return openCase\(daily\.collectionId\);toast\(/);

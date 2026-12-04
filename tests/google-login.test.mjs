@@ -364,7 +364,12 @@ test('the migration has its schema mirror and the worker uses real time for the 
  assert.match(src,/env\.LOCAL_PREVIEW==='true'&&env\.GOOGLE_CERTS_URL\|\|GOOGLE_CERTS/);
  // Every write of a session pointer follows the token check, and its target is the identity's own account.
  // The only other write is a closed session: its account is the empty string in the SQL itself, so it cannot name anyone.
- assert.equal(src.match(/INSERT INTO session_links/g).length,2);assert.ok(src.indexOf('INSERT INTO session_links')>src.indexOf('await googleSubject('));
+ // The sign-in itself (signInWith) is shared by Google and Telegram; it is called only with an identity just verified:
+ // Google's token, or the bot's one-time link taken from the database.
+ assert.equal(src.match(/INSERT INTO session_links/g).length,2);
+ assert.deepEqual([...src.matchAll(/await signInWith\(([^,]+),([^,]+),/g)].map(m=>[m[1],m[2]]),[["'google'",'subject'],['TELEGRAM_PROVIDER','user']]);
+ assert.ok(src.indexOf("signInWith('google',subject")>src.indexOf('await googleSubject('));
+ assert.ok(src.indexOf('signInWith(TELEGRAM_PROVIDER,user')>src.indexOf('user=await takeLogin('));
  assert.equal(src.match(/INSERT INTO session_links \(session,account,since\) VALUES \(\?,'',\?\) ON CONFLICT\(session\) DO UPDATE SET account='',/g).length,1);
  assert.equal(src.match(/UPDATE session_links/g),null);
  assert.match(src,/INSERT INTO session_links[^;]*\.bind\(self,found\.account,clock\(\)\)/);

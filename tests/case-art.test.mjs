@@ -2,9 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {existsSync} from 'node:fs';
 import {caseArtwork} from '../public/case-art.js';
 import {CASE_ARTWORKS} from '../public/case-art-manifest.js';
 import {CASE_HEROES} from '../public/case-heroes.js';
+
+// Исходники картинок (artwork-sources/, 82 МБ) не хранятся в git: на CI их нет, сверка с ними — только на Mac.
+const SOURCES=existsSync('artwork-sources');
+const NO_SOURCES=!SOURCES&&'нет artwork-sources (не в git)';
 
 test('all 27 cases map to their own approved hero and available artwork',async()=>{
  const collections=JSON.parse(await readFile('public/collections.json','utf8'));
@@ -23,7 +28,7 @@ test('all 27 cases map to their own approved hero and available artwork',async()
   assert.equal(bytes.subarray(0,4).toString(),'RIFF');
   assert.equal(bytes.subarray(8,12).toString(),'WEBP');
   assert.ok(bytes.length<600_000,'Web delivery should not use multi-megabyte PNGs');
-  if(a.status==='ready')assert.ok((await stat(`artwork-sources/cases-v3/${c.id}.png`)).size>bytes.length);
+  if(a.status==='ready'){if(SOURCES)assert.ok((await stat(`artwork-sources/cases-v3/${c.id}.png`)).size>bytes.length);}
   else assert.equal(a.url,`/assets/cases/${c.family}-premium-v2.webp`,'Pending images retain previous art, not another meme');
  }
  const app=await readFile('public/app.js','utf8');
@@ -67,7 +72,7 @@ test('Amogus and all Pepe use individually themed non-pet interiors',async()=>{
  }
 });
 
-test('remaining meme silhouettes preserve source files without monitors',async()=>{
+test('remaining meme silhouettes preserve source files without monitors',{skip:NO_SOURCES},async()=>{
  for(const id of ['classic-8','classic-9']){
   const r=JSON.parse(await readFile(`docs/case-art-v3-results/${id}.json`,'utf8'));
   const p=JSON.parse(await readFile(r.compositionProvenance,'utf8'));
@@ -92,7 +97,7 @@ test('the other 25 accepted case images remain byte-identical',async()=>{
  }
 });
 
-test('Pikachu finishing changes none of the other 26 case images',async()=>{
+test('Pikachu finishing changes none of the other 26 case images',{skip:NO_SOURCES},async()=>{
  const frozen=JSON.parse(await readFile('docs/pikachu-case-v4-unchanged26.json','utf8'));
  assert.equal(Object.keys(frozen).length,26);
  for(const [id,hash] of Object.entries(frozen)){
